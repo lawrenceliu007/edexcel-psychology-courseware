@@ -68,6 +68,9 @@ strong { color: #1f2937; font-weight: 600; }
 
 .keyterm-box { background: linear-gradient(135deg, #fef3c7, #fde68a); border-left: 4px solid #f59e0b; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
 .keyterm-box .kt { font-weight: 700; color: #b45309; }
+.keyterm-box p.kt-def, .keyterm-box p.kt-exp { margin: 6px 0 0; font-size: .92rem; line-height: 1.65; }
+.keyterm-box p.kt-def strong, .keyterm-box p.kt-exp strong { color: #b45309; }
+.keyterm-box .zh { color: #92400e; font-size: .85rem; font-weight: 600; }
 .note-box { background: var(--highlight); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
 .note-box h4 { color: var(--primary-dark); margin: 0 0 6px; }
 .blue-box { background: #eff6ff; border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
@@ -87,7 +90,6 @@ td { padding: 12px 15px; border-bottom: 1px solid var(--border); line-height: 1.
 tr:nth-child(even) { background: #fafbfc; }
 td:first-child { font-weight: 600; color: #374151; }
 .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
-.five-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 14px 0; }
 .compare-card { background: #fafafa; border-radius: 8px; padding: 12px 14px; border-left: 3px solid var(--accent); }
 .compare-card h4 { color: var(--accent); font-size: .91em; margin-bottom: 6px; }
 .compare-card.green { border-left-color: #16a34a; }
@@ -111,6 +113,11 @@ td:first-child { font-weight: 600; color: #374151; }
 @media(max-width:900px){ .page-layout { grid-template-columns: 1fr; } .sidebar { display: none; } .main-content { max-width: 100%; } .compare-grid { grid-template-columns: 1fr; } }
 @media(max-width:600px){ .container { padding: 16px 12px; } .section { padding: 16px 18px; } }
 
+.warmup { background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%); border: 2px solid #3b82f6; border-radius: 14px; padding: 18px 20px; margin: 18px 0; }
+.warmup .wu-tag { display: inline-block; background: #3b82f6; color: #fff; font-size: .66em; font-weight: 700; padding: 2px 10px; border-radius: 10px; letter-spacing: .5px; margin-bottom: 8px; }
+.warmup .wu-scene { margin: 0; font-size: 1.02em; line-height: 1.8; color: #1e293b; }
+.warmup .wu-question { margin: 12px 0 0; font-size: 1.12em; font-weight: 700; line-height: 1.45; color: #1e40af; }
+
 body.dark { background: #0f172a; color: #e2e8f0; }
 body.dark .nav-bar { background: #1a1a2e; }
 body.dark .nav-breadcrumb a { color: #aaa; }
@@ -129,6 +136,8 @@ body.dark .warn-box { background: rgba(220,38,38,.06); border-left-color: #ef535
 body.dark .cn-note { background: rgba(234,88,12,.06); border-left-color: #fb923c; }
 body.dark .cn-note strong { color: #fb923c; }
 body.dark .keyterm-box { background: rgba(245,158,11,.08); border-left-color: #fbbf24; }
+body.dark .keyterm-box .zh { color: #fbbf24; }
+body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong { color: #fbbf24; }
 body.dark .exam-tip { background: rgba(59,130,246,.07); border-color: #3b82f6; }
 body.dark .exam-tip strong { color: #93c5fd; }
 body.dark .checkpoint { background: linear-gradient(135deg, rgba(22,163,74,.10), rgba(22,163,74,.05)); border-color: #16a34a; }
@@ -152,11 +161,11 @@ body.dark .compare-card h4 { color: #93c5fd; }
 body.dark .compare-card.green h4 { color: #86efac; }
 body.dark .compare-card.red h4 { color: #fca5a5; }
 body.dark .footer-note { border-top-color: #1e293b; color: #94a3b8; }
+body.dark .warmup { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .warmup .wu-scene { color: #cbd5e1; }
+body.dark .warmup .wu-question { color: #93c5fd; }
 
 .syl-tag { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: .75em; font-weight: 600; margin-right: 6px; vertical-align: middle; background: #dbeafe; color: #1e40af; }
-.syl-tag.ev { background: #dcfce7; color: #166534; }
-.syl-tag.crit { background: #fce7f3; color: #9d174d; }
-.syl-tag.app { background: #fef3c7; color: #854d0e; }
 body.dark .syl-tag { background: rgba(59,130,246,.15); color: #93c5fd; }
 
 .glossary-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 10px; }
@@ -185,45 +194,21 @@ body.dark .q-option { background: #16213e; border-color: #334155; color: #cbd5e1
 .xp-result.ok { border-color: var(--correct); }
 .xp-result .xp-verdict { font-weight: 700; }
 .xp-result.ok .xp-verdict { color: var(--correct); }
-.xp-case { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
-.xp-case .xp-case-name { font-weight: 700; color: var(--primary-dark); font-size: 1rem; }
-.xp-case .xp-case-desc { font-size: .9rem; line-height: 1.6; color: #374151; margin: 6px 0 10px; }
-.xp-checkbox { margin: 6px 0; }
-.xp-checkbox label { margin-left: 6px; cursor: pointer; font-size: .9rem; }
 body.dark .xp-block { background: linear-gradient(135deg, rgba(234,88,12,.12), rgba(249,115,22,.06)); border-color: #f97316; }
 body.dark .xp-block h4 { color: #fb923c; }
 body.dark .xp-block .xp-intro { color: #cbd5e1; }
-body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #334155; color: #cbd5e1; }
-body.dark .xp-case .xp-case-name { color: #fb923c; }
-body.dark .xp-case .xp-case-desc { color: #cbd5e1; }
+body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e1; }
 
-.q-row { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
-.q-row .q-stem { font-size: .93rem; font-weight: 600; margin-bottom: 8px; }
-.q-row label.q-opt { display: block; font-size: .9rem; margin: 5px 0; cursor: pointer; }
-.q-fb { font-size: .88rem; margin-top: 8px; display: none; }
-.q-fb.show { display: block; }
-body.dark .q-row { background: #16213e; border-color: #334155; color: #cbd5e1; }
-
-textarea.answer-box { width: 100%; min-height: 90px; border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; font-family: inherit; font-size: .92rem; line-height: 1.6; resize: vertical; }
-body.dark textarea.answer-box { background: #16213e; border-color: #334155; color: #cbd5e1; }
-
-.summary-card-header { background: linear-gradient(135deg, #a78bfa, #8b5cf6); color: white; padding: 12px 16px; border-radius: 10px 10px 0 0; display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: .92em; font-weight: 600; }
-.summary-card-header:hover { opacity: .9; }
-.summary-card-header .arrow { transition: transform .3s; font-size: .8em; transform: rotate(90deg); }
-.summary-card-header.open .arrow { transform: rotate(270deg); }
-.summary-card-body { background: #f5f3ff; border: 2px solid #c4b5fd; border-top: none; border-radius: 0 0 10px 10px; padding: 16px 18px; display: block; }
-.summary-card-body.hidden { display: none; }
-.summary-card-body li { margin: 8px 0; font-size: .9em; color: #5b21b6; }
-body.dark .summary-card-header { background: linear-gradient(135deg, #4c1d95, #6d28d9); }
-body.dark .summary-card-body { background: rgba(139,92,246,.06); border-color: rgba(139,92,246,.3); }
-body.dark .summary-card-body li { color: #c4b5fd; }
-
+.small { font-size: .84em; color: var(--text-secondary); }
+.tight { margin: 6px 0; }
+.tight li { margin: 3px 0; }
 .mat2x2 { display: grid; grid-template-columns: 130px 1fr 1fr; gap: 6px; margin: 14px 0; }
 .mat2x2 .mh { background: var(--primary); color: #fff; border-radius: 6px; padding: 8px 6px; font-size: .82em; font-weight: 700; text-align: center; display: flex; align-items: center; justify-content: center; line-height: 1.3; }
 .mat2x2 .mv { background: #f97316; color: #fff; border-radius: 6px; padding: 8px 6px; font-size: .82em; font-weight: 700; text-align: center; display: flex; align-items: center; justify-content: center; line-height: 1.3; }
 .mat2x2 .cell { background: #fafafa; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; font-size: .86em; line-height: 1.5; }
 body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cbd5e1; }
-</style></head>
+</style>
+</head>
 <body>
 <div class="container">
 
@@ -231,9 +216,9 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
   <div class="nav-breadcrumb">
     <a href="../../index.html">Home</a> <span class="sep">›</span>
     <a href="../../index.html">Edexcel</a> <span class="sep">›</span>
-    <span>Topic F · Criminological psychology — Treatment: CBT as a therapy for offenders</span>
+    <span>Topic F · Criminological psychology — CBT as a therapy for offenders</span>
   </div>
-  <span class="nav-pill">⚖️ Criminal Psychology</span>
+  <span class="nav-pill">🧠 Criminal Psychology</span>
   <div class="nav-controls">
     <a class="nav-btn" href="notes.html" title="Printable student notes workbook" style="text-decoration:none;display:inline-flex;align-items:center;">📒 Notes</a>
     <a class="nav-btn" href="6.1.6-CBT-as-Therapy-for-Offenders-Notes-Workbook.pdf" title="Download notes as PDF" style="text-decoration:none;display:inline-flex;align-items:center;">⬇ PDF</a>
@@ -253,36 +238,27 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
       <ul class="sb-list">
         <li class="sb-group-label">Before we start</li>
         <li class="sb-item"><a href="#s1">1. Getting Started</a></li>
-        <li class="sb-item"><a href="#s2">2. Why Punishment Is Not Enough</a></li>
-        <li class="sb-item"><a href="#s3">3. What Treatment Means</a></li>
+        <li class="sb-item"><a href="#s2">2. Punishment vs Treatment</a></li>
+        <li class="sb-item"><a href="#s3">3. What CBT Is</a></li>
         <li class="sb-divider"></li>
         <li class="sb-group-label">How CBT works</li>
-        <li class="sb-item"><a href="#s4">4. What CBT Is</a></li>
-        <li class="sb-item"><a href="#s5">5. One Example, All the Way Through</a></li>
-        <li class="sb-item"><a href="#s6">6. Criminal Thinking (Beck 1999)</a></li>
-        <li class="sb-item"><a href="#s7">7. What CBT Tries to Change</a></li>
-        <li class="sb-divider"></li>
-        <li class="sb-group-label">The four programmes</li>
-        <li class="sb-item"><a href="#s8">8. Reasoning and Rehabilitation</a></li>
-        <li class="sb-item"><a href="#s9">9. Moral Reconation Therapy</a></li>
-        <li class="sb-item"><a href="#s10">10. Anger Management</a></li>
-        <li class="sb-item"><a href="#s11">11. Social Skills and Assertiveness</a></li>
-        <li class="sb-item"><a href="#s12">12. Match the Programme</a></li>
+        <li class="sb-item"><a href="#s4">4. Distorted Thinking</a></li>
+        <li class="sb-item"><a href="#s5">5. R&amp;R</a></li>
+        <li class="sb-item"><a href="#s6">6. MRT</a></li>
+        <li class="sb-item"><a href="#s7">7. Anger Management</a></li>
+        <li class="sb-item"><a href="#s8">8. Social Skills</a></li>
         <li class="sb-divider"></li>
         <li class="sb-group-label">Does it work?</li>
-        <li class="sb-item"><a href="#s13">13. How Do We Know It Works?</a></li>
-        <li class="sb-item"><a href="#s14">14. Evidence · R&amp;R</a></li>
-        <li class="sb-item"><a href="#s15">15. Evidence · MRT</a></li>
-        <li class="sb-item"><a href="#s16">16. Evidence · CBT Overall</a></li>
-        <li class="sb-item"><a href="#s17">17. Side by Side</a></li>
-        <li class="sb-item"><a href="#s18">18. Evidence · Anger Management</a></li>
-        <li class="sb-item"><a href="#s19">19. Social Skills and Young Offenders</a></li>
-        <li class="sb-item"><a href="#s20">20. Evaluating the Evidence</a></li>
+        <li class="sb-item"><a href="#s9">9. Evidence · CBT overall</a></li>
+        <li class="sb-item"><a href="#s10">10. Evidence · anger &amp; skills</a></li>
+        <li class="sb-item"><a href="#s11">11. Strengths</a></li>
+        <li class="sb-item"><a href="#s12">12. Weaknesses</a></li>
+        <li class="sb-item"><a href="#s13">13. The Measurement Problem</a></li>
         <li class="sb-divider"></li>
-        <li class="sb-group-label">Exam</li>
-        <li class="sb-item"><a href="#s21">21. Checkpoint</a></li>
-        <li class="sb-item"><a href="#s22">22. Exam Lab</a></li>
-        <li class="sb-item"><a href="#s23">23. Key Terms</a></li>
+        <li class="sb-group-label">Practice</li>
+        <li class="sb-item"><a href="#s14">14. Checkpoint</a></li>
+        <li class="sb-item"><a href="#s15">15. Exam Lab</a></li>
+        <li class="sb-item"><a href="#s16">16. Key Terms</a></li>
       </ul>
     </div>
   </aside>
@@ -291,33 +267,20 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
 <div class="header">
   <h1>6.1.6 CBT AS A THERAPY FOR OFFENDERS<br><span style="font-size:0.65em">用认知行为疗法治疗犯罪者</span></h1>
+  <div class="subtitle">Criminological Psychology · punishment vs treatment（惩罚还是治疗）· cognitive behavioural therapy（认知行为疗法）· recidivism（再犯率）</div>
   <div class="meta">
-    <span class="badge">Topic F · Criminological psychology</span>
-    <span class="badge">Treatment</span>
-    <span class="badge">Spec 6.1.6</span>
+    <span class="badge">🧠 Core idea: punishment stops crime today, but only treatment teaches a different tomorrow</span>
+    <span class="badge">🔑 CBT changes how an offender thinks, so they can act differently</span>
     <span class="badge">📖 Textbook Book 2 · Ch.11 · pp.137–144</span>
   </div>
-  <div class="subtitle" style="margin-top:10px">Two exam questions only: <strong>how CBT is used</strong> with offenders, and <strong>how effective</strong> it is.</div>
-</div>
-
-<div class="quick-summary">
-  <h4>What this section is really asking</h4>
-  <ol>
-    <li><strong>Punishment stops at consequences.</strong> It does not teach a different way to act.</li>
-    <li><strong>CBT says: change the thought, and the behaviour follows.</strong> Offenders are taught to spot distorted thinking and restructure it.</li>
-    <li><strong>The exam names four programmes</strong> — R&amp;R, MRT, anger management, and social skills / problem solving / assertiveness.</li>
-    <li><strong>Effectiveness is measured by recidivism</strong> (reoffending), and almost every study is a meta-analysis — learn the names and the numbers.</li>
-  </ol>
 </div>
 
 <div class="objectives">
   <h4>Learning Objectives 学习目标</h4>
   <ul class="tight">
-    <li><strong>Explain why punishment alone cannot reduce reoffending</strong>: it teaches consequences, not alternative behaviour.</li>
-    <li><strong>Describe what CBT does</strong>: change the thought, and the feelings and behaviour follow, using the anger-diary worked example.</li>
-    <li><strong>Name four CBT-based programmes</strong> (R&amp;R, MRT, anger management, social skills / problem solving / assertiveness) and say what each trains.</li>
-    <li><strong>Cite the effectiveness evidence with names and numbers</strong>: Lipsey 15%, four countries, prison and community.</li>
-    <li><strong>Judge the effectiveness research</strong>: recidivism as the measure, self-report honesty, follow-up length.</li>
+    <li><strong>Describe CBT as a therapy for offenders</strong> — the thought–feeling–behaviour idea, and the main programmes (R&amp;R, MRT, anger management, social skills).</li>
+    <li><strong>Evaluate whether CBT works</strong> — the meta-analyses that say yes, and the problems with how we measure success.</li>
+    <li><strong>Apply CBT to a person</strong> — explain how it would help a specific offender, like Oshan in the exam question.</li>
   </ul>
 </div>
 
@@ -325,1169 +288,995 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 <section class="section" id="s1">
   <h2>1. Getting Started</h2>
 
-  <p>Someone has been convicted of a crime. Now the court has to decide what happens to them. In most cases the answer is one of two things:</p>
-
-  <div class="five-grid">
-    <div class="compare-card">
-      <h4>Custodial sentence（监禁刑）</h4>
-      <p style="font-size:.9em;margin:4px 0">Sent to prison. Their activities are restricted and they lose access to the community.</p>
-    </div>
-    <div class="compare-card">
-      <h4>Non-custodial sentence（非监禁刑）</h4>
-      <p style="font-size:.9em;margin:4px 0">A fine, or community service. They stay in the community but pay or work back.</p>
-    </div>
-  </div>
-
-  <div class="cn-note">
-    <strong>中文理解：这一章要解决的矛盾</strong><br>
-    坐牢 = 让犯罪者“付出代价”。但出狱以后呢？如果一个人偷东西是因为“不会用别的方式解决问题”，
-    那关他几年并没有教会他别的方式。这一章整章都在回答一个问题：<strong>除了惩罚，还能做什么？</strong>
+  <div class="warmup">
+    <div class="wu-tag">Think about this</div>
+    <p class="wu-scene">Someone breaks into a house and is sent to prison. A year later they are released. A month after that, they break into another house. The prison sentence was supposed to stop this happening again. It did not.</p>
+    <p class="wu-question">Why might prison, on its own, fail to stop someone offending again?</p>
   </div>
 
   <div class="xp-block">
-    <h4>🎯 Have a guess first <span class="xp-badge">No notes</span></h4>
-    <p class="xp-intro">For each crime, which sentence do you think is more likely? There are no wrong answers here — just notice <em>why</em> you chose each one.</p>
-
-    <p class="xp-intro"><strong>Murder</strong></p>
+    <h4>🤔 Predict first<span class="xp-badge">Think before you read</span></h4>
+    <p class="xp-intro">Do not scroll yet. Say what you think, then read to check yourself.</p>
     <div class="xp-controls">
-      <button class="q-option" onclick="sentenceChoice(this,'c1','cust')">custodial</button>
-      <button class="q-option" onclick="sentenceChoice(this,'c1','non')">non-custodial</button>
+      <button class="q-option" onclick="mcAns(this)">Prison teaches them the consequences, so they will not do it again</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Prison punishes the behaviour, but it never teaches them a different way to behave</button>
+      <button class="q-option" onclick="mcAns(this)">Prison makes every offender commit more crime</button>
     </div>
-    <div class="xp-result" id="res-c1"></div>
-
-    <p class="xp-intro"><strong>Shoplifting（first offence, low value）</strong></p>
-    <div class="xp-controls">
-      <button class="q-option" onclick="sentenceChoice(this,'c2','cust')">custodial</button>
-      <button class="q-option" onclick="sentenceChoice(this,'c2','non')">non-custodial</button>
-    </div>
-    <div class="xp-result" id="res-c2"></div>
-
-    <p class="xp-intro"><strong>Driving without a licence</strong></p>
-    <div class="xp-controls">
-      <button class="q-option" onclick="sentenceChoice(this,'c3','cust')">custodial</button>
-      <button class="q-option" onclick="sentenceChoice(this,'c3','non')">non-custodial</button>
-    </div>
-    <div class="xp-result" id="res-c3"></div>
+    <div class="xp-result" id="res-s1"></div>
   </div>
 
-  <p>You probably sorted these by <strong>how serious</strong> they felt. Courts do roughly the same — but seriousness is not the only thing they weigh. They also ask: <em>is this person likely to do it again?</em> That second question is where <strong>treatment</strong> comes in.</p>
+  <p>This chapter is built on one simple idea. A court can <strong>punish</strong> an offender, or it can <strong>treat</strong> them. Most of us picture prison and fines when we hear the word "justice". But a growing part of the criminal justice system now asks a second question.</p>
+
+  <p>Once the punishment is over, how do we stop the same person doing the same thing again?</p>
+
+  <p>That second question is where psychology comes in.</p>
+
+  <div class="cn-note">
+    <strong>先记住这一句话：</strong>惩罚能让人坐牢、交罚款，但惩罚不会教人用另一种方式生活。这一章讲的<strong>治疗（treatment）</strong>，要补上的正是惩罚做不到的那件事：教犯罪者用不犯罪的方式去处理他们自己的问题。
+  </div>
 </section>
 
 <!-- ============ 2 ============ -->
 <section class="section" id="s2">
-  <h2>2. Why Punishment Is Not Enough</h2>
+  <h2>2. Punishment vs Treatment</h2>
 
-  <p>Punishment is the most common response to crime in the criminal justice system, and it does one job well.</p>
-
-  <div class="green-box">
-    <h4>What punishment does do</h4>
-    <p>It teaches offenders that there are <strong>consequences</strong> to their offending behaviour. It aims to act as a <strong>deterrent</strong> by restricting their activities and — if they are sent to prison — removing access to the community.</p>
+  <div class="keyterm-box">
+    <div class="kt">treatment <span class="zh">治疗</span></div>
+    <p class="kt-def"><strong>Definition.</strong> Work that aims to identify an offender's problem behaviours and their root causes, and to teach non-offending ways of dealing with those problems.</p>
+    <p class="kt-exp"><strong>Explanation.</strong> Punishment says "do not". Treatment says "here is how" — it gives the person a replacement behaviour instead of leaving a gap.</p>
   </div>
 
-  <div class="warn-box">
-    <h4>What punishment does not do</h4>
-    <p>It does <strong>not directly teach offenders how to act in a different way</strong>.</p>
-  </div>
+  <p><strong>Punishment</strong> teaches an offender that offending has consequences. It works as a <strong>deterrent</strong>（威慑）: it restricts what the person can do, and if they go to prison, it removes their access to the community. But punishment has a clear limit. It does <strong>not</strong> directly teach the offender how to act differently.</p>
 
-  <p>Think about why that gap matters. There are two reasons why an offence happens in the first place:</p>
+  <p>Think about why a crime happened in the first place. Some offences happen because the offender <strong>lacks the skills</strong> to deal with a situation. Others happen because the person has <strong>learned to connect offending with a reward</strong> — for example, that stealing brings money, or that aggression gets them what they want.</p>
+
+  <p>If that is the real cause, then punishment alone can never be enough to stop reoffending. The person is released with the same missing skills and the same learned links.</p>
+
+  <p><strong>Treatment</strong> works from the other end. It tries to find the problem behaviours and their <strong>root causes</strong>, then teach the offender <strong>non-offending ways</strong> to handle those problems.</p>
 
   <div class="compare-grid">
     <div class="compare-card">
-      <h4>Reason 1 · a missing skill</h4>
-      <p style="font-size:.9em;margin:4px 0">The offender is <strong>lacking in skills to deal with different situations</strong>. Punishment never fills that gap — the person leaves prison as unskilled as they went in.</p>
+      <h4>Punishment 惩罚</h4>
+      <ul class="tight">
+        <li>Teaches consequences</li>
+        <li>Acts as a deterrent</li>
+        <li>Restricts freedom</li>
+        <li>Does <strong>not</strong> teach new behaviour</li>
+      </ul>
     </div>
-    <div class="compare-card">
-      <h4>Reason 2 · a learned payoff</h4>
-      <p style="font-size:.9em;margin:4px 0">The offender has <strong>learned to associate offending with certain positive outcomes</strong> — money, status, excitement. Punishment adds a cost but never removes the reward.</p>
+    <div class="compare-card green">
+      <h4>Treatment 治疗</h4>
+      <ul class="tight">
+        <li>Finds root causes</li>
+        <li>Teaches non-offending ways to cope</li>
+        <li>Builds new skills</li>
+      </ul>
     </div>
+  </div>
+
+  <p>Treatment is mostly carried out by <strong>forensic psychologists</strong>（司法心理学家）, or by staff trained in the skills, supervised by psychologists. It can happen in prison or in the community — the principles are the same either way. How much treatment someone receives depends on <strong>how serious the offence was</strong> and <strong>how likely they are to offend again</strong>.</p>
+
+  <div class="xp-block">
+    <h4>🤔 Quick check<span class="xp-badge">Think first</span></h4>
+    <p class="xp-intro">What does treatment add that punishment does not?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">It makes the sentence longer</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">It teaches the offender non-offending ways to deal with their problems</button>
+      <button class="q-option" onclick="mcAns(this)">It removes the need for any punishment</button>
+    </div>
+    <div class="xp-result" id="res-s2"></div>
   </div>
 
   <div class="cn-note">
-    <strong>中文理解：把惩罚想成“罚款单”</strong><br>
-    你因为乱停车被罚 200 块。罚款让你知道“这事有代价”：但你下次还是不知道该把车停哪里。
-    <strong>惩罚告诉你“别做”，但没告诉你“该做什么”。</strong>这就是 treatment（治疗）存在的理由：它教的是替代行为。
+    <strong>惩罚和治疗的分工：</strong>惩罚负责「别再做」（威慑、限制自由），但假设一个人是因为<strong>缺技能</strong>、或者<strong>把犯罪和好处绑在了一起</strong>才犯罪，那光惩罚没用，因为出狱后技能还是缺、联想还在。治疗补的是「教他怎么做」，这是惩罚给不了的。
   </div>
-
-  <p><strong>So:</strong> punishment cannot be the only solution to reduce reoffending.</p>
 </section>
 
 <!-- ============ 3 ============ -->
 <section class="section" id="s3">
-  <h2>3. What Treatment Means</h2>
+  <h2>3. What CBT Is</h2>
 
-  <div class="blue-box">
-    <h4>The aim of treatment</h4>
-    <p>To <strong>identify problem behaviours and the root causes</strong> of those behaviours, and to teach offenders <strong>non-offending ways to deal with their problems</strong>.</p>
+  <div class="keyterm-box">
+    <div class="kt">cognitive behavioural therapy (CBT) <span class="zh">认知行为疗法</span></div>
+    <p class="kt-def"><strong>Definition.</strong> A treatment that helps an offender understand their own thoughts and feelings, and how these shape their behaviour.</p>
+    <p class="kt-exp"><strong>Explanation.</strong> For every situation we face, we have thoughts about it and feelings about it. Those thoughts then drive what we do. CBT changes the thought, so the behaviour changes too.</p>
   </div>
 
-  <table>
-    <tr><th style="width:22%;">Question</th><th>Answer in the specification</th></tr>
-    <tr><td>Who delivers it?</td><td>Mainly <strong>forensic psychologists</strong> or staff <strong>trained in the skills required</strong>. If the staff are not psychologists, they are usually <strong>supervised by psychologists</strong>.</td></tr>
-    <tr><td>Where?</td><td>In the <strong>community</strong> or in <strong>prisons</strong>.</td></tr>
-    <tr><td>Does the setting change it?</td><td>No. <strong>The principles for each treatment are the same</strong>, irrespective of where it is delivered.</td></tr>
-    <tr><td>Does everyone get the same amount?</td><td>No. The <strong>extent</strong> of treatment differs depending on the <strong>severity of the offence</strong> and the <strong>risk of future reoffending</strong>.</td></tr>
-  </table>
+  <div class="warmup">
+    <div class="wu-tag">Think about this</div>
+    <p class="wu-scene">You are walking down a corridor and a stranger bumps into you, hard. Two different people can get the same bump and react in totally different ways. One thinks "that was an accident" and walks on. The other thinks "he did that on purpose" and shoves back.</p>
+    <p class="wu-question">What is the real difference between the two people's reactions?</p>
+  </div>
 
-  <div class="note-box">
-    <h4>The one treatment you need to know</h4>
-    <p>The majority of treatment for offenders focuses on <strong>psychological techniques and behavioural treatments</strong>. The one named in the specification is <strong>cognitive behavioural therapy (CBT)</strong>.</p>
+  <div class="xp-block">
+    <h4>🤔 Predict first<span class="xp-badge">Think before you read</span></h4>
+    <p class="xp-intro">Do not scroll yet. Say what you think, then read to check yourself.</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">One person is physically stronger than the other</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">The thought each person has about the same event, which then drives what they do</button>
+      <button class="q-option" onclick="mcAns(this)">The bump was harder for one of them</button>
+    </div>
+    <div class="xp-result" id="res-s3-predict"></div>
+  </div>
+
+  <p>CBT starts from that exact idea. <strong>Each time something happens to us</strong>, we form <strong>thoughts</strong> about it — that is the <em>cognitive</em>（认知） part. We also feel an <strong>emotion</strong>（情绪） about the same event. Those thoughts then steer our <strong>behaviour</strong>（行为） and how we respond — that is the <em>behavioural</em> part.</p>
+
+  <p>This gives CBT its opening. If thoughts drive behaviour, then changing the thoughts can change the behaviour. CBT helps the offender become <strong>aware of their own thoughts</strong>, and change them so their behaviour in the same situation becomes more <strong>prosocial</strong>（亲社会的：为他人着想、不伤害他人）. It also encourages the offender to think of <strong>alternative ways</strong> they could act.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 680 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How CBT links situation, thought, feeling and behaviour">
+      <defs>
+        <marker id="ar1" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+          <path d="M0,0 L7,3.2 L0,6.4 z" fill="#c2410c"/>
+        </marker>
+      </defs>
+
+      <rect x="30" y="95" width="150" height="70" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+      <text x="105" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">SITUATION</text>
+      <text x="105" y="142" text-anchor="middle" font-size="11" fill="#475569">what happens</text>
+
+      <rect x="260" y="40" width="170" height="70" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+      <text x="345" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">THOUGHT</text>
+      <text x="345" y="85" text-anchor="middle" font-size="11" fill="#475569">cognitive 想法</text>
+      <text x="345" y="101" text-anchor="middle" font-size="10" fill="#475569">"what I tell myself"</text>
+
+      <rect x="260" y="155" width="170" height="70" rx="8" fill="#eff6ff" stroke="#1e3a5f" stroke-width="2"/>
+      <text x="345" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a5f">FEELING</text>
+      <text x="345" y="200" text-anchor="middle" font-size="11" fill="#475569">emotional 情绪</text>
+
+      <rect x="500" y="95" width="150" height="70" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="575" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">BEHAVIOUR</text>
+      <text x="575" y="142" text-anchor="middle" font-size="11" fill="#475569">what I do</text>
+
+      <line x1="182" y1="118" x2="256" y2="90" stroke="#c2410c" stroke-width="2" marker-end="url(#ar1)"/>
+      <line x1="182" y1="148" x2="256" y2="182" stroke="#c2410c" stroke-width="2" marker-end="url(#ar1)"/>
+      <line x1="432" y1="98" x2="496" y2="118" stroke="#c2410c" stroke-width="2" marker-end="url(#ar1)"/>
+      <line x1="432" y1="175" x2="496" y2="148" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#ar1)"/>
+
+      <text x="340" y="245" text-anchor="middle" font-size="11.5" fill="#64748b">CBT works at the THOUGHT step: change the thought, and the behaviour that follows changes too.</text>
+    </svg>
+    <div class="figure-caption">Figure 1 — the chain CBT works on. The thought is the step therapy can change.</div>
+  </div>
+
+  <p>The offender may do CBT <strong>one-to-one</strong> with a therapist, or <strong>in a group</strong> led by a therapist alongside other offenders.</p>
+
+  <div class="xp-block">
+    <h4>🤔 Quick check<span class="xp-badge">Think first</span></h4>
+    <p class="xp-intro">In CBT, what does the word "cognitive" refer to?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">The body's physical reaction, like a fast heartbeat</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">The thoughts a person has about a situation</button>
+      <button class="q-option" onclick="mcAns(this)">The behaviour the person shows</button>
+    </div>
+    <div class="xp-result" id="res-s3"></div>
+  </div>
+
+  <div class="cn-note">
+    <strong>把 CBT 拆开看：</strong>cognitive = 想法，behavioural = 行为。核心是一个顺序：遇到事情 → 脑子里有个想法 → 想法带动情绪和行为。CBT 干预的是中间那个「想法」环节，因为想法能改，改了想法，后面的行为也跟着变。
   </div>
 </section>
 
 <!-- ============ 4 ============ -->
 <section class="section" id="s4">
-  <h2>4. What CBT Is</h2>
+  <h2>4. The Criminal's Distorted Thinking</h2>
 
-  <p>Cognitive behavioural therapy is a treatment that helps the offender <strong>develop insight into their thoughts and feelings and how these influence their behaviour</strong>. That sentence is worth unpacking slowly, because the whole chapter sits on top of it.</p>
+  <div class="keyterm-box">
+    <div class="kt">cognitive restructuring <span class="zh">认知重构</span></div>
+    <p class="kt-def"><strong>Definition.</strong> The process of spotting and challenging faulty or negative thinking patterns, and replacing them with more balanced, realistic ones.</p>
+    <p class="kt-exp"><strong>Explanation.</strong> An offender who thinks "the victim deserved it" is helped to notice that thought, question it, and build a fairer one in its place.</p>
+  </div>
 
-  <p>CBT works on a premise — a starting assumption. For <em>every situation</em> we experience:</p>
+  <div class="warmup">
+    <div class="wu-tag">Think about this</div>
+    <p class="wu-scene">A man robs a shop and, when caught, says it was the shopkeeper's fault for leaving the till open. In his own mind, he is not really to blame for what he did.</p>
+    <p class="wu-question">What is unusual about the way this offender explains his own crime?</p>
+  </div>
 
-  <div class="figure">
-    <svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The CBT chain: situation leads to thoughts, thoughts lead to feelings, feelings lead to behaviour, and CBT targets the thoughts">
-      <defs>
-        <marker id="arA" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
-          <path d="M0,0 L0,6 L8,3 z" fill="#ea580c"/>
-        </marker>
-      </defs>
+  <div class="xp-block">
+    <h4>🤔 Predict first<span class="xp-badge">Think before you read</span></h4>
+    <p class="xp-intro">Do not scroll yet. Say what you think, then read to check yourself.</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">He is simply lying to get a lighter sentence</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">He uses distorted thinking, pushing the blame onto someone else</button>
+      <button class="q-option" onclick="mcAns(this)">He has forgotten what happened</button>
+    </div>
+    <div class="xp-result" id="res-s4-predict"></div>
+  </div>
 
-      <rect x="35" y="56" width="130" height="66" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
-      <text x="100" y="84" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Situation</text>
-      <text x="100" y="104" font-size="11" fill="#64748b" text-anchor="middle">情境：发生了什么</text>
+  <p>There is a reason CBT fits offenders so well. <strong>Beck (1999)</strong> showed that how a criminal thinks is closely <strong>tied to their offending</strong>. Criminals tend to show <strong>distorted thinking</strong>（扭曲思维）, in several specific ways:</p>
 
-      <rect x="195" y="56" width="130" height="66" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
-      <text x="260" y="84" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Thoughts</text>
-      <text x="260" y="104" font-size="11" fill="#64748b" text-anchor="middle">想法：我怎么解读它</text>
+  <ul class="tight">
+    <li><strong>Displacing blame</strong>（推卸责任） — pushing the blame for the crime onto the victim or something outside themselves.</li>
+    <li><strong>Justifying</strong>（自我开脱） — telling themselves the offence was acceptable.</li>
+    <li><strong>Misreading social cues</strong>（误读社交信号） — seeing ordinary situations as threats.</li>
+    <li><strong>Schemas of self-dominance and entitlement</strong>（支配与特权图式） — mental habits that say "I am in charge" and "I deserve this".</li>
+  </ul>
 
-      <rect x="355" y="56" width="130" height="66" rx="9" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
-      <text x="420" y="84" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Feelings</text>
-      <text x="420" y="104" font-size="11" fill="#64748b" text-anchor="middle">感受：情绪与身体反应</text>
+  <p>The key point is that these thinking habits are <strong>treated as learned</strong>. Anything learned can be unlearned. CBT therefore gets offenders to <strong>spot these faulty patterns and rebuild them</strong>, develop <strong>empathy for the victim</strong>（对受害者的共情）, and question their habit of excusing themselves.</p>
 
-      <rect x="515" y="56" width="130" height="66" rx="9" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
-      <text x="580" y="84" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Behaviour</text>
-      <text x="580" y="104" font-size="11" fill="#64748b" text-anchor="middle">行为：我做了什么</text>
-
-      <line x1="167" y1="89" x2="193" y2="89" stroke="#ea580c" stroke-width="2.2" marker-end="url(#arA)"/>
-      <line x1="327" y1="89" x2="353" y2="89" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arA)"/>
-      <line x1="487" y1="89" x2="513" y2="89" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arA)"/>
-
-      <rect x="110" y="188" width="460" height="56" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
-      <text x="340" y="210" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">CBT does not change the situation.</text>
-      <text x="340" y="230" font-size="12.5" fill="#1e40af" text-anchor="middle">It changes the thought — and the rest of the chain moves with it.</text>
-
-      <line x1="260" y1="186" x2="260" y2="128" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arA)"/>
-    </svg>
-    <div class="figure-caption">The CBT chain. The situation is fixed; the thought is the part a therapist can reach.</div>
+  <div class="xp-block">
+    <h4>🤔 Quick check<span class="xp-badge">Think first</span></h4>
+    <p class="xp-intro">What does CBT try to do with an offender's distorted thinking?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">Hide it so no one notices</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Help the offender identify it and replace it with more balanced thinking</button>
+      <button class="q-option" onclick="mcAns(this)">Punish the offender for having it</button>
+    </div>
+    <div class="xp-result" id="res-s4"></div>
   </div>
 
   <div class="cn-note">
-    <strong>中文理解：整章最重要的一张图</strong><br>
-    同一件事（有人撞到你、把你的咖啡撞洒了）：<br>
-    想法 A：“她是故意的” → 生气 → 骂她。<br>
-    想法 B：“她可能没看见我” → 平静 → 算了。<br>
-    <strong>事情没变，想法变了，行为就变了。</strong>CBT 做的就是第二步。考试只要问“CBT 的原理”，就写这一句。
+    <strong>为什么 CBT 特别适合犯罪者：</strong>研究发现犯罪者有一套<strong>扭曲的想法</strong>，比如「都是受害者的错」「我这么做有道理」「别人在针对我」。关键是：这些想法是<strong>学来的</strong>，学来的就能改。CBT 干的活，就是帮他认出这些想法、替换成更合理的想法。
   </div>
-
-  <div class="note-box">
-    <h4>What the therapy is actually trying to produce</h4>
-    <p>It is possible to change an offender's reactions to the <strong>same</strong> experience by developing their <strong>awareness of their own thoughts</strong>, and changing their thoughts so that their behaviour in the same situation is more <strong>prosocial</strong>. It also encourages the offender to consider <strong>alternative ways they could act</strong> in situations that are not criminal.</p>
-  </div>
-
-  <div class="keyterm-box">
-    <span class="kt">prosocial behaviour（亲社会行为）：</span> behaviour that takes account of the welfare of others and avoids harming others deliberately.
-  </div>
-
-  <p>CBT can be delivered <strong>one-to-one</strong> with a therapist, or in a <strong>group setting</strong> with other offenders and a therapist guiding the discussions.</p>
 </section>
 
 <!-- ============ 5 ============ -->
 <section class="section" id="s5">
-  <h2>5. One Example, All the Way Through</h2>
+  <h2>5. R&amp;R — Reasoning and Rehabilitation</h2>
 
-  <p>One worked example shows the whole chain in action more clearly than any definition. An offender on an anger management course keeps an <strong>anger diary</strong>. This is one entry.</p>
-
-  <table>
-    <tr><th style="width:26%;">Column</th><th>What was written</th><th style="width:26%;">Which link in the chain</th></tr>
-    <tr><td>Date</td><td>Tues 1 July</td><td>—</td></tr>
-    <tr><td>What happened when I started to feel angry (trigger)</td><td>Someone bumped into me and I spilt my coffee</td><td><strong>Situation</strong></td></tr>
-    <tr><td>What physiological symptoms did I have?</td><td>Heart racing, fast breathing</td><td><strong>Feelings</strong></td></tr>
-    <tr><td>On a scale of 1–10, how angry did I feel?</td><td>5 / 10</td><td><strong>Feelings</strong></td></tr>
-    <tr><td>What did I think about the situation?</td><td>“How dare she?” “She did that on purpose.”</td><td><strong>Thoughts</strong></td></tr>
-    <tr><td>How did I deal with the situation?</td><td>I shouted at her and told her to get me another drink</td><td><strong>Behaviour</strong></td></tr>
-  </table>
-
-  <p>Now look at what the therapist has to work with. The situation is over — nobody can change it. But the <em>thought</em> is written down in black and white, and that is something they can examine.</p>
-
-  <div class="xp-block">
-    <h4>🎯 Restructure the thought <span class="xp-badge">Think first</span></h4>
-    <p class="xp-intro">The offender wrote: <em>“She did that on purpose.”</em> Which of these would a CBT therapist be trying to build towards?</p>
-    <div class="xp-controls">
-      <button class="q-option" onclick="thoughtSwap(this,'a')">“People are careless and she should apologise.”</button>
-      <button class="q-option" onclick="thoughtSwap(this,'b')">“She probably did not see me.”</button>
-      <button class="q-option" onclick="thoughtSwap(this,'c')">“I should never carry coffee again.”</button>
-    </div>
-    <div class="xp-result" id="swapResult"></div>
+  <div class="keyterm-box">
+    <div class="kt">prosocial behaviour <span class="zh">亲社会行为</span></div>
+    <p class="kt-def"><strong>Definition.</strong> Behaviour that takes account of other people's welfare and avoids deliberately harming them.</p>
+    <p class="kt-exp"><strong>Explanation.</strong> The whole point of R&amp;R is to give an offender the thinking skills to choose prosocial actions instead of criminal ones.</p>
   </div>
 
-  <div class="note-box">
-    <h4>Why the diary keeps growing</h4>
-    <p>The diary is completed <strong>every time they feel angry</strong>. With support from the therapist, they start to recognise their <strong>triggers</strong>, and can then evaluate <strong>which techniques work for them in specific situations</strong>. Additional columns are added as they become more insightful — this is a <strong>scaffolding</strong> approach: it avoids giving the offender too many expectations at the start, when they still need to build understanding before they can use the skills.</p>
+  <div class="warmup">
+    <div class="wu-tag">Think about this</div>
+    <p class="wu-scene">An offender keeps making the same bad decision: get angry, react, get arrested. A counsellor could simply tell him "stop doing that". That rarely works. What works better is teaching him to stop and think before he acts.</p>
+    <p class="wu-question">What kind of skill is this programme actually trying to build?</p>
+  </div>
+
+  <div class="xp-block">
+    <h4>🤔 Predict first<span class="xp-badge">Think before you read</span></h4>
+    <p class="xp-intro">Do not scroll yet. Say what you think, then read to check yourself.</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">Physical strength and endurance</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Thinking skills, so the person can choose a prosocial way to act</button>
+      <button class="q-option" onclick="mcAns(this)">The ability to argue better in court</button>
+    </div>
+    <div class="xp-result" id="res-s5-predict"></div>
+  </div>
+
+  <p>One CBT package carries the brand <strong>'Reasoning and Rehabilitation'</strong>（推理与康复项目）, usually called <strong>R&amp;R</strong>. It came out of Canada, created by <strong>Robert Ross and Elizabeth Fabiano (1985)</strong>.</p>
+
+  <p>R&amp;R trains offenders in <strong>clear thinking</strong>, <strong>social skills</strong> and <strong>assertiveness</strong>, and shows them how to talk things through and get on with other people. Its aim is to <strong>restructure rigid, illogical thinking</strong> and make the offender think through the <strong>consequences</strong> of their behaviour. It also gets them to imagine <strong>other ways they could act</strong>, and to notice the <strong>effect</strong> their behaviour has on other people.</p>
+
+  <p>The real purpose, put simply: give offenders the thinking skills to make <strong>prosocial choices</strong> that let them climb out of a criminal lifestyle.</p>
+
+  <div class="keyterm-box">
+    <div class="kt">Socratic questioning <span class="zh">苏格拉底式提问</span></div>
+    <p class="kt-def"><strong>Definition.</strong> A careful method of questioning, used in CBT, that draws out a person's own values and beliefs.</p>
+    <p class="kt-exp"><strong>Explanation.</strong> Instead of telling an offender what to think, the group leader asks questions that make them examine their own reasoning.</p>
+  </div>
+
+  <p>R&amp;R usually runs as <strong>36 group sessions, each about two hours</strong>, between two and four times a week. A session might use <strong>group discussion, Socratic questioning, role play and thinking games</strong>, all aimed at challenging the offender's beliefs and building better thinking, emotional control and problem-solving.</p>
+
+  <div class="xp-block">
+    <h4>🤔 Quick check<span class="xp-badge">Think first</span></h4>
+    <p class="xp-intro">How is R&amp;R structured?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">One long weekend of lectures</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">36 group sessions of about two hours, two to four times a week</button>
+      <button class="q-option" onclick="mcAns(this)">Individual counselling once a month</button>
+    </div>
+    <div class="xp-result" id="res-s5"></div>
   </div>
 
   <div class="cn-note">
-    <strong>中文理解：scaffolding（脚手架）</strong><br>
-    就像学骑车先装辅助轮。一开始只要求记“发生了什么 / 我想了什么”两栏；
-    等他看得懂自己的模式了，才加“我当时身体有什么反应”“我用了什么技巧”。
-    <strong>不是一次给完，是慢慢加。</strong>
+    <strong>R&amp;R 一句话：</strong>Ross &amp; Fabiano（1985）在加拿大做的项目，专治僵化又没逻辑的犯罪思维。它靠小组讨论、苏格拉底式提问这类方法，再配上角色扮演，让犯罪者自己把想法想清楚，不用坐着听课。形式上很固定：36 次小组课，每次约 2 小时。
   </div>
 </section>
 
 <!-- ============ 6 ============ -->
 <section class="section" id="s6">
-  <h2>6. Criminal Thinking (Beck, 1999)</h2>
+  <h2>6. MRT — Moral Reconation Therapy</h2>
 
-  <p>CBT has a sound theoretical basis for treating offenders because <strong>the way a criminal thinks has been firmly linked to their offending behaviour</strong> — that link is Beck (1999).</p>
+  <p>Some CBT packages concentrate on <strong>morality</strong> instead. One of them, <strong>'Moral Reconation Therapy'</strong>（道德重建疗法）, usually called <strong>MRT</strong>, was created by <strong>Greg Little and Ken Robinson (1986)</strong>.</p>
 
-  <p>Criminals have been shown to display <strong>distorted thinking</strong>. There are four patterns, and you should be able to name and recognise each one:</p>
+  <p>MRT uses a series of <strong>group and workbook exercises</strong> aimed at reducing criminal thinking. The workbook contains exercises that encourage <strong>moral thinking</strong> — for example, becoming aware of the beliefs they hold around criminal activity, and building <strong>tolerance for frustration</strong>（对挫折的容忍）.</p>
 
-  <div class="five-grid">
-    <div class="compare-card">
-      <h4>1 · Displacing the blame</h4>
-      <p style="font-size:.88em;margin:4px 0">Blaming the <strong>victim</strong> or another source <strong>external to themselves</strong>. “It was her fault for walking there.”</p>
+  <p>The thinking behind MRT is that offenders have a <strong>morality that has not fully grown</strong>（发育不全的道德观）. So the treatment sets out to teach <strong>moral reasoning and judgement</strong>: the offender learns about <strong>social rules</strong> and why considering other people matters.</p>
+
+  <p>There is one unusual feature. MRT runs through a <strong>workbook built in stages</strong>, so each offender has to finish a set of <strong>homework tasks</strong> before moving to the next stage.</p>
+
+  <div class="xp-block">
+    <h4>🤔 Quick check<span class="xp-badge">Think first</span></h4>
+    <p class="xp-intro">What is unusual about how MRT is organised?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">It has no homework at all</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">It is a staged workbook, and each offender must finish homework to reach the next stage</button>
+      <button class="q-option" onclick="mcAns(this)">It is only offered to adults in hospital</button>
     </div>
-    <div class="compare-card">
-      <h4>2 · Justifying the offending</h4>
-      <p style="font-size:.88em;margin:4px 0">Explaining the crime as fair or necessary. “The shop is insured — nobody really lost anything.”</p>
-    </div>
-    <div class="compare-card">
-      <h4>3 · Misreading social cues</h4>
-      <p style="font-size:.88em;margin:4px 0">Interpreting neutral social cues as <strong>potential threats</strong>, then responding to a threat that was never there.</p>
-    </div>
-    <div class="compare-card">
-      <h4>4 · Schemas of dominance</h4>
-      <p style="font-size:.88em;margin:4px 0">Deep beliefs about <strong>self-dominance and personal entitlement</strong> — “I take what I am owed.”</p>
-    </div>
+    <div class="xp-result" id="res-s6"></div>
   </div>
 
   <div class="cn-note">
-    <strong>中文理解：四种“想歪了”的方式</strong><br>
-    ① 甩锅给别人（怪受害者）· ② 给自己找理由（我没错）· ③ 把别人中性的一眼看错成威胁 · ④ 骨子里觉得“我说了算、我该拿”。<br>
-    关键一句：<strong>这些被认为是学来的（learned）</strong>。既然是学来的，就能被改掉。这正是 CBT 敢接手的前提。
-  </div>
-
-  <div class="keyterm-box">
-    <span class="kt">schema（图式 / 核心信念）：</span> a deeply held belief about yourself and how the world works. Beck argued offenders hold schemas about their own dominance and entitlement.
+    <strong>MRT 和 R&amp;R 的区别：</strong>R&amp;R 练的是<strong>思维技能</strong>（怎么想得更清楚、更替别人着想）；MRT 专攻<strong>道德</strong>（把没长全的道德观补起来）。MRT 有个硬规矩：手册分阶段，<strong>做完一阶段作业才能进下一阶段</strong>，靠这个逼着人一步步来。
   </div>
 </section>
 
 <!-- ============ 7 ============ -->
 <section class="section" id="s7">
-  <h2>7. What CBT Tries to Change</h2>
+  <h2>7. Anger Management</h2>
 
-  <p>Because the distorted patterns above are assumed to be <strong>learned</strong>, CBT aims to do three things:</p>
+  <div class="keyterm-box">
+    <div class="kt">anger management <span class="zh">愤怒管理</span></div>
+    <p class="kt-def"><strong>Definition.</strong> A CBT application that teaches offenders to notice the thoughts behind their anger, and to control how they react.</p>
+    <p class="kt-exp"><strong>Explanation.</strong> Novaco sees anger as a strong emotion that hits the body, the thoughts and the behaviour all at once — so the treatment tackles all three.</p>
+  </div>
+
+  <div class="warmup">
+    <div class="wu-tag">Think about this</div>
+    <p class="wu-scene">A prisoner explodes with anger the moment someone laughs near him. He assumes they are laughing <em>at</em> him. The therapist asks him to stop and consider: maybe they are laughing at something else entirely.</p>
+    <p class="wu-question">Which part of the anger is the therapist asking him to re-think?</p>
+  </div>
+
+  <div class="xp-block">
+    <h4>🤔 Predict first<span class="xp-badge">Think before you read</span></h4>
+    <p class="xp-intro">Do not scroll yet. Say what you think, then read to check yourself.</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">The physical feeling of his heart racing</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">The thought that "they are laughing at me", which is his interpretation of the trigger</button>
+      <button class="q-option" onclick="mcAns(this)">The shouting that follows</button>
+    </div>
+    <div class="xp-result" id="res-s7-predict"></div>
+  </div>
+
+  <p>A very common application of CBT for offenders is <strong>anger management</strong>, promoted by <strong>Raymond Novaco</strong> from the 1970s onwards. Novaco pictures anger as a powerful emotion that strikes the <strong>body</strong>（身体）、the <strong>thoughts</strong>（认知） and the <strong>behaviour</strong>（行为） all at once. So the treatment has something for each part:</p>
+
+  <ul class="tight">
+    <li><strong>Relaxation</strong> techniques for the physical response — for example, a racing heart.</li>
+    <li><strong>Cognitive restructuring</strong> to retrain the thought patterns.</li>
+    <li><strong>"Time out" or assertiveness training</strong> for the behavioural side of anger.</li>
+  </ul>
+
+  <p>There are <strong>three steps</strong>:</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 680 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The three steps of anger management">
+      <defs>
+        <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+          <path d="M0,0 L7,3.2 L0,6.4 z" fill="#c2410c"/>
+        </marker>
+      </defs>
+
+      <rect x="20" y="40" width="200" height="118" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="120" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">1 · COGNITIVE PREPARATION</text>
+      <text x="120" y="88" text-anchor="middle" font-size="11" fill="#475569">spot the situations</text>
+      <text x="120" y="103" text-anchor="middle" font-size="11" fill="#475569">that provoke anger</text>
+      <text x="120" y="122" text-anchor="middle" font-size="11" fill="#1e293b">challenge the thoughts</text>
+      <text x="120" y="140" text-anchor="middle" font-size="10" fill="#64748b">"are they laughing at ME?"</text>
+
+      <rect x="240" y="40" width="200" height="118" rx="8" fill="#eff6ff" stroke="#1e3a5f" stroke-width="2"/>
+      <text x="340" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a5f">2 · SKILL ACQUISITION</text>
+      <text x="340" y="88" text-anchor="middle" font-size="11" fill="#475569">learn new coping skills</text>
+      <text x="340" y="103" text-anchor="middle" font-size="11" fill="#475569">relaxation, avoidance</text>
+      <text x="340" y="122" text-anchor="middle" font-size="11" fill="#1e293b">assertiveness, conflict resolution</text>
+
+      <rect x="460" y="40" width="200" height="118" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="560" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">3 · APPLICATION PRACTICE</text>
+      <text x="560" y="88" text-anchor="middle" font-size="11" fill="#475569">role-play the scenarios</text>
+      <text x="560" y="103" text-anchor="middle" font-size="11" fill="#475569">practise in a safe,</text>
+      <text x="560" y="118" text-anchor="middle" font-size="11" fill="#475569">controlled setting</text>
+
+      <line x1="222" y1="99" x2="238" y2="99" stroke="#c2410c" stroke-width="2" marker-end="url(#ar2)"/>
+      <line x1="442" y1="99" x2="458" y2="99" stroke="#c2410c" stroke-width="2" marker-end="url(#ar2)"/>
+
+      <text x="20" y="196" font-size="11" fill="#64748b">Figure 2 — Novaco's three steps: think first, learn the skills, then practise them.</text>
+    </svg>
+    <div class="figure-caption">Figure 2 — the three steps of anger management.</div>
+  </div>
+
+  <ol class="tight">
+    <li><strong>Cognitive preparation.</strong> Offenders identify the situations that provoke anger, so they can spot when an outburst is coming. Thought patterns are challenged. If someone gets angry when laughed at, they work through alternative readings — for example, that people are laughing at the <em>behaviour</em>, not at them. They also think about how their anger <strong>hurts other people</strong>.</li>
+    <li><strong>Skill acquisition.</strong> They pick up new ways of coping with situations that trigger anger — <strong>relaxation, walking away</strong>, and social skills like <strong>assertiveness and conflict resolution</strong>. Anger is a normal emotion, so offenders are <em>not</em> taught to fear getting angry; the point is to give them the skills to <strong>control</strong> it.</li>
+    <li><strong>Application practice.</strong> Offenders <strong>role-play</strong> different scenarios to practise the new skills. This happens in <strong>controlled environments</strong>, so the offender feels safe and no untrained person is put at risk.</li>
+  </ol>
+
+  <p>Anger management can run in prison or in the community, usually in <strong>small groups of around ten sessions</strong>, though some run for months. Offenders are often asked to keep an <strong>anger diary</strong>, filling it in every time they feel angry. With the therapist they learn to spot their <strong>triggers</strong>（触发点） and judge which techniques work for them.</p>
 
   <table>
-    <tr><th style="width:26%;">Target</th><th>What that means in practice</th></tr>
-    <tr><td>Identify and restructure</td><td>Help offenders <strong>identify and restructure these faulty patterns of thinking</strong>.</td></tr>
-    <tr><td>Victim empathy</td><td>Develop <strong>victim empathy</strong> — actually considering the impact of the behaviour on others.</td></tr>
-    <tr><td>Challenge self-justification</td><td>Challenge their <strong>tendency to self-justify</strong> their offending.</td></tr>
+    <tr><th style="width:16%;">Date</th><th style="width:22%;">What happened (trigger)</th><th style="width:20%;">Physical symptoms</th><th style="width:12%;">Anger (1–10)</th><th style="width:18%;">What I thought</th><th>How I dealt with it</th></tr>
+    <tr><td>Tues 1 July</td><td>Someone bumped into me and I spilt my coffee</td><td>Heart racing, fast breathing</td><td>5 / 10</td><td>"How dare she?" · "She did that on purpose"</td><td>I shouted and told her to get me another drink</td></tr>
   </table>
 
-  <div class="keyterm-box">
-    <span class="kt">cognitive restructuring（认知重构）：</span> the process of identifying and challenging maladaptive/negative thinking patterns and replacing them with more objective and adaptive ones.
+  <div class="xp-block">
+    <h4>🤔 Quick check<span class="xp-badge">Think first</span></h4>
+    <p class="xp-intro">In Novaco's three steps, what happens during "cognitive preparation"?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">The offender practises shouting less loudly</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">The offender learns to spot anger situations and challenge the thoughts behind them</button>
+      <button class="q-option" onclick="mcAns(this)">The offender is given medication to calm down</button>
+    </div>
+    <div class="xp-result" id="res-s7"></div>
   </div>
 
-  <div class="keyterm-box">
-    <span class="kt">Socratic questioning（苏格拉底式提问）：</span> a thoughtful method of questioning used in CBT to identify values and beliefs. The therapist asks questions rather than giving answers, so the offender reaches the contradiction themselves.
-  </div>
-
-  <div class="note-box">
-    <h4>What a CBT programme typically contains</h4>
-    <p>CBT typically involves <strong>cognitive training skills, anger management</strong> and other components such as <strong>social skills training and relapse prevention</strong>.</p>
-    <ul>
-      <li><strong>Cognitive skills training</strong> teaches thinking skills in order to better problem solve. <strong>Role-play</strong> is often used for critical thinking and perspective taking, to practise new ways of coping with situations that would typically cause aggressive or criminal behaviour.</li>
-      <li><strong>Anger management</strong> focuses on teaching offenders to monitor their thoughts where they typically react with anger — to identify anger triggers and reconsider their interpretation of those triggers as <strong>non-hostile explanations</strong>.</li>
-    </ul>
-  </div>
-
-  <div class="blue-box">
-    <h4>Delivery differs — that is the point</h4>
-    <p>CBT treatments differ in their delivery: some focus on <strong>anger management</strong>, some on <strong>conflict resolution</strong>, others on <strong>moral reasoning and preventing relapse</strong>. When the exam says “one type of CBT programme”, it wants you to name one of these and describe it.</p>
+  <div class="cn-note">
+    <strong>愤怒管理三步，按顺序记：</strong>先<strong>认</strong>（认知准备：认出哪些事会惹我、挑战「他在笑我」这种想法）→ 再<strong>学</strong>（技能习得：放松、回避、自信表达）→ 最后<strong>练</strong>（应用练习：在安全环境里角色扮演）。愤怒是正常情绪，所以不教他「别生气」，而是教他「生气了怎么控制住」。
   </div>
 </section>
 
 <!-- ============ 8 ============ -->
 <section class="section" id="s8">
-  <h2>8. Reasoning and Rehabilitation (R&amp;R)</h2>
+  <h2>8. Social Skills &amp; Assertiveness</h2>
 
-  <div class="blue-box">
-    <h4>The identity card</h4>
-    <p>Developed in Canada by <strong>Robert Ross and Elizabeth Fabiano (1985)</strong>. It is a <strong>branded</strong> CBT programme — a fixed package with a name.</p>
+  <div class="keyterm-box">
+    <div class="kt">assertiveness <span class="zh">自信表达</span></div>
+    <p class="kt-def"><strong>Definition.</strong> A style of communicating that is confident but not confrontational, which lowers conflict and makes a positive reply more likely.</p>
+    <p class="kt-exp"><strong>Explanation.</strong> Instead of forcing or threatening, the offender learns to say what they need calmly, so the other person is more likely to respond well.</p>
   </div>
 
-  <p><strong>What it teaches:</strong> critical thinking, social skills, assertiveness skills, and how to negotiate and get along with others.</p>
+  <p>Most CBT packages also fold in <strong>social skills training</strong>（社交技能训练）, <strong>problem-solving</strong> and <strong>assertiveness</strong>. CBT asks offenders to look at the social skills they already have, and to develop them further.</p>
 
-  <p><strong>Why those skills?</strong> They help to restructure the offender's <strong>rigid, illogical thinking</strong> and make them consider the <strong>consequences of their behaviour</strong>. Offenders learn to consider <strong>alternative ways of behaving</strong> and to think about the <strong>impact of their behaviour on others</strong>.</p>
+  <p>One skill that gets special attention is <strong>assertiveness</strong>. This means speaking in a <strong>confident but non-confrontational</strong> way, which <strong>lowers conflict</strong> and makes it more likely the other person responds positively. An offender who normally interacts in an <strong>aggressive</strong> style — forceful, threatening, intimidating — is encouraged to try an assertive style instead.</p>
 
-  <div class="note-box">
-    <h4>The main purpose, in one sentence</h4>
-    <p>To equip offenders with the <strong>thinking skills</strong> to make <strong>prosocial behaviour choices</strong> that will allow them to navigate out of a criminal lifestyle.</p>
+  <p>The approach matters. Offenders practise the techniques and then <strong>reflect</strong> on how well they used them. Giving this <strong>supported, guided</strong> practice works better than simply telling an offender what they should do. The person learns <strong>from their own experience</strong> how useful it is to stay polite — and that makes them more <strong>confident</strong>, so they are more likely to keep using the skill in the future.</p>
+
+  <div class="xp-block">
+    <h4>🤔 Quick check<span class="xp-badge">Think first</span></h4>
+    <p class="xp-intro">What is the point of teaching assertiveness?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">To make offenders more intimidating</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">To help them communicate calmly and confidently, so conflict goes down and people respond well</button>
+      <button class="q-option" onclick="mcAns(this)">To help them win every argument</button>
+    </div>
+    <div class="xp-result" id="res-s8"></div>
   </div>
-
-  <table>
-    <tr><th style="width:30%;">Feature</th><th>Detail to learn</th></tr>
-    <tr><td>Sessions</td><td><strong>36 group sessions</strong>, each lasting <strong>two hours</strong>.</td></tr>
-    <tr><td>Frequency</td><td>Between <strong>two and four times per week</strong>.</td></tr>
-    <tr><td>Methods</td><td>Group discussions, <strong>Socratic questioning</strong>, <strong>role playing</strong> and thinking games.</td></tr>
-    <tr><td>Purpose of the methods</td><td>All designed to <strong>challenge the offender's beliefs</strong> and develop better thinking, <strong>emotional regulation</strong> and <strong>problem-solving</strong> skills.</td></tr>
-  </table>
 
   <div class="cn-note">
-    <strong>中文理解：R&amp;R 在教什么</strong><br>
-    教的是<strong>思考的工具</strong>：遇到事先停一下，想想后果，想想别人的感受，再想想有没有别的做法。
-    36 次、每次 2 小时、每周 2–4 次，先记住 <strong>36</strong> 这个量级。
+    <strong>自信表达（assertiveness）要的是「更稳」，不是「更凶」：</strong>说话清楚、不挑衅，冲突自然就少。关键在教法：光口头说「你要礼貌点」没用，得让他<strong>练完再回头想一遍</strong>，自己体会到好好说话确实有用，才会真的继续用。
   </div>
 </section>
 
 <!-- ============ 9 ============ -->
 <section class="section" id="s9">
-  <h2>9. Moral Reconation Therapy (MRT)</h2>
+  <h2>9. Evidence — Does CBT Cut Reoffending?</h2>
 
-  <div class="blue-box">
-    <h4>The identity card</h4>
-    <p>Established by <strong>Greg Little and Ken Robinson (1986)</strong>. Where R&amp;R teaches thinking skills, MRT targets <strong>morality</strong>.</p>
+  <p>Before the evidence, one clarification. CBT is <strong>not counselling</strong>（心理咨询）. Counselling often works through emotional reactions to the <strong>past</strong>; CBT keeps its focus on the offender's <strong>present thinking</strong>, at the time of treatment (though it does not ignore the past). It also does not work instantly — it needs <strong>commitment</strong>, because as a <strong>talking therapy</strong>, it asks the offender to speak with the therapist about what they think and what they have been through.</p>
+
+  <h3>The R&amp;R meta-analysis</h3>
+
+  <p><strong>L. S. Joy Tong and David Farrington (2006)</strong> ran a <strong>meta-analysis</strong>（元分析） of R&amp;R across <strong>four countries: Canada, the USA, the UK and Sweden</strong>. They found R&amp;R <strong>reduced reoffending by 15%</strong> compared with control groups, whose reoffending <strong>rose by 16%</strong>. R&amp;R worked in <strong>prison and in the community</strong>, with <strong>volunteers and non-volunteers</strong>, and in <strong>all four countries</strong>. It worked with both high-risk and low-risk offenders — but it was <strong>much more effective with low-risk</strong> offenders.</p>
+
+  <p>There is one caveat the researchers flagged: the European studies in their analysis did <strong>not use randomised controlled trials</strong>（随机对照试验）.</p>
+
+  <h3>Other meta-analyses</h3>
+
+  <p><strong>David Wilson, Leana Bouffard and Doris McKenzie (2005)</strong> meta-analysed <strong>20 group-oriented CBT studies</strong> and found CBT cut recidivism by up to <strong>30%</strong> compared with control groups that got no CBT. The most effective were <strong>MRT and R&amp;R</strong>. Other meta-analyses agree that CBT beats behavioural techniques alone at reducing reoffending (<strong>Pearson et al., 2002</strong>).</p>
+
+  <p><strong>Myles Ferguson and Stephen Wormith (2013)</strong> looked at <strong>33 published studies</strong> that set MRT against a control group. Following offenders for about <strong>three years</strong>, they found recidivism fell by <strong>up to a third</strong> compared with no treatment. It worked <strong>better for adults than for juveniles</strong>. But the effect seems to depend on <strong>being in prison</strong>: <strong>Daniel Blonigen et al. (2023)</strong> found MRT worked <strong>no better</strong> than the usual care in a residential mental-health setting.</p>
+
+  <p>One more finding ties it together. Some studies in each meta-analysis showed bigger effects than others, so it was not clear <em>what</em> works on <em>which</em> offender. In a review of <strong>58 CBT studies</strong>, <strong>Lipsey, Landenberger and Wilson (2007)</strong> found that the only thing that decided success was <strong>how much CBT was delivered and how well it was run</strong> — which suggests that <em>any</em> well-delivered CBT programme can help.</p>
+
+  <div class="exam-tip">
+    <strong>Why this matters.</strong> A question may ask you to <em>justify</em> using CBT. That is a request for evidence, so learn the numbers: Tong and Farrington (15% vs 16%), Wilson et al. (up to 30%), Ferguson and Wormith (up to a third). Name the study, give the number, tie it back.</p>
   </div>
 
-  <p><strong>What it is:</strong> a series of <strong>group and workbook exercises</strong> to target reducing criminal thinking.</p>
-
-  <p><strong>The assumption behind it:</strong> criminals have an <strong>underdeveloped morality</strong>, so the treatment is designed to teach <strong>moral reasoning and judgement</strong>. Offenders are taught about <strong>social rules</strong> and the <strong>importance of considering others</strong>.</p>
-
-  <div class="note-box">
-    <h4>The feature that makes MRT distinctive</h4>
-    <p>The programme is a <strong>staged workbook</strong>. Each offender must complete a series of <strong>homework assignments</strong> in order to <strong>pass to the next stage</strong>.</p>
+  <div class="xp-block">
+    <h4>🤔 Quick check<span class="xp-badge">Think first</span></h4>
+    <p class="xp-intro">What did Tong and Farrington (2006) find about R&amp;R?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">R&amp;R made reoffending worse in every country</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">R&amp;R cut reoffending by 15%, while the control groups' reoffending rose 16%</button>
+      <button class="q-option" onclick="mcAns(this)">R&amp;R only worked in Sweden</button>
+    </div>
+    <div class="xp-result" id="res-s9"></div>
   </div>
-
-  <table>
-    <tr><th style="width:30%;">Feature</th><th>Detail to learn</th></tr>
-    <tr><td>Format</td><td>Group sessions plus a <strong>structured workbook</strong>.</td></tr>
-    <tr><td>Progression</td><td><strong>Staged</strong> — homework must be completed to move to the next stage.</td></tr>
-    <tr><td>Content of the exercises</td><td>Encourages moral thinking: awareness of <strong>beliefs around criminal activity</strong>, and developing <strong>tolerance to frustration</strong>.</td></tr>
-    <tr><td>Assumption</td><td>Criminals have <strong>underdeveloped morality</strong>; the fix is to teach moral reasoning and judgement.</td></tr>
-  </table>
 
   <div class="cn-note">
-    <strong>中文理解：MRT 和 R&amp;R 的区别</strong><br>
-    R&amp;R = 教<strong>思考技巧</strong>（会不会想）。<br>
-    MRT = 教<strong>道德水平</strong>（该不该做），而且像游戏通关：<strong>做完作业才能进下一关</strong>。<br>
-    两个都要写“创始人 + 年份”：Ross &amp; Fabiano (1985) / Little &amp; Robinson (1986)。
+    <strong>证据怎么记（都指向「有效」）：</strong><br>
+    Tong &amp; Farrington（2006）＝ R&amp;R 减再犯 15%，对照组反而升 16% · Wilson（2005）＝ 20 项研究，CBT 最多减 30%，MRT 和 R&amp;R 最有效 · Ferguson &amp; Wormith（2013）＝ MRT 33 项研究，最多减三分之一，成人比青少年好，只在监狱有效（Blonigen 2023 在社区没差别） · Lipsey（2007）＝ 58 项研究，只要 CBT 做得够多够好就有效。
   </div>
 </section>
 
 <!-- ============ 10 ============ -->
 <section class="section" id="s10">
-  <h2>10. Anger Management</h2>
+  <h2>10. Evidence — Anger Management &amp; Social Skills</h2>
 
-  <p>A common application of CBT for offenders, endorsed by <strong>Raymond Novaco since the 1970s</strong>.</p>
+  <h3>Anger management only helps some people</h3>
 
-  <div class="keyterm-box">
-    <span class="kt">How Novaco defines anger：</span> a <strong>strong emotion</strong> that has an impact on a person's <strong>physiology, behaviour and cognition</strong>. Notice — anger hits all three, so the treatment has to hit all three too.
-  </div>
+  <p>Anger management works only for offenders who actually have an <strong>anger-control problem</strong>. Not every offence, even a violent one, happens because the offender could not control their anger. So before treatment, offenders are <strong>interviewed</strong> to check whether it suits them. <strong>Kevin Howells et al. (2005)</strong> showed the crucial condition: anger management was effective only for those who were <strong>motivated to change</strong> and committed to the programme.</p>
 
-  <table>
-    <tr><th style="width:26%;">Part of anger</th><th>What the treatment uses</th></tr>
-    <tr><td>Physiology</td><td>Relaxation techniques to deal with the physiological response (for example, <strong>increased heart rate</strong>).</td></tr>
-    <tr><td>Cognition</td><td><strong>Cognitive restructuring</strong> to retrain thought patterns.</td></tr>
-    <tr><td>Behaviour</td><td><strong>“Time out”</strong> or <strong>assertiveness training</strong> to deal with the behavioural element.</td></tr>
-  </table>
+  <p><strong>Ireland (2004)</strong> put <strong>50 young male prisoners</strong> through an anger-management course and compared them with <strong>37 control prisoners</strong>. The result looked strong: <strong>92%</strong> of those on the course showed better anger control. But there is a catch — offenders may be <strong>dishonest</strong> on the self-report questionnaires used to measure anger. They may claim they have improved (or that they were never that angry) because there is a real <strong>incentive to lie</strong>: looking good for parole in prison, or getting restrictions reduced by appearing no longer dangerous.</p>
 
-  <div class="figure">
-    <svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The three steps of anger management: cognitive preparation, skill acquisition, application practice">
-      <defs>
-        <marker id="arB" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
-          <path d="M0,0 L0,6 L8,3 z" fill="#ea580c"/>
-        </marker>
-      </defs>
+  <h3>Social skills are hard to pin down</h3>
 
-      <rect x="30" y="34" width="180" height="54" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
-      <text x="120" y="56" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">1 · Cognitive preparation</text>
-      <text x="120" y="76" font-size="11" fill="#64748b" text-anchor="middle">认知准备</text>
+  <p><strong>Frank Pearson et al. (2002)</strong> reviewed social-skills training and found CBT programmes, on the whole, had a <strong>positive effect</strong> on reoffending. But it is hard to judge the <em>specific</em> techniques — social skills, problem-solving, assertiveness — because they are usually used <strong>alongside other techniques</strong>. In a careful look at 58 CBT programmes, <strong>cognitive skills training</strong> and <strong>interpersonal problem-solving</strong> showed a <strong>modest positive effect</strong> on recidivism.</p>
 
-      <rect x="250" y="34" width="180" height="54" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
-      <text x="340" y="56" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">2 · Skill acquisition</text>
-      <text x="340" y="76" font-size="11" fill="#64748b" text-anchor="middle">技能获得</text>
+  <h3>The juvenile programme with mixed results</h3>
 
-      <rect x="470" y="34" width="180" height="54" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
-      <text x="560" y="56" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">3 · Application practice</text>
-      <text x="560" y="76" font-size="11" fill="#64748b" text-anchor="middle">应用练习</text>
+  <p>The <strong>'Enhanced Thinking Skills'</strong>（强化思维技能） programme teaches juvenile offenders critical reasoning, problem-solving and self-control in <strong>20 sessions</strong>. Early research (<strong>Friendship et al., 2002</strong>) suggested it lowered juvenile reoffending across low-, medium- and high-risk groups. But a reanalysis (<strong>Falshaw et al., 2003</strong>) found <strong>no significant effect</strong>. Then <strong>Cann et al. (2003)</strong> found effects only <strong>after one year</strong>, with <strong>no improvement after two years</strong> — which suggests cognitive training may work only in the <strong>short term</strong>.</p>
 
-      <line x1="212" y1="61" x2="246" y2="61" stroke="#ea580c" stroke-width="2.2" marker-end="url(#arB)"/>
-      <line x1="432" y1="61" x2="466" y2="61" stroke="#ea580c" stroke-width="2.2" marker-end="url(#arB)"/>
-
-      <text x="120" y="112" font-size="11" fill="#475569" text-anchor="middle">Identify situations that provoke anger</text>
-      <text x="120" y="130" font-size="11" fill="#475569" text-anchor="middle">Challenge the thought patterns</text>
-      <text x="120" y="148" font-size="11" fill="#475569" text-anchor="middle">Consider the cost of anger on others</text>
-
-      <text x="340" y="112" font-size="11" fill="#475569" text-anchor="middle">Learn relaxation techniques</text>
-      <text x="340" y="130" font-size="11" fill="#475569" text-anchor="middle">Learn avoidance and social skills</text>
-      <text x="340" y="148" font-size="11" fill="#475569" text-anchor="middle">Assertiveness and conflict resolution</text>
-
-      <text x="560" y="112" font-size="11" fill="#475569" text-anchor="middle">Role-play scenarios to practise</text>
-      <text x="560" y="130" font-size="11" fill="#475569" text-anchor="middle">Controlled environment, feels safe</text>
-      <text x="560" y="148" font-size="11" fill="#475569" text-anchor="middle">No risk to untrained individuals</text>
-
-      <text x="340" y="186" font-size="11.5" font-weight="600" fill="#1e40af" text-anchor="middle">Anger is a normal emotion — offenders are not taught to fear it.</text>
-      <text x="340" y="204" font-size="11.5" fill="#475569" text-anchor="middle">The emphasis is on giving them skills so they can control it.</text>
-    </svg>
-    <div class="figure-caption">The three steps of anger management (Novaco).</div>
+  <div class="xp-block">
+    <h4>🤔 Quick check<span class="xp-badge">Think first</span></h4>
+    <p class="xp-intro">What did Ireland (2004) find about anger management?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">No prisoner improved at all</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">92% of the 50 prisoners on the course showed better anger control, against 37 controls</button>
+      <button class="q-option" onclick="mcAns(this)">Anger management made the prisoners angrier</button>
+    </div>
+    <div class="xp-result" id="res-s10"></div>
   </div>
 
   <div class="cn-note">
-    <strong>中文理解：三步就是“先认、再学、后练”</strong><br>
-    ① <strong>认</strong>：什么时候我会炸？（写愤怒日记找 trigger）<br>
-    ② <strong>学</strong>：学放松、学拒绝、学表达（给工具）<br>
-    ③ <strong>练</strong>：在安全的环境里角色扮演练这些工具<br>
-    还有一个反直觉的点：<strong>不要求他们“不生气”</strong>：生气是正常的，目标是“能控制”。
-  </div>
-
-  <div class="xp-block">
-    <h4>🎯 Which step? <span class="xp-badge">No notes</span></h4>
-    <p class="xp-intro"><strong>A.</strong> An offender keeps a diary to work out which situations set them off.</p>
-    <div class="xp-controls">
-      <button class="q-option" onclick="stepMatch(this,'a','1')">step 1</button>
-      <button class="q-option" onclick="stepMatch(this,'a','2')">step 2</button>
-      <button class="q-option" onclick="stepMatch(this,'a','3')">step 3</button>
-    </div>
-    <div class="xp-result" id="res-a"></div>
-
-    <p class="xp-intro"><strong>B.</strong> An offender is taught breathing and relaxation techniques.</p>
-    <div class="xp-controls">
-      <button class="q-option" onclick="stepMatch(this,'b','1')">step 1</button>
-      <button class="q-option" onclick="stepMatch(this,'b','2')">step 2</button>
-      <button class="q-option" onclick="stepMatch(this,'b','3')">step 3</button>
-    </div>
-    <div class="xp-result" id="res-b"></div>
-
-    <p class="xp-intro"><strong>C.</strong> An offender role-plays being stuck in a queue while staying calm.</p>
-    <div class="xp-controls">
-      <button class="q-option" onclick="stepMatch(this,'c','1')">step 1</button>
-      <button class="q-option" onclick="stepMatch(this,'c','2')">step 2</button>
-      <button class="q-option" onclick="stepMatch(this,'c','3')">step 3</button>
-    </div>
-    <div class="xp-result" id="res-c"></div>
-  </div>
-
-  <div class="note-box">
-    <h4>Where and how long</h4>
-    <p>Anger management can be used <strong>in prisons</strong> or with offenders serving a <strong>probationary period in the community</strong>. Courses are usually run in <strong>small groups</strong> and last for approximately <strong>ten sessions</strong>, although some can last for a number of months.</p>
+    <strong>这节是「泼冷水」的证据：</strong>愤怒管理只对<strong>本来就有愤怒问题、而且愿意改</strong>的人有效（Howells 2005）；Ireland 的 92% 好看，但靠<strong>自我报告</strong>，犯人会为了假释装好。ETS 少年项目更典型：一开始说有效（Friendship），重算发现没效果（Falshaw），后来只有<strong>一年内</strong>有效（Cann）→ 认知训练可能只是<strong>短期</strong>管用。
   </div>
 </section>
 
 <!-- ============ 11 ============ -->
 <section class="section" id="s11">
-  <h2>11. Social Skills, Problem Solving and Assertiveness</h2>
-
-  <p>Not every CBT programme has a brand name. Typically CBT also incorporates <strong>social skills training, problem-solving skills and assertiveness training</strong>. As a package it is used to encourage offenders to <strong>consider their existing social skills and develop them further</strong>.</p>
-
-  <div class="keyterm-box">
-    <span class="kt">assertiveness（自信表达 / 坚定表达）：</span> communicating in a <strong>confident, non-confrontational way</strong> to minimise conflict and increase the likelihood the offender will be responded to positively.
-  </div>
+  <h2>11. Evaluation — Strengths</h2>
 
   <div class="compare-grid">
-    <div class="compare-card red">
-      <h4>The pattern it replaces</h4>
-      <p style="font-size:.88em;margin:4px 0">An offender who usually interacts in an <strong>aggressive</strong> manner — communicating in a <strong>forceful, threatening or intimidating</strong> style.</p>
-    </div>
     <div class="compare-card green">
-      <h4>What it builds instead</h4>
-      <p style="font-size:.88em;margin:4px 0">The same person considering how to get the same outcome in a <strong>more assertive way</strong> — and then <strong>practising</strong> and reflecting on how successfully they used the skills.</p>
+      <h4>✓ Why CBT is supported</h4>
+      <ul>
+        <li><strong>Meta-analyses agree.</strong> Tong and Farrington (15% vs 16%), Wilson et al. (up to 30%) and Ferguson and Wormith (up to a third) all point the same way — this is not a one-off result.</li>
+        <li><strong>It works across settings.</strong> R&amp;R helped in prison and in the community, with volunteers and non-volunteers, and in all four countries studied.</li>
+        <li><strong>It has a real theoretical basis.</strong> Beck (1999) links criminal thinking to offending, so changing the thinking is a principled target, not a guess.</li>
+        <li><strong>It is practical.</strong> Anger management and social-skills training are actually used in real programmes, not just in a lab.</li>
+      </ul>
+    </div>
+    <div class="compare-card">
+      <h4>↳ A point to lean on</h4>
+      <p>Lipsey et al. (2007) found that how much CBT is delivered, and how well it is run, is what matters. That is reassuring: it means the effect is controllable and can be improved.</p>
     </div>
   </div>
 
-  <div class="note-box">
-    <h4>Why practice beats instruction here</h4>
-    <p>This is a <strong>supported</strong> approach to developing skills: by giving greater guidance it is <strong>more effective than simply telling the offender what they should do</strong>. The offender learns <strong>from personal experience</strong> how beneficial it may be to be polite in a situation, which also helps them <strong>feel more confident</strong> using the skills — so they are <strong>more likely to keep using them</strong> in the future.</p>
-  </div>
-
-  <div class="cn-note">
-    <strong>中文理解：这一部分的核心逻辑</strong><br>
-    直接说教（“你要有礼貌”）没用。<strong>让他在安全环境里真的试一次，发现“有礼貌居然真的管用”</strong>：
-    这个亲身体会才会让他以后继续用，也是“为什么有效”最有说服力的解释。
+  <div class="xp-block">
+    <h4>🤔 Quick check<span class="xp-badge">Think first</span></h4>
+    <p class="xp-intro">Which of these is a strength of the evidence for CBT?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">Only one small study has ever tested it</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Several independent meta-analyses all find it reduces reoffending</button>
+      <button class="q-option" onclick="mcAns(this)">It works only in laboratory settings</button>
+    </div>
+    <div class="xp-result" id="res-s11"></div>
   </div>
 </section>
 
 <!-- ============ 12 ============ -->
 <section class="section" id="s12">
-  <h2>12. Match the Programme</h2>
+  <h2>12. Evaluation — Weaknesses</h2>
 
-  <p>The specification expects you to describe <em>which</em> programme suits <em>which</em> offender. Test yourself on four cases.</p>
-
-  <div class="xp-block">
-    <h4>🎯 Four offenders, four programmes <span class="xp-badge">No notes</span></h4>
-
-    <div class="xp-case">
-      <div class="xp-case-name">Case 1 · Danny</div>
-      <div class="xp-case-desc">Shoplifts repeatedly. Says the shop is insured so nobody really loses anything, and has never thought about the staff who have to clean up. Struggles to think through consequences before acting.</div>
-      <div class="xp-controls">
-        <button class="q-option" onclick="progMatch(this,'p1','rr')">R&amp;R</button>
-        <button class="q-option" onclick="progMatch(this,'p1','mrt')">MRT</button>
-        <button class="q-option" onclick="progMatch(this,'p1','am')">anger management</button>
-        <button class="q-option" onclick="progMatch(this,'p1','ss')">social skills / assertiveness</button>
-      </div>
-      <div class="xp-result" id="res-p1"></div>
-    </div>
-
-    <div class="xp-case">
-      <div class="xp-case-name">Case 2 · Marcus</div>
-      <div class="xp-case-desc">Halfway through a long sentence. Needs something structured that shows visible progress: works through homework booklets, and only moves up a stage once each one is complete.</div>
-      <div class="xp-controls">
-        <button class="q-option" onclick="progMatch(this,'p2','rr')">R&amp;R</button>
-        <button class="q-option" onclick="progMatch(this,'p2','mrt')">MRT</button>
-        <button class="q-option" onclick="progMatch(this,'p2','am')">anger management</button>
-        <button class="q-option" onclick="progMatch(this,'p2','ss')">social skills / assertiveness</button>
-      </div>
-      <div class="xp-result" id="res-p2"></div>
-    </div>
-
-    <div class="xp-case">
-      <div class="xp-case-name">Case 3 · Ryan</div>
-      <div class="xp-case-desc">Repeatedly becomes aggressive in queues and crowded places. Reports his heart racing and breathing fast, and describes other people as deliberately pushing in front of him.</div>
-      <div class="xp-controls">
-        <button class="q-option" onclick="progMatch(this,'p3','rr')">R&amp;R</button>
-        <button class="q-option" onclick="progMatch(this,'p3','mrt')">MRT</button>
-        <button class="q-option" onclick="progMatch(this,'p3','am')">anger management</button>
-        <button class="q-option" onclick="progMatch(this,'p3','ss')">social skills / assertiveness</button>
-      </div>
-      <div class="xp-result" id="res-p3"></div>
-    </div>
-
-    <div class="xp-case">
-      <div class="xp-case-name">Case 4 · Tyler</div>
-      <div class="xp-case-desc">Goes along with whatever his friends suggest because he cannot refuse a request, and when he does want something he asks in a loud, threatening way that starts arguments.</div>
-      <div class="xp-controls">
-        <button class="q-option" onclick="progMatch(this,'p4','rr')">R&amp;R</button>
-        <button class="q-option" onclick="progMatch(this,'p4','mrt')">MRT</button>
-        <button class="q-option" onclick="progMatch(this,'p4','am')">anger management</button>
-        <button class="q-option" onclick="progMatch(this,'p4','ss')">social skills / assertiveness</button>
-      </div>
-      <div class="xp-result" id="res-p4"></div>
+  <div class="compare-grid">
+    <div class="compare-card red">
+      <h4>✗ Why CBT is limited</h4>
+      <ul>
+        <li><strong>It only helps some people.</strong> Howells et al. (2005) found it needs motivation; anger management only suits offenders with anger problems.</li>
+        <li><strong>Effects may be short-term.</strong> The ETS programme (Friendship, Falshaw, Cann) showed mixed results and no lasting effect after two years.</li>
+        <li><strong>It ignores social causes.</strong> CBT focuses on thinking, and overlooks social factors like <strong>poverty and employment</strong>, which are strong predictors of reoffending.</li>
+        <li><strong>There may be gender bias.</strong> Treatment programmes were designed with men in mind, so they may not fit the needs of female offenders.</li>
+      </ul>
     </div>
   </div>
 
-  <table>
-    <tr><th style="width:22%;">Programme</th><th>One-line identifier for the exam</th></tr>
-    <tr><td>R&amp;R</td><td>Ross &amp; Fabiano (1985) · <strong>36</strong> two-hour group sessions · critical thinking, social skills, assertiveness, negotiation · restructures rigid illogical thinking.</td></tr>
-    <tr><td>MRT</td><td>Little &amp; Robinson (1986) · <strong>staged workbook</strong> + homework · teaches moral reasoning and judgement · assumption: criminals have underdeveloped morality.</td></tr>
-    <tr><td>Anger management</td><td>Novaco (since the 1970s) · <strong>three steps</strong> · relaxation + cognitive restructuring + time out / assertiveness · about ten sessions.</td></tr>
-    <tr><td>Social skills</td><td>Not branded · problem solving and <strong>assertiveness</strong>: confident, non-confrontational communication · practised and reflected on.</td></tr>
-  </table>
+  <h3>Gender bias 性别偏见</h3>
+
+  <p>Most data is about <strong>male offenders</strong>, simply because men are the largest share of convicted criminals in the UK. Explanations built around men — like <strong>elevated testosterone</strong> or <strong>XYY syndrome</strong>（一种多一条 Y 染色体的男性染色体异常） — explain male offending but say nothing about why women offend. The same problem hits treatment: structured programmes were <strong>designed with men in mind</strong>, so they may not meet female offenders' needs and may be <strong>less effective for them</strong>. The result is that we simply know less about what drives women to offend and how to treat them.</p>
+
+  <div class="xp-block">
+    <h4>🤔 Quick check<span class="xp-badge">Think first</span></h4>
+    <p class="xp-intro">What is one weakness of CBT as a treatment for offenders?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">It always works for every offender</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">It focuses on thinking and overlooks social causes like poverty and employment</button>
+      <button class="q-option" onclick="mcAns(this)">It is impossible to deliver in a group</button>
+    </div>
+    <div class="xp-result" id="res-s12"></div>
+  </div>
+
+  <div class="cn-note">
+    <strong>两条最硬的批评：</strong>① CBT 只看「脑子里的想法」，忽略了<strong>贫困、失业</strong>这些真正把人推向犯罪的社会压力；② 治疗是<strong>按男性</strong>设计的，女性犯罪者没被照顾到，效果也打折。这两条批评的意思，不是说 CBT 没用，是说它<strong>不完整</strong>。
+  </div>
 </section>
 
 <!-- ============ 13 ============ -->
 <section class="section" id="s13">
-  <h2>13. How Do We Know It Works?</h2>
-
-  <p>Before the studies, you need one term and one problem. Both come up in almost every evaluation answer.</p>
+  <h2>13. The Measurement Problem</h2>
 
   <div class="keyterm-box">
-    <span class="kt">recidivism（再犯率：出狱后再次犯罪的比例）：</span> the rate of reoffending — the tendency of a convicted criminal to reoffend. This is the standard measure of whether a treatment worked.
+    <div class="kt">recidivism <span class="zh">再犯率</span></div>
+    <p class="kt-def"><strong>Definition.</strong> The rate at which offenders commit further crimes after treatment or release.</p>
+    <p class="kt-exp"><strong>Explanation.</strong> Most studies judge CBT by whether offenders reoffend later — but that measure misses crimes that are never reported or never lead to a conviction.</p>
   </div>
 
-  <div class="warn-box">
-    <h4>The problem: it is very hard to run a proper experiment</h4>
-    <p>Randomised controlled trials (RCTs) are designed to evaluate whether a therapy works: a sample is recruited and then <strong>randomly assigned</strong> to the treatment or control group. With offenders this is difficult, because they cannot be randomly allocated to treatment or no-treatment conditions. So <strong>most evaluations use non-randomised participants</strong>.</p>
+  <p>Here is a problem that runs through every study in this chapter. The effectiveness of CBT is almost always measured by <strong>recidivism</strong>. The logic is: if the therapy worked, the offender will <strong>not reoffend</strong>.</p>
+
+  <p>Critics push back on this. If a therapy sets out to <strong>change thinking</strong>, success is better judged by whether the <strong>thinking did change</strong> — not just whether the person got caught again.</p>
+
+  <p>There is a second problem. Official recidivism statistics only count <strong>arrests and convictions</strong>. They miss <strong>unreported crime</strong> entirely. An offender might commit another crime and never be caught. That means the research can make CBT look <strong>more effective than it really is</strong>.</p>
+
+  <p>And a third: comparing programmes through <strong>meta-analysis</strong> is hard, because the programmes differ a lot in <strong>how well they are delivered</strong>. Putting a good programme and a bad programme in the same average can hide the difference.</p>
+
+  <div class="blue-box">
+    <h4>Randomised controlled trials 随机对照试验</h4>
+    <p>A proper test of any therapy is a <strong>randomised controlled trial (RCT)</strong>. A sample is recruited and <strong>randomly allocated</strong> to a treatment group or a control group. Random allocation matters: without it, the groups might differ from the start — one group might be more motivated, or more likely to finish. Then you cannot tell whether the improvement came from the treatment or from who was chosen to receive it. Studies that skip random allocation often end up finding the treatment works — which is exactly why the European R&amp;R studies are treated with caution.</p>
   </div>
 
-  <div class="note-box">
-    <h4>Why that matters for the conclusion</h4>
-    <p>If <strong>random allocation</strong> is not used, <strong>participant variables</strong> may prevent cause-and-effect relationships being drawn. We cannot be sure the improvement is due to the treatment itself, or to other factors — for example that the participant was <strong>selected</strong> for treatment because they were likely to benefit most, that they were <strong>highly motivated</strong>, that they <strong>volunteered</strong>, or that they were <strong>more likely to complete</strong> the programme.</p>
-    <p><strong>Consequence:</strong> it is unsurprising that studies which do not use randomised controlled trials often find that a treatment was effective.</p>
+  <div class="xp-block">
+    <h4>🤔 Quick check<span class="xp-badge">Think first</span></h4>
+    <p class="xp-intro">Why might measuring CBT by recidivism make it look better than it is?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">Because offenders never reoffend</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Because official recidivism only counts arrests and convictions, so unreported crime is missed</button>
+      <button class="q-option" onclick="mcAns(this)">Because recidivism is easy to measure accurately</button>
+    </div>
+    <div class="xp-result" id="res-s13"></div>
   </div>
 
   <div class="cn-note">
-    <strong>中文理解：为什么“有效”这个结论要打折扣</strong><br>
-    理想的实验是<strong>随机分组</strong>。但现实中，能进治疗项目的往往是<strong>本来就更想改的人</strong>。
-    所以“治疗后更少再犯”未必是治疗的功劳：也可能是“这批人本来就不太会再犯”。<br>
-    评价题里这是<strong>最稳的一个扣分点</strong>，一定要写。
-  </div>
-
-  <div class="exam-tip">
-    <strong>Two things CBT is not.</strong> CBT is <strong>not a form of counselling</strong> — it does not focus on overcoming emotional reactions to past difficulties. Its focus is mainly on <strong>present thinking</strong>. And it <strong>does not work immediately</strong>: it requires <strong>commitment</strong> from the offender, because as a talking therapy it requires them to talk about their thoughts and experiences.
+    <strong>衡量 CBT 的三重麻烦：</strong>① 只看「有没有再犯」，但 CBT 的目标是改想法，应该看<strong>想法有没有变</strong>；② 再犯率只统计<strong>被抓到、被定罪</strong>的，没抓到的算不出来，于是显得 CBT 更有效；③ 各项目<strong>质量参差</strong>，元分析把它们平均在一起会掩盖差异。用随机对照试验（RCT）能避开很多坑，但欧洲的 R&amp;R 研究没用它。
   </div>
 </section>
 
 <!-- ============ 14 ============ -->
 <section class="section" id="s14">
-  <h2>14. Evidence · R&amp;R</h2>
+  <h2>14. Checkpoint</h2>
 
-  <div class="blue-box">
-    <h4>Tong and Farrington (2006)</h4>
-    <p>A <strong>meta-analysis</strong> on the implementation of R&amp;R in <strong>four countries</strong>: Canada, USA, UK and Sweden.</p>
-  </div>
+  <div class="checkpoint">
+    <h3>Check your understanding</h3>
 
-  <table>
-    <tr><th style="width:30%;">Finding</th><th>Detail</th></tr>
-    <tr><td>The headline</td><td>R&amp;R <strong>reduced reoffending by 15 per cent</strong> compared to the control groups.</td></tr>
-    <tr><td>Setting</td><td>Effective in <strong>both prison and community</strong> settings.</td></tr>
-    <tr><td>Who</td><td>Effective with <strong>volunteers and non-volunteers</strong>, and in <strong>all countries</strong> studied.</td></tr>
-    <tr><td>Risk level</td><td>Effective with high and low risk offenders, but <strong>much more effective with low risk offenders</strong>.</td></tr>
-    <tr><td>Their own caveat</td><td>The researchers noted that the <strong>European research included in the meta-analysis did not employ randomised controlled trials</strong>.</td></tr>
-  </table>
+    <p><strong>1.</strong> Which CBT package teaches offenders to monitor their thoughts in situations where they usually react with anger?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">R&amp;R</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Anger management</button>
+      <button class="q-option" onclick="mcAns(this)">MRT</button>
+    </div>
+    <div class="xp-result" id="res-s14a"></div>
 
-  <div class="note-box">
-    <h4>What this means for your answer</h4>
-    <p>Overall, the R&amp;R programme seems to be an <strong>effective treatment for offenders</strong> — the finding holds across countries, settings and risk levels. But the caveat matters: because much of the European evidence is not from RCTs, we cannot rule out participant variables as the real cause.</p>
-  </div>
+    <p><strong>2.</strong> Which programme is designed to help an offender communicate in a confident, non-confrontational way to reduce conflict?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">Cognitive preparation</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Assertiveness (social skills) training</button>
+      <button class="q-option" onclick="mcAns(this)">Moral reconation</button>
+    </div>
+    <div class="xp-result" id="res-s14b"></div>
 
-  <div class="cn-note">
-    <strong>中文理解：这条证据怎么用</strong><br>
-    支持证据很硬：15%、四个国家、监狱和社区都有效，说明<strong>不是只在某一种条件下成立</strong>，推广性较好。<br>
-    写“限制”时用：欧洲部分<strong>没有随机分配</strong>；而且<strong>对低风险者效果明显更好</strong>，高风险者不能指望同样效果。
+    <p><strong>3.</strong> Which programme is designed to restructure rigid, illogical thinking so offenders can make prosocial choices?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">The anger diary</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Reasoning and Rehabilitation (R&amp;R)</button>
+      <button class="q-option" onclick="mcAns(this)">Relaxation training</button>
+    </div>
+    <div class="xp-result" id="res-s14c"></div>
+
+    <p><strong>4.</strong> Which programme encourages awareness of beliefs around criminal activity and teaches social rules and considering others?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">R&amp;R</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Moral Reconation Therapy (MRT)</button>
+      <button class="q-option" onclick="mcAns(this)">Counselling</button>
+    </div>
+    <div class="xp-result" id="res-s14d"></div>
+
+    <p><strong>5.</strong> Name one study which shows CBT reduces recidivism.</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">Howells et al. (2005)</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Wilson, Bouffard and McKenzie (2005)</button>
+      <button class="q-option" onclick="mcAns(this)">Falshaw et al. (2003)</button>
+    </div>
+    <div class="xp-result" id="res-s14e"></div>
+
+    <p><strong>6.</strong> Name one study which showed CBT was only effective for offenders motivated to change.</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">Tong and Farrington (2006)</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Howells et al. (2005)</button>
+      <button class="q-option" onclick="mcAns(this)">Lipsey et al. (2007)</button>
+    </div>
+    <div class="xp-result" id="res-s14f"></div>
+
+    <p><strong>7.</strong> What is the aim of CBT as a treatment for offenders?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">To make the punishment harsher</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">To change distorted thinking so the offender's behaviour becomes more prosocial</button>
+      <button class="q-option" onclick="mcAns(this)">To record the offender's anger for the court</button>
+    </div>
+    <div class="xp-result" id="res-s14g"></div>
+
+    <p><strong>8.</strong> How is the effectiveness of CBT usually measured?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">By the number of sessions attended</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">By recidivism — whether the offender reoffends</button>
+      <button class="q-option" onclick="mcAns(this)">By how much the offender enjoys the group</button>
+    </div>
+    <div class="xp-result" id="res-s14h"></div>
+
+    <p><strong>9.</strong> What is one problem with measuring CBT by recidivism?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">Recidivism is impossible to count</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Official statistics miss unreported crime, so offenders may reoffend without being caught</button>
+      <button class="q-option" onclick="mcAns(this)">Recidivism always overstates how effective CBT is</button>
+    </div>
+    <div class="xp-result" id="res-s14i"></div>
+
+    <p><strong>10.</strong> Which meta-analysis found R&amp;R reduced reoffending by 15% across four countries?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">Ireland (2004)</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Tong and Farrington (2006)</button>
+      <button class="q-option" onclick="mcAns(this)">Blonigen et al. (2023)</button>
+    </div>
+    <div class="xp-result" id="res-s14j"></div>
   </div>
 </section>
 
 <!-- ============ 15 ============ -->
 <section class="section" id="s15">
-  <h2>15. Evidence · MRT</h2>
+  <h2>15. Exam Lab</h2>
 
-  <div class="blue-box">
-    <h4>Ferguson and Wormith (2013)</h4>
-    <p>A meta-analysis of <strong>33 published studies</strong> comparing MRT with a control group, following up offenders over an average of <strong>three years</strong>.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px">
+    <span class="syl-tag">Exam practice</span>
+    <span class="syl-tag">AO1 + AO2 + AO3</span>
+    <span class="syl-tag">8-mark application</span>
   </div>
 
-  <table>
-    <tr><th style="width:30%;">Finding</th><th>Detail</th></tr>
-    <tr><td>The headline</td><td>Recidivism was <strong>reduced by up to a third</strong> compared to those who received <strong>no treatment</strong>.</td></tr>
-    <tr><td>Age</td><td>Outcomes were <strong>better for adult offenders</strong> compared to <strong>juvenile offenders</strong>.</td></tr>
-    <tr><td>Setting matters</td><td>The treatment seems to be <strong>only beneficial when delivered in a prison context</strong>.</td></tr>
-  </table>
-
-  <div class="warn-box">
-    <h4>Blonigen et al. (2023) — the boundary condition</h4>
-    <p>They found <strong>no difference in improvement between MRT and usual care</strong> in a <strong>residential mental health setting</strong>. The same programme that works in prison produced nothing extra there.</p>
+  <div class="xp-block">
+    <h4>✍️ 1 — Oshan: how could CBT help him control his anger?<span class="xp-badge">8 marks</span></h4>
+    <div class="xp-controls">
+      <button class="xp-btn" onclick="revealAns('m1')">Show a model answer</button>
+    </div>
+    <div class="xp-result" id="m1">
+      <p>CBT works by helping an offender understand how their thoughts drive their behaviour, then changing those thoughts. In Oshan's case, the treatment would focus on <strong>anger management</strong>, because his problem is that he "becomes easily upset at the slightest thing" and reacts aggressively.</p>
+      <p>In the <strong>cognitive preparation</strong> step, Oshan would learn to spot the situations that trigger his anger — like the moment he thought his friend had insulted him — and challenge the thought behind it. Instead of assuming "he insulted me", he would work through other readings of the trigger, so the aggressive reaction is less likely. In <strong>skill acquisition</strong>, he would learn coping skills such as relaxation for the physical side of anger and assertiveness instead of hitting out. In <strong>application practice</strong>, he would role-play these situations in a safe, controlled setting, so he can practise controlling his anger before facing it for real. He might also keep an <strong>anger diary</strong>, recording each time he feels angry so he and the therapist can identify his triggers.</p>
+      <p>This is directly relevant to Oshan's context: he "will hit out at the nearest object" and got into a fight because he misread his friend's words. Anger-management CBT targets exactly that — the misreading of a trigger and the aggressive reaction that follows — so it is a well-matched treatment for him.</p>
+    </div>
   </div>
 
-  <div class="cn-note">
-    <strong>中文理解：MRT 的“但是”</strong><br>
-    Ferguson &amp; Wormith：再犯率最多降 <strong>1/3</strong>，<strong>成年人比青少年好</strong>。<br>
-    Blonigen：换成<strong>精神健康 residential 机构</strong>，MRT <strong>和常规照护没差别</strong>。<br>
-    → 结论要写成“<strong>在监狱环境下</strong>有效”，不能笼统说“MRT 有效”。这种“有条件才成立”的写法是高分句。
+  <div class="xp-block">
+    <h4>✍️ 2 — Describe the aim of CBT as a treatment for offenders<span class="xp-badge">2 marks</span></h4>
+    <div class="xp-controls">
+      <button class="xp-btn" onclick="revealAns('m2')">Show a model answer</button>
+    </div>
+    <div class="xp-result" id="m2">
+      <p>The aim of CBT is to help offenders identify and restructure their faulty or distorted patterns of thinking, so that their behaviour in the same situation becomes more prosocial rather than criminal.</p>
+    </div>
+  </div>
+
+  <div class="xp-block">
+    <h4>✍️ 3 — Explain one way the effectiveness of CBT is measured<span class="xp-badge">1 mark</span></h4>
+    <div class="xp-controls">
+      <button class="xp-btn" onclick="revealAns('m3')">Show a model answer</button>
+    </div>
+    <div class="xp-result" id="m3">
+      <p>Effectiveness is typically measured by <strong>recidivism</strong> — whether the offender goes on to reoffend after treatment (for example, using official arrest and conviction statistics).</p>
+    </div>
+  </div>
+
+  <div class="xp-block">
+    <h4>✍️ 4 — Explain one problem with measuring CBT this way<span class="xp-badge">2 marks</span></h4>
+    <div class="xp-controls">
+      <button class="xp-btn" onclick="revealAns('m4')">Show a model answer</button>
+    </div>
+    <div class="xp-result" id="m4">
+      <p>Official recidivism statistics only record arrests and convictions, so they miss unreported crime. An offender could commit another crime and never be caught, which would make the therapy look more effective than it really is.</p>
+    </div>
   </div>
 </section>
 
 <!-- ============ 16 ============ -->
 <section class="section" id="s16">
-  <h2>16. Evidence · CBT Overall</h2>
-
-  <p>Three more studies sit under “CBT in general” rather than one named programme. Learn all three — the specification expects evidence for the <em>effectiveness of CBT</em>, not just for one brand.</p>
-
-  <div class="compare-grid">
-    <div class="compare-card green">
-      <h4>Wilson, Bouffard and McKenzie (2005)</h4>
-      <p style="font-size:.88em;margin:4px 0">Meta-analysis of <strong>20 group-oriented CBT</strong> research studies. CBT reduced recidivism by <strong>up to 30 per cent</strong> more than control groups that did not receive CBT. Specifically, <strong>MRT and R&amp;R were most effective</strong>.</p>
-    </div>
-    <div class="compare-card green">
-      <h4>Pearson et al. (2002)</h4>
-      <p style="font-size:.88em;margin:4px 0">Other meta-analyses have found CBT <strong>more effective than behavioural techniques</strong> in reducing reoffending.</p>
-    </div>
-  </div>
-
-  <div class="note-box">
-    <h4>The honest caveat from the same meta-analyses</h4>
-    <p>Some of the studies within each meta-analysis showed a <strong>greater effect</strong> than others, so it is <strong>not yet certain what aspect of the therapy works on what type of offender</strong>. There may be <strong>moderator variables</strong> that decide whether the effect on reoffending is small or large.</p>
-  </div>
-
-  <div class="blue-box">
-    <h4>Lipsey, Landenberger and Wilson (2007) — the answer to that problem</h4>
-    <p>A review of <strong>58 CBT studies</strong>. They scrutinised possible moderator variables — <strong>type of offender</strong> in the programme, <strong>methodology</strong> of the study, and <strong>nature of the intervention</strong>. Only one thing affected the likelihood of success: the <strong>amount and quality of the CBT programme</strong>.</p>
-    <p><strong>This suggests that any CBT programme is beneficial</strong> — what matters is how much of it you deliver and how well you deliver it.</p>
-  </div>
-
-  <div class="cn-note">
-    <strong>中文理解：58 项研究找出的唯一答案</strong><br>
-    大家一直在问“到底是哪一套 CBT 最管用”。Lipsey 他们查了犯人类型、研究方法、干预形式，<strong>全都不是关键</strong>。<br>
-    唯一有影响的是：<strong>做了多少、做得好不好</strong>。<br>
-    这一句是评价题里非常漂亮的“总结句”：效果差异主要来自<strong>实施质量</strong>，不是方案本身。
-  </div>
-</section>
-
-<!-- ============ 17 ============ -->
-<section class="section" id="s17">
-  <h2>17. Side by Side</h2>
-
-  <p>Three headline numbers keep coming up. Learn them as a set — an evaluation answer that compares them is far stronger than one that lists a single study.</p>
-
-  <div class="figure">
-    <svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar chart comparing reductions in reoffending: R and R 15 per cent, MRT up to a third, CBT overall up to 30 per cent">
-      <text x="340" y="20" font-size="11.5" fill="#475569" text-anchor="middle">Reduction in reoffending compared with untreated comparison groups</text>
-
-      <line x1="70" y1="240" x2="640" y2="240" stroke="#334155" stroke-width="1.8"/>
-      <line x1="70" y1="30" x2="70" y2="240" stroke="#334155" stroke-width="1.8"/>
-
-      <line x1="70" y1="187.5" x2="640" y2="187.5" stroke="#e2e8f0" stroke-width="1"/>
-      <line x1="70" y1="135" x2="640" y2="135" stroke="#e2e8f0" stroke-width="1"/>
-      <line x1="70" y1="82.5" x2="640" y2="82.5" stroke="#e2e8f0" stroke-width="1"/>
-      <line x1="70" y1="30" x2="640" y2="30" stroke="#e2e8f0" stroke-width="1"/>
-
-      <text x="62" y="244" font-size="10.5" fill="#64748b" text-anchor="end">0%</text>
-      <text x="62" y="191.5" font-size="10.5" fill="#64748b" text-anchor="end">10%</text>
-      <text x="62" y="139" font-size="10.5" fill="#64748b" text-anchor="end">20%</text>
-      <text x="62" y="86.5" font-size="10.5" fill="#64748b" text-anchor="end">30%</text>
-      <text x="62" y="34" font-size="10.5" fill="#64748b" text-anchor="end">40%</text>
-
-      <rect x="110" y="161" width="100" height="79" rx="4" fill="#ea580c"/>
-      <rect x="290" y="67" width="100" height="173" rx="4" fill="#f97316"/>
-      <rect x="470" y="82" width="100" height="158" rx="4" fill="#fb923c"/>
-
-      <text x="160" y="153" font-size="12.5" font-weight="700" fill="#c2410c" text-anchor="middle">15%</text>
-      <text x="340" y="59" font-size="12.5" font-weight="700" fill="#c2410c" text-anchor="middle">up to a third</text>
-      <text x="520" y="74" font-size="12.5" font-weight="700" fill="#c2410c" text-anchor="middle">up to 30%</text>
-
-      <text x="160" y="258" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">R&amp;R</text>
-      <text x="340" y="258" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">MRT</text>
-      <text x="520" y="258" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">CBT overall</text>
-
-      <text x="160" y="274" font-size="10" fill="#64748b" text-anchor="middle">Tong &amp; Farrington (2006)</text>
-      <text x="340" y="274" font-size="10" fill="#64748b" text-anchor="middle">Ferguson &amp; Wormith (2013)</text>
-      <text x="520" y="274" font-size="10" fill="#64748b" text-anchor="middle">Wilson et al. (2005)</text>
-    </svg>
-    <div class="figure-caption">The three headline reductions. Each comes from a meta-analysis, and each compares treated offenders with untreated ones.</div>
-  </div>
-
-  <div class="cn-note">
-    <strong>中文理解：怎么读这张图</strong><br>
-    三根柱子<strong>不是同一件事</strong>：MRT 是“最多降三分之一”，CBT 整体是“最多降 30%”，R&amp;R 是“降 15%”。
-    考试别把它们混成一个数字。<br>
-    更重要的写法：<strong>三者的对照组都是“没接受治疗的人”</strong>，所以这些数字衡量的是“比不治好多少”，
-    而不是“有多少人再没犯过罪”。
-  </div>
-</section>
-
-<!-- ============ 18 ============ -->
-<section class="section" id="s18">
-  <h2>18. Evidence · Anger Management</h2>
-
-  <div class="warn-box">
-    <h4>First, the boundary: it only applies to some offenders</h4>
-    <p>Anger management programmes are <strong>only effective for those offenders who have problems with anger control</strong>. Not all offences — <strong>even violent ones</strong> — are committed because the offender was unable to control their anger. Before attending treatment for anger, offenders are <strong>interviewed to assess suitability</strong>.</p>
-  </div>
-
-  <div class="blue-box">
-    <h4>Howells et al. (2005) — the motivation finding</h4>
-    <p>Anger management was effective <strong>only for those motivated to change their behaviour</strong>, who are <strong>committed to the programme</strong>.</p>
-  </div>
-
-  <div class="green-box">
-    <h4>Ireland (2004) — the improvement finding</h4>
-    <p>Assessed <strong>50 young male prisoners</strong> on an anger management course and <strong>37 control prisoners</strong>. It was found that <strong>92 per cent</strong> of the prisoners showed an <strong>improvement in their management of their anger</strong>, suggesting such programmes are effective.</p>
-  </div>
-
-  <div class="warn-box">
-    <h4>But read that 92 per cent carefully</h4>
-    <p>It is possible, however, that offenders <strong>may be dishonest on questionnaire assessment</strong> measuring anger, and may try to show that they have either <strong>improved their anger management skills</strong> or <strong>minimised the anger they experienced in the first place</strong>.</p>
-    <p>This remains a difficulty with <strong>any intervention that relies on self-report data</strong>, particularly from offenders — there may be a greater <strong>incentive to lie</strong>, including <strong>looking good for parole</strong> (if in prison) or trying to <strong>have their restrictions reduced</strong> by demonstrating they are no longer a risk to the public.</p>
-  </div>
-
-  <div class="cn-note">
-    <strong>中文理解：92% 这个数字为什么不可靠</strong><br>
-    量表是<strong>自己填的</strong>。犯人有很强的动机说“我已经不生气了”：为了<strong>假释</strong>、为了<strong>减少限制</strong>。<br>
-    所以高分答案会写：<strong>数据来自自我报告，且存在明显说谎动机，因此 92% 可能被高估</strong>。
-    这一句比单纯引用 92% 强得多。
-  </div>
-</section>
-
-<!-- ============ 19 ============ -->
-<section class="section" id="s19">
-  <h2>19. Social Skills, Problem Solving and Young Offenders</h2>
-
-  <div class="blue-box">
-    <h4>Pearson et al. (2002) — the difficulty of isolating a technique</h4>
-    <p>They reviewed the impact of social skills training on reoffending rates and found that <strong>CBT programmes in general had a positive effect</strong> on reducing reoffending. However, it is <strong>difficult to assess the effectiveness of specific techniques</strong> — social skills training, problem solving and assertiveness — because <strong>they are often used alongside other techniques</strong>. In a careful analysis of the techniques used within <strong>58 CBT programmes</strong>, <strong>cognitive skills training and interpersonal problem solving</strong> were found to have a <strong>modest positive effect</strong> on reducing recidivism.</p>
-  </div>
-
-  <div class="note-box">
-    <h4>The Enhanced Thinking Skills (ETS) programme — mixed findings</h4>
-    <p>ETS helps <strong>juvenile offenders</strong> learn critical reasoning skills, problem solving and self-control. It is a <strong>20-session programme</strong>, focused specifically on the cognitive skills that younger people may not have developed, which may have contributed to the offending.</p>
-  </div>
-
-  <table>
-    <tr><th style="width:26%;">Study</th><th>Finding</th><th style="width:20%;">Verdict</th></tr>
-    <tr><td>Friendship et al. (2002)</td><td>Initial findings suggested the programme <strong>lowered juvenile recidivism</strong> in low-, medium- and high-risk offenders.</td><td>positive</td></tr>
-    <tr><td>Falshaw et al. (2003)</td><td>A <strong>reanalysis of the same data</strong> did <strong>not show any significant effect</strong> in reducing reoffending.</td><td>negative</td></tr>
-    <tr><td>Cann et al. (2003)</td><td>Significant effects were shown <strong>only after one year</strong>; reoffending rates <strong>after two years were not improved</strong>.</td><td>short-term only</td></tr>
-  </table>
-
-  <div class="cn-note">
-    <strong>中文理解：ETS 三连问怎么记</strong><br>
-    Friendship：<strong>有效</strong>。→ Falshaw：<strong>同一批数据重新分析，无效</strong>。→ Cann：<strong>一年有效，两年无效</strong>。<br>
-    合起来的结论：<strong>认知训练对青少年可能只有短期效果</strong>。写评价时用这三条说明“结果不稳定”。
-  </div>
-
-  <div class="warn-box">
-    <h4>The criticism from outside the therapy room</h4>
-    <p>CBT has been criticised for <strong>focusing on thinking skills</strong> and therefore <strong>failing to take account of social factors</strong> such as <strong>poverty and employment</strong>. These social factors are <strong>important predictors of reoffending</strong> and act as <strong>environmental stressors</strong> which are overlooked by the treatment.</p>
-  </div>
-
-  <div class="keyterm-box">
-    <span class="kt">stressor（压力源）：</span> any stimuli, internal or external, which places demands on the individual that require a physical or psychological change in order to cope.
-  </div>
-</section>
-
-<!-- ============ 20 ============ -->
-<section class="section" id="s20">
-  <h2>20. Evaluating the Evidence</h2>
-
-  <p>The specification asks for <strong>effectiveness</strong>, so every evaluation answer needs both sides. Open each card and notice that the strengths are about <em>evidence</em>, while the limitations are about <em>how that evidence was collected</em>.</p>
-
-  <div class="summary-card-header" onclick="togglePanel(this,'evgen')">
-    <span class="arrow">▶</span> Strengths — why the evidence is worth taking seriously
-  </div>
-  <div class="summary-card-body" id="evgen">
-    <ul>
-      <li><span class="syl-tag ev">SIZE</span> 效果量大：<strong>Wilson, Bouffard and McKenzie (2005)</strong> found CBT reduced recidivism by up to <strong>30%</strong> more than untreated controls — a large practical difference, not a marginal one.</li>
-      <li><span class="syl-tag ev">META</span> 元分析支撑：Findings come from <strong>meta-analyses</strong> pooling many studies (20 studies; 33 studies; 58 programmes), so they are not dependent on one small sample.</li>
-      <li><span class="syl-tag ev">GENERAL</span> 跨情境成立：<strong>Tong and Farrington (2006)</strong> found R&amp;R worked in prison and community, with volunteers and non-volunteers, across four countries — good <strong>external validity</strong>.</li>
-      <li><span class="syl-tag ev">THEORY</span> 有理论依据：<strong>Beck (1999)</strong> links criminal thinking directly to offending, so there is a clear reason to expect changing thinking to change behaviour.</li>
-      <li><span class="syl-tag ev">MECHANISM</span> 知道什么在起作用：<strong>Lipsey et al. (2007)</strong> isolated the amount and quality of delivery as the key factor, which is actionable.</li>
-    </ul>
-  </div>
-
-  <div class="summary-card-header" onclick="togglePanel(this,'evlim')" style="margin-top:14px;">
-    <span class="arrow">▶</span> Limitations — what the evidence cannot tell us
-  </div>
-  <div class="summary-card-body" id="evlim">
-    <ul>
-      <li><span class="syl-tag crit">RCT</span> 缺随机分配：Offenders cannot be randomly allocated to treatment or no treatment, so most evaluations use <strong>non-randomised participants</strong> and <strong>participant variables</strong> may explain the improvement — motivated volunteers, or those selected because they were likely to benefit.</li>
-      <li><span class="syl-tag crit">MEASURE</span> 测量本身有问题：Success is measured by <strong>recidivism</strong>. If the therapy aims to change thinking, a better measure would be <strong>whether thinking changed</strong>. Official statistics only capture <strong>arrests and convictions</strong>, so <strong>unreported crime is missed</strong> and CBT may look more effective than it is.</li>
-      <li><span class="syl-tag crit">SELF-REPORT</span> 自我报告不可靠：<strong>Ireland (2004)</strong> relied on questionnaires, and offenders have a strong <strong>incentive to lie</strong> — parole, or reduced restrictions.</li>
-      <li><span class="syl-tag crit">QUALITY</span> 元分析内部差异大：There are significant issues with using meta-analyses because of <strong>variation between programmes in quality of delivery</strong>.</li>
-      <li><span class="syl-tag crit">MIXED</span> 结果不稳定：The ETS data were positive (<strong>Friendship 2002</strong>), then non-significant on reanalysis (<strong>Falshaw 2003</strong>), then <strong>short-term only</strong> (<strong>Cann 2003</strong>).</li>
-      <li><span class="syl-tag crit">BOUNDED</span> 有条件才成立：<strong>MRT</strong> works better for adults and appears beneficial <strong>only in a prison context</strong> (<strong>Blonigen 2023</strong> found no advantage in a residential mental health setting).</li>
-      <li><span class="syl-tag crit">GENDER</span> 性别偏差：Most data concern <strong>male offenders</strong>, who are the largest group of convicted criminals. Programmes were <strong>designed with men in mind</strong> and may not reflect the needs of female offenders, so <strong>less is known about women</strong>.</li>
-      <li><span class="syl-tag crit">REDUCTIONIST</span> 忽视社会因素：CBT focuses on thinking and <strong>overlooks poverty and employment</strong>, which are important predictors of reoffending and act as <strong>environmental stressors</strong>.</li>
-    </ul>
-  </div>
-
-  <div class="cn-note">
-    <strong>中文理解：八分的评价题怎么凑四段</strong><br>
-    ① <strong>支持</strong>：Wilson 30% / Tong 15% 四国有效（有量、能推广）。<br>
-    ② <strong>方法限制</strong>：无法随机分配，参与变量可能才是原因。<br>
-    ③ <strong>测量限制</strong>：只看再犯率，漏报犯罪；自我报告有说谎动机。<br>
-    ④ <strong>范围限制</strong>：男性样本、青少年结果不稳、忽视贫困与就业。<br>
-    最后一句要给<strong>平衡结论</strong>：CBT 值得用，但效果好坏取决于实施质量与适用人群。
-  </div>
-</section>
-
-<!-- ============ 21 ============ -->
-<section class="section" id="s21">
-  <h2>21. Checkpoint</h2>
-
-  <div class="xp-block">
-    <h4>🎯 Eight quick questions <span class="xp-badge">No notes</span></h4>
-    <p class="xp-intro"><strong>Q1.</strong> Punishment fails to do which of these?</p>
-    <div class="xp-controls">
-      <label class="q-option"><input type="radio" name="q1" value="a"> teach that there are consequences</label>
-      <label class="q-option"><input type="radio" name="q1" value="b"> directly teach how to act in a different way</label>
-      <label class="q-option"><input type="radio" name="q1" value="c"> act as a deterrent</label>
-    </div>
-    <p class="xp-intro"><strong>Q2.</strong> In the CBT chain, what comes directly before feelings?</p>
-    <div class="xp-controls">
-      <label class="q-option"><input type="radio" name="q2" value="a"> the situation</label>
-      <label class="q-option"><input type="radio" name="q2" value="b"> thoughts</label>
-      <label class="q-option"><input type="radio" name="q2" value="c"> behaviour</label>
-    </div>
-    <p class="xp-intro"><strong>Q3.</strong> Beck (1999) — an offender saying the shop is insured so nobody really loses anything is an example of…</p>
-    <div class="xp-controls">
-      <label class="q-option"><input type="radio" name="q3" value="a"> misinterpreting social cues as threats</label>
-      <label class="q-option"><input type="radio" name="q3" value="b"> schemas of self-dominance and entitlement</label>
-      <label class="q-option"><input type="radio" name="q3" value="c"> justifying the offending</label>
-    </div>
-    <p class="xp-intro"><strong>Q4.</strong> The R&amp;R programme typically consists of…</p>
-    <div class="xp-controls">
-      <label class="q-option"><input type="radio" name="q4" value="a"> 10 sessions</label>
-      <label class="q-option"><input type="radio" name="q4" value="b"> 36 two-hour group sessions</label>
-      <label class="q-option"><input type="radio" name="q4" value="c"> 20 sessions</label>
-    </div>
-    <p class="xp-intro"><strong>Q5.</strong> What makes MRT distinctive?</p>
-    <div class="xp-controls">
-      <label class="q-option"><input type="radio" name="q5" value="a"> a staged workbook with homework to pass each stage</label>
-      <label class="q-option"><input type="radio" name="q5" value="b"> role play in controlled environments</label>
-      <label class="q-option"><input type="radio" name="q5" value="c"> relaxation to lower heart rate</label>
-    </div>
-    <p class="xp-intro"><strong>Q6.</strong> Novaco's step 3, application practice, involves…</p>
-    <div class="xp-controls">
-      <label class="q-option"><input type="radio" name="q6" value="a"> identifying situations that provoke anger</label>
-      <label class="q-option"><input type="radio" name="q6" value="b"> learning relaxation and avoidance</label>
-      <label class="q-option"><input type="radio" name="q6" value="c"> role-playing scenarios to practise new skills</label>
-    </div>
-    <p class="xp-intro"><strong>Q7.</strong> Wilson, Bouffard and McKenzie (2005) found CBT reduced recidivism by up to…</p>
-    <div class="xp-controls">
-      <label class="q-option"><input type="radio" name="q7" value="a"> 15%</label>
-      <label class="q-option"><input type="radio" name="q7" value="b"> 30%</label>
-      <label class="q-option"><input type="radio" name="q7" value="c"> a third</label>
-    </div>
-    <p class="xp-intro"><strong>Q8.</strong> Ireland (2004) found 92% improvement, but the key weakness was…</p>
-    <div class="xp-controls">
-      <label class="q-option"><input type="radio" name="q8" value="a"> there was no control group</label>
-      <label class="q-option"><input type="radio" name="q8" value="b"> offenders may be dishonest on questionnaire assessment</label>
-      <label class="q-option"><input type="radio" name="q8" value="c"> the sample was all female</label>
-    </div>
-    <div class="xp-controls">
-      <button class="xp-btn" onclick="checkQuiz()">Mark my answers</button>
-    </div>
-    <div class="xp-result" id="quizResult"></div>
-  </div>
-</section>
-
-<!-- ============ 22 ============ -->
-<section class="section" id="s22">
-  <h2>22. Exam Lab</h2>
-
-  <div class="blue-box">
-    <h4>Q1. Outline how cognitive behavioural therapy might be used as a treatment for offenders. (4 marks)</h4>
-    <p style="margin:6px 0 2px"><strong>Needed:</strong> the premise, plus one named programme described in enough detail to be recognisable.</p>
-    <table>
-      <tr><th style="width:8%;">¶</th><th>Job of that point</th></tr>
-      <tr><td><strong>1</strong></td><td>The premise: situation → thoughts → feelings → behaviour; change the thought and behaviour changes.</td></tr>
-      <tr><td><strong>2</strong></td><td>Beck (1999): offenders show distorted thinking — blame, justification, misread cues, dominance schemas.</td></tr>
-      <tr><td><strong>3</strong></td><td>Name and describe one programme (R&amp;R: 36 two-hour sessions, Socratic questioning, role play).</td></tr>
-      <tr><td><strong>4</strong></td><td>What the offender actually does: diary, homework, practice; victim empathy and relapse prevention.</td></tr>
-    </table>
-    <div class="xp-controls">
-      <button class="xp-btn" onclick="revealAns('am1')">Show a model answer</button>
-    </div>
-    <div class="xp-result" id="am1">
-      <p>CBT works on the premise that for every situation we experience we have <strong>thoughts</strong> about it, emotional reactions to it, and those thoughts then influence our behaviour. It is therefore possible to change an offender's reaction to the same experience by developing awareness of their own thoughts and <strong>restructuring</strong> them, so that their behaviour in that situation is more <strong>prosocial</strong>.</p>
-      <p>This matters because <strong>Beck (1999)</strong> showed criminals display distorted thinking — displacing blame onto the victim, justifying offending, misinterpreting social cues as threats, and holding schemas about self-dominance and entitlement. CBT aims to help offenders identify and restructure these patterns, develop <strong>victim empathy</strong>, and challenge self-justification.</p>
-      <p>One programme is the <strong>Reasoning and Rehabilitation programme (Ross and Fabiano, 1985)</strong>, typically <strong>36 group sessions of two hours</strong>, two to four times a week. Sessions use group discussion, <strong>Socratic questioning</strong>, role play and thinking games to challenge beliefs and develop emotional regulation and problem solving, equipping offenders to make prosocial choices.</p>
-      <p>Offenders may also keep <strong>anger diaries</strong>, completing them each time they feel angry, so that with the therapist's support they recognise their triggers and evaluate which techniques work for them; additional columns are added over time in a <strong>scaffolding</strong> approach.</p>
-    </div>
-  </div>
-
-  <div class="blue-box">
-    <h4>Q2. Evaluate the effectiveness of CBT as a therapy for offenders. (8 marks)</h4>
-    <p style="margin:6px 0 2px"><strong>Plan four paragraphs first:</strong></p>
-    <table>
-      <tr><th style="width:8%;">¶</th><th>Job of that paragraph</th></tr>
-      <tr><td><strong>1</strong></td><td>Supporting evidence: Wilson et al. (2005) up to 30%; Tong and Farrington (2006) 15%, four countries.</td></tr>
-      <tr><td><strong>2</strong></td><td>Methodological limit: no random allocation, participant variables.</td></tr>
-      <tr><td><strong>3</strong></td><td>Measurement limit: recidivism misses unreported crime; self-report incentive to lie.</td></tr>
-      <tr><td><strong>4</strong></td><td>Scope limit: gender bias, mixed juvenile findings, ignores poverty and employment — balanced conclusion.</td></tr>
-    </table>
-    <div class="xp-controls">
-      <button class="xp-btn" onclick="revealAns('am2')">Show a model answer</button>
-    </div>
-    <div class="xp-result" id="am2">
-      <p><strong>¶1.</strong> A strength is that there is strong supporting evidence from meta-analyses. <strong>Wilson, Bouffard and McKenzie (2005)</strong> combined 20 group-oriented CBT studies and found CBT reduced recidivism by <strong>up to 30 per cent</strong> more than untreated controls, with MRT and R&amp;R the most effective. <strong>Tong and Farrington (2006)</strong> found R&amp;R reduced reoffending by <strong>15 per cent</strong> across four countries, in prison and community, with volunteers and non-volunteers. Because findings hold across settings and countries, the effect is not limited to one unusual sample.</p>
-      <p><strong>¶2.</strong> However, the evidence is methodologically weak. Offenders cannot be <strong>randomly allocated</strong> to treatment or no treatment, so most evaluations use non-randomised participants. Without random allocation, <strong>participant variables</strong> may explain the improvement: those selected for treatment may be more motivated, may have volunteered, or may be more likely to complete the programme. This makes it unsurprising that non-randomised studies often report positive effects.</p>
-      <p><strong>¶3.</strong> The way success is measured is also a problem. Effectiveness is typically measured by <strong>recidivism</strong>, yet if a therapy is designed to change <strong>thinking</strong>, a better measure would be whether thinking actually changed. Official recidivism statistics only capture <strong>arrests and convictions</strong>, so unreported crime is missed and CBT may appear <strong>more effective than it really is</strong>. Where self-report is used, such as <strong>Ireland (2004)</strong> where 92 per cent improved, offenders may be dishonest because they have an incentive to lie — looking good for parole or having restrictions reduced.</p>
-      <p><strong>¶4.</strong> Finally, the findings are limited in scope. Most data concern <strong>male offenders</strong> and programmes were designed with men in mind, so less is known about female offenders. Juvenile findings are mixed: <strong>Friendship et al. (2002)</strong> reported lower recidivism, <strong>Falshaw et al. (2003)</strong> found no significant effect on reanalysis, and <strong>Cann et al. (2003)</strong> found effects only after one year, suggesting <strong>short-term effects only</strong>. CBT has also been criticised for <strong>overlooking social factors</strong> such as poverty and employment, which predict reoffending and act as environmental stressors. On balance CBT appears beneficial — <strong>Lipsey et al. (2007)</strong> found the amount and quality of delivery was what mattered — but its effectiveness depends on who receives it and where.</p>
-    </div>
-  </div>
-
-  <div class="blue-box">
-    <h4>Q3. Outline how anger management is used with offenders. (4 marks)</h4>
-    <div class="xp-controls">
-      <button class="xp-btn" onclick="revealAns('am3')">Show a model answer</button>
-    </div>
-    <div class="xp-result" id="am3">
-      <p>Anger management, endorsed by <strong>Novaco</strong> since the 1970s, treats anger as a strong emotion affecting physiology, behaviour and cognition, so all three are targeted. It is used in prisons or in the community on probation, usually in <strong>small groups</strong> for about <strong>ten sessions</strong>.</p>
-      <p>Step one is <strong>cognitive preparation</strong>: offenders identify the situations that provoke anger so they can recognise when an outburst is likely, thought patterns are challenged — for example, if they become angry when laughed at, they work through alternative conclusions such as that people are laughing at the behaviour and not at them — and they consider the negative consequences of their anger on others.</p>
-      <p>Step two is <strong>skill acquisition</strong>: new coping skills such as <strong>relaxation, avoidance</strong>, and social skills including <strong>assertiveness and conflict resolution</strong>. Because anger is a normal emotion, offenders are not taught to fear becoming angry; the emphasis is on giving them skills to <strong>control</strong> it.</p>
-      <p>Step three is <strong>application practice</strong>: offenders <strong>role-play</strong> scenarios to practise the new skills in a controlled environment where they feel safe and untrained individuals are not exposed to risk. They may also keep <strong>anger diaries</strong> to identify triggers and evaluate which techniques work for them.</p>
-    </div>
-  </div>
-
-  <div class="exam-tip">
-    <strong>Exam tip.</strong> You may be asked to <strong>justify</strong> the use of CBT for offenders. Offer <strong>evidence</strong> which justifies its effectiveness — so it is important to learn the study evidence, names and numbers.
-  </div>
-
-  <div class="exam-tip">
-    <strong>Two things CBT is not.</strong> It is <strong>not counselling</strong> — the focus is mainly on present thinking, not on overcoming emotional reactions to past difficulties. And it <strong>does not work immediately</strong>: it requires commitment, because as a talking therapy the offender has to talk through their thoughts and experiences.
-  </div>
-</section>
-
-<!-- ============ 23 ============ -->
-<section class="section" id="s23">
-  <h2>23. Key Terms</h2>
+  <h2>16. Key Terms</h2>
 
   <div class="glossary-grid">
-    <div class="glossary-item"><div class="term">cognitive behavioural therapy <span class="zh">认知行为疗法</span></div><div class="def">A treatment building insight into thoughts and feelings and how these influence behaviour; works by changing the thought to change the behaviour.</div></div>
-    <div class="glossary-item"><div class="term">custodial sentence <span class="zh">监禁刑</span></div><div class="def">A sentence served in prison — restricts activities and removes access to the community.</div></div>
-    <div class="glossary-item"><div class="term">non-custodial sentence <span class="zh">非监禁刑</span></div><div class="def">A sentence served in the community, such as a fine or community service.</div></div>
-    <div class="glossary-item"><div class="term">forensic psychologist <span class="zh">司法心理学家</span></div><div class="def">The professional who mainly delivers treatment; where staff are not psychologists, they are usually supervised by one.</div></div>
-    <div class="glossary-item"><div class="term">prosocial behaviour <span class="zh">亲社会行为</span></div><div class="def">Behaviour that takes account of the welfare of others and avoids harming others deliberately.</div></div>
-    <div class="glossary-item"><div class="term">cognitive restructuring <span class="zh">认知重构</span></div><div class="def">Identifying and challenging maladaptive thinking patterns and replacing them with more objective and adaptive ones.</div></div>
-    <div class="glossary-item"><div class="term">Socratic questioning <span class="zh">苏格拉底式提问</span></div><div class="def">A thoughtful method of questioning used in CBT to identify values and beliefs — the offender reaches the contradiction themselves.</div></div>
-    <div class="glossary-item"><div class="term">schema <span class="zh">图式 / 核心信念</span></div><div class="def">A deeply held belief about self and world — Beck identified schemas of self-dominance and personal entitlement in offenders.</div></div>
-    <div class="glossary-item"><div class="term">distorted thinking <span class="zh">扭曲思维</span></div><div class="def">Beck (1999): displacing blame, justifying offending, misreading social cues as threats, dominance and entitlement schemas.</div></div>
-    <div class="glossary-item"><div class="term">victim empathy <span class="zh">受害者共情</span></div><div class="def">One of the three aims of CBT for offenders — genuinely considering the impact of their behaviour on others.</div></div>
-    <div class="glossary-item"><div class="term">Reasoning and Rehabilitation (R&amp;R) <span class="zh">推理与康复项目</span></div><div class="def">Ross and Fabiano (1985): 36 two-hour group sessions teaching critical thinking, social skills, assertiveness and negotiation.</div></div>
-    <div class="glossary-item"><div class="term">Moral Reconation Therapy (MRT) <span class="zh">道德重建疗法</span></div><div class="def">Little and Robinson (1986): a staged workbook with homework, teaching moral reasoning and judgement.</div></div>
-    <div class="glossary-item"><div class="term">moral reasoning <span class="zh">道德推理</span></div><div class="def">Judging what is right and wrong — MRT assumes offenders have underdeveloped morality and teaches this directly.</div></div>
-    <div class="glossary-item"><div class="term">anger management <span class="zh">愤怒管理</span></div><div class="def">Novaco: three steps — cognitive preparation, skill acquisition, application practice.</div></div>
-    <div class="glossary-item"><div class="term">trigger <span class="zh">触发因素</span></div><div class="def">The situation that starts the anger — identified through anger diaries during cognitive preparation.</div></div>
-    <div class="glossary-item"><div class="term">scaffolding <span class="zh">脚手架式教学</span></div><div class="def">Adding diary columns gradually so the offender is not given too many expectations before they are ready.</div></div>
-    <div class="glossary-item"><div class="term">assertiveness <span class="zh">自信表达</span></div><div class="def">Communicating in a confident, non-confrontational way to minimise conflict and be responded to positively.</div></div>
-    <div class="glossary-item"><div class="term">recidivism <span class="zh">再犯率</span></div><div class="def">The rate of reoffending — the standard measure of whether treatment worked.</div></div>
-    <div class="glossary-item"><div class="term">randomised controlled trial <span class="zh">随机对照试验</span></div><div class="def">Participants randomly assigned to treatment or control; difficult to do with offenders, so most evaluations are not RCTs.</div></div>
-    <div class="glossary-item"><div class="term">moderator variable <span class="zh">调节变量</span></div><div class="def">A factor that changes the size of the effect — Lipsey et al. (2007) found only amount and quality of delivery mattered.</div></div>
-    <div class="glossary-item"><div class="term">stressor <span class="zh">压力源</span></div><div class="def">Any internal or external stimulus placing demands on the individual requiring change in order to cope — poverty and unemployment act this way.</div></div>
-    <div class="glossary-item"><div class="term">relapse prevention <span class="zh">预防复发</span></div><div class="def">A component of CBT packages aimed at stopping a return to offending after treatment ends.</div></div>
+    <div class="keyterm-box"><div class="kt">treatment <span class="zh">治疗</span></div>Work that finds an offender's problem behaviours and their causes, and teaches non-offending ways to cope.</div>
+    <div class="keyterm-box"><div class="kt">deterrent <span class="zh">威慑</span></div>Something that discourages a behaviour by making its consequences clear.</div>
+    <div class="keyterm-box"><div class="kt">cognitive behavioural therapy (CBT) <span class="zh">认知行为疗法</span></div>A treatment that changes behaviour by changing the thoughts and feelings behind it.</div>
+    <div class="keyterm-box"><div class="kt">cognitive restructuring <span class="zh">认知重构</span></div>Spotting and challenging faulty thinking patterns and replacing them with more realistic ones.</div>
+    <div class="keyterm-box"><div class="kt">distorted thinking <span class="zh">扭曲思维</span></div>Faulty thinking such as blaming others, self-justifying or misreading social cues, linked to offending (Beck, 1999).</div>
+    <div class="keyterm-box"><div class="kt">prosocial behaviour <span class="zh">亲社会行为</span></div>Behaviour that considers others' welfare and avoids deliberately harming them.</div>
+    <div class="keyterm-box"><div class="kt">Socratic questioning <span class="zh">苏格拉底式提问</span></div>A careful questioning method in CBT that draws out a person's own values and beliefs.</div>
+    <div class="keyterm-box"><div class="kt">Reasoning and Rehabilitation (R&amp;R) <span class="zh">推理与康复项目</span></div>A CBT programme (Ross &amp; Fabiano, 1985) teaching critical thinking, social skills and assertiveness over 36 sessions.</div>
+    <div class="keyterm-box"><div class="kt">Moral Reconation Therapy (MRT) <span class="zh">道德重建疗法</span></div>A staged workbook programme (Little &amp; Robinson, 1986) that teaches moral reasoning.</div>
+    <div class="keyterm-box"><div class="kt">anger management <span class="zh">愤怒管理</span></div>A CBT application that teaches offenders to notice the thoughts behind anger and control their reactions.</div>
+    <div class="keyterm-box"><div class="kt">assertiveness <span class="zh">自信表达</span></div>Communicating confidently and calmly to reduce conflict and win a positive response.</div>
+    <div class="keyterm-box"><div class="kt">recidivism <span class="zh">再犯率</span></div>The rate at which offenders commit further crimes after treatment or release.</div>
+    <div class="keyterm-box"><div class="kt">randomised controlled trial (RCT) <span class="zh">随机对照试验</span></div>A test in which participants are randomly allocated to treatment or control groups.</div>
+    <div class="keyterm-box"><div class="kt">meta-analysis <span class="zh">元分析</span></div>Combining the results of many studies and re-analysing them together.</div>
+    <div class="keyterm-box"><div class="kt">stressor <span class="zh">压力源</span></div>Any internal or external stimulus that places demands on a person, requiring change to cope.</div>
   </div>
 </section>
 
-<div class="footer-note">6.1.6 CBT as a therapy for offenders · Criminological Psychology (Topic F) · previous: <a href="../6.1.5-jury-decision-making/">← 6.1.5 jury decision-making</a> · next: <a href="../6.2.1-loftus-and-palmer-1974/">6.2.1 Loftus and Palmer (1974) →</a></div>
-  </main>
+<div class="footer-note">
+  6.1.6 CBT as a therapy for offenders · Criminological psychology · next: <a href="../6.2.1-loftus-and-palmer-1974/">6.2.1 Loftus &amp; Palmer (1974) →</a>
 </div>
+</main>
 
-<button class="back-to-top" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+</div><!-- /page-layout -->
+</div><!-- /container -->
+
+<div id="btt" class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
 
 <script>
 (function () {
-  var baseFont = 16;
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
+  var baseFont = 16;
   window.toggleDarkMode = function () {
     document.body.classList.toggle('dark');
     var b = document.getElementById('darkBtn');
-    if (b) { b.textContent = document.body.classList.contains('dark') ? '☀️ Light' : '🌙 Dark'; }
+    if (b) { b.textContent = document.body.classList.contains('dark') ? '\u2600\uFE0F Light' : '\ud83c\udf19 Dark'; }
   };
-
   window.adjustFontSize = function (d) {
     baseFont = Math.max(12, Math.min(22, baseFont + d));
     document.documentElement.style.fontSize = baseFont + 'px';
   };
 
-  var sentKey = { c1: 'cust', c2: 'non', c3: 'non' };
-  var sentFb = {
-    c1: 'Murder carries the most severe penalty and is very likely to receive a custodial sentence. Notice what a long sentence does though: it creates time in which treatment could happen, but it still does not teach the person a different way to act when they are released.',
-    c2: 'A first, low-value shoplifting offence is usually dealt with by a non-custodial sentence such as a fine or community service. Courts weigh how serious the offence is alongside the risk of reoffending.',
-    c3: 'Driving without a licence is usually non-custodial too - a fine or penalty points. The pattern across all three is that the sentence tracks seriousness, and none of the sentences by themselves change what the person will do next.'
-  };
+  /* ---------- sidebar scroll spy ---------- */
+  var links = $$('.sb-item a');
+  var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function spy() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < sections.length; i++) { if (sections[i] && sections[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('sb-active', i === idx); });
+  }
+  window.addEventListener('scroll', spy); spy();
 
-  window.sentenceChoice = function (btn, q, choice) {
-    var sibs = btn.parentNode.querySelectorAll('.q-option');
-    for (var i = 0; i < sibs.length; i++) { sibs[i].classList.remove('chosen-best', 'chosen-bad'); }
-    var ok = (choice === sentKey[q]);
-    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
-    var el = document.getElementById('res-' + q);
-    if (el) {
-      el.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'That is the usual outcome.' : 'Not the usual outcome.') + '</span> ' + sentFb[q] + '</p>';
-      el.classList.add('show');
-    }
-  };
+  window.addEventListener('scroll', function () {
+    var b = document.getElementById('btt');
+    if (b) { b.classList.toggle('show', window.scrollY > 400); }
+  });
 
-  window.thoughtSwap = function (btn, c) {
-    var sibs = btn.parentNode.querySelectorAll('.q-option');
-    for (var i = 0; i < sibs.length; i++) { sibs[i].classList.remove('chosen-best', 'chosen-bad'); }
-    var ok = (c === 'b');
-    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
-    var el = document.getElementById('swapResult');
-    if (!el) { return; }
-    var msg = ok
-      ? 'This is cognitive restructuring. The situation is already over and cannot be changed, but the interpretation can: the offender moves from a hostile explanation to a non-hostile one. Because thoughts drive feelings and behaviour, the shouting becomes far less likely next time - even though the queue and the crowded room are exactly the same.'
-      : 'The target is the interpretation of what the other person meant, not the behaviour advice. A CBT therapist would steer the offender towards a non-hostile explanation of the same event - that she probably did not see them - because that is the link in the chain that can still be changed.';
-    el.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + msg + '</p>';
-    el.classList.add('show');
-  };
-
-  var stepKey = { a: '1', b: '2', c: '3' };
-  var stepFb = {
-    a: 'Step 1, cognitive preparation: offenders identify the situations that provoke anger so they can recognise when an aggressive outburst is likely to occur. The diary is the tool that does this.',
-    b: 'Step 2, skill acquisition: new coping skills are learned, such as relaxation, avoidance, and social skills including assertiveness and conflict resolution.',
-    c: 'Step 3, application practice: offenders role-play a variety of scenarios to practise the new skills, in controlled environments so they feel safe and untrained individuals are not exposed to risk of harm.'
-  };
-
-  window.stepMatch = function (btn, q, choice) {
-    var sibs = btn.parentNode.querySelectorAll('.q-option');
-    for (var i = 0; i < sibs.length; i++) { sibs[i].classList.remove('chosen-best', 'chosen-bad'); }
-    var ok = (choice === stepKey[q]);
-    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
-    var el = document.getElementById('res-' + q);
-    if (el) {
-      el.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + stepFb[q] + '</p>';
-      el.classList.add('show');
-    }
-  };
-
-  var progKey = { p1: 'rr', p2: 'mrt', p3: 'am', p4: 'ss' };
-  var progFb = {
-    p1: 'R and R. The justification and the failure to consider the impact on others are exactly the rigid, illogical thinking Ross and Fabiano targeted; the programme builds consequential thinking and victim awareness across 36 sessions.',
-    p2: 'MRT. The staged workbook with homework to pass each stage is the defining feature of Little and Robinson - it assumes criminals have underdeveloped morality and teaches moral reasoning step by step.',
-    p3: 'Anger management. Heart racing and fast breathing are the physiological response Novaco described, and reading other people as deliberately pushing in is the misinterpretation of social cues that cognitive restructuring is designed to challenge.',
-    p4: 'Social skills and assertiveness training. Being unable to refuse a request and asking in a threatening way are both social skill deficits - assertiveness trains confident, non-confrontational communication to replace the aggressive style.'
-  };
-
-  window.progMatch = function (btn, q, choice) {
-    var sibs = btn.parentNode.querySelectorAll('.q-option');
-    for (var i = 0; i < sibs.length; i++) { sibs[i].classList.remove('chosen-best', 'chosen-bad'); }
-    var ok = (choice === progKey[q]);
-    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
-    var el = document.getElementById('res-' + q);
-    if (el) {
-      el.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + progFb[q] + '</p>';
-      el.classList.add('show');
-    }
-  };
-
-  var quizKey = { q1: 'b', q2: 'b', q3: 'c', q4: 'b', q5: 'a', q6: 'c', q7: 'b', q8: 'b' };
-  var quizWhy = {
-    q1: 'Punishment does teach consequences and does act as a deterrent - what it does not do is directly teach offenders how to act in a different way.',
-    q2: 'Situation leads to thoughts, thoughts lead to feelings, feelings lead to behaviour. Thoughts are the link CBT targets.',
-    q3: 'Explaining the crime as harmless to anyone is justifying the offending, one of Beck four distorted patterns.',
-    q4: 'R and R is 36 group sessions of two hours, two to four times per week. Ten sessions is anger management and 20 is Enhanced Thinking Skills.',
-    q5: 'The staged workbook with homework is what makes MRT distinctive - R and R uses discussion and role play instead.',
-    q6: 'Application practice is role play in a controlled environment. Identifying triggers is step 1, relaxation is step 2.',
-    q7: 'Wilson, Bouffard and McKenzie found up to 30 per cent. Fifteen per cent is Tong and Farrington on R and R, and a third is Ferguson and Wormith on MRT.',
-    q8: 'Ireland did use a control group of 37 prisoners, and the sample was young males - the real weakness is that offenders may be dishonest on questionnaire assessment.'
-  };
-
-  window.checkQuiz = function () {
-    var el = document.getElementById('quizResult');
-    if (!el) { return; }
-    var score = 0;
-    var html = '';
-    Object.keys(quizKey).forEach(function (q) {
-      var sel = document.querySelector('input[name="' + q + '"]:checked');
-      var chosen = sel ? sel.value : null;
-      var ok = (chosen === quizKey[q]);
-      if (ok) { score++; }
-      html += '<p style="margin:6px 0"><strong>' + q.toUpperCase() + ':</strong> ' +
-        (chosen ? (ok ? 'correct' : 'not quite') : 'not answered') + ' — ' + quizWhy[q] + '</p>';
-    });
-    el.innerHTML = '<p><span class="xp-verdict">Score: ' + score + ' / 8</span></p>' + html;
-    el.classList.add('show');
-    el.classList.toggle('ok', score === 8);
-  };
-
+  /* ---------- reveal helper ---------- */
   window.revealAns = function (id) {
     var el = document.getElementById(id);
-    if (el) { el.classList.toggle('show'); }
+    if (el) el.classList.toggle('show');
   };
 
-  window.togglePanel = function (header, id) {
-    var el = document.getElementById(id);
-    if (!el) { return; }
-    el.classList.toggle('hidden');
-    header.classList.toggle('open');
+  /* ---------- multiple choice: one why per option ---------- */
+  var secWhy = {
+    s1: [
+      ['Prison does teach consequences, but this person still reoffended, so that alone was not enough.',
+       'Prison punishes the behaviour but does not teach a replacement, so the same missing skills and habits remain.',
+       'Prison does not automatically make everyone offend more; the issue is that it does not teach new behaviour.']
+    ],
+    s2: [
+      ['Treatment is not about the length of the sentence.',
+       'Treatment teaches non-offending ways to cope, which is the thing punishment does not provide.',
+       'Treatment is added to punishment, not a replacement for it.']
+    ],
+    s3: [
+      ['The bump and the bodies are the same in both people; what differs is the interpretation.',
+       'The thought each person has about the event drives what they feel and do, and that is what CBT changes.',
+       'There is no reason the bump itself was harder for one of them.']
+    ,
+      ['A fast heartbeat is the emotional or physical part, not the cognitive part.',
+       'The cognitive part of CBT is the thoughts a person has about a situation.',
+       'The behaviour is the behavioural part, not the cognitive part.']
+    ],
+    s4: [
+      ['He may also be lying, but the distorted thinking is the point: he has pushed the blame away from himself.',
+       'Displacing blame onto someone else is one of the distorted ways of thinking that CBT targets.',
+       'He remembers what happened; what is faulty is how he explains it.']
+    ,
+      ['CBT does not hide the thinking; it brings it out and works on it.',
+       'CBT helps the offender notice the faulty pattern and replace it with a more balanced one.',
+       'CBT is treatment, not punishment.']
+    ],
+    s5: [
+      ['R&amp;R does not train the body; it trains the mind.',
+       'R&amp;R builds thinking skills so the person can choose a prosocial action instead of a criminal one.',
+       'The goal is better decisions in daily life, not better performance in court.']
+    ,
+      ['R&amp;R is a long group programme, not a single weekend.',
+       'It runs as 36 group sessions of about two hours, two to four times a week.',
+       'R&amp;R is delivered in groups, not as individual monthly counselling.']
+    ],
+    s6: [
+      ['MRT includes homework, and it is central to moving between stages.',
+       'MRT is a staged workbook: each offender must finish homework before reaching the next stage.',
+       'MRT is a group and workbook programme, not one limited to hospital patients.']
+    ],
+    s7: [
+      ['The fast heartbeat is the physical side; the therapist is working on the thought.',
+       'The therapist targets the interpretation "they are laughing at me", which is the thought behind the anger.',
+       'The shouting is the behaviour; the therapist is working upstream on the thought.']
+    ,
+      ['Practising the reaction comes later, in application practice.',
+       'In cognitive preparation, the offender learns to spot anger situations and challenge the thoughts behind them.',
+       'CBT for anger uses skills, not medication.']
+    ],
+    s8: [
+      ['Assertiveness is the opposite of intimidation.',
+       'Assertiveness helps the offender communicate calmly and confidently, lowering conflict and earning a positive response.',
+       'The aim is not to win arguments but to reduce conflict.']
+    ],
+    s9: [
+      ['R&amp;R reduced reoffending; it did not make it worse.',
+       'Tong and Farrington found R&amp;R cut reoffending by 15%, while control groups rose 16%.',
+       'R&amp;R worked in all four countries, not only Sweden.']
+    ],
+    s10: [
+      ['The result was a clear improvement, not nothing.',
+       'Ireland (2004) found 92% of the 50 course prisoners improved, compared with 37 controls.',
+       'The course helped; it did not make anger worse.']
+    ],
+    s11: [
+      ['There are several large meta-analyses, not just one small study.',
+       'Several independent meta-analyses all find CBT reduces reoffending, which makes the evidence strong.',
+       'CBT is used in real prison and community programmes, not just the lab.']
+    ],
+    s12: [
+      ['CBT does not work for everyone; motivation and fit matter.',
+       'CBT overlooks social causes like poverty and employment, which are strong predictors of reoffending.',
+       'CBT is routinely delivered in groups, so that is not the weakness.']
+    ],
+    s13: [
+      ['Offenders do reoffend sometimes; the issue is that we cannot always see it.',
+       'Official recidivism only counts arrests and convictions, so unreported crime is missed and CBT looks better than it is.',
+       'Recidivism is actually hard to measure accurately, not easy.']
+    ],
+    s14: [
+      ['R&amp;R teaches thinking skills, not anger monitoring specifically.',
+       'Anger management teaches offenders to monitor their thoughts in anger situations and reconsider triggers.',
+       'MRT teaches moral reasoning, not anger monitoring.']
+    ,
+      ['Cognitive preparation is about thoughts, not communication style.',
+       'Assertiveness training helps the offender communicate calmly and non-confrontationally.',
+       'Moral reconation is about moral reasoning, not communication style.']
+    ,
+      ['The anger diary is a record, not a reasoning programme.',
+       'R&amp;R restructures rigid, illogical thinking to build prosocial choices.',
+       'Relaxation targets the physical side of anger, not reasoning.']
+    ,
+      ['R&amp;R teaches thinking skills, not moral rules specifically.',
+       'MRT encourages awareness of beliefs around crime and teaches social rules and considering others.',
+       'Counselling works through emotions, not a staged moral workbook.']
+    ,
+      ['Howells et al. is about motivation, not a recidivism reduction.',
+       'Wilson, Bouffard and McKenzie (2005) found CBT reduced recidivism by up to 30%.',
+       'Falshaw et al. found no significant effect, so it does not show a reduction.']
+    ,
+      ['Tong and Farrington is about R&amp;R, not motivation.',
+       'Howells et al. (2005) found anger management only worked for motivated, committed offenders.',
+       'Lipsey et al. is about programme quality, not motivation.']
+    ,
+      ['CBT does not aim to make punishment harsher.',
+       'The aim of CBT is to change distorted thinking so behaviour becomes more prosocial.',
+       'Recording anger is a tool, not the aim of the whole therapy.']
+    ,
+      ['Attendance is not the measure of success.',
+       'Effectiveness is measured by recidivism, whether the offender reoffends.',
+       'Enjoyment is not how effectiveness is measured.']
+    ,
+      ['Recidivism can be counted; the problem is what it leaves out.',
+       'Official statistics miss unreported crime, so an offender may reoffend without ever being caught.',
+       'The miss is unreported crime, not a systematic overstatement of CBT.']
+    ,
+      ['Ireland (2004) is about anger management, not R&amp;R.',
+       'Tong and Farrington (2006) found R&amp;R reduced reoffending by 15% across four countries.',
+       'Blonigen et al. (2023) is about MRT in a residential setting, not R&amp;R.']
+    ]
   };
 
-  window.addEventListener('scroll', function () {
-    var btt = document.getElementById('btt');
-    if (btt) { btt.classList.toggle('show', window.scrollY > 400); }
-  });
-
-  var links = document.querySelectorAll('.sb-item a');
-  var sections = [];
-  links.forEach(function (a) {
-    var sec = document.querySelector(a.getAttribute('href'));
-    if (sec) { sections.push({ link: a, sec: sec }); }
-  });
-  window.addEventListener('scroll', function () {
-    var pos = window.scrollY + 140;
-    var current = null;
-    sections.forEach(function (s) { if (s.sec.offsetTop <= pos) { current = s; } });
-    links.forEach(function (a) { a.classList.remove('sb-active'); });
-    if (current) { current.link.classList.add('sb-active'); }
-  });
+  window.mcAns = function (btn) {
+    var ok = btn.getAttribute('data-ok') === '1';
+    var group = btn.parentNode;
+    var section = btn.closest('.section');
+    var sid = section ? section.id : '';
+    var sibs = Array.prototype.slice.call(group.querySelectorAll('.q-option'));
+    var groups = Array.prototype.slice.call(section.querySelectorAll('.xp-controls'));
+    var qi = groups.indexOf(group), oi = sibs.indexOf(btn);
+    for (var i = 0; i < sibs.length; i++) { sibs[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var why = 'Re-read the section this question comes from.';
+    var arr = secWhy[sid];
+    if (arr && arr[qi] && typeof arr[qi] === 'string') {
+      why = arr[qi];
+    } else if (arr && arr[qi] && arr[qi][oi]) {
+      why = arr[qi][oi];
+    }
+    var box = null;
+    var el = group.nextElementSibling;
+    while (el) {
+      if (el.classList && el.classList.contains('xp-result')) { box = el; break; }
+      el = el.nextElementSibling;
+    }
+    if (!box) box = section.querySelector('.xp-result');
+    if (box) {
+      box.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + why + '</p>';
+      box.classList.add('show');
+    }
+  };
 })();
 </script>
 </body>
