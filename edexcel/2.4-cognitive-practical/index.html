@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.4 Practical Investigation — The Word Length Effect</title>
+<style>
+:root {
+  --primary: #ea580c;
+  --primary-light: #f97316;
+  --primary-dark: #c2410c;
+  --accent: #1e3a5f;
+  --bg: #f8fafc;
+  --text: #1e293b;
+  --text-secondary: #475569;
+  --border: #e2e8f0;
+  --highlight: #fff7ed;
+  --warning: #fef2f2;
+  --correct: #16a34a;
+  --wrong: #dc2626;
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.75; color: var(--text); background: var(--bg); margin: 0; padding: 0; font-size: 1em; }
+.container { max-width: 1200px; margin: 0 auto; padding: 16px 24px; }
+
+.nav-bar { position: sticky; top: 0; z-index: 100; background: white; border-bottom: 3px solid var(--primary); padding: .65rem 2rem; display: flex; align-items: center; gap: 1rem; margin: 0 0 28px 0; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.nav-pill { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem 1.1rem; background: var(--primary); color: white; border-radius: 20px; text-decoration: none; font-size: .82em; font-weight: 600; white-space: nowrap; }
+.nav-breadcrumb { display: flex; align-items: center; gap: .4rem; font-size: .82em; color: var(--text-secondary); flex: 1; flex-wrap: wrap; }
+.nav-breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+.nav-breadcrumb a:hover { color: var(--primary); }
+.nav-breadcrumb .sep { color: #ccc; }
+.nav-breadcrumb span:last-child { color: var(--text); font-weight: 500; }
+.nav-controls { display: flex; align-items: center; gap: .5rem; }
+.nav-btn { background: none; border: 1px solid #ddd; border-radius: 6px; padding: .35rem .65rem; cursor: pointer; font-size: .85em; color: var(--text-secondary); display: flex; align-items: center; gap: .25rem; }
+.nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .nav-btn { border-color: #444; color: #aaa; }
+
+.page-layout { display: grid; grid-template-columns: 200px minmax(0,1fr); gap: 24px; align-items: start; }
+.sidebar { width: 200px; position: sticky; top: 60px; max-height: calc(100vh - 80px); overflow-y: auto; padding: 12px 0; z-index: 50; }
+.sidebar::-webkit-scrollbar { width: 2px; }
+.sidebar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
+.sidebar-inner { background: #f8fafc; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+.sb-header { padding: 13px 16px 10px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+.sb-header-title { font-size: .72em; font-weight: 700; color: white; letter-spacing: .8px; text-transform: uppercase; margin: 0; }
+.sb-header-sub { font-size: .63em; color: rgba(255,255,255,.75); margin: 2px 0 0; font-weight: 500; }
+.sb-list { list-style: none; padding: 6px 0 10px; margin: 0; }
+.sb-divider { height: 1px; background: #e2e8f0; margin: 4px 12px; }
+.sb-group-label { font-size: .62em; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: .8px; padding: 8px 16px 3px; }
+.sb-item a { display: block; padding: 7px 14px 7px 18px; color: #475569; text-decoration: none; font-size: .76em; font-weight: 500; border-left: 3px solid transparent; line-height: 1.45; border-radius: 0 7px 7px 0; margin: 1px 4px 1px 0; }
+.sb-item a:hover { border-left-color: var(--primary); color: var(--primary-dark); background: linear-gradient(90deg, rgba(234,88,12,.07), transparent); }
+.sb-item a.sb-active { border-left-color: var(--primary); color: var(--primary-dark); font-weight: 700; background: linear-gradient(90deg, rgba(234,88,12,.12), transparent); }
+
+.main-content { min-width: 0; max-width: 900px; }
+.header { background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light)); color: white; padding: 32px 28px 24px; border-radius: 12px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 15px rgba(234,88,12,.35); }
+.header h1 { font-size: 1.7em; font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
+.header .subtitle { font-size: 1em; opacity: .95; }
+.header .meta { margin-top: 12px; font-size: .88em; line-height: 1.6; background: rgba(255,255,255,.2); display: inline-block; padding: 8px 20px; border-radius: 8px; }
+.badge { display: inline-block; padding: 4px 13px; border-radius: 20px; background: rgba(255,255,255,.22); margin: 3px; font-size: .83em; }
+.section { background: white; border-radius: 12px; padding: 26px 28px; margin-bottom: 32px; box-shadow: 0 2px 10px rgba(0,0,0,.05); border-top: 3px solid var(--primary); }
+.section h2 { color: var(--primary-dark); font-size: 1.42em; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--border); }
+.section h3 { color: var(--primary); font-size: 1.15em; margin: 20px 0 10px; }
+.section h4 { color: var(--text); font-size: 1.02em; margin: 12px 0 7px; }
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0; padding-left: 22px; }
+li { margin: 5px 0; }
+strong { color: #1f2937; font-weight: 600; }
+
+.keyterm-box { background: linear-gradient(135deg, #fef3c7, #fde68a); border-left: 4px solid #f59e0b; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+.keyterm-box .kt { font-weight: 700; color: #b45309; }
+.keyterm-box p.kt-def, .keyterm-box p.kt-exp { margin: 6px 0 0; font-size: .92rem; line-height: 1.65; }
+.keyterm-box p.kt-def strong, .keyterm-box p.kt-exp strong { color: #b45309; }
+.keyterm-box .zh { color: #92400e; font-size: .85rem; font-weight: 600; }
+.note-box { background: var(--highlight); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+.note-box h4 { color: var(--primary-dark); margin: 0 0 6px; }
+.blue-box { background: #eff6ff; border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+.green-box { background: #f0fdf4; border-left: 4px solid #16a34a; border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+.warn-box { background: var(--warning); border-left: 4px solid var(--wrong); border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+.cn-note { background: linear-gradient(135deg, #fff7ed, #ffedd5); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 14px 0; font-size: .95em; }
+.cn-note strong { color: var(--primary-dark); }
+.exam-tip { background: #eff6ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+.exam-tip strong { color: #1d4ed8; }
+.checkpoint { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border: 2px solid #43a047; border-radius: 10px; padding: 20px 24px; margin: 18px 0; }
+.checkpoint h3 { color: #2e7d32; margin-top: 0; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .93em; box-shadow: 0 2px 8px rgba(0,0,0,.06); border-radius: 8px; overflow: hidden; }
+th { background: var(--primary); color: #fff; padding: 13px 15px; text-align: left; font-weight: 600; }
+td { padding: 12px 15px; border-bottom: 1px solid var(--border); line-height: 1.65; vertical-align: top; }
+tr:nth-child(even) { background: #fafbfc; }
+td:first-child { font-weight: 600; color: #374151; }
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.compare-card { background: #fafafa; border-radius: 8px; padding: 12px 14px; border-left: 3px solid var(--accent); }
+.compare-card h4 { color: var(--accent); font-size: .91em; margin-bottom: 6px; }
+.compare-card.green { border-left-color: #16a34a; }
+.compare-card.green h4 { color: #166534; }
+.compare-card.red { border-left-color: #dc2626; }
+.compare-card.red h4 { color: #991b1b; }
+.figure { margin: 18px 0; text-align: center; }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { font-size: .87em; color: var(--text-secondary); margin-top: 7px; font-style: italic; }
+.objectives { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-left: 5px solid #16a34a; border-radius: 10px; padding: 16px 20px; margin: 18px 0 10px; box-shadow: 0 2px 8px rgba(22,163,74,.08); }
+.objectives h4 { color: #166534; margin: 0 0 10px; font-size: .95em; }
+.objectives li { margin: 4px 0; font-size: .92em; }
+.footer-note { font-size: .84em; color: var(--text-secondary); margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--border); text-align: center; }
+.back-to-top { position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border: none; border-radius: 50%; font-size: 1.3em; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(234,88,12,.3); opacity: 0; visibility: hidden; transform: translateY(15px); transition: all .3s; z-index: 90; }
+.back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+@media(max-width:900px){ .page-layout { grid-template-columns: 1fr; } .sidebar { display: none; } .main-content { max-width: 100%; } .compare-grid { grid-template-columns: 1fr; } }
+@media(max-width:600px){ .container { padding: 16px 12px; } .section { padding: 16px 18px; } }
+
+.warmup { background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%); border: 2px solid #3b82f6; border-radius: 14px; padding: 18px 20px; margin: 18px 0; }
+.warmup .wu-tag { display: inline-block; background: #3b82f6; color: #fff; font-size: .66em; font-weight: 700; padding: 2px 10px; border-radius: 10px; letter-spacing: .5px; margin-bottom: 8px; }
+.warmup .wu-scene { margin: 0; font-size: 1.02em; line-height: 1.8; color: #1e293b; }
+.warmup .wu-question { margin: 12px 0 0; font-size: 1.12em; font-weight: 700; line-height: 1.45; color: #1e40af; }
+
+body.dark { background: #0f172a; color: #e2e8f0; }
+body.dark .nav-bar { background: #1a1a2e; }
+body.dark .nav-breadcrumb a { color: #aaa; }
+body.dark .nav-breadcrumb span:last-child { color: #ddd; }
+body.dark .sidebar-inner { background: #16213e; border-color: #334155; }
+body.dark .sb-divider, body.dark .sb-group-label { background: #334155; color: #64748b; }
+body.dark .sb-item a { color: #94a3b8; }
+body.dark .sb-item a.sb-active { color: #fb923c; border-left-color: #f97316; background: linear-gradient(90deg, rgba(249,115,22,.16), transparent); }
+body.dark .section { background: #1a1a2e; }
+body.dark .section h2 { color: #f97316; border-bottom-color: #334155; }
+body.dark .section h3 { color: #fb923c; }
+body.dark .note-box { background: rgba(251,146,60,.06); border-left-color: #fb923c; }
+body.dark .blue-box { background: rgba(59,130,246,.06); border-left-color: #42A5F5; }
+body.dark .green-box { background: rgba(22,163,74,.06); border-left-color: #4ade80; }
+body.dark .warn-box { background: rgba(220,38,38,.06); border-left-color: #ef5350; }
+body.dark .cn-note { background: rgba(234,88,12,.06); border-left-color: #fb923c; }
+body.dark .cn-note strong { color: #fb923c; }
+body.dark .keyterm-box { background: rgba(245,158,11,.08); border-left-color: #fbbf24; }
+body.dark .keyterm-box .zh { color: #fbbf24; }
+body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong { color: #fbbf24; }
+body.dark .exam-tip { background: rgba(59,130,246,.07); border-color: #3b82f6; }
+body.dark .exam-tip strong { color: #93c5fd; }
+body.dark .checkpoint { background: linear-gradient(135deg, rgba(22,163,74,.10), rgba(22,163,74,.05)); border-color: #16a34a; }
+body.dark .checkpoint h3 { color: #4ade80; }
+body.dark table { border-color: #334155; }
+body.dark th { background: #c2410c; }
+body.dark td { border-color: #334155; color: #cbd5e1; }
+body.dark tr:nth-child(even) { background: rgba(255,255,255,.02); }
+body.dark td:first-child { color: #fb923c; }
+body.dark strong { color: #fbbf24; }
+body.dark .compare-card { background: #16213e; }
+body.dark .compare-card h4 { color: #93c5fd; }
+body.dark .compare-card.green h4 { color: #86efac; }
+body.dark .compare-card.red h4 { color: #fca5a5; }
+body.dark .footer-note { border-top-color: #1e293b; color: #94a3b8; }
+body.dark .warmup { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .warmup .wu-scene { color: #cbd5e1; }
+body.dark .warmup .wu-question { color: #93c5fd; }
+body.dark .objectives { background: linear-gradient(135deg, rgba(22,163,74,.10), rgba(34,197,94,.06)); border-left-color: #22c55e; }
+body.dark .objectives h4 { color: #4ade80; }
+
+.syl-tag { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: .75em; font-weight: 600; margin-right: 6px; vertical-align: middle; background: #dbeafe; color: #1e40af; }
+body.dark .syl-tag { background: rgba(59,130,246,.15); color: #93c5fd; }
+
+.glossary-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 10px; }
+.glossary-item { background: #FFFFFF; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; }
+.glossary-item .term { font-weight: 700; color: var(--primary-dark); font-size: .96rem; }
+.glossary-item .zh { color: #64748b; font-size: .85rem; margin-left: 4px; }
+.glossary-item .def { font-size: .88rem; line-height: 1.45; margin-top: 4px; color: var(--text); }
+body.dark .glossary-item { background: #16213e; border-color: #334155; }
+body.dark .glossary-item .def { color: #cbd5e1; }
+
+.q-option { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 8px 14px; font-size: .9rem; font-weight: 500; color: #374151; cursor: pointer; margin: 4px 6px 4px 0; transition: all .15s; }
+.q-option:hover:not(:disabled) { border-color: var(--primary); color: var(--primary-dark); background: var(--highlight); }
+.q-option.chosen-best { border-color: var(--correct); background: #f0fdf4; color: #166534; font-weight: 600; }
+.q-option.chosen-bad { border-color: var(--wrong); background: #fef2f2; color: #991b1b; }
+body.dark .q-option { background: #16213e; border-color: #334155; color: #cbd5e1; }
+
+.xp-block { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 2px solid var(--primary); border-radius: 14px; padding: 18px 20px; margin: 22px 0; box-shadow: 0 3px 12px rgba(234,88,12,.10); }
+.xp-block h4 { margin: 0 0 6px; color: var(--primary-dark); font-size: 1.05rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.xp-badge { display: inline-block; background: var(--primary); color: #fff; font-size: .66em; font-weight: 700; padding: 2px 9px; border-radius: 10px; letter-spacing: .5px; }
+.xp-block .xp-intro { margin: 0 0 4px; font-size: .9rem; line-height: 1.6; color: #4b5563; }
+.xp-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0 4px; }
+.xp-btn { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 9px 18px; font-size: .9rem; font-weight: 600; cursor: pointer; }
+.xp-btn:hover { background: var(--primary-dark); }
+.xp-result { background: #fff; border: 1px solid #fcd34d; border-radius: 10px; padding: 14px 16px; margin-top: 12px; font-size: .92rem; line-height: 1.65; display: none; }
+.xp-result.show { display: block; }
+.xp-result.ok { border-color: var(--correct); }
+.xp-result .xp-verdict { font-weight: 700; }
+.xp-result.ok .xp-verdict { color: var(--correct); }
+body.dark .xp-block { background: linear-gradient(135deg, rgba(234,88,12,.12), rgba(249,115,22,.06)); border-color: #f97316; }
+body.dark .xp-block h4 { color: #fb923c; }
+body.dark .xp-block .xp-intro { color: #cbd5e1; }
+body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e1; }
+
+.small { font-size: .84em; color: var(--text-secondary); }
+.tight { margin: 6px 0; }
+.tight li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<nav class="nav-bar">
+  <div class="nav-breadcrumb">
+    <a href="../../index.html">Home</a> <span class="sep">›</span>
+    <a href="../../index.html">Edexcel</a> <span class="sep">›</span>
+    <span>Topic B · Cognitive psychology — 2.4 Practical Investigation</span>
+  </div>
+  <span class="nav-pill">🧠 Cognitive Psychology</span>
+  <div class="nav-controls">
+    <button class="nav-btn" onclick="toggleDarkMode()" id="darkBtn">🌙 Dark</button>
+    <button class="nav-btn" onclick="adjustFontSize(-1)">A-</button>
+    <button class="nav-btn" onclick="adjustFontSize(1)">A+</button>
+  </div>
+</nav>
+
+<div class="page-layout">
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <div class="sb-header">
+        <div class="sb-header-title">2.4 Practical</div>
+        <div class="sb-header-sub">Word length effect · Wilcoxon · 实操研究</div>
+      </div>
+      <ul class="sb-list">
+        <li class="sb-group-label">Plan it</li>
+        <li class="sb-item"><a href="#s1">1. Getting Started</a></li>
+        <li class="sb-item"><a href="#s2">2. Practical Map</a></li>
+        <li class="sb-item"><a href="#s3">3. The Worked Example</a></li>
+        <li class="sb-item"><a href="#s4">4. Hypotheses</a></li>
+        <li class="sb-item"><a href="#s5">5. Operationalisation</a></li>
+        <li class="sb-item"><a href="#s6">6. Design &amp; Order Effects</a></li>
+        <li class="sb-item"><a href="#s7">7. Sampling</a></li>
+        <li class="sb-item"><a href="#s8">8. Controls &amp; Procedure</a></li>
+        <li class="sb-item"><a href="#s9">9. Ethics</a></li>
+        <li class="sb-divider"></li>
+        <li class="sb-group-label">Analyse it</li>
+        <li class="sb-item"><a href="#s10">10. Results &amp; Descriptive Stats</a></li>
+        <li class="sb-item"><a href="#s11">11. Wilcoxon Step by Step</a></li>
+        <li class="sb-item"><a href="#s12">12. Conclusions &amp; Discussion</a></li>
+        <li class="sb-item"><a href="#s13">13. Writing Up the Report</a></li>
+        <li class="sb-divider"></li>
+        <li class="sb-group-label">Practice</li>
+        <li class="sb-item"><a href="#s14">14. Checkpoint</a></li>
+        <li class="sb-item"><a href="#s15">15. Exam Lab</a></li>
+        <li class="sb-item"><a href="#s16">16. Key Terms</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+<div class="header">
+  <h1>2.4 PRACTICAL INVESTIGATION<br><span style="font-size:0.65em">The word length effect · repeated measures · Wilcoxon test · 词长效应实操研究</span></h1>
+  <div class="subtitle">Cognitive Psychology · laboratory experiment（实验室实验）· repeated measures（重复测量）· descriptive &amp; inferential statistics（描述与推断统计）</div>
+  <div class="meta">
+    <span class="badge">Topic B · Cognitive psychology</span>
+    <span class="badge">Practical investigation</span>
+    <span class="badge">Spec 2.4.1</span>
+    <span class="badge">📖 Textbook Book 1 · Ch.14 · pp.137–150</span>
+  </div>
+</div>
+
+<div class="objectives">
+  <h4>Learning Objectives 学习目标</h4>
+  <ul class="tight">
+    <li><strong>Design and conduct a laboratory experiment</strong> with a repeated measures design that gathers quantitative data on a memory topic.</li>
+    <li><strong>Make and justify every design decision</strong> — sampling, operationalisation, controls, ethics, hypotheses, order effects and demand characteristics.</li>
+    <li><strong>Present and comment on the data</strong> using central tendency, dispersion, a bar graph and a Wilcoxon signed ranks test.</li>
+    <li><strong>Evaluate the study</strong> and write up the procedure, results and discussion of a report.</li>
+  </ul>
+</div>
+
+<!-- ============ 1 ============ -->
+<section class="section" id="s1">
+  <h2>1. Getting Started — You Run This One Yourself</h2>
+
+  <div class="warmup">
+    <div class="wu-tag">Think about this</div>
+    <p class="wu-scene">So far you have <strong>read about</strong> memory experiments. Now you are the researcher: you must run one yourself, gather real data, test it, and write it up.</p>
+    <p class="wu-question">Before you do anything, what is the very first thing you must fix?</p>
+  </div>
+
+  <div class="xp-block">
+    <h4>🤔 Predict first<span class="xp-badge">Think before you read</span></h4>
+    <p class="xp-intro">Do not scroll yet. Say what you think, then read to check yourself.</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">The statistical test you will run at the end</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">A clear aim and a testable hypothesis</button>
+      <button class="q-option" onclick="mcAns(this)">A list of results to put in your report</button>
+    </div>
+    <div class="xp-result" id="res-s1"></div>
+  </div>
+
+  <p>There are many memory experiments you could <strong>replicate or modify</strong>. This chapter walks you through one complete example — a laboratory experiment on the <strong>word length effect（词长效应）</strong> in short-term memory — so you can see how every piece of a practical fits together. You may choose a different topic, but the <strong>logic</strong> stays the same.</p>
+
+  <div class="cn-note">
+    <strong>这一页跟前面所有页的区别：</strong>前面是「看别人怎么做实验」，这一页是「你自己做一遍」。考纲 2.4.1 要的是你亲手把一个实验做完整：<strong>先设计，再跑数据，再分析，最后写成报告</strong>。所以后面每一节都是一个「设计决策」，考试问的也正是这些决策：怎么抽人，怎么定义变量，怎么控制，最后怎么选检验。
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="section" id="s2">
+  <h2>2. Practical Map — What the Spec Requires</h2>
+
+  <p>Spec point 2.4.1 sets out exactly what your practical must contain. Read it as a checklist before you plan:</p>
+
+  <table>
+    <tr><th>Requirement (spec 2.4.1)</th><th>What it means in practice</th><th>Where on this page</th></tr>
+    <tr><td>Laboratory experiment, <strong>repeated measures</strong> design</td><td>Every participant does both conditions; you compare their two scores</td><td>§6</td></tr>
+    <tr><td>Gather <strong>quantitative data</strong></td><td>Counts or scores you can analyse with numbers</td><td>§10</td></tr>
+    <tr><td>Descriptive statistics + <strong>Wilcoxon test</strong></td><td>Summarise the data, then test for significance</td><td>§10–§11</td></tr>
+    <tr><td>Design decisions</td><td>Sampling, operationalisation, controls, ethics, hypotheses, order effects, demand characteristics</td><td>§4–§9</td></tr>
+    <tr><td>Comment on data + draw conclusions</td><td>Central tendency, dispersion, a graph, then a verdict</td><td>§10, §12</td></tr>
+    <tr><td>Strengths, weaknesses, improvements</td><td>Evaluate your own procedure and outcomes</td><td>§12</td></tr>
+    <tr><td>Write-up</td><td>Procedure, results and discussion sections of a report</td><td>§13</td></tr>
+  </table>
+
+  <div class="green-box">
+    <h4>Two suggested starting points (from the spec)</h4>
+    <p>The specification suggests two example topics you could run: a <strong>dual task experiment</strong> to investigate the phonological or visuospatial parts of working memory, or an experiment on the <strong>acoustic similarity of words</strong> and its effect on short-term memory. The worked example below uses a close cousin of the second one: <strong>word length</strong>.</p>
+  </div>
+
+  <div class="cn-note">
+    <strong>把考纲当清单用：</strong>2.4.1 就七个要求，对应这页的七个段落。考前逐条过一遍，确认你的实操能回答每一行。最容易漏的两条是<strong>「重复测量设计」</strong>（必须同一批人做两个条件）和<strong>「Wilcoxon 检验」</strong>（定量、有序数据、差异检验）。这两个是 2.4 独有的硬要求，别用独立组或卡方。
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="section" id="s3">
+  <h2>3. The Worked Example: The Word Length Effect</h2>
+
+  <div class="keyterm-box">
+    <div class="kt">word length effect <span class="zh">词长效应</span></div>
+    <p class="kt-def"><strong>Definition.</strong> The finding that short words are recalled better than long words in a memory test.</p>
+    <p class="kt-exp"><strong>Explanation.</strong> Longer words take more time to say in your head, so fewer of them fit into the brief sound-based store that holds information while you rehearse it.</p>
+  </div>
+
+  <div class="warmup">
+    <div class="wu-tag">Think about this</div>
+    <p class="wu-scene">You are shown two lists of ten words and asked to recall each. List A has words like <em>cat, pen, sun</em>. List B has words like <em>communication, responsibility, determination</em>.</p>
+    <p class="wu-question">Why should the short words be easier to recall?</p>
+  </div>
+
+  <div class="xp-block">
+    <h4>🤔 Predict first<span class="xp-badge">Think before you read</span></h4>
+    <p class="xp-intro">Do not scroll yet. Say what you think, then read to check yourself.</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">Short words are simply more familiar than long words</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Long words take longer to say, so fewer of them fit in the sound-based store</button>
+      <button class="q-option" onclick="mcAns(this)">Long words are harder to see on the screen</button>
+    </div>
+    <div class="xp-result" id="res-s3"></div>
+  </div>
+
+  <p>The <strong>aim</strong> of this experiment is to test whether <strong>word length</strong> changes how many words a person can hold in short-term memory. It rests on a theory you already met: the <strong>phonological loop（音韵回路）</strong> holds only a <strong>limited amount of sound-based information</strong>. Because longer words take more time to say aloud — or to say silently in your head — they use up that capacity faster, so fewer of them are held and later recalled.</p>
+
+  <p>Every aim should come from theory or earlier research. Read around your topic before you plan, so your aim has a <strong>rationale</strong> — a reason rooted in what we already believe about memory.</p>
+
+  <div class="cn-note">
+    <strong>词长效应的逻辑链：</strong>音韵回路是「装声音的短时容器」，容量有限。长词读起来慢，占的时间长，容器里能装的个数就少，所以回忆得差。这个因果链是整套实操的理论地基，也是后面写「结论支持理论」时要说回去的那句话。
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="section" id="s4">
+  <h2>4. Hypotheses — Predicting the Result</h2>
+
+  <div class="keyterm-box">
+    <div class="kt">hypothesis <span class="zh">假设</span></div>
+    <p class="kt-def"><strong>Definition.</strong> A testable prediction of the outcome of a study, written before the data is collected.</p>
+    <p class="kt-exp"><strong>Explanation.</strong> An experimental hypothesis states the predicted difference; a null hypothesis states that there will be no difference, or that any difference is down to chance.</p>
+  </div>
+
+  <div class="warmup">
+    <div class="wu-tag">Think about this</div>
+    <p class="wu-scene">Before writing a hypothesis you must decide whether it points one way or stays open.</p>
+    <p class="wu-question">The word-length theory clearly predicts <em>shorter words will be recalled better</em>. Which kind of hypothesis should you write?</p>
+  </div>
+
+  <div class="xp-block">
+    <h4>🤔 Predict first<span class="xp-badge">Think before you read</span></h4>
+    <p class="xp-intro">Do not scroll yet. Say what you think, then read to check yourself.</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">A non-directional hypothesis, because the result could go either way</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">A directional hypothesis, because theory points clearly to shorter words being recalled more</button>
+      <button class="q-option" onclick="mcAns(this)">A null hypothesis only, with no experimental hypothesis</button>
+    </div>
+    <div class="xp-result" id="res-s4"></div>
+  </div>
+
+  <p>Use a <strong>directional (one-tailed) hypothesis</strong> when prior theory and research point the way the result will go; use a <strong>non-directional (two-tailed) hypothesis</strong> when the evidence is mixed or conflicting. Here the theory is clear, so the hypothesis is directional:</p>
+
+  <div class="note-box">
+    <p><strong>Experimental hypothesis:</strong> more short (monosyllabic) words will be correctly recalled than long (polysyllabic) words.</p>
+    <p><strong>Null hypothesis:</strong> there will be no difference in the number of short and long words correctly recalled, and any difference found will be due to chance.</p>
+  </div>
+
+  <div class="cn-note">
+    <strong>方向怎么定：</strong>理论或前人研究一致 → 定向假设；证据打架或没有证据 → 非定向。本例理论明确，所以写定向。两个假设都要写：<strong>实验假设说「有差异」</strong>（短词多于长词），<strong>零假设说「没差异，有也是巧合」</strong>。考试问你「你的实操假设是什么」，就把这两句照着你的题目改。
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="section" id="s5">
+  <h2>5. Operationalisation — Making the Variables Measurable</h2>
+
+  <div class="keyterm-box">
+    <div class="kt">operationalisation <span class="zh">操作化</span></div>
+    <p class="kt-def"><strong>Definition.</strong> Defining your variables precisely, so they can be measured and repeated by anyone.</p>
+    <p class="kt-exp"><strong>Explanation.</strong> "Short or long words" is vague; "a list of ten monosyllabic words and a list of ten polysyllabic words" is specific enough to test.</p>
+  </div>
+
+  <div class="warmup">
+    <div class="wu-tag">Think about this</div>
+    <p class="wu-scene">The independent variable is "short words versus long words". But "short" and "long" could mean anything — one syllable, three syllables, fewer letters?</p>
+    <p class="wu-question">What is the cleanest way to turn this idea into something you can actually present to participants?</p>
+  </div>
+
+  <div class="xp-block">
+    <h4>🤔 Predict first<span class="xp-badge">Think before you read</span></h4>
+    <p class="xp-intro">Do not scroll yet. Say what you think, then read to check yourself.</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">Ask participants to decide for themselves which words feel short</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Fix two lists: ten monosyllabic words and ten polysyllabic words, matched for familiarity</button>
+      <button class="q-option" onclick="mcAns(this)">Use the same ten words for both conditions</button>
+    </div>
+    <div class="xp-result" id="res-s5"></div>
+  </div>
+
+  <p>Operationalisation means turning the IV and DV into <strong>specific, measurable definitions</strong>. Here the <strong>IV</strong> is operationalised as a list of <strong>ten monosyllabic words</strong> and a list of <strong>ten polysyllabic words</strong>. The <strong>DV</strong> is the <strong>total number of accurately recalled words</strong> from each list in a <strong>free recall（自由回忆）</strong> test — write down as many as you can, in any order.</p>
+
+  <p>Two details keep the lists fair. The words are all <strong>high frequency</strong>, so every word is equally familiar to participants, and the two lists are matched so that <strong>familiarity and difficulty are held equal</strong> — the only thing that changes is length.</p>
+
+  <div class="cn-note">
+    <strong>操作化就是「把话说死」：</strong>自变量不能停在「长词/短词」这种模糊说法，要落到「十个单音节词对十个多音节词」；因变量要落到「自由回忆里准确回忆出的词数」。再加一条公平性：两组词都是高频词、熟悉度一样，这样唯一变的只有「长度」。考试考「你怎么操作化 IV/DV」，就答这两条具体的定义。
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="section" id="s6">
+  <h2>6. Design — Repeated Measures and Order Effects</h2>
+
+  <div class="keyterm-box">
+    <div class="kt">repeated measures design <span class="zh">重复测量设计</span></div>
+    <p class="kt-def"><strong>Definition.</strong> A design in which every participant takes part in every condition, so their two scores are compared.</p>
+    <p class="kt-exp"><strong>Explanation.</strong> It removes individual differences, because the same person is measured twice. Its trade-off is that the order of conditions can affect the result.</p>
+  </div>
+
+  <div class="warmup">
+    <div class="wu-tag">Think about this</div>
+    <p class="wu-scene">Each participant recalls a short-word list, then a long-word list, back to back. The same person does both.</p>
+    <p class="wu-question">What problem does doing both conditions back to back create?</p>
+  </div>
+
+  <div class="xp-block">
+    <h4>🤔 Predict first<span class="xp-badge">Think before you read</span></h4>
+    <p class="xp-intro">Do not scroll yet. Say what you think, then read to check yourself.</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">Participants become better at reading words</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">The second list is affected by fatigue, practice or guessing the aim — order effects</button>
+      <button class="q-option" onclick="mcAns(this)">The two word lists become mixed up with each other</button>
+    </div>
+    <div class="xp-result" id="res-s6"></div>
+  </div>
+
+  <p>The spec <strong>requires a repeated measures design</strong>, and it fits the aim: the same participants learn and recall both the short-word list and the long-word list. The gain is that <strong>individual differences are removed</strong> — a strong memoriser is compared against themselves, not against someone else.</p>
+
+  <p>The cost is <strong>order effects（顺序效应）</strong>. Doing the memory test twice in a row invites <strong>fatigue</strong> or <strong>practice</strong>, and a participant doing both conditions might even <strong>guess the aim</strong> of the study. The fix is <strong>counterbalancing（平衡法）</strong>: half the participants do short words first, then long; the other half do long words first, then short. This spreads any order effect evenly across the two conditions.</p>
+
+  <div class="warn-box">
+    <h4>The one design rule for this practical</h4>
+    <p>Your cognitive practical must use a <strong>repeated measures design</strong> — the specification states it. An independent groups design would avoid order effects, but it is not what 2.4.1 asks for, and it would let individual differences creep in.</p>
+  </div>
+
+  <div class="cn-note">
+    <strong>重复测量的「一得一失」：</strong>同一批人做两个条件，<strong>消除了个体差异</strong>（强记忆者跟自己比），但<strong>带来了顺序效应</strong>（疲劳、练习、猜出目的）。解决办法是<strong>平衡法 counterbalancing</strong>：一半人先短后长，一半人先长后短。这条「得什么、失什么、怎么补」的逻辑，是设计题里反复考的点。
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="section" id="s7">
+  <h2>7. Sampling — Who Takes Part</h2>
+
+  <p>Choosing a sample means deciding on a <strong>target population</strong> and then drawing a <strong>representative</strong> group from it, so you can generalise your findings back to that population. Here the target population is very large — anyone with a reasonably <strong>intact, unimpaired short-term memory</strong> — so a random or stratified sample would be slow and costly. A <strong>volunteer sample（志愿者抽样）</strong> is more efficient.</p>
+
+  <p>A volunteer sample has a known bias: it attracts people with a <strong>compliant personality</strong>. That would matter in social psychology, but <strong>cognitive processing is barely affected by personality</strong>, and no one is being directly pressured to take part, which makes volunteering <strong>more ethical</strong> than grabbing an opportunity sample.</p>
+
+  <div class="blue-box">
+    <h4>The worked example's decision</h4>
+    <p><strong>Ten participants</strong> were recruited: the <strong>first ten volunteers</strong> who answered an advert put up in a sixth-form common room, with anyone who had a short-term memory impairment left out.</p>
+  </div>
+
+  <div class="cn-note">
+    <strong>抽样逻辑：</strong>目标人群太大（任何短时记忆正常的人），随机/分层太费时，所以用<strong>志愿者抽样</strong>。志愿者自带「配合型人格」的偏差，但认知过程不受人格影响，而且没人被当面施压，反而更合伦理。本例的样本：<strong>广告招募、前十名、共 10 人</strong>。
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="section" id="s8">
+  <h2>8. Controls and Procedure — Keeping It Fair</h2>
+
+  <h3>Controls</h3>
+  <p>A laboratory experiment already controls the environment well, but two families of variables still need attention.</p>
+
+  <table>
+    <tr><th>Variable family</th><th>The worked example's controls</th></tr>
+    <tr><td><strong>Situational variables（情境变量）</strong></td><td>Control noise and interruptions by testing each participant <strong>individually</strong> and putting a <strong>sign on the door</strong>. To stop participants comparing notes, they wait in a separate room, are called out one at a time, and are told not to return. A <strong>standardised procedure</strong> prevents experimenter effects.</td></tr>
+    <tr><td><strong>Participant variables（被试变量）</strong></td><td>The repeated measures design removes individual differences between conditions, because the same people do both. A <strong>short questionnaire</strong> checks for short-term memory problems before testing. Some participant variables — like <strong>motivation</strong> — are left uncontrolled.</td></tr>
+  </table>
+
+  <h3>Procedure</h3>
+  <p>The procedure is the schedule of <strong>what happens, where, when and how</strong>, and it must stay identical for every participant. Here, participants hear <strong>standardised instructions</strong>, then sit at a desk facing a whiteboard and projector. Words appear <strong>one at a time, three seconds each</strong>. Immediately after the tenth word, a blank screen signals them to write down <strong>as many words as they can, in any order</strong>, within <strong>one minute</strong>.</p>
+
+  <p>To reduce <strong>demand characteristics（需求特征）</strong>, participants are told <strong>what</strong> to do but not <strong>why</strong>, and not what others are doing — so they do not try harder on one list than the other.</p>
+
+  <div class="cn-note">
+    <strong>控制 + 程序一句话串起来：</strong>情境变量靠「单独测、挂门牌、别交流，最后把程序标准化」来压；被试变量靠「重复测量加问卷筛」来压。程序就是那套固定动作：<strong>读标准指令 → 每词 3 秒 → 空屏提示 → 1 分钟自由回忆</strong>。别忘了「只告诉做什么、不告诉为什么」这一句，它专门对付需求特征。
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="section" id="s9">
+  <h2>9. Ethics — Consent, Withdrawal, Debrief and Risk</h2>
+
+  <p>Before running any study you must think through its ethics, using the <strong>BPS（英国心理学会）</strong> code and, where relevant, the <strong>BERA</strong> guidelines or those of your own country. Even a small A-level practical can make people feel <strong>pressured, embarrassed or worried</strong>, so plan these four points carefully.</p>
+
+  <table>
+    <tr><th>Ethical point</th><th>How the worked example handles it</th></tr>
+    <tr><td><strong>Consent（同意）</strong></td><td>Participants volunteer for a memory study, stated clearly on the advert. Because they are <strong>under 18</strong>, consent is also gained from a <strong>parent or guardian</strong>. The aim is not fully revealed, so consent is not fully informed — but the advert and an <strong>information sheet</strong> set out what is involved.</td></tr>
+    <tr><td><strong>Right to withdraw（退出权）</strong></td><td>Offered <strong>before, during and after</strong> the study, in the advert, the instructions and the debrief. Results of anyone who withdraws afterwards are <strong>destroyed</strong>.</td></tr>
+    <tr><td><strong>Debrief（事后告知）</strong></td><td>After testing, participants are told the true aim and their own score, and reminded that data is anonymised and destroyed after the exam.</td></tr>
+    <tr><td><strong>Protection from harm（保护被试）</strong></td><td>No physical harm; psychological harm is minimised by reminding people of the right to withdraw, anonymising results, and stating the test is <strong>not a measure of intelligence</strong>. A <strong>pilot study</strong> on family and friends can reveal discomfort early.</td></tr>
+  </table>
+
+  <div class="cn-note">
+    <strong>伦理四件套：</strong>同意（未成年人加父母同意、信息表）；退出（前中后都能退，退了销毁数据）；事后告知（说清目的和得分）；保护（无身体伤害、匿名、强调不是测智商）。把这四条当成四个独立动作记，别背成一团。考试问「你实操怎么处理伦理」，就挑对应的一条说你的做法。
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="section" id="s10">
+  <h2>10. Results — Raw Data and Descriptive Statistics</h2>
+
+  <p>Gather every participant's two scores into a <strong>raw data table</strong>. Here are the ten participants' recall scores out of ten for each list:</p>
+
+  <table>
+    <tr><th>Participant</th><th>Monosyllabic (short) recalled</th><th>Polysyllabic (long) recalled</th></tr>
+    <tr><td>1</td><td>4</td><td>3</td></tr>
+    <tr><td>2</td><td>5</td><td>4</td></tr>
+    <tr><td>3</td><td>9</td><td>4</td></tr>
+    <tr><td>4</td><td>7</td><td>3</td></tr>
+    <tr><td>5</td><td>9</td><td>5</td></tr>
+    <tr><td>6</td><td>8</td><td>5</td></tr>
+    <tr><td>7</td><td>7</td><td>6</td></tr>
+    <tr><td>8</td><td>8</td><td>3</td></tr>
+    <tr><td>9</td><td>10</td><td>4</td></tr>
+    <tr><td>10</td><td>7</td><td>5</td></tr>
+  </table>
+
+  <p>The raw scores hint at the pattern — short words score higher — but they are individual numbers and hard to read at a glance. Descriptive statistics summarise them. <strong>Measures of central tendency</strong> (mean, median, mode) give the typical score, and <strong>measures of dispersion</strong> (range, standard deviation) show how spread out the scores are:</p>
+
+  <table>
+    <tr><th>Statistic</th><th>Monosyllabic (short)</th><th>Polysyllabic (long)</th></tr>
+    <tr><td>Median</td><td>7.5</td><td>4</td></tr>
+    <tr><td>Mode</td><td>7</td><td>4 and 5</td></tr>
+    <tr><td>Mean</td><td>7.4</td><td>4.2</td></tr>
+    <tr><td>Range</td><td>6</td><td>3</td></tr>
+    <tr><td>Standard deviation</td><td>1.84</td><td>1.03</td></tr>
+  </table>
+
+  <p>The typical score is clearly higher for short words (mean 7.4) than long words (mean 4.2), and the short-word scores are also more spread out (standard deviation 1.84 against 1.03). The mean is the best single number to graph:</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+      <!-- axes -->
+      <line x1="90" y1="40" x2="90" y2="300" stroke="#475569" stroke-width="2"/>
+      <line x1="90" y1="300" x2="650" y2="300" stroke="#475569" stroke-width="2"/>
+      <!-- y ticks 0..8 -->
+      <g font-size="12" fill="#475569" text-anchor="end">
+        <text x="82" y="304">0</text>
+        <text x="82" y="271">1</text>
+        <text x="82" y="238">2</text>
+        <text x="82" y="205">3</text>
+        <text x="82" y="172">4</text>
+        <text x="82" y="139">5</text>
+        <text x="82" y="106">6</text>
+        <text x="82" y="73">7</text>
+        <text x="82" y="40">8</text>
+      </g>
+      <g stroke="#e2e8f0" stroke-width="1">
+        <line x1="90" y1="270" x2="650" y2="270"/>
+        <line x1="90" y1="237" x2="650" y2="237"/>
+        <line x1="90" y1="204" x2="650" y2="204"/>
+        <line x1="90" y1="171" x2="650" y2="171"/>
+        <line x1="90" y1="138" x2="650" y2="138"/>
+        <line x1="90" y1="105" x2="650" y2="105"/>
+        <line x1="90" y1="72" x2="650" y2="72"/>
+      </g>
+      <!-- bars: scale = 33px per unit, zero baseline at y=300 -->
+      <rect x="180" y="56" width="110" height="244" fill="#ea580c" rx="4"/>
+      <text x="235" y="46" text-anchor="middle" fill="#c2410c" font-size="15" font-weight="bold">7.4</text>
+      <text x="235" y="326" text-anchor="middle" fill="#475569" font-size="13" font-weight="600">Monosyllabic (short)</text>
+      <rect x="390" y="161" width="110" height="139" fill="#1e3a5f" rx="4"/>
+      <text x="445" y="151" text-anchor="middle" fill="#1e3a5f" font-size="15" font-weight="bold">4.2</text>
+      <text x="445" y="326" text-anchor="middle" fill="#475569" font-size="13" font-weight="600">Polysyllabic (long)</text>
+      <!-- axis labels -->
+      <text x="34" y="172" text-anchor="middle" fill="#475569" font-size="13" transform="rotate(-90 34 172)">Mean number of words recalled correctly (out of 10)</text>
+    </svg>
+    <div class="figure-caption">Mean recall of monosyllabic (short) and polysyllabic (long) words, out of 10</div>
+  </div>
+
+  <div class="exam-tip">
+    <strong>Graph rules (from the textbook):</strong> title every graph, label both axes, and never plot individual raw scores in a chart — graph the summary statistic, here the mean. If a y-axis does not start at zero, mark it with two short diagonal lines so the difference is not exaggerated; this graph does start at zero.
+  </div>
+
+  <div class="cn-note">
+    <strong>数据分析两步：</strong>先上<strong>原始数据表</strong>（每人两个分数），再上<strong>描述统计</strong>（集中趋势：均值/中位数/众数；离散：极差/标准差）。本例短词均值 7.4、长词 4.2，短词明显更高，且短词标准差 1.84 更大，说明个体差异更明显。画图用<strong>条形图 + 均值</strong>，不要画原始分数；y 轴若不是从 0 起要画斜线提示，本例从 0 起。
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="section" id="s11">
+  <h2>11. The Wilcoxon Signed Ranks Test, Step by Step</h2>
+
+  <div class="keyterm-box">
+    <div class="kt">Wilcoxon signed ranks test <span class="zh">威尔科克森符号秩检验</span></div>
+    <p class="kt-def"><strong>Definition.</strong> An inferential test of difference for a repeated measures design with data at ordinal level or above.</p>
+    <p class="kt-exp"><strong>Explanation.</strong> It compares each participant's two scores, ranks the size of the differences, and asks whether one condition consistently comes out ahead or whether the gap is just chance.</p>
+  </div>
+
+  <div class="warmup">
+    <div class="wu-tag">Think about this</div>
+    <p class="wu-scene">You have each participant's short-word score and long-word score, from the same ten people.</p>
+    <p class="wu-question">Why is the Wilcoxon test the right choice here rather than, say, a chi-squared test?</p>
+  </div>
+
+  <div class="xp-block">
+    <h4>🤔 Predict first<span class="xp-badge">Think before you read</span></h4>
+    <p class="xp-intro">Do not scroll yet. Say what you think, then read to check yourself.</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">Because the data is nominal and the groups are unrelated</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Because the same people gave two related scores, and the data can be ranked</button>
+      <button class="q-option" onclick="mcAns(this)">Because the data is interval and needs a parametric test</button>
+    </div>
+    <div class="xp-result" id="res-s11"></div>
+  </div>
+
+  <p>The Wilcoxon test fits three features of this study: it predicts a <strong>difference</strong>, the design is <strong>repeated measures</strong> (related scores), and the data is <strong>ordinal</strong> — recall scores can be ranked. Here is the calculation, in plain steps:</p>
+
+  <ol class="tight">
+    <li><strong>Difference:</strong> for each participant, take one score from the other (short minus long).</li>
+    <li><strong>Rank:</strong> rank the differences by size, smallest gets rank 1. Ignore the plus and minus signs while ranking, and <strong>skip any difference of zero</strong>.</li>
+    <li><strong>Two totals:</strong> add up the ranks of the positive differences, then the ranks of the negative differences.</li>
+    <li><strong>T:</strong> take the <strong>smaller</strong> of those two totals. This is the observed value of T.</li>
+    <li><strong>N:</strong> count the participants whose difference was <strong>not zero</strong>.</li>
+  </ol>
+
+  <p>In this study every participant recalled more short words than long words, so all ten differences are positive. The positive ranks sum to <strong>55</strong>, the negative ranks sum to <strong>0</strong>, so the observed value is <strong>T = 0</strong>, with <strong>N = 10</strong>.</p>
+
+  <p>Now compare T against the <strong>critical value</strong> in a table. For N = 10, a one-tailed test at <strong>p ≤ .05</strong>, the critical value is <strong>11</strong>. The rule for Wilcoxon is the opposite of many tests: the observed value must be <strong>equal to or less than</strong> the critical value to be significant.</p>
+
+  <div class="green-box">
+    <h4>The verdict</h4>
+    <p>Observed T = 0 is <strong>less than</strong> the critical value of 11 at p ≤ .05, one-tailed, N = 10. The result is <strong>significant</strong> — and in fact it is significant at p ≤ .01 as well, so it is <strong>highly significant</strong>. The difference between the recall of short and long words is unlikely to be due to chance, which also makes a <strong>Type I error</strong> less likely, and the experimental hypothesis can be supported.</p>
+  </div>
+
+  <p>Finally, write a <strong>statistical statement</strong> that names the test, the observed value, the tail, the probability level, N, the critical value, the comparison, and which hypothesis it supports. For this study:</p>
+
+  <div class="note-box">
+    <p>The observed value of the Wilcoxon test was <strong>0</strong>. This was <strong>less than</strong> the critical value of <strong>11</strong> for a <strong>one-tailed</strong> test at <strong>p ≤ .05</strong> with <strong>N = 10</strong>. The result is <strong>significant</strong>, so the experimental hypothesis can be supported.</p>
+  </div>
+
+  <div class="cn-note">
+    <strong>Wilcoxon 五步 + 一个反常识：</strong>算差异 → 排秩（忽略符号和 0）→ 正秩和、负秩和 → T 取较小者 → N 数非零差异。本例十个差异全为正，所以 T=0、N=10。查表 n=10、单尾、p≤.05 的临界值是 <strong>11</strong>。<strong>注意：Wilcoxon 是观测值 ≤ 临界值才算显著</strong>，跟卡方「≥」相反。T=0 小于 11，显著，且到了 p≤.01，高度显著。
+  </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section class="section" id="s12">
+  <h2>12. Conclusions and Discussion — What It All Means</h2>
+
+  <h3>Drawing conclusions</h3>
+  <p>Participants recalled <strong>fewer polysyllabic words than monosyllabic words</strong> — the typical long-word score was, on average, about <strong>three words lower</strong>. The distribution also shows some individual variation in both lists, slightly greater for the short-word list.</p>
+
+  <h3>Linking back to theory</h3>
+  <p>The result fits the idea that the <strong>phonological loop holds only a limited amount of sound-based information</strong>. Long words are harder to <strong>sub-vocalise（默读复述）</strong> and hold, because they take longer to pronounce, while short words are quicker to rehearse and maintain.</p>
+
+  <h3>Critical evaluation</h3>
+  <p>Ask the standard evaluation questions of your own study — is it ethical, generalisable, reliable, valid? One recurring question for memory studies is <strong>"is the task ordinary?"</strong>.</p>
+
+  <div class="compare-grid">
+    <div class="compare-card red">
+      <h4>The task is not an everyday memory</h4>
+      <p>Learning a list of words is not what memory usually does in daily life. Real recall — a shopping list, a phone number — usually involves meaning and conscious effort, so the task may be criticised because it does not mirror <strong>the way memory works in everyday life</strong>.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>But that isolation was the point</h4>
+      <p>The study aimed to test the <strong>phonological loop in its purest form</strong>, free from the meaningfulness of everyday material. Just as a biologist draws blood into a test tube to find its blood group — not a natural place for blood — the researcher isolates the process to measure it without contamination.</p>
+    </div>
+  </div>
+
+  <h3>Suggestions for improvement</h3>
+  <p>Improvements should fix a real weakness and stay <strong>practical</strong>. For example, the volunteer sample of ten is small and drawn from one sixth form, so <strong>generalisability</strong> is limited — you could recruit a <strong>larger, wider sample</strong>. To raise <strong>reliability</strong>, the standardised procedure could be tightened further, or the study repeated to check the result holds.</p>
+
+  <div class="cn-note">
+    <strong>讨论三件事：</strong>① 结论（长词明显少回忆约 3 个）② 联系理论（音韵回路容量有限、长词难默读）③ 评价与改进。评价里那句经典的「任务不日常还是隔离正是目的」要能讲：用<strong>抽血进试管</strong>的类比说清「为了测纯净过程，必须离开真实情境」。改进要点名「大样本 + 更广人群」补推广性、「重复做」补信度。
+  </div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section class="section" id="s13">
+  <h2>13. Writing Up the Report</h2>
+
+  <p>When you write up a psychological investigation, you follow a fixed <strong>set of conventions</strong>. Know what belongs in each section:</p>
+
+  <table>
+    <tr><th>Section</th><th>What it contains</th></tr>
+    <tr><td><strong>Abstract</strong></td><td>A short paragraph summarising the whole report: background, aim, hypotheses, method, results and discussion.</td></tr>
+    <tr><td><strong>Introduction</strong></td><td>An overview of related theories and research, giving a rationale that links prior work to the aim and hypotheses.</td></tr>
+    <tr><td><strong>Method</strong></td><td>A detailed account of participants, sampling method, apparatus, procedure, controls and ethical issues.</td></tr>
+    <tr><td><strong>Results</strong></td><td>A detailed account of the data and its analysis, using descriptive and inferential statistics.</td></tr>
+    <tr><td><strong>Discussion</strong></td><td>Conclusions from the results, reference to prior research, strengths, weaknesses and possible improvements.</td></tr>
+  </table>
+
+  <div class="cn-note">
+    <strong>报告五段各管一件事：</strong>摘要（全文浓缩）、引言（背景 + 为什么研究这个）、方法（被试/抽样/器材/程序/控制/伦理）、结果（描述 + 推断统计）、讨论（结论 + 联系文献 + 优缺点 + 改进）。考试让你「写 procedure, results, discussion 部分」，就对应方法里的程序、结果、讨论这三块。
+  </div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section class="section" id="s14">
+  <h2>14. Checkpoint</h2>
+
+  <div class="checkpoint">
+    <h3>Check what you have learned</h3>
+    <p class="small">Each question matches one key term from this chapter. Answer from memory, then click to check.</p>
+
+    <div class="xp-block">
+      <h4>Q1 — Which statement best describes the median?<span class="xp-badge">Think first</span></h4>
+      <div class="xp-controls">
+        <button class="q-option" onclick="mcAns(this)">The most frequent score</button>
+        <button class="q-option" onclick="mcAns(this)">The arithmetic average</button>
+        <button class="q-option" onclick="mcAns(this)" data-ok="1">The middle value in a data set</button>
+      </div>
+      <div class="xp-result" id="res-s14-q1"></div>
+    </div>
+
+    <div class="xp-block">
+      <h4>Q2 — Which statement best describes the range?<span class="xp-badge">Think first</span></h4>
+      <div class="xp-controls">
+        <button class="q-option" onclick="mcAns(this)">The average score in a data set</button>
+        <button class="q-option" onclick="mcAns(this)" data-ok="1">The difference between the highest and lowest value</button>
+        <button class="q-option" onclick="mcAns(this)">The mean of the variance</button>
+      </div>
+      <div class="xp-result" id="res-s14-q2"></div>
+    </div>
+
+    <div class="xp-block">
+      <h4>Q3 — Why is a pilot study used?<span class="xp-badge">Think first</span></h4>
+      <div class="xp-controls">
+        <button class="q-option" onclick="mcAns(this)">To test for significance</button>
+        <button class="q-option" onclick="mcAns(this)" data-ok="1">To check that a procedure works</button>
+        <button class="q-option" onclick="mcAns(this)">To validate a finding</button>
+      </div>
+      <div class="xp-result" id="res-s14-q3"></div>
+    </div>
+
+    <div class="xp-block">
+      <h4>Q4 — Which statement best describes a hypothesis?<span class="xp-badge">Think first</span></h4>
+      <div class="xp-controls">
+        <button class="q-option" onclick="mcAns(this)">A research outline</button>
+        <button class="q-option" onclick="mcAns(this)">A test finding</button>
+        <button class="q-option" onclick="mcAns(this)" data-ok="1">A testable prediction</button>
+      </div>
+      <div class="xp-result" id="res-s14-q4"></div>
+    </div>
+
+    <div class="xp-block">
+      <h4>Q5 — When is a Wilcoxon signed ranks test appropriate?<span class="xp-badge">Think first</span></h4>
+      <div class="xp-controls">
+        <button class="q-option" onclick="mcAns(this)">Nominal data with unrelated groups</button>
+        <button class="q-option" onclick="mcAns(this)">Interval data that needs a parametric test</button>
+        <button class="q-option" onclick="mcAns(this)" data-ok="1">Ordinal data with a repeated measures design</button>
+      </div>
+      <div class="xp-result" id="res-s14-q5"></div>
+    </div>
+
+    <div class="xp-block">
+      <h4>Q6 — In this study the observed T was 0 and the critical value was 11. What is the verdict?<span class="xp-badge">Think first</span></h4>
+      <div class="xp-controls">
+        <button class="q-option" onclick="mcAns(this)">Not significant, because 0 is less than 11</button>
+        <button class="q-option" onclick="mcAns(this)" data-ok="1">Significant, because the observed value must be equal to or less than the critical value</button>
+        <button class="q-option" onclick="mcAns(this)">Significant, because 0 is a whole number</button>
+      </div>
+      <div class="xp-result" id="res-s14-q6"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 15 ============ -->
+<section class="section" id="s15">
+  <h2>15. Exam Lab</h2>
+
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px">
+    <span class="syl-tag">Textbook exam practice</span>
+    <span class="syl-tag">AO1 + AO2</span>
+    <span class="syl-tag">2 + 2 + 2 + 2 marks</span>
+  </div>
+
+  <div class="blue-box">
+    <p class="small"><strong>Your own practical.</strong> These four questions are about <strong>your</strong> cognitive practical investigation. Swap in your own aim, finding and weaknesses — the worked example here shows the shape of a full answer.</p>
+  </div>
+
+  <div class="xp-block">
+    <h4>✍️ 1 — State the aim<span class="xp-badge">2 marks</span></h4>
+    <p class="xp-intro"><em>State the aim of your practical investigation in cognitive psychology. (2)</em></p>
+    <div class="xp-controls">
+      <button class="xp-btn" onclick="revealAns('m1')">Show a model answer</button>
+    </div>
+    <div class="xp-result" id="m1">
+      <p>The aim was to test whether <strong>word length</strong> changes short-term memory — specifically whether <strong>short (monosyllabic) words are recalled better than long (polysyllabic) words</strong>. It tested the idea that the phonological loop holds only a limited amount of sound-based information, so longer words are harder to hold and rehearse.</p>
+    </div>
+  </div>
+
+  <div class="xp-block">
+    <h4>✍️ 2 — State one finding<span class="xp-badge">2 marks</span></h4>
+    <p class="xp-intro"><em>State one finding of your practical investigation in cognitive psychology. (2)</em></p>
+    <div class="xp-controls">
+      <button class="xp-btn" onclick="revealAns('m2')">Show a model answer</button>
+    </div>
+    <div class="xp-result" id="m2">
+      <p>Participants recalled more short words than long words: the mean recall was <strong>7.4 out of 10 for monosyllabic words</strong> compared with <strong>4.2 out of 10 for polysyllabic words</strong>. A Wilcoxon signed ranks test showed this difference was <strong>significant</strong> (T = 0, N = 10, p ≤ .05, one-tailed).</p>
+    </div>
+  </div>
+
+  <div class="xp-block">
+    <h4>✍️ 3 — Explain one weakness<span class="xp-badge">2 marks</span></h4>
+    <p class="xp-intro"><em>Explain one weakness of your practical investigation in cognitive psychology. (2)</em></p>
+    <div class="xp-controls">
+      <button class="xp-btn" onclick="revealAns('m3')">Show a model answer</button>
+    </div>
+    <div class="xp-result" id="m3">
+      <p>One weakness is limited <strong>generalisability</strong>: the sample was only <strong>ten volunteers from a single sixth form</strong>, all of similar age and education, so the findings may not apply to the much wider population of people with intact short-term memory. A larger sample drawn from a broader age range would strengthen this.</p>
+    </div>
+  </div>
+
+  <div class="xp-block">
+    <h4>✍️ 4 — One strength of using the mean<span class="xp-badge">2 marks</span></h4>
+    <p class="xp-intro"><em>Explain one strength of using the mean to calculate your data in your practical investigation. (2)</em></p>
+    <div class="xp-controls">
+      <button class="xp-btn" onclick="revealAns('m4')">Show a model answer</button>
+    </div>
+    <div class="xp-result" id="m4">
+      <p>The mean uses <strong>every score</strong> in the data set, so it is the most <strong>representative</strong> measure of the typical recall score — more informative than the mode, which only names the most common score. Because the recall scores were <strong>not badly skewed</strong> here, the mean gave a fair summary of the central tendency for both word lists.</p>
+    </div>
+  </div>
+
+  <div class="cn-note">
+    <strong>四道 2 分题的答题骨架：</strong>目的（研究什么 + 基于什么理论）、发现（给一个具体数字 + 检验结果）、弱点（点名称 + 为什么 + 怎么补）、均值的优点（用到所有分数 + 最有代表性）。全部换成你自己的实操内容。发现题要带<strong>具体数字</strong>，弱点题要带<strong>改进</strong>，这才是 2 分拿满的写法。
+  </div>
+</section>
+
+<!-- ============ 16 ============ -->
+<section class="section" id="s16">
+  <h2>16. Key Terms</h2>
+
+  <div class="glossary-grid">
+    <div class="glossary-item"><div class="term">word length effect <span class="zh">词长效应</span></div><div class="def">Short words are recalled better than long words because longer words take more time to say and hold.</div></div>
+    <div class="glossary-item"><div class="term">hypothesis <span class="zh">假设</span></div><div class="def">A testable prediction of the outcome, written before data is collected.</div></div>
+    <div class="glossary-item"><div class="term">directional hypothesis <span class="zh">定向假设</span></div><div class="def">A one-tailed prediction when theory points the way the result will go.</div></div>
+    <div class="glossary-item"><div class="term">null hypothesis <span class="zh">零假设</span></div><div class="def">Predicts no difference, or that any difference is due to chance.</div></div>
+    <div class="glossary-item"><div class="term">operationalisation <span class="zh">操作化</span></div><div class="def">Defining variables precisely so they can be measured and repeated.</div></div>
+    <div class="glossary-item"><div class="term">repeated measures design <span class="zh">重复测量设计</span></div><div class="def">Every participant does every condition, removing individual differences.</div></div>
+    <div class="glossary-item"><div class="term">order effects <span class="zh">顺序效应</span></div><div class="def">Fatigue, practice or guessing the aim from doing conditions in a set order.</div></div>
+    <div class="glossary-item"><div class="term">counterbalancing <span class="zh">平衡法</span></div><div class="def">Splitting the sample so half do one condition first and half the other, spreading order effects.</div></div>
+    <div class="glossary-item"><div class="term">volunteer sample <span class="zh">志愿者抽样</span></div><div class="def">Participants who choose to respond to an advert; efficient but attracts compliant types.</div></div>
+    <div class="glossary-item"><div class="term">free recall <span class="zh">自由回忆</span></div><div class="def">Writing down as many remembered items as possible, in any order.</div></div>
+    <div class="glossary-item"><div class="term">descriptive statistics <span class="zh">描述统计</span></div><div class="def">Summarising data with central tendency (mean, median, mode) and dispersion (range, standard deviation).</div></div>
+    <div class="glossary-item"><div class="term">Wilcoxon signed ranks test <span class="zh">威尔科克森符号秩检验</span></div><div class="def">An inferential test of difference for repeated measures and ordinal data.</div></div>
+    <div class="glossary-item"><div class="term">critical value <span class="zh">临界值</span></div><div class="def">The table value the observed T must equal or fall below to be significant (11 here for N = 10, one-tailed, p ≤ .05).</div></div>
+    <div class="glossary-item"><div class="term">pilot study <span class="zh">预实验</span></div><div class="def">A trial run that checks the procedure and apparatus work; it does not test validity or reliability.</div></div>
+    <div class="glossary-item"><div class="term">informed consent <span class="zh">知情同意</span></div><div class="def">Agreement to take part with full knowledge; for under-18s a parent or guardian also consents.</div></div>
+    <div class="glossary-item"><div class="term">demand characteristics <span class="zh">需求特征</span></div><div class="def">Participants changing their behaviour to match what they think the study expects.</div></div>
+    <div class="glossary-item"><div class="term">phonological loop <span class="zh">音韵回路</span></div><div class="def">The working-memory component that holds sound-based information for a short time.</div></div>
+    <div class="glossary-item"><div class="term">Type I error <span class="zh">第一类错误</span></div><div class="def">Concluding there is a real effect when the result is actually due to chance.</div></div>
+  </div>
+</section>
+
+<div class="footer-note">
+  2.4 Practical Investigation · Cognitive psychology · previous: <a href="../2.3.2-schmolck-2002/">← 2.3.2 Schmolck et al. (2002)</a>
+</div>
+</main>
+
+</div><!-- /page-layout -->
+</div><!-- /container -->
+
+<div id="btt" class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  var baseFont = 16;
+  window.toggleDarkMode = function () {
+    document.body.classList.toggle('dark');
+    var b = document.getElementById('darkBtn');
+    if (b) { b.textContent = document.body.classList.contains('dark') ? '\u2600\uFE0F Light' : '\ud83c\udf19 Dark'; }
+  };
+  window.adjustFontSize = function (d) {
+    baseFont = Math.max(12, Math.min(22, baseFont + d));
+    document.documentElement.style.fontSize = baseFont + 'px';
+  };
+
+  var links = $$('.sb-item a');
+  var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function spy() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < sections.length; i++) { if (sections[i] && sections[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('sb-active', i === idx); });
+  }
+  window.addEventListener('scroll', spy); spy();
+
+  window.addEventListener('scroll', function () {
+    var b = document.getElementById('btt');
+    if (b) { b.classList.toggle('show', window.scrollY > 400); }
+  });
+
+  window.revealAns = function (id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.toggle('show');
+  };
+
+  var secWhy = {
+    s1: [
+      ['The statistical test comes after you know what you are measuring; it is not the starting point.',
+       'Every experiment starts from a clear aim and a testable hypothesis; everything else follows from them.',
+       'Results are the end of the study, not the first thing to fix.']
+    ],
+    s3: [
+      ['Familiarity is controlled here: both lists use high-frequency words so familiarity is held equal.',
+       'Long words take longer to pronounce, so they fill the limited sound-based store faster and are recalled less.',
+       'The presentation is identical for both lists; the problem is not seeing the words.']
+    ],
+    s4: [
+      ['A non-directional hypothesis is for when the evidence is mixed; here theory clearly points one way.',
+       'Because the theory predicts shorter words will be recalled more, a directional (one-tailed) hypothesis fits.',
+       'You always need an experimental hypothesis alongside the null, not the null on its own.']
+    ],
+    s5: [
+      ['Letting participants choose introduces inconsistency; the variable must be fixed by the researcher.',
+       'Two fixed lists of ten monosyllabic and ten polysyllabic words, matched for familiarity, make the IV precise.',
+       'Using the same words would remove the manipulation entirely; there would be no variable to compare.']
+    ],
+    s6: [
+      ['Reading ability is not what changes between conditions.',
+       'Doing both conditions back to back invites fatigue, practice and guessing the aim — these are order effects.',
+       'The lists stay separate; mixing is not the concern.']
+    ],
+    s11: [
+      ['Chi-squared needs nominal data and unrelated groups; neither fits here.',
+       'Wilcoxon is for a difference with related scores (repeated measures) that can be ranked — exactly this study.',
+       'The data is ordinal and the design repeated measures, so a non-parametric test, not a parametric one, is needed.']
+    ],
+    s14: [
+      ['The mode is the most frequent score.',
+       'The median is the middle value when the scores are put in order.',
+       'The mean is the arithmetic average of all the scores.'],
+      ['The mean is the average score, not the range.',
+       'The range is the highest value minus the lowest value.',
+       'The range is not the mean of the variance; it is a simple spread.'],
+      ['A pilot study is not about significance testing.',
+       'A pilot study checks that the procedure and apparatus work before the real run.',
+       'A pilot study does not validate findings; it checks practicalities.'],
+      ['A hypothesis is a specific prediction, not an outline of the research.',
+       'A hypothesis predicts the outcome before data is collected, not after.',
+       'A hypothesis is a testable prediction of the outcome of a study.'],
+      ['Nominal data with unrelated groups calls for a chi-squared test, not Wilcoxon.',
+       'Interval data would point towards a parametric test, not this one.',
+       'Wilcoxon fits ordinal data with a repeated measures design, where scores are related.'],
+      ['With Wilcoxon the rule is reversed: the observed value must be equal to or less than the critical value.',
+       'Because 0 is less than 11, and Wilcoxon is significant when the observed value is at or below the critical value, the result is significant.',
+       'Whether a number is whole has nothing to do with significance.']
+    ]
+  };
+
+  window.mcAns = function (btn) {
+    var ok = btn.getAttribute('data-ok') === '1';
+    var group = btn.parentNode;
+    var section = btn.closest('.section');
+    var sid = section ? section.id : '';
+    var sibs = Array.prototype.slice.call(group.querySelectorAll('.q-option'));
+    var groups = Array.prototype.slice.call(section.querySelectorAll('.xp-controls'));
+    var qi = groups.indexOf(group), oi = sibs.indexOf(btn);
+    for (var i = 0; i < sibs.length; i++) { sibs[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var why = 'Re-read the section this question comes from.';
+    var arr = secWhy[sid];
+    if (arr && arr[qi] && typeof arr[qi] === 'string') {
+      why = arr[qi];
+    } else if (arr && arr[qi] && arr[qi][oi]) {
+      why = arr[qi][oi];
+    }
+    var box = null;
+    var el = group.nextElementSibling;
+    while (el) {
+      if (el.classList && el.classList.contains('xp-result')) { box = el; break; }
+      el = el.nextElementSibling;
+    }
+    if (!box) box = section.querySelector('.xp-result');
+    if (box) {
+      box.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + why + '</p>';
+      box.classList.add('show');
+    }
+  };
+})();
+</script>
+</body>
+</html>
