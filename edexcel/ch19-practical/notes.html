@@ -8,7 +8,7 @@
 @page { size: A4; margin: 13mm 12mm 15mm 12mm; }
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { font-family: -apple-system, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif; color:#1a1a1a; font-size:9.5pt; line-height:1.35; margin:0; background:#f3f3f3; }
-.page { background:#fff; max-width: 800px; margin: 0 auto 8px auto; padding: 6mm 11mm; page-break-after: always; position: relative; min-height: 200mm; }
+.page { background:#fff; max-width: 800px; margin: 0 auto 8px auto; padding: 6mm 11mm;  position: relative;  }
 @media print { body { background:#fff; } .page { margin:0; padding:0; max-width:none; box-shadow:none; } }
 .pg-head { display:flex; justify-content:space-between; align-items:baseline; border-bottom: 2px solid #333; padding-bottom:4px; margin-bottom:12px; }
 .pg-head .t { font-size:12pt; font-weight:700; }
@@ -65,6 +65,8 @@ ol.tight li { margin-bottom:4px; }
 .tracker { display:grid; grid-template-columns: repeat(13, 1fr); gap:2px; margin:5px 0 8px 0; font-size:7.5pt; }
 .tracker .b { aspect-ratio:1; border:1px solid #999; display:flex; align-items:center; justify-content:center; }
 .tracker .b.done { background:#16a34a; color:#fff; border-color:#16a34a; }
+.box, table.n, .two, .three, .formula, .calcbox, .q, ul.tight, ol.tight{ break-inside: avoid; page-break-inside: avoid; }
+.brk { break-before: page; page-break-before: always; }
 </style>
 </head>
 <body>
@@ -88,7 +90,7 @@ ol.tight li { margin-bottom:4px; }
   <ol class="tight" style="line-height:1.45;">
     <li><strong>Workflow, not reference</strong>. Each page mirrors one Step of the courseware. Do the step first, then fill in the page. 不是参考册,是配合课件 7-step workflow 的训练册。</li>
     <li><strong>Hikaru is the running case</strong>. Three pages (4, 6, 11) carry a diagnostic task — read Hikaru's scenario, then write your own criticism. Hikaru 是一个真实考试 scenario,每节诊断一次。</li>
-    <li><strong>Write out AMSPRC for your own practical</strong> (Aim · Method · Sample · Procedure · Results · Conclusion) before looking at p.13 answers.</li>
+    <li><strong>Write out AMSPRC for your own practical</strong> (Aim · Method · Sample · Procedure · Results · Conclusion) before looking at the answer key.</li>
     <li><strong>Pomodoro</strong>: 25 min on, 5 min off. Tick each pomodoro as you finish a page.</li>
   </ol>
 
@@ -100,7 +102,7 @@ ol.tight li { margin-bottom:4px; }
     <span class="s">🍅 P13</span>
   </div>
 
-  <div class="sec workflow">Page tracker 完成度</div>
+  <div class="sec workflow">Progress tracker 完成度</div>
   <div class="tracker">
     <div class="b">1</div><div class="b">2</div><div class="b">3</div><div class="b">4</div>
     <div class="b">5</div><div class="b">6</div><div class="b">7</div><div class="b">8</div>
@@ -111,24 +113,20 @@ ol.tight li { margin-bottom:4px; }
   <div class="sec workflow">What this chapter covers 大纲考点 (Spec 3.4)</div>
   <table class="n">
     <tr><th style="width:24%;">Syllabus</th><th>Content</th><th style="width:24%;">Workbook pages</th></tr>
-    <tr><td><strong>Spec 3.4</strong> <span class="tag spec">SPEC</span></td><td>6 musts: correlational study + descriptive stats + non-parametric test; design decisions; scatter diagram; Spearman's + significance; V/R/G evaluation; report writing</td><td>p. 2</td></tr>
-    <tr><td><strong>Step 1</strong> <span class="tag step">STEP</span></td><td>Aim · hypothesis · operationalise co-variables</td><td>pp. 3–4</td></tr>
-    <tr><td><strong>Step 2</strong> <span class="tag step">STEP</span></td><td>Sampling · ethics (consent form) · controls · pilot</td><td>pp. 5–6</td></tr>
-    <tr><td><strong>Step 3</strong> <span class="tag step">STEP</span></td><td>Materials · 6-step procedure</td><td>p. 7</td></tr>
-    <tr><td><strong>Step 4</strong> <span class="tag step">STEP</span></td><td>Tabulate data · descriptive stats · scatter · Spearman's · significance</td><td>pp. 8–9</td></tr>
-    <tr><td><strong>Step 5</strong> <span class="tag v">V</span><span class="tag r">R</span><span class="tag g">G</span></td><td>Validity · Reliability · Generalisability</td><td>p. 10</td></tr>
-    <tr><td><strong>Step 6</strong> <span class="tag e">IMP</span></td><td>Improvements (each linked to a weakness)</td><td>p. 11</td></tr>
-    <tr><td><strong>Step 7</strong> <span class="tag spec">SPEC</span></td><td>Procedure · Results · Discussion + 3 textbook exam Qs</td><td>p. 12</td></tr>
-    <tr><td><strong>Brain dump</strong></td><td>Free recall + answer key</td><td>p. 13</td></tr>
+    <tr><td><strong>Spec 3.4</strong> <span class="tag spec">SPEC</span></td><td>6 musts: correlational study + descriptive stats + non-parametric test; design decisions; scatter diagram; Spearman's + significance; V/R/G evaluation; report writing</td><td>Spec 3.4</td></tr>
+    <tr><td><strong>Step 1</strong> <span class="tag step">STEP</span></td><td>Aim · hypothesis · operationalise co-variables</td><td>Step 1</td></tr>
+    <tr><td><strong>Step 2</strong> <span class="tag step">STEP</span></td><td>Sampling · ethics (consent form) · controls · pilot</td><td>Step 2</td></tr>
+    <tr><td><strong>Step 3</strong> <span class="tag step">STEP</span></td><td>Materials · 6-step procedure</td><td>Step 3</td></tr>
+    <tr><td><strong>Step 4</strong> <span class="tag step">STEP</span></td><td>Tabulate data · descriptive stats · scatter · Spearman's · significance</td><td>Step 4</td></tr>
+    <tr><td><strong>Step 5</strong> <span class="tag v">V</span><span class="tag r">R</span><span class="tag g">G</span></td><td>Validity · Reliability · Generalisability</td><td>Step 5</td></tr>
+    <tr><td><strong>Step 6</strong> <span class="tag e">IMP</span></td><td>Improvements (each linked to a weakness)</td><td>Step 6</td></tr>
+    <tr><td><strong>Step 7</strong> <span class="tag spec">SPEC</span></td><td>Procedure · Results · Discussion + 3 textbook exam Qs</td><td>Step 7</td></tr>
+    <tr><td><strong>Brain dump</strong></td><td>Free recall + answer key</td><td>Brain dump + answer key</td></tr>
   </table>
 
   <div class="sec">Courseware link 配套课件</div>
-  <p style="font-size:9.5pt; margin:4px 0;">Open in browser: <span style="font-family:monospace; font-size:9pt;">https://lawrenceliu007.github.io/edexcel-psychology-courseware/edexcel/ch19-practical/index.html</span></p>
+  <p style="font-size:9.5pt; margin:4px 0;">Open in browser: <span style="font-family:monospace; font-size:9pt;">https://lawrenceliu007.github.io/edexcel-psychology-courseware/edexcel/ch19-practical/index.html</span></p></div>
 
-  <div class="pg-foot">Ch19 Practical Investigation — Diagnostic Training Workbook · Page 1 / 13</div>
-</div>
-
-<!-- ================= PAGE 2: SPEC 3.4 + WORKFLOW ================= -->
 <div class="page">
   <div class="pg-head">
     <div class="t">Spec 3.4 musts · 7-step workflow</div>
@@ -149,14 +147,14 @@ ol.tight li { margin-bottom:4px; }
   <div class="sec workflow">The 7-step workflow at a glance</div>
   <table class="n">
     <tr><th style="width:8%;">Step</th><th>What you do</th><th style="width:14%;">Workbook</th></tr>
-    <tr><td><span class="dot">0</span></td><td>Pick topic + understand exam format (Hikaru-style scenarios)</td><td>p. 2</td></tr>
-    <tr><td><span class="dot">1</span></td><td>Aim · hypothesis · operationalise co-variables</td><td>pp. 3–4</td></tr>
-    <tr><td><span class="dot">2</span></td><td>Sampling · consent form · controls · pilot study</td><td>pp. 5–6</td></tr>
-    <tr><td><span class="dot">3</span></td><td>Materials · 6-step procedure</td><td>p. 7</td></tr>
-    <tr><td><span class="dot">4</span></td><td>Tabulate data · descriptive stats · scatter · Spearman's · significance</td><td>pp. 8–9</td></tr>
-    <tr><td><span class="dot">5</span></td><td>V / R / G evaluation</td><td>p. 10</td></tr>
-    <tr><td><span class="dot">6</span></td><td>Improvements (linked to weaknesses)</td><td>p. 11</td></tr>
-    <tr><td><span class="dot">7</span></td><td>Report writing + 3 textbook exam questions</td><td>p. 12</td></tr>
+    <tr><td><span class="dot">0</span></td><td>Pick topic + understand exam format (Hikaru-style scenarios)</td><td>Spec 3.4</td></tr>
+    <tr><td><span class="dot">1</span></td><td>Aim · hypothesis · operationalise co-variables</td><td>Step 1</td></tr>
+    <tr><td><span class="dot">2</span></td><td>Sampling · consent form · controls · pilot study</td><td>Step 2</td></tr>
+    <tr><td><span class="dot">3</span></td><td>Materials · 6-step procedure</td><td>Step 3</td></tr>
+    <tr><td><span class="dot">4</span></td><td>Tabulate data · descriptive stats · scatter · Spearman's · significance</td><td>Step 4</td></tr>
+    <tr><td><span class="dot">5</span></td><td>V / R / G evaluation</td><td>Step 5</td></tr>
+    <tr><td><span class="dot">6</span></td><td>Improvements (linked to weaknesses)</td><td>Step 6</td></tr>
+    <tr><td><span class="dot">7</span></td><td>Report writing + 3 textbook exam questions</td><td>Step 7</td></tr>
   </table>
 
   <div class="sec workflow">The 5 syllabus learning objectives</div>
@@ -200,12 +198,8 @@ ol.tight li { margin-bottom:4px; }
       </ul>
     </div>
   </div>
-  <p style="font-size:9pt; color:#444; margin-top:4px;"><strong>My chosen topic:</strong> <span class="bl" style="min-width:300px;"></span></p>
+  <p style="font-size:9pt; color:#444; margin-top:4px;"><strong>My chosen topic:</strong> <span class="bl" style="min-width:300px;"></span></p></div>
 
-  <div class="pg-foot">Ch19 Practical Investigation — Diagnostic Training Workbook · Page 2 / 13</div>
-</div>
-
-<!-- ================= PAGE 3: STEP 1 FILL-IN ================= -->
 <div class="page">
   <div class="pg-head">
     <div class="t">Step 1 — Aim, hypothesis, variables</div>
@@ -257,12 +251,8 @@ ol.tight li { margin-bottom:4px; }
       <li>Don't call them <strong>IV / DV</strong> — they are <strong>co-variables</strong>. Edexcel mark scheme downmarks IV/DV for a correlation.</li>
       <li>Directional → <strong>one-tailed</strong> Spearman's. Spearman's needs <strong>ordinal</strong> data minimum.</li>
     </ul>
-  </div>
+  </div></div>
 
-  <div class="pg-foot">Ch19 Practical Investigation — Diagnostic Training Workbook · Page 3 / 13</div>
-</div>
-
-<!-- ================= PAGE 4: HIKARU DIAGNOSTIC #1 ================= -->
 <div class="page">
   <div class="pg-head">
     <div class="t">🔍 Diagnose Hikaru · Step 1</div>
@@ -306,12 +296,8 @@ ol.tight li { margin-bottom:4px; }
   <div class="box hikaru">
     <div class="bx-t">🎯 The point of this diagnostic</div>
     <p style="font-size:9.5pt; margin:4px 0;">Hikaru is a real exam-style scenario (WPS02/01 Q2). The exam <strong>never</strong> asks you to design from scratch — it gives a flawed scenario and asks you to spot the flaws. Practice spotting them on Hikaru now so you spot them in the exam room.</p>
-  </div>
+  </div></div>
 
-  <div class="pg-foot">Ch19 Practical Investigation — Diagnostic Training Workbook · Page 4 / 13</div>
-</div>
-
-<!-- ================= PAGE 5: STEP 2 FILL-IN ================= -->
 <div class="page">
   <div class="pg-head">
     <div class="t">Step 2 — Design decisions</div>
@@ -366,12 +352,8 @@ ol.tight li { margin-bottom:4px; }
   <div class="box workflow">
     <div class="bx-t">💡 Writing sampling weakness for AO3</div>
     <p style="font-size:9.5pt; margin:4px 0;">Link: <strong>"opportunity sample → only represents this school → cannot be generalised to the wider [target population]."</strong> The linkage is where AO3 marks come from.</p>
-  </div>
+  </div></div>
 
-  <div class="pg-foot">Ch19 Practical Investigation — Diagnostic Training Workbook · Page 5 / 13</div>
-</div>
-
-<!-- ================= PAGE 6: HIKARU DIAGNOSTIC #2 ================= -->
 <div class="page">
   <div class="pg-head">
     <div class="t">🔍 Diagnose Hikaru · Step 2</div>
@@ -411,13 +393,9 @@ ol.tight li { margin-bottom:4px; }
 
   <div class="box hikaru">
     <div class="bx-t">📝 Self-check before moving on</div>
-    <p style="font-size:9.5pt; margin:4px 0;">Did you write at least <strong>2 lines per answer</strong> and link to AO3 vocabulary (generalisability, validity, BPS principle, demand characteristics)? If yes, move to p.7.</p>
-  </div>
+    <p style="font-size:9.5pt; margin:4px 0;">Did you write at least <strong>2 lines per answer</strong> and link to AO3 vocabulary (generalisability, validity, BPS principle, demand characteristics)? If yes, move to Step 3.</p>
+  </div></div>
 
-  <div class="pg-foot">Ch19 Practical Investigation — Diagnostic Training Workbook · Page 6 / 13</div>
-</div>
-
-<!-- ================= PAGE 7: STEP 3 PROCEDURE ================= -->
 <div class="page">
   <div class="pg-head">
     <div class="t">Step 3 — Materials & procedure</div>
@@ -484,12 +462,8 @@ ol.tight li { margin-bottom:4px; }
       <li>Your 6 steps must mention all 4: <strong>Sample</strong> (who, n, from where, technique) · <strong>Apparatus & scoring</strong> · <strong>Design</strong> (repeated measures) · <strong>Procedure</strong> (sequence + timings).</li>
       <li>Don't call it "matched pairs" or "matched samples" — it's <strong>repeated measures</strong> (both vars recorded for every participant).</li>
     </ul>
-  </div>
+  </div></div>
 
-  <div class="pg-foot">Ch19 Practical Investigation — Diagnostic Training Workbook · Page 7 / 13</div>
-</div>
-
-<!-- ================= PAGE 8: SPEARMAN RANKING ================= -->
 <div class="page">
   <div class="pg-head">
     <div class="t">Step 4 — Spearman's rank worked example</div>
@@ -569,12 +543,8 @@ ol.tight li { margin-bottom:4px; }
   <div class="box workflow">
     <div class="bx-t">💡 Tied ranks rule</div>
     <p style="font-size:9.5pt; margin:4px 0;">If two scores are equal, average the number positions they occupy. Two 10s at positions 2 and 3 → both get (2+3)/2 = <strong>2.5</strong>. The next score (14) then gets rank <strong>4</strong> (skip 3).</p>
-  </div>
+  </div></div>
 
-  <div class="pg-foot">Ch19 Practical Investigation — Diagnostic Training Workbook · Page 8 / 13</div>
-</div>
-
-<!-- ================= PAGE 9: SIGNIFICANCE + 7 INGREDIENTS ================= -->
 <div class="page">
   <div class="pg-head">
     <div class="t">Step 4 — Significance decision</div>
@@ -615,7 +585,7 @@ ol.tight li { margin-bottom:4px; }
     <li>What <span class="bl" style="min-width:80px;"></span> is supported (restate it)</li>
   </ol>
 
-  <div class="sec workflow">Write the textbook's model conclusion (from memory first, then check p.13)</div>
+  <div class="sec workflow">Write the textbook's model conclusion (from memory first, then check the answer key)</div>
   <p class="hint2">"The calculated value of the Spearman's rank test was r = ___..." — write the full sentence.</p>
   <div class="wl tall"></div>
   <div class="wl tall"></div>
@@ -623,12 +593,8 @@ ol.tight li { margin-bottom:4px; }
   <div class="box workflow">
     <div class="bx-t">🎯 Hikaru's mistake (preview of Step 4 diagnostic)</div>
     <p style="font-size:9.5pt; margin:4px 0;">If Hikaru writes: <em>"The correlation is 0.18, so the food doesn't cause aggression"</em>, she has missed the critical value (0.18 vs n=100 critical) and used causal language. Always compare r<sub>s</sub> to critical value and use <strong>"due to chance"</strong> not <strong>"causes"</strong>.</p>
-  </div>
+  </div></div>
 
-  <div class="pg-foot">Ch19 Practical Investigation — Diagnostic Training Workbook · Page 9 / 13</div>
-</div>
-
-<!-- ================= PAGE 10: V/R/G ================= -->
 <div class="page">
   <div class="pg-head">
     <div class="t">Step 5 — V / R / G evaluation</div>
@@ -683,12 +649,8 @@ ol.tight li { margin-bottom:4px; }
       <td>Can we apply beyond the sample?</td>
       <td>Small n=10; volunteer bias; Western industrialised; male-only → not women, not other cultures.</td>
     </tr>
-  </table>
+  </table></div>
 
-  <div class="pg-foot">Ch19 Practical Investigation — Diagnostic Training Workbook · Page 10 / 13</div>
-</div>
-
-<!-- ================= PAGE 11: IMPROVEMENTS + HIKARU DIAGNOSTIC #3 ================= -->
 <div class="page">
   <div class="pg-head">
     <div class="t">Step 6 — Improvements + 🔍 Hikaru #3</div>
@@ -700,7 +662,7 @@ ol.tight li { margin-bottom:4px; }
 
   <div class="two">
     <div>
-      <p><strong>Validity improvement</strong> <span class="hint">link to which weakness on p.10</span></p>
+      <p><strong>Validity improvement</strong> <span class="hint">link to which weakness in Step 5</span></p>
       <div class="wl"></div>
       <p><strong>WHY this fixes it:</strong></p>
       <div class="wl"></div>
@@ -736,12 +698,8 @@ ol.tight li { margin-bottom:4px; }
   <div class="box hikaru">
     <div class="bx-t">📝 Self-check before moving on</div>
     <p style="font-size:9.5pt; margin:4px 0;">An "improvement" that doesn't address a specific weakness scores 0. Always write: <strong>weakness → improvement → WHY this fixes it</strong>. The "why" is the second mark.</p>
-  </div>
+  </div></div>
 
-  <div class="pg-foot">Ch19 Practical Investigation — Diagnostic Training Workbook · Page 11 / 13</div>
-</div>
-
-<!-- ================= PAGE 12: REPORT WRITING + 3 EXAM Qs ================= -->
 <div class="page">
   <div class="pg-head">
     <div class="t">Step 7 — Report writing + 3 exam Qs</div>
@@ -749,7 +707,7 @@ ol.tight li { margin-bottom:4px; }
   </div>
 
   <div class="sec workflow">Report skeleton</div>
-  <p class="hint2">Fill the 3 sections from your own study. Use the textbook checklists on p.12 of the courseware.</p>
+  <p class="hint2">Fill the 3 sections from your own study. Use the textbook checklists in the courseware §8.</p>
 
   <p><strong>Procedure section</strong> <span class="hint">8-point checklist (sample, apparatus, design, brief/debrief, location, individual/group, procedure + timings, controls)</span></p>
   <div class="wl"></div>
@@ -779,40 +737,43 @@ ol.tight li { margin-bottom:4px; }
   <div class="box workflow">
     <div class="bx-t">🚀 EXAM TIP (p.226)</div>
     <p style="font-size:9pt; margin:3px 0;">Treat your practical as the <strong>named study</strong>: AMSPRC + V/R/G = full marks.</p>
-  </div>
+  </div></div>
 
-  <div class="pg-foot">Ch19 Practical Investigation — Diagnostic Training Workbook · Page 12 / 13</div>
-</div>
-
-<!-- ================= PAGE 13: BRAIN DUMP + ANSWER KEY ================= -->
-<div class="page">
+<div class="page brk">
   <div class="pg-head">
-    <div class="t">Brain dump + answer key</div>
+    <div class="t">Brain dump 自测</div>
     <div class="r">FINAL CHECK</div>
   </div>
 
   <div class="sec">Brain dump — write everything you remember (5 min, no notes)</div>
-  <p class="hint2">Before checking the answer key below, set a 5-minute timer and write everything you remember about Ch19 here.</p>
+  <p class="hint2">Before checking the answer key, set a 5-minute timer and write everything you remember about Ch19 here.</p>
   <p class="hint2">Aim · hypothesis · operationalisation · sampling · ethics · controls · pilot · 6-step procedure · Spearman's rank · significance · V/R/G · improvements · 3 exam questions · AMSPRC</p>
   <div class="wl tall"></div>
   <div class="wl tall"></div>
+</div>
+
+<div class="page brk">
+  <div class="pg-head">
+    <div class="t">Answer key 答案速查</div>
+    <div class="r">FINAL CHECK</div>
+  </div>
 
   <div class="sec answer">Answer key — verify your answers</div>
 
-  <p><strong>p.2 — Spec 3.4 musts</strong>: (1) correlational study + descriptive stats + non-parametric test (Spearman's); (2) design decisions (co-variables, operationalise, ethics, hypothesis, controls); (3) scatter diagram; (4) Spearman's + statistical significance; (5) V/R/G; (6) report writing (procedure/results/discussion).</p>
+  <p><strong>Spec 3.4 &amp; workflow</strong>: (1) correlational study + descriptive stats + non-parametric test (Spearman's); (2) design decisions (co-variables, operationalise, ethics, hypothesis, controls); (3) scatter diagram; (4) Spearman's + statistical significance; (5) V/R/G; (6) report writing (procedure/results/discussion).</p>
 
-  <p><strong>p.3 — Worked example (pp.216-217)</strong>: Aim = "To investigate whether there is a link between the masculinity of a person and aggressive behaviour." H₁ = directional positive correlation between quiz score and game score. H₀ = "There will be no relationship... any relationship found will be due to chance." Co-variable 1 = masculinity quiz 0–100 (ordinal). Co-variable 2 = characters knocked down in video game 0–20 (ordinal).</p>
+  <p><strong>Step 1 · worked example (pp.216–217)</strong>: Aim = "To investigate whether there is a link between the masculinity of a person and aggressive behaviour." H₁ = directional positive correlation between quiz score and game score. H₀ = "There will be no relationship... any relationship found will be due to chance." Co-variable 1 = masculinity quiz 0–100 (ordinal). Co-variable 2 = characters knocked down in video game 0–20 (ordinal).</p>
 
-  <p><strong>p.4 — Hikaru Q1</strong>: "Were you aggressive today?" is <strong>nominal</strong> (yes/no). Spearman's needs at least ordinal. Q2: could be directional or non-directional; teacher rating supports either. Q3: 12 is below threshold; needs <strong>no one under 16</strong> + parental consent + child assent.</p>
-  <p><strong>p.6 — Hikaru</strong>: Q1 sampling = single school → unrepresentative, cannot generalise. Q2 ethics = informed consent alone not enough; child assent required; teacher rating risks protection from harm. Q3 reliability = 12-year-olds interpret "aggressive" inconsistently.</p>
+  <p><strong>Hikaru · Step 1</strong>: "Were you aggressive today?" is <strong>nominal</strong> (yes/no). Spearman's needs at least ordinal. Q2: could be directional or non-directional; teacher rating supports either. Q3: 12 is below threshold; needs <strong>no one under 16</strong> + parental consent + child assent.</p>
+  <p><strong>Hikaru · Step 2</strong>: Q1 sampling = single school → unrepresentative, cannot generalise. Q2 ethics = informed consent alone not enough; child assent required; teacher rating risks protection from harm. Q3 reliability = 12-year-olds interpret "aggressive" inconsistently.</p>
 
-  <p><strong>p.8 — Spearman worked</strong>: Σd² = 112.5; n=10; rₛ = 1 − (6 × 112.5)/(10 × 99) = 1 − 0.682 = <strong>0.318</strong>.</p>
-  <p><strong>p.9 — Significance</strong>: calculated 0.318 < critical 0.564 → <strong>not significant</strong> → accept null. Model conclusion: "The calculated value of the Spearman's rank test was r = 0.318. This was less than the critical value of 0.564 for a one-tailed test at p &lt; 0.05 with n = 10. Therefore the result is not significant and the null hypothesis can be supported, which states that there will be no relationship between masculinity and aggression, and any relationship found was due to chance."</p>
+  <p><strong>Step 4 · Spearman worked</strong>: Σd² = 112.5; n=10; rₛ = 1 − (6 × 112.5)/(10 × 99) = 1 − 0.682 = <strong>0.318</strong>.</p>
+  <p><strong>Step 4 · significance</strong>: calculated 0.318 < critical 0.564 → <strong>not significant</strong> → accept null. Model conclusion: "The calculated value of the Spearman's rank test was r = 0.318. This was less than the critical value of 0.564 for a one-tailed test at p &lt; 0.05 with n = 10. Therefore the result is not significant and the null hypothesis can be supported, which states that there will be no relationship between masculinity and aggression, and any relationship found was due to chance."</p>
 
-  <p><strong>p.10 — V/R/G textbook critiques</strong>: V — quiz superficial (face validity); game measures skill not aggression (ecological + concurrent); correlation ≠ cause (third variable). R — order effects; varied task gap; varied gaming experience. G — small n=10; volunteer bias; Western; male-only.</p>
-  <p><strong>p.11 — Improvements</strong>: V — Rosenzweig Picture-Frustration Test for ecological; comprehensive masculinity scale. R — identical time slot. G — random/stratified sampling; cross-cultural; both sexes.</p>
+  <p><strong>Step 5 · V/R/G critiques</strong>: V — quiz superficial (face validity); game measures skill not aggression (ecological + concurrent); correlation ≠ cause (third variable). R — order effects; varied task gap; varied gaming experience. G — small n=10; volunteer bias; Western; male-only.</p>
+  <p><strong>Step 6 · improvements</strong>: V — Rosenzweig Picture-Frustration Test for ecological; comprehensive masculinity scale. R — identical time slot. G — random/stratified sampling; cross-cultural; both sexes.</p>
 
-  <p><strong>p.12 — Q1 procedure 4 marks</strong>: Sample + Apparatus + Design + Procedure (full in courseware §8). <strong>Q2 significance 2 marks</strong>: calculated vs critical (1) + correct decision + hypothesis supported (1). <strong>Q3 improvement 2 marks</strong>: validity weakness (1) + linked improvement (1).</p>
+  <p><strong>Step 7 · report &amp; exam Qs</strong>: Sample + Apparatus + Design + Procedure (full in courseware §8). <strong>Q2 significance 2 marks</strong>: calculated vs critical (1) + correct decision + hypothesis supported (1). <strong>Q3 improvement 2 marks</strong>: validity weakness (1) + linked improvement (1).</p>
 
   <div class="sec answer">📌 Final self-check before the exam</div>
   <ul class="tight">
@@ -821,10 +782,7 @@ ol.tight li { margin-bottom:4px; }
     <li><span class="c"></span> I can spot the closed-question / single-school / yes-no issues in Hikaru's design.</li>
     <li><span class="c"></span> I can give one V, one R, one G weakness and a linked improvement for each.</li>
     <li><span class="c"></span> I can describe my procedure in 4 distinct points (sample / apparatus / design / procedure).</li>
-  </ul>
-
-  <div class="pg-foot">Ch19 Practical Investigation — Diagnostic Training Workbook · Page 13 / 13 · END</div>
-</div>
+  </ul></div>
 
 </body>
 </html>
