@@ -45,10 +45,10 @@
     body.dark .nav-btn:hover { border-color: #f97316; color: #f97316; }
 
     /* ===== PAGE LAYOUT (2-column Grid: sidebar + content) ===== */
-    .page-layout { display: grid; grid-template-columns: 170px minmax(0,1fr); gap: 24px; align-items: start; }
+    .page-layout { display: grid; grid-template-columns: 212px minmax(0,1fr); gap: 24px; align-items: start; }
 
     /* ===== SIDEBAR ===== */
-    .sidebar { width: 170px; flex-shrink: 0; position: sticky; top: 60px; max-height: calc(100vh - 80px); overflow-y: auto; padding: 12px 0; z-index: 50; }
+    .sidebar { width: 212px; flex-shrink: 0; position: sticky; top: 60px; max-height: calc(100vh - 80px); overflow-y: auto; padding: 12px 0; z-index: 50; }
     .sidebar::-webkit-scrollbar { width: 2px; }
     .sidebar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
     .sidebar-inner { background: #f8fafc; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
@@ -60,6 +60,32 @@
     .sb-item a { display: block; padding: 7px 14px 7px 18px; color: #475569; text-decoration: none; font-size: .76em; font-weight: 500; border-left: 3px solid transparent; transition: all .15s ease; line-height: 1.45; border-radius: 0 7px 7px 0; margin: 1px 4px 1px 0; }
     .sb-item a:hover { border-left-color: var(--primary); color: var(--primary-dark); font-weight: 600; background: linear-gradient(90deg, rgba(234,88,12,.07), transparent); }
     .sb-item a.sb-active { border-left-color: var(--primary); color: var(--primary-dark); font-weight: 700; background: linear-gradient(90deg, rgba(234,88,12,.12), transparent); }
+    .sb-legend { padding: 8px 14px 7px; font-size: .58em; line-height: 1.55; color: #94a3b8; background: #fff; border-bottom: 1px solid #e2e8f0; }
+    .sb-group { display: flex; align-items: center; gap: 5px; padding: 10px 14px 3px; font-size: .57em; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: #94a3b8; }
+    .sb-group .sb-t { flex: 1 1 auto; min-width: 0; }
+    .sb-item a { display: flex; align-items: flex-start; gap: 6px; }
+    .sb-t { flex: 1 1 auto; min-width: 0; }
+    .sb-freq { flex: 0 0 auto; font-size: .88em; font-weight: 700; padding: 1px 5px; border-radius: 5px; margin-top: 1px; letter-spacing: 0; }
+    .f-hot { background: #fee2e2; color: #b91c1c; }
+    .f-mid { background: #fef3c7; color: #b45309; }
+    .f-low { background: #f1f5f9; color: #64748b; }
+    .f-base { background: transparent; color: #cbd5e1; font-weight: 600; }
+    .sb-item a.sb-sub { padding-left: 24px; font-size: .7em; font-weight: 450; color: #64748b; position: relative; }
+    .sb-item a.sb-sub::before { content: ""; position: absolute; left: 13px; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: #cbd5e1; }
+    .sb-item a.sb-sub:hover::before, .sb-item a.sb-sub.sb-active::before { background: var(--primary); }
+    body.dark .sb-legend { background: #16213e; color: #64748b; border-bottom-color: #334155; }
+    body.dark .sb-group { color: #64748b; }
+    body.dark .f-hot { background: rgba(239,68,68,.2); color: #fca5a5; }
+    body.dark .f-mid { background: rgba(245,158,11,.2); color: #fcd34d; }
+    body.dark .f-low { background: rgba(148,163,184,.16); color: #cbd5e1; }
+    body.dark .f-base { background: transparent; color: #475569; }
+    body.dark .sb-item a.sb-sub { color: #94a3b8; }
+    .sb-item.sb-child { display: none; }
+    .sb-item.sb-child.show { display: block; }
+    .sb-item.has-child > a .sb-t::after { content: "\25B8"; font-size: .8em; color: #cbd5e1; margin-left: 5px; }
+    .sb-item.has-child.open > a .sb-t::after { content: "\25BE"; color: var(--primary); }
+    body.dark .sb-item.has-child > a .sb-t::after { color: #475569; }
+    .section[id], .section h3[id], .info-card[id] { scroll-margin-top: 76px; }
 
     /* ===== MAIN CONTENT (wider without Notes Panel) ===== */
     .main-content { min-width: 0; max-width: 900px; }
@@ -403,20 +429,50 @@
         <div class="sb-header-title">Topic C Contents</div>
         <div class="sb-header-sub">Chapter 15 · Brain & Aggression</div>
       </div>
+      <div class="sb-legend">数字 = 9 套真题（2022.01–2026.01）里考过该考点的套数</div>
       <ul class="sb-list">
-        <li class="sb-item"><a href="#s1" class="sb-active">1. Nervous System Overview</a></li>
-        <li class="sb-item"><a href="#s2">2. Neuron Structure</a></li>
-        <li class="sb-item"><a href="#s3">3. Action Potential</a></li>
-        <li class="sb-item"><a href="#s4">4. Synaptic Transmission</a></li>
-        <li class="sb-item"><a href="#s5">5. Brain Lobes</a></li>
-        <li class="sb-item"><a href="#s6">6. Brain Areas</a></li>
-        <li class="sb-item"><a href="#s7">7. Neurotransmitters</a></li>
-        <li class="sb-divider"></li>
-        <li class="sb-item"><a href="#s8">8. Hormones & Aggression ⭐</a></li>
-        <li class="sb-item"><a href="#s9">9. Genetics & Aggression ⭐⭐</a></li>
-        <li class="sb-item"><a href="#s10">🔟 Issues & Debates (AO3)</a></li>
-        <li class="sb-divider"></li>
-        <li class="sb-item"><a href="#exam">📝 Exam Practice (6Q)</a></li>
+        <li class="sb-item"><a href="#objectives"><span class="sb-t">🎯 Learning Objectives</span></a></li>
+        <li class="sb-group">Part 1 · Foundations 基础</li>
+        <li class="sb-item has-child" data-sec="s1"><a href="#s1" class="sb-active"><span class="sb-t">1 Nervous System</span></a></li>
+        <li class="sb-item sb-child" data-parent="s1"><a href="#s1-cns" class="sb-sub"><span class="sb-t">CNS 中枢神经</span></a></li>
+        <li class="sb-item sb-child" data-parent="s1"><a href="#s1-pns" class="sb-sub"><span class="sb-t">PNS 周围神经</span></a></li>
+        <li class="sb-item sb-child" data-parent="s1"><a href="#s1-ans" class="sb-sub"><span class="sb-t">ANS 自主神经</span></a></li>
+        <li class="sb-item has-child" data-sec="s2"><a href="#s2"><span class="sb-t">2 Neuron Structure</span><span class="sb-freq f-low">1/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s2"><a href="#s2-parts" class="sb-sub"><span class="sb-t">4 parts 四个部分</span></a></li>
+        <li class="sb-item has-child" data-sec="s3"><a href="#s3"><span class="sb-t">3 Action Potential</span><span class="sb-freq f-low">0/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s3"><a href="#s3-rest" class="sb-sub"><span class="sb-t">Resting potential 静息电位</span></a></li>
+        <li class="sb-item sb-child" data-parent="s3"><a href="#s3-stages" class="sb-sub"><span class="sb-t">4 stages 四阶段</span></a></li>
+        <li class="sb-item sb-child" data-parent="s3"><a href="#s3-thresh" class="sb-sub"><span class="sb-t">Threshold 阈值</span></a></li>
+        <li class="sb-item has-child" data-sec="s4"><a href="#s4"><span class="sb-t">4 Synaptic Transmission</span><span class="sb-freq f-low">0/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s4"><a href="#s4-struct" class="sb-sub"><span class="sb-t">Structures 关键结构</span></a></li>
+        <li class="sb-item sb-child" data-parent="s4"><a href="#s4-process" class="sb-sub"><span class="sb-t">Steps 传递过程</span></a></li>
+        <li class="sb-group"><span class="sb-t">Part 2 · Brain 脑与攻击</span><span class="sb-freq f-hot">5/9</span></li>
+        <li class="sb-item"><a href="#s5"><span class="sb-t">5 Brain Lobes</span></a></li>
+        <li class="sb-item has-child" data-sec="s6"><a href="#s6"><span class="sb-t">6 Brain Areas</span></a></li>
+        <li class="sb-item sb-child" data-parent="s6"><a href="#s6-amyg" class="sb-sub"><span class="sb-t">Amygdala 杏仁核</span></a></li>
+        <li class="sb-item sb-child" data-parent="s6"><a href="#s6-hypo" class="sb-sub"><span class="sb-t">Hypothalamus 下丘脑</span></a></li>
+        <li class="sb-item sb-child" data-parent="s6"><a href="#s6-pfc" class="sb-sub"><span class="sb-t">Prefrontal cortex 前额叶</span></a></li>
+        <li class="sb-item has-child" data-sec="s7"><a href="#s7"><span class="sb-t">7 Neurotransmitters</span><span class="sb-freq f-low">1/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s7"><a href="#s7-sero" class="sb-sub"><span class="sb-t">Serotonin 血清素</span></a></li>
+        <li class="sb-item sb-child" data-parent="s7"><a href="#s7-dopa" class="sb-sub"><span class="sb-t">Dopamine 多巴胺</span></a></li>
+        <li class="sb-item sb-child" data-parent="s7"><a href="#s7-gaba" class="sb-sub"><span class="sb-t">GABA</span></a></li>
+        <li class="sb-group">Part 3 · Aggression 攻击性解释</li>
+        <li class="sb-item has-child" data-sec="s8"><a href="#s8"><span class="sb-t">8 Hormones ⭐</span><span class="sb-freq f-hot">7/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-testo" class="sb-sub"><span class="sb-t">Testosterone 睾酮</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-cort" class="sb-sub"><span class="sb-t">Cortisol 皮质醇</span></a></li>
+        <li class="sb-item has-child" data-sec="s9"><a href="#s9"><span class="sb-t">9 Genetics ⭐⭐</span><span class="sb-freq f-hot">5/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-twin" class="sb-sub"><span class="sb-t">Twin studies 双生子</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-maoa" class="sb-sub"><span class="sb-t">MAOA gene</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-xyy" class="sb-sub"><span class="sb-t">XYY syndrome</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-adopt" class="sb-sub"><span class="sb-t">Adoption 收养研究</span></a></li>
+        <li class="sb-group">Part 4 · AO3 议题辩论</li>
+        <li class="sb-item has-child" data-sec="s10"><a href="#s10"><span class="sb-t">10 Issues &amp; Debates</span><span class="sb-freq f-mid">4/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-reduc" class="sb-sub"><span class="sb-t">Reductionism 还原论</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-determ" class="sb-sub"><span class="sb-t">Determinism 决定论</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-natnur" class="sb-sub"><span class="sb-t">Nature vs Nurture</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-ethic" class="sb-sub"><span class="sb-t">Ethics 伦理</span></a></li>
+        <li class="sb-group">Exam</li>
+        <li class="sb-item"><a href="#exam"><span class="sb-t">📝 Exam Practice (6Q)</span></a></li>
       </ul>
     </div>
   </aside>
@@ -463,7 +519,7 @@
     </ol>
   </div>
 
-  <h3>1.1 Central Nervous System (CNS)（中枢神经系统）</h3>
+  <h3 id="s1-cns">1.1 Central Nervous System (CNS)（中枢神经系统）</h3>
   <div class="blue-box">
     <p><strong>The CNS consists of the brain and spinal cord.</strong> It is the central processing and control point for all human behaviour.</p>
     <ul>
@@ -477,7 +533,7 @@
     <div class="figure-caption">Figure 15.2: The different divisions of the nervous system（神经系统的不同分区）</div>
   </div>
   
-  <h3>1.2 Peripheral Nervous System (PNS)（周围神经系统）</h3>
+  <h3 id="s1-pns">1.2 Peripheral Nervous System (PNS)（周围神经系统）</h3>
   <p>The nerves branching out from the CNS are collectively referred to as the <strong>PNS</strong>. This is responsible for facilitating communication between the CNS and the rest of the body.</p>
   
   <div class="compare-grid">
@@ -493,7 +549,7 @@
     </div>
   </div>
   
-  <h3>1.3 Autonomic Nervous System Divisions（自主神经系统的分支）</h3>
+  <h3 id="s1-ans">1.3 Autonomic Nervous System Divisions（自主神经系统的分支）</h3>
   <table>
     <tr>
       <th>Division（分支）</th>
@@ -538,15 +594,12 @@
     ▶ 中文逻辑总结
   </button>
   <div class="cn-summary-content">
-    <p><strong>🧠 神经系统就像一个国家的通信网络：</strong></p>
-    <p>• <strong>CNS（中枢）= 首都</strong>：大脑是总统府（决策中心），脊髓是高速公路（信息通道）</p>
-    <p>• <strong>PNS（周围）= 地方通信线路</strong>：</p>
-    <p>　- <strong>Somatic（躯体）</strong> = 你主动打电话（动手指、走路）</p>
-    <p>　- <strong>Autonomic（自主）</strong> = 自动运行的系统（心跳、消化）</p>
-    <p>• <strong>ANS 的两个分支就像油门和刹车：</strong></p>
-    <p>　- <strong>Sympathetic（交感）= 油门</strong>：遇到危险时踩油门，心跳加速，准备战斗或逃跑 🏃‍♂️</p>
-    <p>　- <strong>Parasympathetic（副交感）= 刹车</strong>：安全后踩刹车，身体放松，恢复平静 😴</p>
-    <p><strong>🎯 考试技巧：</strong>一定要能画出 Figure 15.2 的层级图！CNS → PNS → Somatic/Autonomic → Sympathetic/Parasympathetic</p>
+    <p><strong>🧠 神经系统分两层：</strong></p>
+    <p>• <strong>CNS（中枢）</strong> = 脑 + 脊髓，负责处理和决策。</p>
+    <p>• <strong>PNS（周围）</strong> = 连接中枢和身体各处的神经，负责传递信息。</p>
+    <p>• PNS 再分两支：<strong>Somatic（躯体）</strong> 管你能主动控制的动作（动手指、走路）；<strong>Autonomic（自主）</strong> 管自动运行的功能（心跳、消化）。</p>
+    <p>• Autonomic 再分两支：<strong>Sympathetic（交感）</strong> 在危险时启动「战斗或逃跑」（心跳加快、准备行动）；<strong>Parasympathetic（副交感）</strong> 在安全后恢复平静（「休息和消化」）。</p>
+    <p><strong>🔑 记住这条链：</strong>CNS/PNS → 躯体/自主 → 交感/副交感。交感 = 战斗逃跑，副交感 = 休息消化。</p>
   </div>
 </div>
 
@@ -571,7 +624,7 @@
     <div class="figure-caption">Figure 15.3: Structure of a neuron（神经元结构）</div>
   </div>
   
-  <h3>2.1 Four Main Parts of a Neuron（神经元的四个主要部分）</h3>
+  <h3 id="s2-parts">2.1 Four Main Parts of a Neuron（神经元的四个主要部分）</h3>
   
   <table>
     <tr>
@@ -642,14 +695,12 @@
     ▶ 中文逻辑总结
   </button>
   <div class="cn-summary-content">
-    <p><strong>🔌 神经元就像一根电话线：</strong></p>
-    <p>• <strong>Dendrites（树突）= 电话听筒</strong>：接收别人的信号 📞</p>
-    <p>• <strong>Cell Body（细胞体）= 总机</strong>：处理信号，决定是否转发 ☎️</p>
-    <p>• <strong>Axon（轴突）= 电话线</strong>：把信号传出去（可能很长！）</p>
-    <p>• <strong>Myelin Sheath（髓鞘）= 电线绝缘皮</strong>：防止信号泄漏，加速传输 ⚡</p>
-    <p>• <strong>Terminal Buttons（终扣）= 电话插头</strong>：连接到下一部电话</p>
-    <p><strong>🎯 记忆口诀：</strong>"<strong>D</strong>etect（树突接收）→ <strong>C</strong>ontrol（细胞体处理）→ <strong>T</strong>ransmit（轴突传递）→ <strong>P</strong>ass on（末梢传出）" = DCTP</p>
-    <p><strong>📌 Exam Focus（考试重点）：</strong>要能标注神经元图（Figure 15.3）的各个部分名称和功能。</p>
+    <p><strong>🔌 神经元四个部分，各司其职：</strong></p>
+    <p>• <strong>Dendrites（树突）</strong>：接收信号。</p>
+    <p>• <strong>Cell Body（细胞体）</strong>：处理信号，决定要不要往下传。</p>
+    <p>• <strong>Axon（轴突）</strong>：把信号传出去，外面包着 <strong>Myelin Sheath（髓鞘）</strong> 加速传导。</p>
+    <p>• <strong>Terminal Buttons（终扣）</strong>：把信号传给下一个神经元。</p>
+    <p><strong>🔑 记住顺序：</strong>树突收 → 细胞体处理 → 轴突传 → 终扣放（DCTP）。</p>
   </div>
 </div>
 
@@ -664,7 +715,7 @@
       <li><strong>Fires at threshold = −55mV</strong>（阈值-55mV触发）</li>
       <li><strong>4 stages:</strong> Resting → Depolarisation → Repolarisation → Resting（4阶段）</li>
       <li><strong>EPSP = excitatory (more likely to fire); IPSP = inhibitory (less likely)</strong></li>
-      <li><strong>Magic numbers: "70-55"</strong> — memorise this!（魔法数字：70-55）</li>
+      <li><strong>Key numbers:</strong> resting −70 mV · threshold −55 mV（静息 −70，触发 −55）</li>
     </ol>
   </div>
 
@@ -675,13 +726,13 @@
     <div class="figure-caption">Figure 15.4: An action potential — how a message is carried by the neuron（动作电位：神经元如何传递信息）</div>
   </div>
   
-  <h3>3.1 Resting Potential（静息电位）</h3>
+  <h3 id="s3-rest">3.1 Resting Potential（静息电位）</h3>
   <div class="blue-box">
     <p>Neurons have a <strong>resting membrane potential of about −70 millivolts</strong>（静息膜电位约-70毫伏）, meaning that the inside of the neuron has a slight negative charge relative to the outside.</p>
     <p>This is because when the neuron is at rest, the inside is <strong>negatively charged</strong> compared to the outside (more negative ions inside than outside).</p>
   </div>
   
-  <h3>3.2 The Four Stages of Action Potential（动作电位的四个阶段）</h3>
+  <h3 id="s3-stages">3.2 The Four Stages of Action Potential（动作电位的四个阶段）</h3>
   
   <table>
     <tr>
@@ -711,7 +762,7 @@
     </tr>
   </table>
   
-  <h3>3.3 Threshold and Firing（阈值与触发）</h3>
+  <h3 id="s3-thresh">3.3 Threshold and Firing（阈值与触发）</h3>
   <div class="note-box">
     <p>When a neuron receives enough <strong>excitatory messages（兴奋性信息）</strong>, or at least more excitatory messages than inhibitory ones, and these messages are sufficiently strong to reach the neuron's own threshold（阈值）, an action potential is triggered.</p>
     <p>This usually happens when the neuron's charge reaches approximately <strong>−55 millivolts</strong>.</p>
@@ -759,16 +810,13 @@
     ▶ 中文逻辑总结
   </button>
   <div class="cn-summary-content">
-    <p><strong>⚡ 动作电位就像多米诺骨牌倒下：</strong></p>
-    <p>• <strong>静息状态（−70mV）</strong>：骨牌竖立着，等待推倒 ⬛</p>
-    <p>• <strong>去极化（−55mV）</strong>：第一块骨牌被推倒，开始连锁反应 💥</p>
-    <p>• <strong>再极化</strong>：骨牌倒完后，开始重新竖立 🔙</p>
-    <p>• <strong>恢复静息</strong>：所有骨牌重新站好，等待下一次推动 ✅</p>
-    <p><strong>🎯 关键数字记忆：</strong>"<strong>70-55</strong>" — 静息-70，触发-55</p>
-    <p><strong>🔀 EPSP vs IPSP 类比：</strong></p>
-    <p>• <strong>EPSP（兴奋性）</strong> = 加油打气 👍 "快触发！"</p>
-    <p>• <strong>IPSP（抑制性）</strong> = 泼冷水 🚫 "别冲动！"</p>
-    <p><strong>📌 Exam Focus（考试重点）：</strong>要能用文字描述 Figure 15.4 的4个步骤，并解释每个步骤的电荷变化。</p>
+    <p><strong>⚡ 动作电位：一条「全或无」的电脉冲。</strong></p>
+    <p>• 神经元安静时，内部比外部更负，停在 <strong>−70 mV</strong>（静息电位）。</p>
+    <p>• 收到足够强的兴奋信号，内部冲到 <strong>−55 mV</strong>（阈值），就触发一个动作电位。</p>
+    <p>• 触发是「全或无」的：到了阈值就全开，不到就完全不开。</p>
+    <p>• 触发后 Na⁺ 涌入（去极化），随后 K⁺ 流出（复极化），自动回到 −70。</p>
+    <p>• <strong>EPSP</strong>（兴奋性）让神经元更容易触发；<strong>IPSP</strong>（抑制性）让它更难触发。</p>
+    <p><strong>🎯 记住这条链：</strong>−70 静息 → 冲到 −55 触发 → 全或无 → 自动复位。这个「冲不冲得过阈值」的机制，是后面理解「脑区失衡 → 兴奋性异常 → 冲动行为」的垫脚石。</p>
   </div>
 </div>
 
@@ -794,7 +842,7 @@
     <div class="figure-caption">Figure 15.5: The synaptic gap/cleft（突触间隙）</div>
   </div>
   
-  <h3>4.1 Key Structures（关键结构）</h3>
+  <h3 id="s4-struct">4.1 Key Structures（关键结构）</h3>
   <table>
     <tr>
       <th>Structure（结构）</th>
@@ -822,7 +870,7 @@
     </tr>
   </table>
   
-  <h3>4.2 The Process of Synaptic Transmission（突触传递的过程）</h3>
+  <h3 id="s4-process">4.2 The Process of Synaptic Transmission（突触传递的过程）</h3>
   <div class="green-box">
     <ol>
       <li><strong>Action potential arrives</strong> at the axon terminal（动作电位到达轴突末梢）</li>
@@ -866,16 +914,13 @@
     ▶ 中文逻辑总结
   </button>
   <div class="cn-summary-content">
-    <p><strong>🌉 窿触传递就像过河传信：</strong></p>
-    <p>• <strong>Presynaptic Neuron（突触前）= 河这边的人</strong>：带着信件（神经递质）来到河边 📨</p>
-    <p>• <strong>Synaptic Gap（突触间隙）= 河流</strong>：不能直接走过去，需要船（囊泡）🚢</p>
-    <p>• <strong>Calcium Ions（Ca²⁺）= 开船指令</strong>：Ca²⁺一来，船就出发 ⚓</p>
-    <p>• <strong>Vesicles（囊泡）= 渡船</strong>：装载神经递质，渡过河流 🛶</p>
-    <p>• <strong>Postsynaptic Neuron（突触后）= 河那边的人</strong>：收到信件，看内容决定下一步行动 📬</p>
-    <p><strong>🔄 终止机制（防止过度刺激）：</strong></p>
-    <p>• <strong>Reuptake（重吸收）</strong>：把信收回（像回收快递包装）♻️</p>
-    <p>• <strong>Enzyme Breakdown（酶分解）</strong>：把信撕碎（像碎纸机）🔥</p>
-    <p><strong>🎯 考试必背流程：</strong>"<strong>电信号到达 → Ca²⁺进入 → 囊泡融合 → 递质释放 → 受体结合 → 新信号产生 → 重吸收/分解</strong>"</p>
+    <p><strong>🌉 突触传递：信号如何跨过两个神经元之间的间隙。</strong></p>
+    <p>• 电信号到达 <strong>Presynaptic Neuron（突触前神经元）</strong> 的末梢。</p>
+    <p>• 这触发 <strong>Ca²⁺（钙离子）</strong> 进入，让 <strong>Vesicles（囊泡）</strong> 与细胞膜融合。</p>
+    <p>• 囊泡把 <strong>Neurotransmitters（神经递质）</strong> 释放进 <strong>Synaptic Gap（突触间隙）</strong>。</p>
+    <p>• 递质结合到 <strong>Postsynaptic Neuron（突触后神经元）</strong> 的受体上，触发新的电信号。</p>
+    <p>• 结束后，递质被 <strong>Reuptake（重吸收）</strong> 回收，或被 <strong>酶分解</strong>，防止信号一直不停。</p>
+    <p><strong>🔑 记住这条链：</strong>电信号到达 → Ca²⁺ 进入 → 囊泡融合 → 递质释放 → 受体结合 → 新信号 → 重吸收/分解。</p>
   </div>
 </div>
 
@@ -976,13 +1021,12 @@
     ▶ 中文逻辑总结
   </button>
   <div class="cn-summary-content">
-    <p><strong>🧠 四个脑叶就像公司的四个部门：</strong></p>
-    <p>• <strong>Frontal Lobe（额叶）= CEO办公室 🤵</strong>：在前方指挥全局——做决策、定计划、控制运动、产生语言、塑造人格</p>
-    <p>• <strong>Parietal Lobe（顶叶）= 感觉部门 👆</strong>：处理触摸、温度、痛觉，帮你感知空间位置（闭眼也能摸到鼻子）</p>
-    <p>• <strong>Temporal Lobe（颞叶）= 记忆档案库 + 听力部 👂</strong>：存储长期记忆（海马体在这里），理解语言，识别面孔和声音</p>
-    <p>• <strong>Occipital Lobe（枕叶）= 视觉处理中心 👁️</strong>：在大脑最后面，专门处理眼睛看到的一切——颜色、形状、运动</p>
-    <p><strong>🎯 记忆法："FPTO" = Front-Parietal-Temporal-Occipital = 从前往后数</strong></p>
-    <p><strong>📌 Exam Focus（考试重点）：</strong>额叶功能最多最复杂（推理+运动+语言+人格），最容易出大题。</p>
+    <p><strong>🧠 四个脑叶，从前往后各管一块：</strong></p>
+    <p>• <strong>Frontal Lobe（额叶）</strong>：最前，管推理、决策、运动控制、语言（Broca 区）、人格。</p>
+    <p>• <strong>Parietal Lobe（顶叶）</strong>：管体感——触摸、温度、痛觉、空间位置。</p>
+    <p>• <strong>Temporal Lobe（颞叶）</strong>：管听觉、语言理解（Wernicke 区）、长期记忆（海马体）。</p>
+    <p>• <strong>Occipital Lobe（枕叶）</strong>：最后，管视觉——颜色、形状、运动。</p>
+    <p><strong>🔑 记住：</strong>FPTO 从前往后 = 额（想/动/说）→ 顶（摸）→ 颞（听）→ 枕（看）。</p>
   </div>
 </div>
 
@@ -994,7 +1038,7 @@
     <h4>🎯 Quick Summary（本章要点）</h4>
     <ol>
       <li><strong>🔴 Promote aggression:</strong> Amygdala (emotion/fear) + Hypothalamus (attack centres)（促进攻击性）</li>
-      <li><strong>🟢 Inhibit aggression:</strong> Prefrontal Cortex = "the brakes" on impulse（抑制攻击性=刹车）</li>
+      <li><strong>🟢 Inhibit aggression:</strong> Prefrontal Cortex (impulse control)（抑制攻击性：前额叶的冲动控制）</li>
       <li><strong>⚪ Indirect roles:</strong> Hippocampus (memory/learning) + Thalamus (sensory relay)（间接作用）</li>
       <li><strong>Balance model:</strong> Limbic system (aggression) ↔ PFC (control)（平衡模型：边缘系统 vs 前额叶）</li>
     </ol>
@@ -1010,7 +1054,7 @@
   <div class="info-cards-grid">
 
     <!-- Card 1: Amygdala -->
-    <div class="info-card" onclick="this.classList.toggle('open')">
+    <div class="info-card" id="s6-amyg" onclick="this.classList.toggle('open')">
       <div class="info-card-header">
         <div class="info-card-icon icon-brain">🧠</div>
         <div class="info-card-title">
@@ -1041,7 +1085,7 @@
     </div>
 
     <!-- Card 2: Hypothalamus -->
-    <div class="info-card" onclick="this.classList.toggle('open')">
+    <div class="info-card" id="s6-hypo" onclick="this.classList.toggle('open')">
       <div class="info-card-header">
         <div class="info-card-icon icon-brain">🎯</div>
         <div class="info-card-title">
@@ -1132,7 +1176,7 @@
     </div>
 
     <!-- Card 5: Prefrontal Cortex -->
-    <div class="info-card" onclick="this.classList.toggle('open')">
+    <div class="info-card" id="s6-pfc" onclick="this.classList.toggle('open')">
       <div class="info-card-header">
         <div class="info-card-icon icon-control">🛡️</div>
         <div class="info-card-title">
@@ -1185,7 +1229,7 @@
     <ol>
       <li>Amygdala = emotion/fear/threat → increases aggression（杏仁核 = 情绪/恐惧/威胁 → 增加攻击性）</li>
       <li>Hypothalamus = attack centres/hormones → triggers aggression（下丘脑 = 攻击中心/激素 → 触发攻击性）</li>
-      <li>PFC = impulse control/inhibits aggression → "the brakes"（前额叶 = 冲动控制/抑制攻击性 = "刹车"）</li>
+      <li>PFC = impulse control/inhibits aggression（前额叶 = 冲动控制/抑制攻击性）</li>
       <li>Hippocampus = memory → learns aggressive behaviours（海马体 = 记忆 → 学习攻击性行为）</li>
       <li>Thalamus = sensory relay → indirect role via arousal（丘脑 = 感觉中继 → 通过唤醒间接作用）</li>
       <li>Balance: Limbic system (aggression) vs PFC (control)（平衡：边缘系统 vs 前额叶皮层）</li>
@@ -1197,16 +1241,13 @@
     ▶ 中文逻辑总结
   </button>
   <div class="cn-summary-content">
-    <p><strong>🎭 关键脑区就像戏剧中的角色：</strong></p>
-    <p>• <strong>Amygdala（杏仁核）= 警报器 🚨</strong>：检测威胁和恐惧，一有危险就大喊"战斗！"或"逃跑！"</p>
-    <p>• <strong>Hypothalamus（下丘脑）= 指挥官 🎖️</strong>：接到警报后，下令释放激素，调动全身资源准备战斗</p>
-    <p>• <strong>Prefrontal Cortex（前额叶皮层）= 理智的成年人 🧑‍💼</strong>：冷静分析情况，说"等等，也许不该打架"，踩住刹车</p>
-    <p>• <strong>Hippocampus（海马体）= 历史记录员 📚</strong>：记住上次打架的后果，帮助学习什么情况下该/不该攻击</p>
-    <p>• <strong>Thalamus（丘脑）= 通讯中继站 📡</strong>：把所有感觉信息传递给正确的部门</p>
-    <p><strong>⚔️ 攻击性的平衡模型：</strong></p>
-    <p><strong>杏仁核 + 下丘脑（踩油门）</strong> ↔ <strong>前额叶皮层（踩刹车）</strong></p>
-    <p>正常情况下两者平衡；如果<strong>油门太强</strong>（杏仁核过度活跃）或<strong>刹车失灵</strong>（前额叶损伤）→ 攻击性行为失控</p>
-    <p><strong>🎯 考试应用：</strong>用这个模型解释为什么青少年更容易冲动（前额叶未发育完全 = 刹车不灵）！</p>
+    <p><strong>🎭 关键脑区在攻击中各管一块：</strong></p>
+    <p>• <strong>Amygdala（杏仁核）</strong>：检测威胁和恐惧，触发「战斗或逃跑」的情绪反应。</p>
+    <p>• <strong>Hypothalamus（下丘脑）</strong>：接到信号后调动身体资源（释放激素），准备行动。</p>
+    <p>• <strong>Prefrontal Cortex（前额叶）</strong>：冷静评估、抑制冲动，阻止不必要的攻击。</p>
+    <p>• <strong>Hippocampus（海马体）</strong>：记忆，帮助判断过去类似情况的后果。</p>
+    <p>• <strong>Thalamus（丘脑）</strong>：把感觉信息转给对应脑区。</p>
+    <p><strong>⚔️ 平衡模型：</strong>杏仁核 + 下丘脑推动攻击，前额叶抑制攻击。两者平衡时行为正常；杏仁核过度活跃、或前额叶受损 → 攻击失控。这也解释了青少年为什么更容易冲动（前额叶还没发育完全）。</p>
   </div>
 </div>
 
@@ -1220,7 +1261,7 @@
       <li><strong>⭐⭐⭐ Serotonin (5-HT):</strong> Low levels → ↑ aggression (inhibitory role)（低血清素→高攻击性）</li>
       <li><strong>⭐⭐ Dopamine:</strong> High levels → ↑ aggression (reward/motivation)（高多巴胺→高攻击性）</li>
       <li><strong>⭐⭐ GABA:</strong> Low levels → ↑ aggression (main inhibitor)（低GABA→高攻击性，主抑制剂）</li>
-      <li><strong>Danger combo:</strong> Low serotonin + High dopamine + Low GABA = 🚨 HIGH RISK（危险组合）</li>
+      <li><strong>Combined risk:</strong> Low serotonin + High dopamine + Low GABA（低血清素 + 高多巴胺 + 低 GABA）</li>
       <li><strong>AO3 caveat:</strong> Most evidence is correlational, not causal!（AO3：大多相关性非因果！）</li>
     </ol>
   </div>
@@ -1280,7 +1321,7 @@
     </div>
 
     <!-- Card 3: Dopamine ⭐⭐ -->
-    <div class="info-card" onclick="this.classList.toggle('open')">
+    <div class="info-card" id="s7-dopa" onclick="this.classList.toggle('open')">
       <div class="info-card-header">
         <div class="info-card-icon icon-chemical">🎯</div>
         <div class="info-card-title">
@@ -1308,7 +1349,7 @@
     </div>
 
     <!-- Card 4: Serotonin ⭐⭐⭐ -->
-    <div class="info-card" onclick="this.classList.toggle('open')">
+    <div class="info-card" id="s7-sero" onclick="this.classList.toggle('open')">
       <div class="info-card-header">
         <div class="info-card-icon icon-control">😌</div>
         <div class="info-card-title">
@@ -1362,7 +1403,7 @@
     </div>
 
     <!-- Card 6: GABA ⭐⭐ -->
-    <div class="info-card" onclick="this.classList.toggle('open')">
+    <div class="info-card" id="s7-gaba" onclick="this.classList.toggle('open')">
       <div class="info-card-header">
         <div class="info-card-icon icon-control">🛡️</div>
         <div class="info-card-title">
@@ -1444,16 +1485,13 @@
     ▶ 中文逻辑总结
   </button>
   <div class="cn-summary-content">
-    <p><strong>🧪 神经递质就像汽车的控制系统：</strong></p>
-    <p>• <strong>Serotonin（血清素）= 冷静剂 😌</strong>：让你保持平和，不容易冲动。水平过低 → 冷静剂不够 → 容易路怒症、打架</p>
-    <p>• <strong>Dopamine（多巴胺）= 加速燃料 ⛽</strong>：给你动力和奖励感。水平过高 → 太追求刺激 → 把打架当成"好玩的事"</p>
-    <p>• <strong>GABA = 主刹车系统 🛑</strong>：全车最重要的抑制剂。水平过低 → 刹车失灵 → 控制不住攻击冲动</p>
-    <p><strong>📊 危险组合：</strong>低血清素（冷静不足）+ 高多巴胺（追求刺激）+ 低GABA（刹车失灵）= <strong>高度攻击风险！</strong> 🚨</p>
-    <p><strong>🎯 AO3 批判要点：</strong></p>
-    <p>• 大多数研究只是<strong>相关性</strong>，不是因果关系 ❗</p>
-    <p>• 可能是<strong>反向因果</strong>：不是低血清素导致攻击，而是攻击行为降低了血清素 🔄</p>
-    <p>• 很多研究用<strong>动物</strong>，推广到人类要谨慎 🐁→🧑</p>
-    <p><strong>💡 考试答题模板：</strong>"While studies show a correlation between low serotonin and aggression, we must be cautious about claiming causation due to reverse causality issues and third variable problems..."</p>
+    <p><strong>🧪 三个神经递质，各自影响攻击：</strong></p>
+    <p>• <strong>Serotonin（血清素）</strong>：起抑制攻击的作用。水平过低 → 冲动、易攻击。</p>
+    <p>• <strong>Dopamine（多巴胺）</strong>：与奖励和动机有关。水平过高 → 追求刺激，把攻击当成「有回报」的事。</p>
+    <p>• <strong>GABA</strong>：大脑主要的抑制性递质。水平过低 → 抑制不足 → 攻击冲动更难被压住。</p>
+    <p><strong>📊 三者叠加：</strong>低血清素 + 高多巴胺 + 低 GABA = 攻击风险最高。</p>
+    <p><strong>🔑 记住：</strong>血清素 = 抑制攻击；多巴胺 = 奖励驱动；GABA = 主抑制。</p>
+    <p><strong>AO3 批判：</strong>① 多数是相关研究，不是因果；② 可能是反向因果（攻击行为反过来降低血清素）；③ 很多证据来自动物，推广到人类要谨慎。</p>
   </div>
 </div>
 
@@ -1464,9 +1502,9 @@
   <div class="quick-summary">
     <h4>🎯 Quick Summary（本章要点）</h4>
     <ol>
-      <li><strong>Testosterone (⛽ accelerator):</strong> Organisational (prenatal) + Activational (adult) effects（睾酮：组织化+激活效应）</li>
-      <li><strong>Cortisol (🛑 brakes):</strong> High = calm; Low = impulsive/aggressive（皮质醇：高=冷静，低=冲动）</li>
-      <li><strong>⚡ Critical interaction:</strong> Low cortisol + High testosterone = highest aggression risk!（危险组合！）</li>
+      <li><strong>Testosterone:</strong> Organisational (prenatal) + Activational (adult) effects（睾酮：组织化 + 激活两段作用）</li>
+      <li><strong>Cortisol:</strong> High = calm; Low = impulsive/aggressive（皮质醇：高=冷静，低=冲动）</li>
+      <li><strong>Key interaction:</strong> Low cortisol + High testosterone = highest aggression risk（低皮质醇 + 高睾酮 = 最高攻击风险）</li>
       <li><strong>Key studies:</strong> D'Andrade (1966), Mazur (1983), Dabbs (1991), Popma (2007)</li>
       <li><strong>AO3 issues:</strong> Correlation ≠ causation, reductionism, determinism, ethics</li>
     </ol>
@@ -1474,7 +1512,7 @@
 
   <p><strong>Hormones（激素）</strong> are chemical messengers produced by glands that travel through the bloodstream to target organs. Two key hormones have been linked to <strong>aggressive behaviour（攻击性行为）</strong>:</p>
 
-  <h3>8.1 Testosterone（睾酮）</h3>
+  <h3 id="s8-testo">8.1 Testosterone（睾酮）</h3>
 
   <div class="key-box">
     <h4>📌 Key Term: Androgen（雄激素）</h4>
@@ -1591,7 +1629,7 @@
       </div>
     </div>
 
-  <h3>8.2 Cortisol（皮质醇）</h3>
+  <h3 id="s8-cort">8.2 Cortisol（皮质醇）</h3>
 
   <div class="key-box">
     <h4>📌 Key Term: Stress Hormone（压力激素）</h4>
@@ -1725,22 +1763,12 @@
     ▶ 中文逻辑总结
   </button>
   <div class="cn-summary-content">
-    <p><strong>💊 激素就像汽车的"油门"和"刹车系统"：</strong></p>
-    <p>• <strong>Testosterone（睾酮）= 油门 ⛽</strong>：让你更有力量、更想支配、更少恐惧。产前暴露改变大脑结构（永久），成年后激活攻击行为（临时）</p>
-    <p>• <strong>Cortisol（皮质醇）= 刹车 🛑</strong>：压力大时分泌，让你保持冷静谨慎。水平过低 → 刹车失灵 → 容易冲动攻击</p>
-    <p><strong>🎯 最危险的组合：</strong></p>
-    <p><strong>高睾酮（踩死油门）+ 低皮质醇（刹车失灵）= 极度危险！🚨</strong></p>
-    <p>这就是为什么 Dabbs (1991) 发现最暴力的罪犯都是这个组合！</p>
-    <p><strong>💡 类比记忆：</strong></p>
-    <p>• 睾酮 = 赛车的引擎马力（越大越猛）</p>
-    <p>• 皮质醇 = 刹车系统灵敏度（越低越难控制）</p>
-    <p>• 攻击性 = 车速（马力大 + 刹车差 = 超速飙车 🏎️💨）</p>
-    <p><strong>AO3 批判要点：</strong></p>
-    <p>• 大多数研究只是<strong>相关性</strong>（不能证明因果关系）❗</p>
-    <p>• <strong>还原论</strong>：把复杂行为简化为激素，忽略社会/认知因素 ❗</p>
-    <p>• <strong>决定论</strong>：暗示人无法控制自己的行为 ❗</p>
-    <p>• <strong>伦理问题</strong>：人类阉割研究违反伦理 ❗</p>
-    <p><strong>🎯 考试答题模板：</strong>"Hormonal explanations offer strong empirical support through consistent correlations between testosterone/cortisol and aggression. However, these explanations face criticism for being reductionist (ignoring social factors), deterministic (removing personal responsibility), and based primarily on correlational evidence..."</p>
+    <p><strong>💊 激素解释攻击，靠两条相反的路：</strong></p>
+    <p>• <strong>Testosterone（睾酮）</strong>：让人更想争支配、更少恐惧。它有两段作用——产前「组织化」（永久塑造脑结构）+ 成年后「激活」（即时影响行为）。</p>
+    <p>• <strong>Cortisol（皮质醇）</strong>：压力时分泌，让人冷静、克制冲动。水平过低 → 克制失灵 → 容易冲动攻击。</p>
+    <p><strong>🎯 最危险的组合：</strong>低皮质醇（克制失灵）+ 高睾酮（想争支配）= 最可能冲动攻击。这就是 Dabbs (1991) 在囚犯里发现的交互：激素不是单独起作用，而是互相调节。</p>
+    <p><strong>🔑 记住：</strong>睾酮 = 组织化（塑形）+ 激活（即时）；低皮质醇 + 高睾酮 = 最高风险。</p>
+    <p><strong>AO3 批判：</strong>① 多数是相关研究，不能证明因果；② 还原论（只讲激素，忽略社会/认知）；③ 决定论（暗示人无法自控）；④ 伦理（阉割研究不道德）。</p>
   </div>
 </div>
 
@@ -1761,7 +1789,7 @@
 
   <p><strong>Genetics（遗传学）</strong> explores whether aggressive behaviour can be inherited or influenced by our genes. Researchers use several methods to investigate this relationship:</p>
 
-  <h3>9.1 Twin Studies（双生子研究）</h3>
+  <h3 id="s9-twin">9.1 Twin Studies（双生子研究）</h3>
 
   <div class="key-box">
     <h4>📌 Key Term: Twin Study Methodology（双生子研究方法）</h4>
@@ -1821,7 +1849,7 @@
     <p>Meta-analyses suggest approximately <strong>50% heritability（约50%遗传率）</strong> for aggressive behaviour — meaning about half of the variation in aggression can be explained by genetic differences.（荟萃分析表明攻击性约50%可归因于遗传——意味着约一半的攻击性变异可用遗传差异解释。）</p>
   </div>
 
-  <h3>9.2 The MAOA Gene（MAOA 基因 — "Warrior Gene" 战士基因）</h3>
+  <h3 id="s9-maoa">9.2 The MAOA Gene（MAOA 基因 — "Warrior Gene" 战士基因）</h3>
 
   <div class="key-box">
     <h4>📌 Key Term: MAOA (Monoamine Oxidase A)（单胺氧化酶A）</h4>
@@ -1901,7 +1929,7 @@
       </div>
     </div>
 
-  <h3>9.3 XYY Syndrome（XYY 综合征）</h3>
+  <h3 id="s9-xyy">9.3 XYY Syndrome（XYY 综合征）</h3>
 
   <div class="key-box">
     <h4>📌 Key Term: XYY Syndrome（XYY 综合征）</h4>
@@ -1987,7 +2015,7 @@
       </ol>
     </div>
 
-    <h3>9.4 Adoption Studies（收养研究）</h3>
+    <h3 id="s9-adopt">9.4 Adoption Studies（收养研究）</h3>
 
     <p><strong>Adoption studies（收养研究）</strong> compare adopted children's behaviour with both their <strong>biological parents（亲生父母，提供基因）</strong> and their <strong>adoptive parents（养父母，提供环境）</strong>:</p>
 
@@ -2122,7 +2150,7 @@
     <ol>
       <li><strong>Reductionism vs Holism:</strong> Bio explanations simplify → lose richness（还原论vs整体论）</li>
       <li><strong>Determinism vs Free Will:</strong> "Genes made me do it" → legal defence issues（决定论vs自由意志）</li>
-      <li><strong>⭐ Nature × Nurture:</strong> Caspi (2002) diathesis-stress model is gold standard!（先天×后天交互）</li>
+      <li><strong>⭐ Nature × Nurture:</strong> Caspi (2002) diathesis-stress model（先天 × 后天交互）</li>
       <li><strong>Ethics:</strong> Animal welfare, castration, genetic discrimination（伦理：动物福利、阉割、基因歧视）</li>
       <li><strong>Exam tip:</strong> Always discuss BOTH sides with Topic C examples!</li>
     </ol>
@@ -2130,7 +2158,7 @@
 
   <p>When evaluating biological explanations of aggression, you should consider these key debates（评估生物解释时应考虑这些关键辩论）:</p>
 
-  <h3>10.1 Reductionism vs Holism（还原论 vs 整体论）</h3>
+  <h3 id="s10-reduc">10.1 Reductionism vs Holism（还原论 vs 整体论）</h3>
 
   <div class="debate-box">
     <h4>🔄 The Debate（辩论）</h4>
@@ -2161,7 +2189,7 @@
     <p>Biological explanations are <strong>reductionist</strong> because they simplify complex aggressive behaviour to hormones, genes, or brain structures. While this allows for scientific measurement and objective research, it <strong>ignores important cognitive, social, and cultural factors</strong> that also influence aggression.（生物解释是还原论的，因为它们将复杂的攻击性行为简化为激素、基因或脑结构。虽然这允许科学测量和客观研究，但它忽略了同样影响攻击性的重要认知、社会和文化因素。）</p>
   </div>
 
-  <h3>10.2 Determinism vs Free Will（决定论 vs 自由意志）</h3>
+  <h3 id="s10-determ">10.2 Determinism vs Free Will（决定论 vs 自由意志）</h3>
 
   <div class="debate-box">
     <h4>⚖️ The Debate（辩论）</h4>
@@ -2196,7 +2224,7 @@
     </ul>
   </div>
 
-  <h3>10.3 Nature vs Nurture（先天 vs 后天）</h3>
+  <h3 id="s10-natnur">10.3 Nature vs Nurture（先天 vs 后天）</h3>
 
   <div class="debate-box">
     <h4>🧬🌱 The Interactionist View（交互主义观点）⭐</h4>
@@ -2208,7 +2236,7 @@
       <p>• <strong>Diathesis（素质/易感性）:</strong> MAOA-L gene (genetic vulnerability)（MAOA-L基因，遗传易感性）</p>
       <p>• <strong>Stress（压力/触发因素）:</strong> Childhood maltreatment (environmental trigger)（童年虐待，环境触发因素）</p>
       <p>• <strong>Outcome（结果）:</strong> Antisocial behaviour ONLY when BOTH present（反社会行为仅在两者同时存在时出现）</p>
-      <p><em>This is the gold standard for explaining gene-environment interaction!（这是解释基因-环境交互的金标准！）</em></p>
+      <p><em>This is a key example of gene-environment interaction.（这是基因-环境交互的一个关键例子。）</em></p>
     </div>
 
     <p><strong>Other Examples of Interaction（其他交互案例）:</strong></p>
@@ -2219,7 +2247,7 @@
     </ul>
   </div>
 
-  <h3>10.4 Ethical Issues in Biological Psychology Research（生物心理学研究的伦理问题）</h3>
+  <h3 id="s10-ethic">10.4 Ethical Issues in Biological Psychology Research（生物心理学研究的伦理问题）</h3>
 
   <div class="warn-box">
     <h4>🔬 Key Ethical Concerns（关键伦理关切）</h4>
@@ -2268,7 +2296,7 @@
       <li><strong>Animal Ethics:</strong> Cost-benefit analysis; welfare concerns vs scientific value</li>
       <li><strong>Human Ethics:</strong> Castration violates autonomy; genetic screening risks discrimination</li>
       <li><strong>Social Control:</strong> Bio explanations could justify coercion — who defines "normal"?</li>
-      <li><strong>AO3 Gold Standard:</strong> Always discuss BOTH sides of each debate; use specific examples from Topic C</li>
+      <li><strong>AO3:</strong> Consider both sides of each debate, with specific examples（同时考虑每个辩论的正反两面，配具体例子）</li>
     </ol>
   </div>
 
@@ -2277,40 +2305,27 @@
     ▶ 中文逻辑总结
   </button>
   <div class="cn-summary-content">
-    <p><strong>⚖️ 四大哲学辩论——AO3 重点</strong></p>
+    <p><strong>⚖️ 生物解释攻击，引出了四个辩论：</strong></p>
 
     <p><strong>🔄 辩论1：还原论 vs 整体论</strong></p>
-    <p>• <strong>还原论（生物学的立场）</strong>：把攻击性简化为"就是血清素低"、"就是睾酮高"、"就是MAOA基因突变"</p>
-    <p>• <strong>优点</strong>：可以科学测量、客观研究、精确操作</p>
-    <p>• <strong>缺点</strong>：丢失丰富性！一个人为什么会打架，可能是因为贫穷、童年创伤、文化价值观、群体压力……</p>
-    <p>• 💡 <strong>考试金句</strong>："While reductionism allows for scientific investigation, it oversimplifies the multi-factorial nature of aggressive behaviour."（虽然还原论允许科学研究，但它过度简化了攻击性行为的多因素性质。）</p>
+    <p>• <strong>还原论（生物学的立场）</strong>：把攻击简化为「就是血清素低」「就是睾酮高」。</p>
+    <p>• <strong>好处</strong>：可以科学测量、精确操作、客观研究。</p>
+    <p>• <strong>代价</strong>：丢掉了攻击的复杂成因——贫穷、童年创伤、文化、群体压力都可能是原因。</p>
 
     <p><strong>⚖️ 辩论2：决定论 vs 自由意志</strong></p>
-    <p>• <strong>决定论（生物学的隐含立场）</strong>：你的行为已经被基因/激素决定了，你没有选择</p>
-    <p>• <strong>实际问题</strong>：</p>
-    <p>  - 🚨 <strong>法律辩护</strong>："法官大人，是我的MAOA基因让我杀人的，不是我故意的！"</p>
-    <p>  - 💊 <strong>治疗导向</strong>：如果决定了，那就吃药/做手术吧，别惩罚了</p>
-    <p>  - 🔒 <strong>社会控制</strong>：强制"生物上有风险"的人接受治疗</p>
-    <p>• 💡 <strong>反驳决定论</strong>：康复项目有效果→人有改变能力；道德责任需要自由意志</p>
+    <p>• <strong>决定论</strong>：行为已经被基因/激素决定，人没有选择。</p>
+    <p>• <strong>后果</strong>：① 可能被用来当法律辩护（「是基因让我犯罪的」）；② 可能导向「吃药/手术」而非「承担责任」；③ 可能被用来强制「治疗」某些人。</p>
+    <p>• <strong>反驳</strong>：康复项目有效，说明人有改变能力；道德责任需要自由意志。</p>
 
-    <p><strong>🧬🌱 辩论3：先天 vs 后天 → 交互主义（正确答案）</strong></p>
-    <p>• ❌ <strong>错误答案</strong>："完全是先天决定的" 或 "完全是后天决定的"</p>
-    <p>• ✅ <strong>正确答案</strong>："两者交互！"（Nature AND Nurture, not Nature OR Nurture）</p>
-    <p>• ⭐ <strong>王牌案例：Caspi 2002 MAOA研究</strong></p>
-    <p>  - 只有基因（MAOA-L）= 正常 ✅</p>
-    <p>  - 只有环境（虐待）= 中等风险</p>
-    <p>  - 基因+环境同时存在 = 高风险！🔴</p>
-    <p>• 💡 <strong>模型名称：Diathesis-Stress Model（素质-压力模型）</strong> ← 考试写出来加分！</p>
+    <p><strong>🧬🌱 辩论3：先天 vs 后天 → 交互</strong></p>
+    <p>• 不是「先天」或「后天」二选一，而是两者交互（nature AND nurture）。</p>
+    <p>• <strong>Caspi 2002 是关键证据</strong>：只有 MAOA-L 基因 = 正常；只有童年虐待 = 中等风险；基因 + 虐待同时存在 = 高风险。这个「基因 × 环境」的模式叫 <strong>Diathesis-Stress Model（素质-压力模型）</strong>。</p>
 
     <p><strong>🔬 辩论4：伦理问题</strong></p>
-    <p>• <strong>动物实验</strong>：为了理解人类攻击性而伤害动物，值得吗？🐁</p>
-    <p>• <strong>人类阉割</strong>：虽然有效但极度不道德</p>
-    <p>• <strong>基因筛查</strong>：如果查出你有"暴力基因"，保险公司拒保？雇主不录用？🧬</p>
-    <p>• <strong>社会控制</strong>：谁有权定义什么是"正常"？谁有权强制治疗？🔒</p>
-
-    <p><strong>🎯 AO3答题终极模板：</strong></p>
-    <p><em>"Biological explanations of aggression offer valuable insights into the role of genetics, hormones, and brain structures. However, they face significant criticisms. Firstly, they are reductionist, simplifying complex behaviour to biological factors while ignoring social and cognitive influences [example]. Secondly, they imply biological determinism, which raises ethical concerns about free will and legal responsibility [example]. Thirdly, modern research like Caspi (2002) demonstrates that nature and nurture interact, challenging simplistic nature-or-nurture debates. In conclusion, while biology provides important pieces of the puzzle, a holistic understanding requires integrating multiple levels of explanation."</em></p>
-    <p><strong>（这段话可以直接背下来，几乎所有AO3题都能套用！）</strong> ⭐⭐⭐</p>
+    <p>• <strong>动物实验</strong>：为理解攻击而伤害动物，是否值得？</p>
+    <p>• <strong>人类阉割</strong>：能降低再犯，但极度侵犯身体自主。</p>
+    <p>• <strong>基因筛查</strong>：查出「暴力基因」可能导致歧视（保险、就业）。</p>
+    <p>• <strong>社会控制</strong>：谁有权定义「正常」、谁有权强制治疗？</p>
   </div>
 </div>
 
@@ -2486,7 +2501,7 @@
       <li><strong>Diagrams:</strong> If asked to label, practise the neuron diagram (Fig 15.3) and brain areas diagram（练习标注神经元图和脑区图）</li>
       <li><strong>Application:</strong> For 16-mark essays, link each point back to <strong>aggression examples</strong>（16分论文要将每点联系攻击性实例）</li>
       <li><strong>Hormones:</strong> Remember the interaction: Low Cortisol + High Testosterone = Highest Risk ⭐（记住交互作用：低皮质醇+高睾酮=最高风险）</li>
-      <li><strong>Genetics:</strong> Caspi (2002) is your gold standard for gene × environment interaction — use it in every genetics essay! ⭐⭐⭐（Caspi 2002 是基因×环境交互的金标准——每篇遗传论文都用它！）</li>
+      <li><strong>Genetics:</strong> Caspi (2002) shows gene × environment interaction — a strong example for genetics questions（Caspi 2002 展示了基因×环境交互——遗传题的典型例子）</li>
       <li><strong>Ethics debate:</strong> Prepare arguments for AND against animal studies; mention Peter Singer's speciesism（准备支持和反对动物研究的论点；提及Peter Singer的物种歧视）</li>
       <li><strong>16-mark structure:</strong> Intro (2-3) + AO1 (6) + AO3 strengths (3-4) + AO3 limitations (3-4) + Conclusion (1-2) = 16 marks ✅</li>
     </ul>
@@ -2556,40 +2571,67 @@ function toggleCnSummary(btn) {
   btn.textContent = content.classList.contains('show') ? '▼ Hide 中文逻辑总结' : '▶ 中文逻辑总结';
 }
 
-// Back to top button visibility + Sidebar scroll spy
-window.addEventListener('scroll', function() {
-  // Back to top button
-  const btn = document.getElementById('backToTop');
-  if (window.scrollY > 400) btn.classList.add('show');
-  else btn.classList.remove('show');
+// Back to top button visibility + Sidebar scroll spy (accordion-aware)
+(function () {
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.sb-list a'));
+  var secEls = Array.prototype.slice.call(document.querySelectorAll('.section[id]'));
+  var childLis = Array.prototype.slice.call(document.querySelectorAll('.sb-child'));
+  var parentLis = Array.prototype.slice.call(document.querySelectorAll('.sb-item.has-child'));
 
-  // Sidebar active state update (scroll spy)
-  const sections = document.querySelectorAll('section[id^="s"]');
-  const sidebarLinks = document.querySelectorAll('.sb-item a');
-  let currentSection = '';
+  function currentSectionId() {
+    var cur = '';
+    secEls.forEach(function (el) {
+      if (el.getBoundingClientRect().top - 110 <= 0) cur = el.id;
+    });
+    if (!cur && navLinks.length) cur = (navLinks[0].getAttribute('href') || '').replace('#', '');
+    return cur;
+  }
 
-  sections.forEach(function(section) {
-    const sectionTop = section.offsetTop - 100; // Offset for fixed nav
-    if (window.scrollY >= sectionTop) {
-      currentSection = section.getAttribute('id');
+  function syncAccordion(secId) {
+    childLis.forEach(function (li) {
+      li.classList.toggle('show', li.getAttribute('data-parent') === secId);
+    });
+    parentLis.forEach(function (li) {
+      li.classList.toggle('open', li.getAttribute('data-sec') === secId);
+    });
+  }
+
+  function update() {
+    var btn = document.getElementById('backToTop');
+    if (btn) {
+      if (window.scrollY > 400) btn.classList.add('show');
+      else btn.classList.remove('show');
     }
+    var secId = currentSectionId();
+    syncAccordion(secId);
+    var cur = secId;
+    navLinks.forEach(function (link) {
+      var id = (link.getAttribute('href') || '').replace('#', '');
+      var el = id && document.getElementById(id);
+      if (el && el.getBoundingClientRect().top - 110 <= 0) cur = id;
+    });
+    navLinks.forEach(function (link) {
+      if (link.getAttribute('href') === '#' + cur) link.classList.add('sb-active');
+      else link.classList.remove('sb-active');
+    });
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('load', update);
+  window.addEventListener('resize', update);
+
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      var id = (this.getAttribute('href') || '').replace('#', '');
+      var sec = id.indexOf('-') > 0 ? id.split('-')[0] : id;
+      syncAccordion(sec);
+      navLinks.forEach(function (l) { l.classList.remove('sb-active'); });
+      this.classList.add('sb-active');
+    });
   });
 
-  sidebarLinks.forEach(function(link) {
-    link.classList.remove('sb-active');
-    if (link.getAttribute('href') === '#' + currentSection) {
-      link.classList.add('sb-active');
-    }
-  });
-});
-
-// Also update on click (immediate feedback)
-document.querySelectorAll('.sb-item a').forEach(function(link) {
-  link.addEventListener('click', function() {
-    document.querySelectorAll('.sb-item a').forEach(function(l) { l.classList.remove('sb-active'); });
-    this.classList.add('sb-active');
-  });
-});
+  update();
+})();
 </script>
 
 <!-- ===== DARK MODE & FONT SIZE JAVASCRIPT ===== -->

@@ -127,6 +127,45 @@ body.dark .cn-note strong { color: #fb923c; }
 body.dark .keyterm-box { background: rgba(245,158,11,.08); border-left-color: #fbbf24; }
 body.dark .exam-tip { background: rgba(59,130,246,.07); border-color: #3b82f6; }
 body.dark .exam-tip strong { color: #93c5fd; }
+
+/* ===== Interactive normal-curve simulator ===== */
+.sim-card { background: linear-gradient(180deg, #fff7ed, #ffffff); border: 1px solid #fed7aa; border-radius: 12px; padding: 16px 18px 14px; margin: 18px 0; }
+body.dark .sim-card { background: rgba(251,146,60,.06); border-color: #7c2d12; }
+.sim-title { font-weight: 700; color: var(--primary-dark); font-size: .98em; }
+body.dark .sim-title { color: #fb923c; }
+.sim-lead { font-size: .9em; color: var(--text-secondary); margin: 6px 0 2px; }
+.bc-svg { width: 100%; height: auto; display: block; margin: 4px 0 0; }
+.bc-curve { stroke: var(--primary); fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+body.dark .bc-curve { stroke: #fb923c; }
+.bc-axis { stroke: #cbd5e1; stroke-width: 1; }
+body.dark .bc-axis { stroke: #475569; }
+.bc-band2 { fill: var(--primary); opacity: .09; }
+.bc-band1 { fill: var(--primary); opacity: .23; }
+body.dark .bc-band2 { fill: #fb923c; opacity: .13; }
+body.dark .bc-band1 { fill: #fb923c; opacity: .24; }
+.bc-line { stroke: #94a3b8; stroke-dasharray: 3 3; stroke-width: 1; }
+body.dark .bc-line { stroke: #64748b; }
+.bc-lbl { font-size: 11px; fill: #475569; text-anchor: middle; font-weight: 600; }
+body.dark .bc-lbl { fill: #94a3b8; }
+.bc-lbl.mu { fill: var(--primary-dark); font-weight: 800; }
+body.dark .bc-lbl.mu { fill: #fb923c; }
+.sim-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 4px; }
+@media (max-width: 600px) { .sim-controls { grid-template-columns: 1fr; } }
+.sim-controls label { display: block; font-size: .84em; color: var(--text-secondary); font-weight: 600; }
+.sim-controls output { color: var(--primary-dark); font-weight: 800; font-variant-numeric: tabular-nums; }
+body.dark .sim-controls output { color: #fb923c; }
+.sim-controls input[type="range"] { width: 100%; margin-top: 4px; accent-color: var(--primary); }
+.sim-readout { font-size: .88em; margin-top: 8px; }
+.sim-row { margin: 4px 0; color: var(--text-secondary); }
+.sim-row b { color: var(--text); font-variant-numeric: tabular-nums; }
+body.dark .sim-row b { color: #e2e8f0; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: .82em; font-weight: 800; margin-right: 6px; }
+.t68 { background: #dcfce7; color: #15803d; }
+.t95 { background: #dbeafe; color: #1d4ed8; }
+body.dark .t68 { background: rgba(34,197,94,.18); color: #86efac; }
+body.dark .t95 { background: rgba(59,130,246,.18); color: #93c5fd; }
+.sim-hint { margin-top: 10px; padding: 8px 12px; background: #fff; border-left: 3px solid var(--primary); border-radius: 6px; font-size: .88em; color: var(--text-secondary); }
+body.dark .sim-hint { background: rgba(255,255,255,.04); }
 body.dark .checkpoint { background: linear-gradient(135deg, rgba(22,163,74,.10), rgba(22,163,74,.05)); border-color: #16a34a; }
 body.dark .checkpoint h3 { color: #4ade80; }
 body.dark .exam-practice { background: linear-gradient(135deg, rgba(37,99,235,.10), rgba(37,99,235,.05)); border-color: #2563eb; }
@@ -333,6 +372,31 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
       <li>Two standard deviations each side: 7 − 5.6 = <strong>1.4</strong> and 7 + 5.6 = <strong>12.6</strong>. So 95% scored between <strong>1.4 and 12.6</strong>.</li>
       <li>To know exactly what values those intervals represent, the standard deviation must be calculated on the raw scores.</li>
     </ul>
+  </div>
+
+  <div class="sim-card">
+    <div class="sim-title">Move the curve: what σ actually does to the shape</div>
+    <p class="sim-lead">This is the same data set as the worked example above (mean 7, σ 2.8). Drag the sliders and watch the numbers move with the curve.</p>
+    <svg class="bc-svg" id="bcSvg" viewBox="0 0 620 176" role="img" aria-label="Normal distribution curve with one and two standard deviation bands">
+      <g id="bcBands"></g>
+      <line class="bc-axis" id="bcAxis" x1="18" y1="146" x2="602" y2="146"></line>
+      <path class="bc-curve" id="bcCurve" d=""></path>
+      <g id="bcLines"></g>
+      <g id="bcLabels"></g>
+    </svg>
+    <div class="sim-controls">
+      <label>Mean (μ): <output id="muOut">7.0</output>
+        <input type="range" id="muRange" min="2" max="12" step="0.1" value="7">
+      </label>
+      <label>Standard deviation (σ): <output id="sdOut">2.8</output>
+        <input type="range" id="sdRange" min="0.6" max="6" step="0.1" value="2.8">
+      </label>
+    </div>
+    <div class="sim-readout">
+      <div class="sim-row"><span class="tag t68">68%</span>of people score between <b id="r1lo">4.2</b> and <b id="r1hi">9.8</b> &nbsp;(μ ± 1σ)</div>
+      <div class="sim-row"><span class="tag t95">95%</span>of people score between <b id="r2lo">1.4</b> and <b id="r2hi">12.6</b> &nbsp;(μ ± 2σ)</div>
+      <div class="sim-hint" id="bcHint"></div>
+    </div>
   </div>
 
   <p>Notice what happened there. The mean and SD alone told us that only about 1 person in 20 scores outside 1.4–12.6, and that a score of 9.8 already sits at the edge of the range where 68% of people live. That is why the normal distribution is useful for comparing individuals: it converts "how unusual is this score?" into arithmetic.</p>
@@ -571,15 +635,15 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
   var secWhy = {
     s6: [
       ['In a skewed distribution the mean is the one pulled toward the tail; in a normal one nothing is pulled.',
-       'Correct. Symmetry puts all three averages at the mid-point of the bell curve.',
+       'Symmetry puts all three averages at the mid-point of the bell curve.',
        'Each average describes the centre of the data set, not its extremes.'],
       ['1.4 and 12.6 is the ±2σ band, which holds 95% of scores.',
-       'Correct. 7 ± 2.8 gives 4.2 and 9.8, and the ±1σ band holds 68% of a normal distribution.',
+       '7 ± 2.8 gives 4.2 and 9.8, and the ±1σ band holds 68% of a normal distribution.',
        '7 is the mean itself; the interval must extend one standard deviation to each side of it.'],
       ['A negative skew would bunch the scores at the high end with the tail on the left.',
-       'Correct. Difficult tests bunch most people at low scores, with a tail of a few high scores on the right: a positive skew.',
+       'Difficult tests bunch most people at low scores, with a tail of a few high scores on the right: a positive skew.',
        'A normal distribution is symmetric, with no long tail on either side.'],
-      ['Correct. The low scores in the left tail drag the mean below the mode; the order is mean, median, mode.',
+      ['The low scores in the left tail drag the mean below the mode; the order is mean, median, mode.',
        'That ordering belongs to a positive skew, where the tail of high scores drags the mean up.',
        'The three averages only coincide in a normal distribution; a skew pulls the mean away from the mode.']
     ]
@@ -608,6 +672,108 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
       box.classList.add('show');
     }
   };
+})();
+
+/* ---------- interactive normal-curve simulator ---------- */
+(function () {
+  var svg = document.getElementById('bcSvg');
+  if (!svg) return;
+
+  var curve = document.getElementById('bcCurve');
+  var bands = document.getElementById('bcBands');
+  var lines = document.getElementById('bcLines');
+  var labels = document.getElementById('bcLabels');
+  var muR = document.getElementById('muRange');
+  var sdR = document.getElementById('sdRange');
+  var muOut = document.getElementById('muOut');
+  var sdOut = document.getElementById('sdOut');
+  var r1lo = document.getElementById('r1lo'), r1hi = document.getElementById('r1hi');
+  var r2lo = document.getElementById('r2lo'), r2hi = document.getElementById('r2hi');
+  var hint = document.getElementById('bcHint');
+
+  var XMIN = -2, XMAX = 16, PX0 = 18, PX1 = 602, AXIS = 146, TOP = 6;
+
+  function px(x) { return PX0 + (x - XMIN) / (XMAX - XMIN) * (PX1 - PX0); }
+  function hgt(sd) { return (AXIS - TOP) * Math.min(1, 2.0 / sd); }
+  function fy(x, mu, sd) {
+    var d = x - mu;
+    return AXIS - hgt(sd) * Math.exp(-(d * d) / (2 * sd * sd));
+  }
+  function f1(v) { return v.toFixed(1); }
+
+  function curvePath(mu, sd) {
+    var d = '', n = 240, i, x, y;
+    for (i = 0; i <= n; i++) {
+      x = XMIN + (XMAX - XMIN) * i / n;
+      y = fy(x, mu, sd);
+      d += (i ? ' L' : 'M') + px(x).toFixed(2) + ' ' + y.toFixed(2);
+    }
+    return d;
+  }
+
+  function bandPath(lo, hi, mu, sd) {
+    if (hi <= lo) return '';
+    var a = Math.max(lo, XMIN), b = Math.min(hi, XMAX);
+    if (b <= a) return '';
+    var d = '', n = 90, i, x, y;
+    for (i = 0; i <= n; i++) {
+      x = a + (b - a) * i / n;
+      y = fy(x, mu, sd);
+      d += (i ? ' L' : 'M') + px(x).toFixed(2) + ' ' + y.toFixed(2);
+    }
+    d += ' L' + px(b).toFixed(2) + ' ' + AXIS + ' L' + px(a).toFixed(2) + ' ' + AXIS + ' Z';
+    return d;
+  }
+
+  function draw() {
+    var mu = parseFloat(muR.value), sd = parseFloat(sdR.value);
+
+    curve.setAttribute('d', curvePath(mu, sd));
+
+    bands.innerHTML =
+      '<path class="bc-band2" d="' + bandPath(mu - 2 * sd, mu + 2 * sd, mu, sd) + '"></path>' +
+      '<path class="bc-band1" d="' + bandPath(mu - sd, mu + sd, mu, sd) + '"></path>';
+
+    var marks = [
+      { x: mu, txt: '\u03bc ' + f1(mu), cls: 'bc-lbl mu' },
+      { x: mu - sd, txt: f1(mu - sd), cls: 'bc-lbl' },
+      { x: mu + sd, txt: f1(mu + sd), cls: 'bc-lbl' },
+      { x: mu - 2 * sd, txt: f1(mu - 2 * sd), cls: 'bc-lbl' },
+      { x: mu + 2 * sd, txt: f1(mu + 2 * sd), cls: 'bc-lbl' }
+    ];
+
+    marks.sort(function (a, b) { return a.x - b.x; });
+    var ln = '', lb = '', lastX = -999;
+    marks.forEach(function (m) {
+      if (m.x < XMIN || m.x > XMAX) return;
+      var cx = px(m.x);
+      ln += '<line class="bc-line" x1="' + cx.toFixed(1) + '" y1="' + fy(m.x, mu, sd).toFixed(1) +
+            '" x2="' + cx.toFixed(1) + '" y2="' + AXIS + '"></line>';
+      if (cx - lastX >= 30) {
+        lb += '<text class="' + m.cls + '" x="' + cx.toFixed(1) + '" y="' + (AXIS + 16) + '">' + m.txt + '</text>';
+        lastX = cx;
+      }
+    });
+    lines.innerHTML = ln;
+    labels.innerHTML = lb;
+
+    muOut.textContent = f1(mu);
+    sdOut.textContent = f1(sd);
+    r1lo.textContent = f1(mu - sd);
+    r1hi.textContent = f1(mu + sd);
+    r2lo.textContent = f1(mu - 2 * sd);
+    r2hi.textContent = f1(mu + 2 * sd);
+
+    var shape;
+    if (sd <= 1.5) shape = 'Tall and narrow. Almost everyone scores close to the mean, so this group is very alike.';
+    else if (sd < 3.6) shape = 'A familiar bell shape. Scores spread out, but most people still bunch up around the middle.';
+    else shape = 'Short and wide. Scores are scattered far from the mean, so this group is very mixed.';
+    hint.textContent = shape + ' The bands never change their share: \u00b11\u03c3 always holds 68% and \u00b12\u03c3 always holds 95%, because the percentage describes the shape, not the spread.';
+  }
+
+  muR.addEventListener('input', draw);
+  sdR.addEventListener('input', draw);
+  draw();
 })();
 </script>
 </body>

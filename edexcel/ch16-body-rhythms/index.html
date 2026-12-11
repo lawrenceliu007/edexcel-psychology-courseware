@@ -42,8 +42,8 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helv
 body.dark .nav-btn { border-color: #444; color: #aaa; }
 body.dark .nav-btn:hover { border-color: #f97316; color: #f97316; }
 
-.page-layout { display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 24px; align-items: start; }
-.sidebar { width: 190px; flex-shrink: 0; position: sticky; top: 60px; max-height: calc(100vh - 80px); overflow-y: auto; padding: 12px 0; z-index: 50; }
+.page-layout { display: grid; grid-template-columns: 224px minmax(0,1fr); gap: 24px; align-items: start; }
+.sidebar { width: 224px; flex-shrink: 0; position: sticky; top: 60px; max-height: calc(100vh - 80px); overflow-y: auto; padding: 12px 0; z-index: 50; }
 .sidebar::-webkit-scrollbar { width: 2px; }
 .sidebar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
 .sidebar-inner { background: #f8fafc; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
@@ -52,10 +52,33 @@ body.dark .nav-btn:hover { border-color: #f97316; color: #f97316; }
 .sb-header-sub { font-size: .63em; color: rgba(255,255,255,.75); margin: 2px 0 0; font-weight: 500; }
 .sb-list { list-style: none; padding: 6px 0 10px; margin: 0; }
 .sb-divider { height: 1px; background: #e2e8f0; margin: 4px 12px; }
-.sb-group-label { font-size: .62em; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: .8px; padding: 8px 16px 3px; }
+.sb-group-label { font-size: .62em; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: .8px; padding: 7px 16px 2px; }
 .sb-item a { display: block; padding: 7px 14px 7px 18px; color: #475569; text-decoration: none; font-size: .76em; font-weight: 500; border-left: 3px solid transparent; transition: all .15s ease; line-height: 1.45; border-radius: 0 7px 7px 0; margin: 1px 4px 1px 0; }
 .sb-item a:hover { border-left-color: var(--primary); color: var(--primary-dark); font-weight: 600; background: linear-gradient(90deg, rgba(234,88,12,.07), transparent); }
 .sb-item a.sb-active { border-left-color: var(--primary); color: var(--primary-dark); font-weight: 700; background: linear-gradient(90deg, rgba(234,88,12,.12), transparent); }
+.sb-item a { display: flex; align-items: flex-start; gap: 6px; padding-top: 4px; padding-bottom: 4px; margin-top: 0; margin-bottom: 0; }
+.sb-t { flex: 1 1 auto; min-width: 0; }
+.sb-freq { flex: 0 0 auto; font-size: .88em; font-weight: 700; padding: 1px 5px; border-radius: 5px; margin-top: 1px; letter-spacing: 0; }
+.f-hot { background: #fee2e2; color: #b91c1c; }
+.f-mid { background: #fef3c7; color: #b45309; }
+.f-low { background: #f1f5f9; color: #64748b; }
+.sb-legend { padding: 8px 14px 7px; font-size: .58em; line-height: 1.55; color: #94a3b8; background: #fff; border-bottom: 1px solid #e2e8f0; }
+.sb-group-label { display: flex; align-items: center; gap: 5px; }
+.sb-group-label .sb-t { flex: 1 1 auto; min-width: 0; }
+.sb-item.sb-child { display: none; }
+.sb-item.sb-child.show { display: block; }
+.sb-item.has-child > a .sb-t::after { content: "\25B8"; font-size: .8em; color: #cbd5e1; margin-left: 5px; }
+.sb-item.has-child.open > a .sb-t::after { content: "\25BE"; color: var(--primary); }
+.sb-item a.sb-sub { padding-left: 24px; padding-top: 3px; padding-bottom: 3px; font-size: .7em; font-weight: 450; color: #64748b; position: relative; }
+.sb-item a.sb-sub::before { content: ""; position: absolute; left: 13px; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: #cbd5e1; }
+.sb-item a.sb-sub:hover::before, .sb-item a.sb-sub.sb-active::before { background: var(--primary); }
+body.dark .sb-legend { background: #16213e; color: #64748b; border-bottom-color: #334155; }
+body.dark .f-hot { background: rgba(239,68,68,.2); color: #fca5a5; }
+body.dark .f-mid { background: rgba(245,158,11,.2); color: #fcd34d; }
+body.dark .f-low { background: rgba(148,163,184,.16); color: #cbd5e1; }
+body.dark .sb-item a.sb-sub { color: #94a3b8; }
+body.dark .sb-item.has-child > a .sb-t::after { color: #475569; }
+.section[id], .section h3[id] { scroll-margin-top: 76px; }
 .sb-item a.sb-sub { padding-left: 30px; font-size: .7em; opacity: .82; }
 
 .main-content { min-width: 0; max-width: 900px; }
@@ -254,29 +277,48 @@ body.dark a:hover { color: #93c5fd; }
         <div class="sb-header-title">Chapter 16 Contents</div>
         <div class="sb-header-sub">Topic C · Biological Psychology</div>
       </div>
+      <div class="sb-legend">数字 = 9 套真题中考过该考点的套数</div>
       <ul class="sb-list">
-        <li class="sb-group-label">1 · Foundations</li>
-        <li class="sb-item"><a href="#s1" class="sb-active">1. Learning Objectives</a></li>
-        <li class="sb-item"><a href="#s2">2. Getting Started</a></li>
-        <li class="sb-divider"></li>
-        <li class="sb-group-label">2 · Circadian Rhythm</li>
-        <li class="sb-item"><a href="#s3">3. The Sleep-Wake Cycle</a></li>
-        <li class="sb-item"><a href="#s4">4. Variations in the Cycle</a></li>
-        <li class="sb-item"><a href="#s5">5. Eval: Internal Pacemakers</a></li>
-        <li class="sb-item"><a href="#s6">6. Eval: Exogenous Zeitgebers</a></li>
-        <li class="sb-item"><a href="#s7">7. Real-Life Applications</a></li>
-        <li class="sb-divider"></li>
-        <li class="sb-group-label">3 · Infradian Rhythms</li>
-        <li class="sb-item"><a href="#s8">8. The Menstrual Cycle</a></li>
-        <li class="sb-item"><a href="#s9">9. Eval: Infradian Rhythms</a></li>
-        <li class="sb-item"><a href="#s10">10. Seasonal Affective Disorder</a></li>
-        <li class="sb-item"><a href="#s11">11. Light Therapy</a></li>
-        <li class="sb-item"><a href="#s12">12. Antidepressants (SSRIs)</a></li>
-        <li class="sb-divider"></li>
-        <li class="sb-group-label">4 · Exam Preparation</li>
-        <li class="sb-item"><a href="#s13">🎯 Exam Focus: Real Papers</a></li>
-        <li class="sb-item"><a href="#s14">📝 Checkpoint &amp; Exam Practice</a></li>
-        <li class="sb-item"><a href="#s15">📚 Key Terms</a></li>
+        <li class="sb-group-label"><span class="sb-t">Part 1 · Foundations 基础</span></li>
+        <li class="sb-item"><a href="#s1" class="sb-active"><span class="sb-t">1. Learning Objectives</span></a></li>
+        <li class="sb-item has-child" data-sec="s2"><a href="#s2"><span class="sb-t">2. Getting Started</span></a></li>
+        <li class="sb-item sb-child" data-parent="s2"><a href="#s2-types" class="sb-sub"><span class="sb-t">4 types of rhythm 四种节律</span></a></li>
+        <li class="sb-item sb-child" data-parent="s2"><a href="#s2-reg" class="sb-sub"><span class="sb-t">What regulates them 谁在调控</span></a></li>
+        <li class="sb-group-label"><span class="sb-t">Part 2 · Circadian 昼夜节律</span></li>
+        <li class="sb-item has-child" data-sec="s3"><a href="#s3"><span class="sb-t">3. Sleep-Wake Cycle</span><span class="sb-freq f-hot">3/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s3"><a href="#s3-scn" class="sb-sub"><span class="sb-t">The SCN 视交叉上核</span></a></li>
+        <li class="sb-item sb-child" data-parent="s3"><a href="#s3-light" class="sb-sub"><span class="sb-t">Light as zeitgeber 光授时</span></a></li>
+        <li class="sb-item has-child" data-sec="s4"><a href="#s4"><span class="sb-t">4. Variations</span></a></li>
+        <li class="sb-item sb-child" data-parent="s4"><a href="#s4-life" class="sb-sub"><span class="sb-t">Lifespan 一生变化</span></a></li>
+        <li class="sb-item sb-child" data-parent="s4"><a href="#s4-indiv" class="sb-sub"><span class="sb-t">Individuals 个体差异</span></a></li>
+        <li class="sb-item sb-child" data-parent="s4"><a href="#s4-life2" class="sb-sub"><span class="sb-t">Lifestyle 生活方式</span></a></li>
+        <li class="sb-item has-child" data-sec="s5"><a href="#s5"><span class="sb-t">5. Eval: Pacemakers</span></a></li>
+        <li class="sb-item sb-child" data-parent="s5"><a href="#s5-caution" class="sb-sub"><span class="sb-t">Two cautions 两点谨慎</span></a></li>
+        <li class="sb-item has-child" data-sec="s6"><a href="#s6"><span class="sb-t">6. Eval: Zeitgebers</span></a></li>
+        <li class="sb-item sb-child" data-parent="s6"><a href="#s6-phase" class="sb-sub"><span class="sb-t">Phase shifts 相位移动</span></a></li>
+        <li class="sb-item"><a href="#s7"><span class="sb-t">7. Applications</span></a></li>
+        <li class="sb-group-label"><span class="sb-t">Part 3 · Infradian 亚昼夜</span></li>
+        <li class="sb-item has-child" data-sec="s8"><a href="#s8"><span class="sb-t">8. Menstrual Cycle</span><span class="sb-freq f-hot">3/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-cycle" class="sb-sub"><span class="sb-t">What happens 周期过程</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-hpg" class="sb-sub"><span class="sb-t">HPG axis HPG 轴</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-pms" class="sb-sub"><span class="sb-t">PMS &amp; PMDD</span></a></li>
+        <li class="sb-item"><a href="#s9"><span class="sb-t">9. Eval: Infradian</span></a></li>
+        <li class="sb-item has-child" data-sec="s10"><a href="#s10"><span class="sb-t">10. SAD</span><span class="sb-freq f-mid">2/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-what" class="sb-sub"><span class="sb-t">What is SAD 是什么</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-exp" class="sb-sub"><span class="sb-t">Explanations 成因</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-res" class="sb-sub"><span class="sb-t">Research 研究</span></a></li>
+        <li class="sb-item has-child" data-sec="s11"><a href="#s11"><span class="sb-t">11. Light Therapy</span><span class="sb-freq f-mid">2/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s11"><a href="#s11-what" class="sb-sub"><span class="sb-t">What &amp; how 怎么做</span></a></li>
+        <li class="sb-item sb-child" data-parent="s11"><a href="#s11-eval" class="sb-sub"><span class="sb-t">Evaluation 评价</span></a></li>
+        <li class="sb-item sb-child" data-parent="s11"><a href="#s11-limit" class="sb-sub"><span class="sb-t">Limitations 局限</span></a></li>
+        <li class="sb-item has-child" data-sec="s12"><a href="#s12"><span class="sb-t">12. SSRIs</span><span class="sb-freq f-low">1/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s12"><a href="#s12-how" class="sb-sub"><span class="sb-t">How SSRIs work 作用</span></a></li>
+        <li class="sb-item sb-child" data-parent="s12"><a href="#s12-eval" class="sb-sub"><span class="sb-t">Evaluation 评价</span></a></li>
+        <li class="sb-item sb-child" data-parent="s12"><a href="#s12-comp" class="sb-sub"><span class="sb-t">Comparing therapies 比较</span></a></li>
+        <li class="sb-group-label"><span class="sb-t">Part 4 · Exam Prep 备考</span></li>
+        <li class="sb-item"><a href="#s13"><span class="sb-t">🎯 Exam Focus</span></a></li>
+        <li class="sb-item"><a href="#s14"><span class="sb-t">📝 Checkpoint</span></a></li>
+        <li class="sb-item"><a href="#s15"><span class="sb-t">📚 Key Terms</span></a></li>
       </ul>
     </div>
   </aside>
@@ -331,7 +373,7 @@ body.dark a:hover { color: #93c5fd; }
     <p><strong>Body rhythms（人体节律）are natural, recurring patterns or cycles that occur in various biological processes within the body.</strong> They are categorised according to <strong>how long the cycle lasts</strong> — from shorter than a day to longer than a year.</p>
   </div>
 
-  <h3>The four types of body rhythm</h3>
+  <h3 id="s2-types">The four types of body rhythm</h3>
   <table>
     <tr><th>Type（类型）</th><th>Duration（周期长度）</th><th>Examples（例子）</th></tr>
     <tr>
@@ -357,14 +399,14 @@ body.dark a:hover { color: #93c5fd; }
   </table>
 
   <div class="cn-note">
-    <strong>记忆技巧：</strong>这几个词都来自拉丁文。<strong>Circadian</strong> = <em>circa</em>（around，大约）+ <em>dian</em>（day，天）→ "大约一天"；<strong>ultra</strong> 在拉丁文里是"超出"，但在这里指<strong>比一天更短</strong>、一天之内重复多次；<strong>infra</strong> 是"在下/超过"，指<strong>比一天更长</strong>；<strong>circannual</strong> = <em>circa</em> + <em>annus</em>（year，年）→ "大约一年"。就像钟表的刻度：一天内的循环、一天一次的循环、一个月一次的循环、一年一次的循环。
+    <strong>词源理解：</strong>这几个词都来自拉丁文。<strong>Circadian</strong> = <em>circa</em>（大约）+ <em>dian</em>（天）→ 大约一天；<strong>ultradian</strong> = 比一天更短、一天内重复多次；<strong>infradian</strong> = 比一天更长；<strong>circannual</strong> = <em>circa</em> + <em>annus</em>（年）→ 大约一年。抓住词根就不会混：ultra 更短、infra 更长、circa 大约。
   </div>
 
-  <h3>What regulates body rhythms?</h3>
+  <h3 id="s2-reg">What regulates body rhythms?</h3>
   <p>These rhythms are regulated by an <strong>internal body clock</strong>, known as an <span class="key-term">internal pacemaker</span>（内部起搏器）, and influenced by <strong>external cues</strong>, known as <span class="key-term">exogenous zeitgebers</span>（外部授时因子）— literally "external time-givers" — for example, <strong>light</strong>. Disruption to body rhythms can cause <strong>physical and psychological problems</strong>.</p>
 
   <div class="cn-note">
-    <strong>中文理解：</strong>可以把身体想象成一块手表。手表内部有发条和齿轮，自己会走——这就是<strong>内部起搏器</strong>（internal pacemaker，也就是"生物钟"）；但手表时间久了会走不准，需要每天对着标准时间调一调——外部给它的"对时信号"就是<strong>外部授时因子</strong>（exogenous zeitgeber），其中最重要的就是<strong>光线</strong>。这两个词是本章的核心，考试反复出现。
+    <strong>中文理解：</strong>身体自带一个<strong>内部起搏器</strong>（internal pacemaker），它自己就能产生节律——其中最重要的是大脑里的 <strong>SCN</strong>。但光靠它还不够准，需要外部的<strong>授时因子</strong>（exogenous zeitgeber，字面意思是「外部的时间给予者」）每天校准它，其中最重要的是<strong>光线</strong>。一个自己会走，一个负责校准，两者一起维持节律。
   </div>
 
   <div class="activity-box">
@@ -412,7 +454,7 @@ body.dark a:hover { color: #93c5fd; }
     <p>The typical human experiences a period of sleep and wakefulness every day (24 hours). This cycle is regulated by an internal pacemaker called the <strong>suprachiasmatic nucleus (SCN)</strong>, and it is <strong>reset by light</strong> and other external zeitgebers such as mealtimes. The key chain to remember: <strong>light → SCN → pineal gland → melatonin → sleepiness</strong>.</p>
   </div>
 
-  <h3>The role of the SCN (suprachiasmatic nucleus)</h3>
+  <h3 id="s3-scn">The role of the SCN (suprachiasmatic nucleus)</h3>
   <p>The cycle of sleeping and being awake is regulated by an internal pacemaker called the <span class="key-term">suprachiasmatic nucleus (SCN)</span>（视交叉上核）. The SCN is a <strong>cluster of neurons located in the hypothalamus</strong>（下丘脑）, and its role is to act as a <strong>clock or timer</strong> that maintains the sleep-wake cycle.</p>
 
   <p>The SCN contains cells which are <strong>receptive to light</strong>. The process works like this:</p>
@@ -439,7 +481,7 @@ body.dark a:hover { color: #93c5fd; }
 
   <p>So while the sleep-wake cycle is <strong>regulated by the SCN</strong>, it seems to be <strong>reset or synchronised by the light levels</strong> we experience. It is also reset by other external zeitgebers, such as <strong>mealtimes</strong>.</p>
 
-  <h3>Light is the main zeitgeber — but not the only one</h3>
+  <h3 id="s3-light">Light is the main zeitgeber — but not the only one</h3>
   <p>Light is the main external/exogenous zeitgeber for the sleep-wake cycle, but it is not the only one to influence it. <strong>External temperature, exercise and mealtimes</strong> can also cue us to sleep and wake.</p>
 
   <div class="wider-issue">
@@ -461,7 +503,7 @@ body.dark a:hover { color: #93c5fd; }
     <p>The sleep-wake cycle is not identical for everyone. It varies <strong>across the lifespan</strong> (melatonin levels rise and fall from birth to old age), <strong>between individuals</strong> (morning vs evening people), and <strong>with lifestyle</strong> (shift work, travel across time zones, caffeine).</p>
   </div>
 
-  <h3>4.1 Variation across the lifespan（一生中的变化）</h3>
+  <h3 id="s4-life">4.1 Variation across the lifespan（一生中的变化）</h3>
   <p>Levels of melatonin produced by the pineal gland <strong>fluctuate throughout life</strong>:</p>
   <table>
     <tr><th>Life stage（人生阶段）</th><th>Melatonin &amp; sleep pattern（褪黑素与睡眠模式）</th></tr>
@@ -473,10 +515,10 @@ body.dark a:hover { color: #93c5fd; }
   </table>
   <p>These fluctuations show how the circadian sleep-wake cycle <strong>varies throughout life</strong>.</p>
 
-  <h3>4.2 Variation between individuals（个体差异）</h3>
+  <h3 id="s4-indiv">4.2 Variation between individuals（个体差异）</h3>
   <p>Some are <strong>"morning people"</strong>（早鸟型）— they prefer to rise early and go to bed early, as they are more alert in the early hours. Others are <strong>"evening people"</strong>（夜猫型）— they prefer to rise later and sleep later, as they are more alert in the later hours.</p>
 
-  <h3>4.3 Variation because of lifestyle（生活方式带来的变化）</h3>
+  <h3 id="s4-life2">4.3 Variation because of lifestyle（生活方式带来的变化）</h3>
   <ul>
     <li><strong>Shift work（轮班工作）</strong>: shift workers required to work at different times of the day and night find it difficult to maintain a regular sleep-wake cycle</li>
     <li><strong>Travel（旅行）</strong>: travelling to different time zones which are in conflict with our internal pacemaker — this is <strong>jet lag</strong>（时差反应）</li>
@@ -484,7 +526,7 @@ body.dark a:hover { color: #93c5fd; }
   </ul>
 
   <div class="cn-note">
-    <strong>中文理解：</strong>这一节的内容在考试里常以"情境应用题"出现——比如给你一个上夜班的人物（就像 2026 年真题里的 Liesel），问你内部起搏器和外部授时因子怎么解释他的困境。所以要记住三类变化的<strong>英文关键词</strong>：lifespan / individual differences / lifestyle。青少年熬夜不是"贪玩"，是青春期褪黑素水平下降的真实生理现象——这一点课本明确给出了解释。
+    <strong>中文理解：</strong>睡眠-觉醒周期会因人而异，分三类变化：① <strong>一生中的变化</strong>（lifespan）——婴儿、青少年、老人的节律不同；② <strong>个体差异</strong>（individual differences）——有人是「早鸟」有人是「夜猫」；③ <strong>生活方式</strong>（lifestyle）——轮班、跨时区旅行、咖啡因都会打乱节律。其中青少年「晚睡晚起」不是贪玩，而是青春期褪黑素分泌时间推迟的生理现象。
   </div>
 
   <div class="summary-card-header" onclick="toggleSummary(this)">
@@ -545,10 +587,10 @@ body.dark a:hover { color: #93c5fd; }
   </div>
 
   <div class="cn-note">
-    <strong>中文理解：</strong>这两个研究放在一起记：DeCoursey 证明"SCN 坏了→节律乱了"，Ralph 证明"把别人的 SCN 装进来→节律跟着别人走"。一个从反面（破坏），一个从正面（移植），共同说明 SCN 就是控制昼夜节律的"钟"。Ralph 的研究特别有说服力：受移植仓鼠的作息<strong>完全跟着供体的钟走</strong>——就像把一块表的核心机芯换掉后，表走的节奏就变成新机芯的节奏。
+    <strong>中文理解：</strong>这两个研究放在一起记：DeCoursey 破坏 SCN 后，动物的节律乱了；Ralph 把供体的 SCN 移植给受体后，受体的节律跟着供体走。一个从「破坏」、一个从「移植」两个方向，共同说明 SCN 就是控制昼夜节律的「主钟」。
   </div>
 
-  <h3>Two cautions when using this research（两点谨慎）</h3>
+  <h3 id="s5-caution">Two cautions when using this research（两点谨慎）</h3>
   <ol>
     <li><strong>Animal research（动物研究）</strong>: we should be cautious when using animal research to explain the regulation of the <strong>human</strong> circadian sleep-wake cycle — chipmunks and hamsters are not humans.</li>
     <li><strong>Other internal pacemakers exist</strong>: whilst the SCN exerts a considerable influence over the circadian rhythm, there are other internal pacemakers, such as <span class="key-term">peripheral oscillators</span>（外周振荡器）— biological clocks in various organs and tissues around the body (for example, regulating <strong>liver function and digestion</strong>), which are <strong>synchronised with the SCN</strong> to regulate the circadian rhythm.</li>
@@ -608,7 +650,7 @@ body.dark a:hover { color: #93c5fd; }
     </div>
   </div>
 
-  <h3>Phase shifts — moving the body clock（相位移动）</h3>
+  <h3 id="s6-phase">Phase shifts — moving the body clock（相位移动）</h3>
   <p><strong>Diane Boivin et al. (1996)</strong> used varying <strong>light intensities</strong> to <span class="key-term">phase shift</span>（相位移动）the internal pacemaker from its normal cycle. Phase shifting involves <strong>altering the timing of a circadian rhythm to a new schedule by adjusting external zeitgebers</strong>, such as light. This can be done intentionally in experiments, but also occurs naturally when we cross time zones or undertake shift work. There are two directions:</p>
   <div class="compare-grid">
     <div class="compare-card">
@@ -720,7 +762,7 @@ body.dark a:hover { color: #93c5fd; }
     <p><strong>Infradian rhythms last longer than 24 hours</strong> — slower cycles than the circadian rhythm. The <strong>menstrual cycle</strong>（月经周期）is around <strong>28 days</strong> in females. Other infradian cycles are longer still, such as annual <strong>hibernation and migration</strong> in animals. In humans, <strong>seasonal affective disorder</strong> is also an infradian rhythm — a decline in mood in autumn/winter and improvement in spring.</p>
   </div>
 
-  <h3>What happens during the menstrual cycle?</h3>
+  <h3 id="s8-cycle">What happens during the menstrual cycle?</h3>
   <p>When females reach puberty they begin the menstrual cycle — a recurring cycle over the month involving physical changes that prepare a female for <strong>pregnancy</strong>（怀孕）:</p>
   <ol>
     <li><strong>Menstruation（月经期）</strong>: the cycle begins with the bleeding phase, where the lining of the uterus (womb) sheds（子宫内膜脱落）. Menstruation can last around <strong>five to seven days</strong>.</li>
@@ -736,7 +778,7 @@ body.dark a:hover { color: #93c5fd; }
     <p style="font-size:.87em;color:var(--text-secondary);font-style:italic;margin:8px 0 0"><strong>Figure 16.2</strong> Stages of the menstrual cycle: menstruation（月经期）→ follicular phase（卵泡期）→ ovulation（排卵期）→ luteal phase（黄体期）, usually lasting ~28 days.</p>
   </div>
 
-  <h3>The HPG axis — the internal pacemaker of the menstrual cycle</h3>
+  <h3 id="s8-hpg">The HPG axis — the internal pacemaker of the menstrual cycle</h3>
   <p>The menstrual cycle is controlled by the interaction of hormones and the <span class="key-term">hypothalamic-pituitary-gonadal (HPG) axis</span>（下丘脑-垂体-性腺轴）within the body, which acts as the <strong>internal pacemaker</strong> for this infradian cycle:</p>
   <ol>
     <li>The <strong>hypothalamus（下丘脑）</strong> releases <strong>gonadotropin-releasing hormone (GnRH)</strong>（促性腺激素释放激素）</li>
@@ -748,10 +790,10 @@ body.dark a:hover { color: #93c5fd; }
   <p>This means the internal pacemakers controlling the menstrual cycle form a <strong>feedback loop</strong>（反馈回路）at each stage of the process.</p>
 
   <div class="cn-note">
-    <strong>中文理解：</strong>月经周期的"司令部"是一条从大脑到卵巢的指挥链：<strong>下丘脑 → 垂体 → 卵巢</strong>（HPG 轴）。上一级分泌激素命令下一级，卵巢分泌的雌激素和孕酮又会反过来影响整个系统——就像一个自动恒温器：温度高了停止加热，低了开始加热，始终自动循环。考试写月经周期的 AO1，按"FSH → 雌激素升高 → 排卵 → 孕酮 → 未受精则激素下降 → 内膜脱落"这条链写就不会漏。
+    <strong>中文理解：</strong>月经周期由一条「大脑 → 卵巢」的指挥链控制：<strong>下丘脑 → 垂体 → 卵巢</strong>（HPG 轴）。上一级分泌激素命令下一级，卵巢分泌的雌激素和孕酮又会反过来影响上一级——所以它是一条<strong>反馈回路</strong>（feedback loop）：FSH → 雌激素升高 → 排卵 → 孕酮 → 未受精则激素下降 → 内膜脱落，周而复始。
   </div>
 
-  <h3>Hormones and mood — PMS and PMDD</h3>
+  <h3 id="s8-pms">Hormones and mood — PMS and PMDD</h3>
   <p>Fluctuations in the hormones oestrogen and progesterone can influence a woman's mood during the menstrual cycle:</p>
   <ul>
     <li><span class="key-term">Premenstrual syndrome (PMS)</span>（经前综合征）can occur in some individuals, causing <strong>mood swings and irritability</strong>（情绪波动与易怒）in the days leading up to menstruation as a result of hormone changes</li>
@@ -903,7 +945,7 @@ body.dark a:hover { color: #93c5fd; }
     <p>SAD is a mood disorder where an individual suffers episodes of <strong>major depression during the autumn and winter months</strong>. It is thought to be caused by <strong>reduced exposure to daily light</strong> because of shorter day length, which disrupts the circadian sleep-wake cycle. Two biological candidates: <strong>melatonin</strong> (too much in winter darkness) and <strong>serotonin</strong> (too little in low light).</p>
   </div>
 
-  <h3>What is SAD?</h3>
+  <h3 id="s10-what">What is SAD?</h3>
   <p><span class="key-term">Seasonal affective disorder (SAD)</span> is a mood disorder where an individual suffers episodes of <strong>major depression during the autumn and winter months</strong>. Individuals experiencing SAD have:</p>
   <ul>
     <li><strong>Low mood</strong> and feelings of <strong>hopelessness</strong>（情绪低落、无望感）</li>
@@ -914,10 +956,10 @@ body.dark a:hover { color: #93c5fd; }
   <p>All of these can impact upon daily activities and quality of life. SAD is a <strong>complex disorder which can be explained by multiple factors</strong>.</p>
 
   <div class="cn-note">
-    <strong>中文理解：</strong>SAD 的四个症状关键词（low mood / hopelessness / tiredness &amp; oversleeping / lack of motivation &amp; interest / appetite changes）最好能背下来——2025 年真题里 Noah 的症状就是照这些写的，考 AO2 时你要能对号入座。
+    <strong>中文理解：</strong>SAD 的核心是「冬季发作、春夏缓解」的抑郁，主要有这些症状：情绪低落（low mood）、无望感（hopelessness）、疲惫且嗜睡（tiredness &amp; oversleeping）、对什么都提不起兴趣（lack of motivation &amp; interest），以及食欲改变（appetite changes）。这些症状会明显影响日常活动和生活质量。
   </div>
 
-  <h3>How is SAD explained?（成因解释）</h3>
+  <h3 id="s10-exp">How is SAD explained?（成因解释）</h3>
   <div class="compare-grid">
     <div class="compare-card">
       <h4>🌙 Melatonin（褪黑素）</h4>
@@ -930,7 +972,7 @@ body.dark a:hover { color: #93c5fd; }
   </div>
   <p>The root cause: SAD is thought to be caused by <strong>reduced exposure to daily light</strong> because of the shorter day length, which causes a <strong>disruption to the circadian sleep-wake cycle</strong>.</p>
 
-  <h3>Research into SAD（SAD 的研究）</h3>
+  <h3 id="s10-res">Research into SAD（SAD 的研究）</h3>
 
   <div class="study-card">
     <div class="study-card-header">
@@ -1033,12 +1075,12 @@ body.dark a:hover { color: #93c5fd; }
     <p><strong>The National Institute for Health and Care Excellence (NICE)</strong> recommends that SAD should be managed and treated in the same way as other mood disorders — using <strong>talking therapies</strong> such as cognitive behavioural therapy, or <strong>medication</strong> such as antidepressants. However, a popular therapy specifically for SAD is <strong>light therapy</strong>: daily exposure to bright light (~10,000 lux) in the <strong>morning</strong> to correct the winter circadian phase delay.</p>
   </div>
 
-  <h3>What is light therapy?</h3>
+  <h3 id="s11-what">What is light therapy?</h3>
   <p><span class="key-term">Light therapy</span>（光照疗法）is a <strong>phototherapy</strong> involving the exposure of an individual with seasonal affective disorder to a <strong>bright light source</strong>, often referred to as a <strong>light box</strong>（光疗灯箱）. It is a treatment used during the <strong>winter months</strong> when there is reduced natural daylight as the days are shorter. The purpose of light therapy is to <strong>reduce the symptoms of SAD</strong> — such as low mood and disruption to sleep patterns — which are known to be sensitive to natural sunlight.</p>
 
   <p>Light therapy is thought to <strong>reduce the production of melatonin</strong> and <strong>increase the availability of serotonin</strong>. Although the actual way in which light therapy works is unknown, it is believed to <strong>correct the winter circadian phase delay</strong>（纠正冬季昼夜相位延迟）.</p>
 
-  <h3>How is it carried out?</h3>
+  <h3 id="s11-how">How is it carried out?</h3>
   <ul>
     <li>Daily exposure to bright light of around <strong>10,000 lux</strong>（勒克斯，照度单位）</li>
     <li>For between <strong>20–60 minutes daily</strong> during the autumn and winter</li>
@@ -1051,7 +1093,7 @@ body.dark a:hover { color: #93c5fd; }
     <p style="font-size:.87em;color:var(--text-secondary);font-style:italic;margin:8px 0 0"><strong>Figure 16.3</strong> SAD patients show a <strong>phase delay</strong> compared with controls: their circadian rhythm peaks later in the day. Morning light therapy shifts the curve back towards the normal phase.</p>
   </div>
 
-  <h3>Evaluation of light therapy（评价）</h3>
+  <h3 id="s11-eval">Evaluation of light therapy（评价）</h3>
 
   <div class="study-card">
     <div class="study-card-header">
@@ -1099,7 +1141,7 @@ body.dark a:hover { color: #93c5fd; }
     </div>
   </div>
 
-  <h3>Limitations and open questions（局限与未解问题）</h3>
+  <h3 id="s11-limit">Limitations and open questions（局限与未解问题）</h3>
   <ul>
     <li><strong>Side effects（副作用）</strong>: although non-invasive, light therapy can cause <strong>headaches, nausea and eyestrain</strong>. It is not recommended for individuals with certain medical conditions, those taking <strong>photosensitive medication</strong>（光敏药物，如某些抗生素）, or those with eye problems such as <strong>glaucoma or cataracts</strong>（青光眼或白内障）</li>
     <li><strong>Commitment burden（时间负担）</strong>: it involves considerable commitment to a therapy regimen — sitting in front of a light box for several hours each morning can interfere with daily routines</li>
@@ -1122,14 +1164,14 @@ body.dark a:hover { color: #93c5fd; }
     <p><strong>SSRIs (selective serotonin reuptake inhibitors)</strong>（选择性血清素再摄取抑制剂）are commonly prescribed for SAD. They <strong>block the reuptake of serotonin</strong> by binding to the transporters, leaving more serotonin available in the synaptic gap, resulting in <strong>elevation of mood</strong>. Key trials: <strong>Lam et al. (1995)</strong> with fluoxetine, <strong>Moscovitch et al. (2004)</strong> with sertraline, and <strong>Lam et al. (2006)</strong> comparing drugs directly with light therapy.</p>
   </div>
 
-  <h3>How do SSRIs work?</h3>
+  <h3 id="s12-how">How do SSRIs work?</h3>
   <p>Antidepressants are used as a treatment for mood disorders, such as depression, and are commonly prescribed for SAD. An antidepressant type of medication known as <span class="key-term">selective serotonin reuptake inhibitors (SSRIs)</span> are commonly prescribed for SAD because they <strong>block the reuptake of serotonin</strong>（阻断血清素再摄取）by binding to the transporters, leaving <strong>more serotonin available in the synaptic gap</strong>（突触间隙）, resulting in <strong>elevation of mood</strong>.</p>
 
   <div class="cn-note">
     <strong>中文理解：</strong>回忆 SAD 的血清素理论（第 10 节）：SAD 患者冬季血清素被"再摄取"回吸收得太多，突触间隙里剩下的太少，所以情绪低落。SSRI 的做法就是<strong>堵住回收通道</strong>——再摄取被阻断后，血清素留在突触间隙的时间更长，浓度升高，情绪随之提升。药物原理和病理理论严丝合缝，这正是"病因研究指导治疗"（informed treatments）的好例子，也是一条现成的 AO3 采分点。
   </div>
 
-  <h3>Evaluation of antidepressants as a treatment for SAD（评价）</h3>
+  <h3 id="s12-eval">Evaluation of antidepressants as a treatment for SAD（评价）</h3>
 
   <div class="study-card">
     <div class="study-card-header">
@@ -1174,7 +1216,7 @@ body.dark a:hover { color: #93c5fd; }
     </div>
   </div>
 
-  <h3>Comparing the two therapies（两种疗法的比较）</h3>
+  <h3 id="s12-comp">Comparing the two therapies（两种疗法的比较）</h3>
   <div class="compare-grid">
     <div class="compare-card">
       <h4>💊 Antidepressants (SSRIs)</h4>
@@ -1535,23 +1577,61 @@ function toggleSummary(header) {
   }
 }
 
-// Scroll spy — highlight active sidebar item
+// Scroll spy — highlight active sidebar item (accordion-aware)
 (function(){
-  var sections = document.querySelectorAll('.section[id^="s"]');
-  var links = document.querySelectorAll('.sb-item a');
-  function onScroll() {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.sb-list a'));
+  var secEls = Array.prototype.slice.call(document.querySelectorAll('.section[id]'));
+  var childLis = Array.prototype.slice.call(document.querySelectorAll('.sb-child'));
+  var parentLis = Array.prototype.slice.call(document.querySelectorAll('.sb-item.has-child'));
+
+  function currentSectionId() {
     var scrollPos = window.scrollY + 120;
-    var currentId = sections.length ? sections[0].id : null;
-    sections.forEach(function(sec) {
-      if (sec.offsetTop <= scrollPos) { currentId = sec.id; }
+    var cur = '';
+    secEls.forEach(function(sec) { if (sec.offsetTop <= scrollPos) cur = sec.id; });
+    if (!cur && links.length) cur = (links[0].getAttribute('href') || '').replace('#', '');
+    return cur;
+  }
+
+  function syncAccordion(secId) {
+    childLis.forEach(function(li) {
+      li.classList.toggle('show', li.getAttribute('data-parent') === secId);
+    });
+    parentLis.forEach(function(li) {
+      li.classList.toggle('open', li.getAttribute('data-sec') === secId);
+    });
+  }
+
+  function onScroll() {
+    var secId = currentSectionId();
+    syncAccordion(secId);
+
+    var scrollPos = window.scrollY + 120;
+    var cur = secId;
+    links.forEach(function(link) {
+      var id = (link.getAttribute('href') || '').replace('#', '');
+      var el = id && document.getElementById(id);
+      if (el && el.offsetTop <= scrollPos) cur = id;
     });
     links.forEach(function(link) {
-      link.classList.toggle('sb-active', link.getAttribute('href') === '#' + currentId);
+      link.classList.toggle('sb-active', link.getAttribute('href') === '#' + cur);
     });
+
     var btn = document.getElementById('backToTop');
     if (btn) { btn.classList.toggle('show', window.scrollY > 400); }
   }
+
+  links.forEach(function(link) {
+    link.addEventListener('click', function() {
+      var id = (this.getAttribute('href') || '').replace('#', '');
+      var sec = id.indexOf('-') > 0 ? id.split('-')[0] : id;
+      syncAccordion(sec);
+      links.forEach(function(l) { l.classList.remove('sb-active'); });
+      this.classList.add('sb-active');
+    });
+  });
+
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
   onScroll();
 })();
 
