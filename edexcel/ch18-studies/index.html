@@ -11,7 +11,7 @@
   --bg: #fafaf9; --surface: #ffffff; --card: #ffffff;
   --text: #1c1917; --text-secondary: #57534e; --muted: #a8a29e;
   --border: #e7e5e4; --shadow: 0 4px 20px rgba(0,0,0,.06);
-  --radius: 14px; --sidebar-w: 190px;
+  --radius: 14px; --sidebar-w: 224px;
   --success: #16a34a; --warning: #d97706; --info: #2563eb; --danger: #dc2626;
   --font-size: 16px;
 }
@@ -61,7 +61,7 @@ nav {
 }
 .sb-header {
   background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: #fff; padding: 14px 10px; border-radius: 10px; text-align: center; margin-bottom: 12px;
+  color: #fff; padding: 12px 10px; border-radius: 10px; text-align: center; margin-bottom: 6px;
 }
 .sb-header-title { font-weight: 700; font-size: 1.05em; }
 .sb-header-sub { font-size: .78em; opacity: .9; }
@@ -72,6 +72,26 @@ nav {
 }
 .sb-item a:hover, .sb-item a.active { background: var(--primary-light); color: var(--primary-dark); font-weight: 600; }
 .sb-divider { height: 1px; background: var(--border); margin: 10px 0; }
+.sb-legend { font-size: .72em; color: var(--muted); padding: 2px 10px 6px; line-height: 1.5; border-bottom: 1px dashed var(--border); margin-bottom: 6px; }
+.sb-group { display: flex; align-items: center; gap: 6px; padding: 6px 10px 1px; font-size: .66em; font-weight: 800; letter-spacing: .2px; text-transform: uppercase; color: var(--muted); }
+.sb-group .sb-t { flex: 1 1 auto; min-width: 0; }
+.sb-item a { display: flex; align-items: flex-start; gap: 6px; padding: 5px 10px; margin-bottom: 1px; }
+.sb-t { flex: 1 1 auto; min-width: 0; }
+.sb-freq { flex: 0 0 auto; font-size: .86em; font-weight: 700; padding: 1px 6px; border-radius: 8px; margin-top: 2px; }
+.f-hot { background: #fee2e2; color: #b91c1c; }
+.f-mid { background: #fef3c7; color: #b45309; }
+.f-low { background: #f1f5f9; color: #64748b; }
+.dark-mode .f-hot { background: rgba(239,68,68,.22); color: #fca5a5; }
+.dark-mode .f-mid { background: rgba(245,158,11,.22); color: #fcd34d; }
+.dark-mode .f-low { background: rgba(148,163,184,.18); color: #cbd5e1; }
+.sb-item.sb-child { display: none; }
+.sb-item.sb-child.show { display: block; }
+.sb-item.has-child > a .sb-t::after { content: "\25B8"; font-size: .85em; color: var(--muted); margin-left: 5px; }
+.sb-item.has-child.open > a .sb-t::after { content: "\25BE"; color: var(--primary); }
+.sb-item a.sb-sub { padding-left: 24px; padding-top: 4px; padding-bottom: 4px; font-size: .74em; font-weight: 500; position: relative; opacity: .92; }
+.sb-item a.sb-sub::before { content: ""; position: absolute; left: 12px; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: var(--muted); }
+.sb-item a.sb-sub:hover::before, .sb-item a.sb-sub.active::before { background: var(--primary); }
+.section[id], .section h3[id] { scroll-margin-top: 84px; }
 
 /* Main */
 main { min-height: 100vh; padding-bottom: 60px; }
@@ -211,15 +231,42 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <div class="sb-header-title">Ch18 Contents</div>
     <div class="sb-header-sub">Biological Studies</div>
   </div>
+  <div class="sb-legend">数字 = 9 套真题中考过该研究的套数</div>
   <ul class="sb-list">
-    <li class="sb-item"><a href="#s1">📚 Learning Objectives</a></li>
-    <li class="sb-item"><a href="#s2">🧠 Raine et al. (1997)</a></li>
-    <li class="sb-item"><a href="#s3">👯 Brendgen et al. (2005)</a></li>
-    <li class="sb-item"><a href="#s4">🧬 McDermott et al. (2008)</a></li>
-    <li class="sb-item"><a href="#s5">😴 Hoefelmann et al. (2006)</a></li>
-    <li class="sb-item"><a href="#s6">📝 Exam Practice</a></li>
-    <li class="sb-item"><a href="#s7">🔑 Key Terms</a></li>
-    <li class="sb-divider"></li>
+    <li class="sb-item"><a href="#s1"><span class="sb-t">📚 Learning Objectives</span></a></li>
+    <li class="sb-group"><span class="sb-t">Part 1 · Classic 经典</span></li>
+    <li class="sb-item has-child" data-sec="s2"><a href="#s2"><span class="sb-t">Raine et al. (1997)</span><span class="sb-freq f-low">2/9</span></a></li>
+    <li class="sb-item sb-child" data-parent="s2"><a href="#s2-p1" class="sb-sub"><span class="sb-t">Aim 目的</span></a></li>
+    <li class="sb-item sb-child" data-parent="s2"><a href="#s2-p2" class="sb-sub"><span class="sb-t">Sample 样本</span></a></li>
+    <li class="sb-item sb-child" data-parent="s2"><a href="#s2-p3" class="sb-sub"><span class="sb-t">Procedure 程序</span></a></li>
+    <li class="sb-item sb-child" data-parent="s2"><a href="#s2-p4" class="sb-sub"><span class="sb-t">Results 结果</span></a></li>
+    <li class="sb-item sb-child" data-parent="s2"><a href="#s2-p5" class="sb-sub"><span class="sb-t">Conclusion 结论</span></a></li>
+    <li class="sb-item sb-child" data-parent="s2"><a href="#s2-p6" class="sb-sub"><span class="sb-t">Evaluation 评价</span></a></li>
+    <li class="sb-group"><span class="sb-t">Part 2 · Contemporary 当代</span></li>
+    <li class="sb-item has-child" data-sec="s3"><a href="#s3"><span class="sb-t">Brendgen et al. (2005)</span><span class="sb-freq f-hot">6/9</span></a></li>
+    <li class="sb-item sb-child" data-parent="s3"><a href="#s3-p1" class="sb-sub"><span class="sb-t">Aim 目的</span></a></li>
+    <li class="sb-item sb-child" data-parent="s3"><a href="#s3-p2" class="sb-sub"><span class="sb-t">Sample 样本</span></a></li>
+    <li class="sb-item sb-child" data-parent="s3"><a href="#s3-p3" class="sb-sub"><span class="sb-t">Procedure 程序</span></a></li>
+    <li class="sb-item sb-child" data-parent="s3"><a href="#s3-p4" class="sb-sub"><span class="sb-t">Results 结果</span></a></li>
+    <li class="sb-item sb-child" data-parent="s3"><a href="#s3-p5" class="sb-sub"><span class="sb-t">Conclusion 结论</span></a></li>
+    <li class="sb-item sb-child" data-parent="s3"><a href="#s3-p6" class="sb-sub"><span class="sb-t">Evaluation 评价</span></a></li>
+    <li class="sb-item has-child" data-sec="s4"><a href="#s4"><span class="sb-t">McDermott et al. (2008)</span></a></li>
+    <li class="sb-item sb-child" data-parent="s4"><a href="#s4-p1" class="sb-sub"><span class="sb-t">Aim 目的</span></a></li>
+    <li class="sb-item sb-child" data-parent="s4"><a href="#s4-p2" class="sb-sub"><span class="sb-t">Sample 样本</span></a></li>
+    <li class="sb-item sb-child" data-parent="s4"><a href="#s4-p3" class="sb-sub"><span class="sb-t">Procedure 程序</span></a></li>
+    <li class="sb-item sb-child" data-parent="s4"><a href="#s4-p4" class="sb-sub"><span class="sb-t">Results 结果</span></a></li>
+    <li class="sb-item sb-child" data-parent="s4"><a href="#s4-p5" class="sb-sub"><span class="sb-t">Conclusion 结论</span></a></li>
+    <li class="sb-item sb-child" data-parent="s4"><a href="#s4-p6" class="sb-sub"><span class="sb-t">Evaluation 评价</span></a></li>
+    <li class="sb-item has-child" data-sec="s5"><a href="#s5"><span class="sb-t">Hoefelmann et al. (2006)</span><span class="sb-freq f-low">2/9</span></a></li>
+    <li class="sb-item sb-child" data-parent="s5"><a href="#s5-p1" class="sb-sub"><span class="sb-t">Aim 目的</span></a></li>
+    <li class="sb-item sb-child" data-parent="s5"><a href="#s5-p2" class="sb-sub"><span class="sb-t">Sample 样本</span></a></li>
+    <li class="sb-item sb-child" data-parent="s5"><a href="#s5-p3" class="sb-sub"><span class="sb-t">Procedure 程序</span></a></li>
+    <li class="sb-item sb-child" data-parent="s5"><a href="#s5-p4" class="sb-sub"><span class="sb-t">Results 结果</span></a></li>
+    <li class="sb-item sb-child" data-parent="s5"><a href="#s5-p5" class="sb-sub"><span class="sb-t">Conclusion 结论</span></a></li>
+    <li class="sb-item sb-child" data-parent="s5"><a href="#s5-p6" class="sb-sub"><span class="sb-t">Evaluation 评价</span></a></li>
+    <li class="sb-group"><span class="sb-t">Part 3 · Practice 练习</span></li>
+    <li class="sb-item"><a href="#s6"><span class="sb-t">📝 Exam Practice</span></a></li>
+    <li class="sb-item"><a href="#s7"><span class="sb-t">🔑 Key Terms</span></a></li>
   </ul>
 </aside>
 
@@ -287,14 +334,14 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <p><strong>Key question:</strong> Do people who have committed murder show different patterns of brain activity from matched non-murderers?</p>
   </div>
 
-  <h3>1. Background & Aim</h3>
+  <h3 id="s2-p1">1. Background & Aim</h3>
   <p>Previous research had suggested a link between dysfunction in the <strong>prefrontal cortex</strong>（前额叶皮层）and violent behaviour. Raine and colleagues wanted to test whether murderers who pleaded <strong>"not guilty by reason of insanity"</strong>（NGRI，因精神错乱而无罪）would show different brain activity from a control group of matched non-murderers.</p>
   <div class="quick-summary">
     <h4>⚡ Aim in one sentence</h4>
     <p>To investigate whether brain activity in murderers differed from that in a control group of matched non-murderers.</p>
   </div>
 
-  <h3>2. Sample</h3>
+  <h3 id="s2-p2">2. Sample</h3>
   <ul>
     <li><strong>Experimental group:</strong> 41 people (39 males, 2 females) convicted of murder or manslaughter and pleading NGRI.</li>
     <li>Within this group:
@@ -314,7 +361,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <li>All remained <strong>medication-free</strong> for two weeks before the PET scan.</li>
   </ul>
 
-  <h3>3. Procedure</h3>
+  <h3 id="s2-p3">3. Procedure</h3>
   <ol>
     <li>All participants were given a <strong>Continuous Performance Task (CPT)</strong>（持续执行任务）. This is a task where you have to focus on a sequence of blurred numbers — it keeps attention active so the researchers can compare brain activity.</li>
     <li>Participants practised the CPT for 10 minutes.</li>
@@ -327,7 +374,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <p>If a question asks you to <strong>describe the procedure</strong>, include: the CPT, the FDG injection, the 32-minute wait, and what the PET scan measured. If it asks you to <strong>describe the sample</strong>, give the numbers (41 + 41), the matching, and at least two exclusion criteria.</p>
   </div>
 
-  <h3>4. Results</h3>
+  <h3 id="s2-p4">4. Results</h3>
   <p>The NGRI murderers showed several differences compared with controls:</p>
   <table>
     <tr><th>Brain area</th><th>What was found in murderers</th><th>What it might mean</th></tr>
@@ -341,7 +388,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <tr><td><strong>Thalamus</strong>（丘脑）</td><td>Higher activity on the right side</td><td>Involved in sensory relay and arousal</td></tr>
   </table>
 
-  <h3>5. Conclusion</h3>
+  <h3 id="s2-p5">5. Conclusion</h3>
   <p>Raine et al. concluded that:</p>
   <ul>
     <li>There was support for their hypothesis: murderers pleading NGRI showed brain dysfunction in areas previously linked to violent behaviour.</li>
@@ -349,7 +396,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <li>The <strong>hippocampus</strong>, <strong>amygdala</strong> and <strong>thalamus</strong> are involved in learning and emotion; abnormal activity here could mean criminals cannot modify their behaviour by learning from consequences.</li>
   </ul>
 
-  <h3>6. Evaluation</h3>
+  <h3 id="s2-p6">6. Evaluation</h3>
   <div class="compare-grid">
     <div class="compare-card">
       <h4>✅ Strengths</h4>
@@ -387,7 +434,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <p><strong>Key question:</strong> Is social aggression caused more by genes or by environment, and how is it related to physical aggression?</p>
   </div>
 
-  <h3>1. Background & Aims</h3>
+  <h3 id="s3-p1">1. Background & Aims</h3>
   <p>Much previous aggression research had focused on <strong>physical aggression</strong>. Brendgen and colleagues were interested in <strong>social aggression</strong>（社会性攻击）— behaviour such as ignoring others, spreading rumours or threatening to withdraw friendship. Social aggression can be <strong>overt</strong>（公开的）or <strong>covert</strong>（隐蔽的）.</p>
   <p>The researchers had <strong>three aims</strong>:</p>
   <ol>
@@ -396,7 +443,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <li>To see if one type of aggression <strong>leads to</strong> another type.</li>
   </ol>
 
-  <h3>2. Sample</h3>
+  <h3 id="s3-p2">2. Sample</h3>
   <ul>
     <li>Participants came from the <strong>Quebec Newborn Twin Study (QNTS)</strong>.</li>
     <li>Twin pairs born between November 1995 and July 1998.</li>
@@ -413,7 +460,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     </li>
   </ul>
 
-  <h3>3. Procedure</h3>
+  <h3 id="s3-p3">3. Procedure</h3>
   <p>Data were gathered <strong>longitudinally</strong>（纵向地）at:</p>
   <ul>
     <li>5, 18, 30, 48 and 60 months</li>
@@ -440,7 +487,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
 
   <p>Each item was scored on a <strong>three-point scale</strong>: 0 = never; 1 = sometimes; 2 = often.</p>
 
-  <h3>4. Results</h3>
+  <h3 id="s3-p4">4. Results</h3>
   <table>
     <tr><th>Finding</th><th>What the data showed</th><th>Interpretation</th></tr>
     <tr><td><strong>Physical aggression</strong></td><td>MZ twin pairs were much more alike than same-sex DZ twin pairs in both teacher and peer ratings.</td><td>Physical aggression has a <strong>strong genetic component</strong>.</td></tr>
@@ -449,10 +496,10 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <tr><td><strong>Direction of influence</strong></td><td>Physical aggression may lead to social aggression, but not the other way around.</td><td>As children grow and develop language/cognitive skills, they learn more "socially acceptable" ways to express aggression.</td></tr>
   </table>
 
-  <h3>5. Conclusion</h3>
+  <h3 id="s3-p5">5. Conclusion</h3>
   <p>There seems to be a <strong>strong genetic component to physical aggression</strong>, but <strong>not to social aggression</strong>, which is more likely due to environmental effects. Children who are physically aggressive are also more likely to show social aggression, probably because of an interaction between genes and environment. As children grow, they become more socially aggressive because of social conventions on physical violence and because they develop different ways to express themselves.</p>
 
-  <h3>6. Evaluation</h3>
+  <h3 id="s3-p6">6. Evaluation</h3>
   <div class="compare-grid">
     <div class="compare-card">
       <h4>✅ Strengths</h4>
@@ -487,7 +534,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <p><strong>Key question:</strong> Does the <strong>MAOA gene</strong>（单胺氧化酶 A 基因）affect how aggressively people respond when provoked?</p>
   </div>
 
-  <h3>1. Background & Aims</h3>
+  <h3 id="s4-p1">1. Background & Aims</h3>
   <p>McDermott combined two areas: <strong>genetics</strong> and <strong>behavioural economics</strong>（行为经济学）. Behavioural economics studies how people make decisions — especially when choices involve fairness, punishment and self-interest. The researchers wanted to see whether the MAOA gene influenced aggression after provocation.</p>
   <ul>
     <li><strong>MAOA-L</strong> = low-activity MAOA gene variant</li>
@@ -495,7 +542,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
   </ul>
   <p>Previous research suggested that MAOA-L individuals might be more likely to develop anti-social behaviour problems.</p>
 
-  <h3>2. Sample</h3>
+  <h3 id="s4-p2">2. Sample</h3>
   <ul>
     <li><strong>78 male college students</strong>.</li>
     <li>Genetic samples determined whether they were MAOA-H or MAOA-L carriers.</li>
@@ -503,7 +550,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <li>Women were excluded because MAOA activity is harder to assign in females (the gene is on the X chromosome).</li>
   </ul>
 
-  <h3>3. Procedure — the "power-to-take" game</h3>
+  <h3 id="s4-p3">3. Procedure — the "power-to-take" game</h3>
   <p>Participants played a computerised game against an unseen "opponent". In reality, there was no opponent — the responses were computer-generated. This was a deception, but necessary to measure real aggressive behaviour.</p>
   <ol>
     <li><strong>Quiz phase:</strong> Participants answered 5 multiple-choice vocabulary questions. Each correct answer earned 20 points. Points could be exchanged for money (10 points = US$1). Maximum earnings: US$10.</li>
@@ -516,7 +563,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
   <img src="assets/fig18-hot-sauce-tables.png" alt="McDermott hot sauce results tables" class="fig">
   <p class="fig-caption">Figure 18.1 — Percentage of MAOA-L and MAOA-H participants who gave some / maximum hot sauce when 80% or 20% of earnings were stolen.</p>
 
-  <h3>4. Results</h3>
+  <h3 id="s4-p4">4. Results</h3>
   <table>
     <tr><th>Condition</th><th>MAOA-L</th><th>MAOA-H</th><th>Interpretation</th></tr>
     <tr><td>80% earnings stolen — gave <strong>some</strong> hot sauce</td><td>75%</td><td>62%</td><td>MAOA-L more aggressive under high provocation</td></tr>
@@ -529,10 +576,10 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <li>No significant difference was found when only 20% of earnings were stolen (<em>p</em> = 0.19).</li>
   </ul>
 
-  <h3>5. Conclusion</h3>
+  <h3 id="s4-p5">5. Conclusion</h3>
   <p>The greater the provocation, the more aggressive people became. MAOA-L participants were more aggressive than MAOA-H participants when provoked, especially under high provocation. This supports a <strong>gene–environment interaction</strong>（基因-环境交互作用）: genes alone do not cause aggression, but they may make some individuals more likely to respond aggressively in a provoking environment.</p>
 
-  <h3>6. Evaluation</h3>
+  <h3 id="s4-p6">6. Evaluation</h3>
   <div class="compare-grid">
     <div class="compare-card">
       <h4>✅ Strengths</h4>
@@ -566,14 +613,14 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <p><strong>Key question:</strong> Which lifestyle factors are associated with sleep quality and duration in high-school students?</p>
   </div>
 
-  <h3>1. Background & Aims</h3>
+  <h3 id="s5-p1">1. Background & Aims</h3>
   <p>Sleep is essential for memory and learning. It is also linked to hormonal and behavioural regulation. The researchers wanted to investigate factors affecting sleep in high-school students, including lifestyle variables such as physical activity, diet and screen time.</p>
   <div class="quick-summary">
     <h4>⚡ Aim in one sentence</h4>
     <p>To investigate factors affecting the quality and duration of sleep among high-school students.</p>
   </div>
 
-  <h3>2. Sample</h3>
+  <h3 id="s5-p2">2. Sample</h3>
   <ul>
     <li>Initially, approximately <strong>2,000 students</strong> were randomly selected from <strong>20 schools</strong> in Brazil.</li>
     <li>Students were aged <strong>14–24 years</strong> and enrolled in night classes at public schools.</li>
@@ -582,7 +629,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <li><strong>989 students</strong> completed the initial assessment and the post-intervention assessment.</li>
   </ul>
 
-  <h3>3. Procedure</h3>
+  <h3 id="s5-p3">3. Procedure</h3>
   <p>Data were collected at two time points:</p>
   <ul>
     <li><strong>March 2006</strong> (initial assessment)</li>
@@ -612,7 +659,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
   <img src="assets/fig18-sleep-student.png" alt="Student sleeping" class="fig">
   <p class="fig-caption">Figure 18.2 — Sleep is essential for learning and memory; poor sleep is linked to lifestyle factors such as diet and screen time.</p>
 
-  <h3>4. Results</h3>
+  <h3 id="s5-p4">4. Results</h3>
   <table>
     <tr><th>Measure</th><th>Cross-sectional</th><th>Prospective</th><th>Key finding</th></tr>
     <tr><td>Poor sleep quality</td><td>45.7%</td><td>45.8%</td><td>High and stable over nine months</td></tr>
@@ -635,10 +682,10 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <li>8 in 10 reported insufficient sleep at both time points.</li>
   </ul>
 
-  <h3>5. Conclusion</h3>
+  <h3 id="s5-p5">5. Conclusion</h3>
   <p>Poor sleep quality and insufficient sleep duration were common among these Brazilian students and remained stable over nine months. Some lifestyle factors were associated with poor sleep in the cross-sectional analysis, but the prospective analysis failed to confirm these associations. This suggests that the links may be correlational rather than causal.</p>
 
-  <h3>6. Evaluation</h3>
+  <h3 id="s5-p6">6. Evaluation</h3>
   <div class="compare-grid">
     <div class="compare-card">
       <h4>✅ Strengths</h4>
@@ -773,13 +820,40 @@ const backToTop = document.getElementById('backToTop');
 window.addEventListener('scroll', () => {
   backToTop.classList.toggle('show', window.scrollY > 400);
 });
-const sbLinks = document.querySelectorAll('.sb-item a');
-const sections = document.querySelectorAll('.section');
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
-  sbLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
-});
+const sbLinks = Array.prototype.slice.call(document.querySelectorAll('.sb-list a'));
+const sbSecs = Array.prototype.slice.call(document.querySelectorAll('.section[id]'));
+const sbChild = Array.prototype.slice.call(document.querySelectorAll('.sb-child'));
+const sbParent = Array.prototype.slice.call(document.querySelectorAll('.sb-item.has-child'));
+function sbSection(){
+  let cur = '';
+  sbSecs.forEach(el => { if (el.getBoundingClientRect().top - 110 <= 0) cur = el.id; });
+  if (!cur && sbLinks.length) cur = (sbLinks[0].getAttribute('href') || '').replace('#','');
+  return cur;
+}
+function sbAccordion(id){
+  sbChild.forEach(li => li.classList.toggle('show', li.getAttribute('data-parent') === id));
+  sbParent.forEach(li => li.classList.toggle('open', li.getAttribute('data-sec') === id));
+}
+function sbSpy(){
+  const secId = sbSection();
+  sbAccordion(secId);
+  let cur = secId;
+  sbLinks.forEach(a => {
+    const id = (a.getAttribute('href') || '').replace('#','');
+    const el = id && document.getElementById(id);
+    if (el && el.getBoundingClientRect().top - 110 <= 0) cur = id;
+  });
+  sbLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+}
+window.addEventListener('scroll', sbSpy, { passive: true });
+window.addEventListener('resize', sbSpy);
+sbLinks.forEach(a => a.addEventListener('click', function(){
+  const id = (this.getAttribute('href') || '').replace('#','');
+  sbAccordion(id.indexOf('-') > 0 ? id.split('-')[0] : id);
+  sbLinks.forEach(l => l.classList.remove('active'));
+  this.classList.add('active');
+}));
+sbSpy();
 </script>
 
 </body>
