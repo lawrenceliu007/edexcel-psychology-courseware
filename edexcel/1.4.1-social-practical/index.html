@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.4.1 Practical Investigation — Perceptions of Obedience and Gender</title>
+<style>
+:root {
+  --primary: #ea580c;
+  --primary-light: #f97316;
+  --primary-dark: #c2410c;
+  --accent: #1e3a5f;
+  --bg: #f8fafc;
+  --text: #1e293b;
+  --text-secondary: #475569;
+  --border: #e2e8f0;
+  --highlight: #fff7ed;
+  --warning: #fef2f2;
+  --correct: #16a34a;
+  --wrong: #dc2626;
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.75; color: var(--text); background: var(--bg); margin: 0; padding: 0; font-size: 1em; }
+.container { max-width: 1200px; margin: 0 auto; padding: 16px 24px; }
+
+.nav-bar { position: sticky; top: 0; z-index: 100; background: white; border-bottom: 3px solid var(--primary); padding: .65rem 2rem; display: flex; align-items: center; gap: 1rem; margin: 0 0 28px 0; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.nav-pill { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem 1.1rem; background: var(--primary); color: white; border-radius: 20px; text-decoration: none; font-size: .82em; font-weight: 600; white-space: nowrap; }
+.nav-breadcrumb { display: flex; align-items: center; gap: .4rem; font-size: .82em; color: var(--text-secondary); flex: 1; flex-wrap: wrap; }
+.nav-breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+.nav-breadcrumb a:hover { color: var(--primary); }
+.nav-breadcrumb .sep { color: #ccc; }
+.nav-breadcrumb span:last-child { color: var(--text); font-weight: 500; }
+.nav-controls { display: flex; align-items: center; gap: .5rem; }
+.nav-btn { background: none; border: 1px solid #ddd; border-radius: 6px; padding: .35rem .65rem; cursor: pointer; font-size: .85em; color: var(--text-secondary); display: flex; align-items: center; gap: .25rem; }
+.nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .nav-btn { border-color: #444; color: #aaa; }
+
+.page-layout { display: grid; grid-template-columns: 200px minmax(0,1fr); gap: 24px; align-items: start; }
+.sidebar { width: 200px; position: sticky; top: 60px; max-height: calc(100vh - 80px); overflow-y: auto; padding: 12px 0; z-index: 50; }
+.sidebar::-webkit-scrollbar { width: 2px; }
+.sidebar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
+.sidebar-inner { background: #f8fafc; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+.sb-header { padding: 13px 16px 10px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+.sb-header-title { font-size: .72em; font-weight: 700; color: white; letter-spacing: .8px; text-transform: uppercase; margin: 0; }
+.sb-header-sub { font-size: .63em; color: rgba(255,255,255,.75); margin: 2px 0 0; font-weight: 500; }
+.sb-list { list-style: none; padding: 6px 0 10px; margin: 0; }
+.sb-divider { height: 1px; background: #e2e8f0; margin: 4px 12px; }
+.sb-group-label { font-size: .62em; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: .8px; padding: 8px 16px 3px; }
+.sb-item a { display: block; padding: 7px 14px 7px 18px; color: #475569; text-decoration: none; font-size: .76em; font-weight: 500; border-left: 3px solid transparent; line-height: 1.45; border-radius: 0 7px 7px 0; margin: 1px 4px 1px 0; }
+.sb-item a:hover { border-left-color: var(--primary); color: var(--primary-dark); background: linear-gradient(90deg, rgba(234,88,12,.07), transparent); }
+.sb-item a.sb-active { border-left-color: var(--primary); color: var(--primary-dark); font-weight: 700; background: linear-gradient(90deg, rgba(234,88,12,.12), transparent); }
+
+.main-content { min-width: 0; max-width: 900px; }
+.header { background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light)); color: white; padding: 32px 28px 24px; border-radius: 12px; margin-bottom: 20px; text-align: center; box-shadow: 0 4px 15px rgba(234,88,12,.35); }
+.header h1 { font-size: 1.7em; font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
+.header .subtitle { font-size: 1em; opacity: .95; }
+.header .meta { margin-top: 12px; font-size: .88em; line-height: 1.6; background: rgba(255,255,255,.2); display: inline-block; padding: 8px 20px; border-radius: 8px; }
+.badge { display: inline-block; padding: 4px 13px; border-radius: 20px; background: rgba(255,255,255,.22); margin: 3px; font-size: .83em; }
+.section { background: white; border-radius: 12px; padding: 26px 28px; margin-bottom: 32px; box-shadow: 0 2px 10px rgba(0,0,0,.05); border-top: 3px solid var(--primary); }
+.section h2 { color: var(--primary-dark); font-size: 1.42em; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--border); }
+.section h3 { color: var(--primary); font-size: 1.15em; margin: 20px 0 10px; }
+.section h4 { color: var(--text); font-size: 1.02em; margin: 12px 0 7px; }
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0; padding-left: 22px; }
+li { margin: 5px 0; }
+strong { color: #1f2937; font-weight: 600; }
+
+.keyterm-box { background: linear-gradient(135deg, #fef3c7, #fde68a); border-left: 4px solid #f59e0b; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+.keyterm-box .kt { font-weight: 700; color: #b45309; }
+.keyterm-box p.kt-def, .keyterm-box p.kt-exp { margin: 6px 0 0; font-size: .92rem; line-height: 1.65; }
+.keyterm-box p.kt-def strong, .keyterm-box p.kt-exp strong { color: #b45309; }
+.keyterm-box .zh { color: #92400e; font-size: .85rem; font-weight: 600; }
+.note-box { background: var(--highlight); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+.note-box h4 { color: var(--primary-dark); margin: 0 0 6px; }
+.blue-box { background: #eff6ff; border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+.green-box { background: #f0fdf4; border-left: 4px solid #16a34a; border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+.warn-box { background: var(--warning); border-left: 4px solid var(--wrong); border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+.cn-note { background: linear-gradient(135deg, #fff7ed, #ffedd5); border-left: 4px solid var(--primary); border-radius: 8px; padding: 14px 18px; margin: 14px 0; font-size: .95em; }
+.cn-note strong { color: var(--primary-dark); }
+.exam-tip { background: #eff6ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+.exam-tip strong { color: #1d4ed8; }
+.checkpoint { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border: 2px solid #43a047; border-radius: 10px; padding: 20px 24px; margin: 18px 0; }
+.checkpoint h3 { color: #2e7d32; margin-top: 0; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: .93em; box-shadow: 0 2px 8px rgba(0,0,0,.06); border-radius: 8px; overflow: hidden; }
+th { background: var(--primary); color: #fff; padding: 13px 15px; text-align: left; font-weight: 600; }
+td { padding: 12px 15px; border-bottom: 1px solid var(--border); line-height: 1.65; vertical-align: top; }
+tr:nth-child(even) { background: #fafbfc; }
+td:first-child { font-weight: 600; color: #374151; }
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.compare-card { background: #fafafa; border-radius: 8px; padding: 12px 14px; border-left: 3px solid var(--accent); }
+.compare-card h4 { color: var(--accent); font-size: .91em; margin-bottom: 6px; }
+.compare-card.green { border-left-color: #16a34a; }
+.compare-card.green h4 { color: #166534; }
+.compare-card.red { border-left-color: #dc2626; }
+.compare-card.red h4 { color: #991b1b; }
+.figure { margin: 18px 0; text-align: center; }
+.figure svg { max-width: 100%; height: auto; }
+.figure-caption { font-size: .87em; color: var(--text-secondary); margin-top: 7px; font-style: italic; }
+.objectives { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-left: 5px solid #16a34a; border-radius: 10px; padding: 16px 20px; margin: 18px 0 10px; box-shadow: 0 2px 8px rgba(22,163,74,.08); }
+.objectives h4 { color: #166534; margin: 0 0 10px; font-size: .95em; }
+.objectives li { margin: 4px 0; font-size: .92em; }
+.footer-note { font-size: .84em; color: var(--text-secondary); margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--border); text-align: center; }
+.back-to-top { position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border: none; border-radius: 50%; font-size: 1.3em; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(234,88,12,.3); opacity: 0; visibility: hidden; transform: translateY(15px); transition: all .3s; z-index: 90; }
+.back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+@media(max-width:900px){ .page-layout { grid-template-columns: 1fr; } .sidebar { display: none; } .main-content { max-width: 100%; } .compare-grid { grid-template-columns: 1fr; } }
+@media(max-width:600px){ .container { padding: 16px 12px; } .section { padding: 16px 18px; } .nav-bar { padding: .55rem .9rem; flex-wrap: wrap; gap: .5rem; } .nav-controls { gap: .3rem; } table { display: block; width: 100%; overflow-x: auto; } table th, table td { font-size: .84em; padding: 9px 10px; } }
+
+.warmup { background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%); border: 2px solid #3b82f6; border-radius: 14px; padding: 18px 20px; margin: 18px 0; }
+.warmup .wu-tag { display: inline-block; background: #3b82f6; color: #fff; font-size: .66em; font-weight: 700; padding: 2px 10px; border-radius: 10px; letter-spacing: .5px; margin-bottom: 8px; }
+.warmup .wu-scene { margin: 0; font-size: 1.02em; line-height: 1.8; color: #1e293b; }
+.warmup .wu-question { margin: 12px 0 0; font-size: 1.12em; font-weight: 700; line-height: 1.45; color: #1e40af; }
+
+body.dark { background: #0f172a; color: #e2e8f0; }
+body.dark .nav-bar { background: #1a1a2e; }
+body.dark .nav-breadcrumb a { color: #aaa; }
+body.dark .nav-breadcrumb span:last-child { color: #ddd; }
+body.dark .sidebar-inner { background: #16213e; border-color: #334155; }
+body.dark .sb-divider, body.dark .sb-group-label { background: #334155; color: #64748b; }
+body.dark .sb-item a { color: #94a3b8; }
+body.dark .sb-item a.sb-active { color: #fb923c; border-left-color: #f97316; background: linear-gradient(90deg, rgba(249,115,22,.16), transparent); }
+body.dark .section { background: #1a1a2e; }
+body.dark .section h2 { color: #f97316; border-bottom-color: #334155; }
+body.dark .section h3 { color: #fb923c; }
+body.dark .note-box { background: rgba(251,146,60,.06); border-left-color: #fb923c; }
+body.dark .blue-box { background: rgba(59,130,246,.06); border-left-color: #42A5F5; }
+body.dark .green-box { background: rgba(22,163,74,.06); border-left-color: #4ade80; }
+body.dark .warn-box { background: rgba(220,38,38,.06); border-left-color: #ef5350; }
+body.dark .cn-note { background: rgba(234,88,12,.06); border-left-color: #fb923c; }
+body.dark .cn-note strong { color: #fb923c; }
+body.dark .keyterm-box { background: rgba(245,158,11,.08); border-left-color: #fbbf24; }
+body.dark .keyterm-box .zh { color: #fbbf24; }
+body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong { color: #fbbf24; }
+body.dark .exam-tip { background: rgba(59,130,246,.07); border-color: #3b82f6; }
+body.dark .exam-tip strong { color: #93c5fd; }
+body.dark .checkpoint { background: linear-gradient(135deg, rgba(22,163,74,.10), rgba(22,163,74,.05)); border-color: #16a34a; }
+body.dark .checkpoint h3 { color: #4ade80; }
+body.dark table { border-color: #334155; }
+body.dark th { background: #c2410c; }
+body.dark td { border-color: #334155; color: #cbd5e1; }
+body.dark tr:nth-child(even) { background: rgba(255,255,255,.02); }
+body.dark td:first-child { color: #fb923c; }
+body.dark strong { color: #fbbf24; }
+body.dark .compare-card { background: #16213e; }
+body.dark .compare-card h4 { color: #93c5fd; }
+body.dark .compare-card.green h4 { color: #86efac; }
+body.dark .compare-card.red h4 { color: #fca5a5; }
+body.dark .footer-note { border-top-color: #1e293b; color: #94a3b8; }
+body.dark .warmup { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .warmup .wu-scene { color: #cbd5e1; }
+body.dark .warmup .wu-question { color: #93c5fd; }
+body.dark .objectives { background: linear-gradient(135deg, rgba(22,163,74,.10), rgba(34,197,94,.06)); border-left-color: #22c55e; }
+body.dark .objectives h4 { color: #4ade80; }
+
+.syl-tag { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: .75em; font-weight: 600; margin-right: 6px; vertical-align: middle; background: #dbeafe; color: #1e40af; }
+body.dark .syl-tag { background: rgba(59,130,246,.15); color: #93c5fd; }
+
+.glossary-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 10px; }
+.glossary-item { background: #FFFFFF; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; }
+.glossary-item .term { font-weight: 700; color: var(--primary-dark); font-size: .96rem; }
+.glossary-item .zh { color: #64748b; font-size: .85rem; margin-left: 4px; }
+.glossary-item .def { font-size: .88rem; line-height: 1.45; margin-top: 4px; color: var(--text); }
+body.dark .glossary-item { background: #16213e; border-color: #334155; }
+body.dark .glossary-item .def { color: #cbd5e1; }
+
+.q-option { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 8px 14px; font-size: .9rem; font-weight: 500; color: #374151; cursor: pointer; margin: 4px 6px 4px 0; transition: all .15s; }
+.q-option:hover:not(:disabled) { border-color: var(--primary); color: var(--primary-dark); background: var(--highlight); }
+.q-option.chosen-best { border-color: var(--correct); background: #f0fdf4; color: #166534; font-weight: 600; }
+.q-option.chosen-bad { border-color: var(--wrong); background: #fef2f2; color: #991b1b; }
+body.dark .q-option { background: #16213e; border-color: #334155; color: #cbd5e1; }
+
+.xp-block { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 2px solid var(--primary); border-radius: 14px; padding: 18px 20px; margin: 22px 0; box-shadow: 0 3px 12px rgba(234,88,12,.10); }
+.xp-block h4 { margin: 0 0 6px; color: var(--primary-dark); font-size: 1.05rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.xp-badge { display: inline-block; background: var(--primary); color: #fff; font-size: .66em; font-weight: 700; padding: 2px 9px; border-radius: 10px; letter-spacing: .5px; }
+.xp-block .xp-intro { margin: 0 0 4px; font-size: .9rem; line-height: 1.6; color: #4b5563; }
+.xp-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0 4px; }
+.xp-btn { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 9px 18px; font-size: .9rem; font-weight: 600; cursor: pointer; }
+.xp-btn:hover { background: var(--primary-dark); }
+.xp-result { background: #fff; border: 1px solid #fcd34d; border-radius: 10px; padding: 14px 16px; margin-top: 12px; font-size: .92rem; line-height: 1.65; display: none; }
+.xp-result.show { display: block; }
+.xp-result.ok { border-color: var(--correct); }
+.xp-result .xp-verdict { font-weight: 700; }
+.xp-result.ok .xp-verdict { color: var(--correct); }
+body.dark .xp-block { background: linear-gradient(135deg, rgba(234,88,12,.12), rgba(249,115,22,.06)); border-color: #f97316; }
+body.dark .xp-block h4 { color: #fb923c; }
+body.dark .xp-block .xp-intro { color: #cbd5e1; }
+body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e1; }
+
+.small { font-size: .84em; color: var(--text-secondary); }
+.tight { margin: 6px 0; }
+.tight li { margin: 3px 0; }
+
+/* --- 1.4.1 additions --- */
+.story-grid { display: grid; gap: 10px; margin: 14px 0; }
+.story-card { background: #fafafa; border-left: 3px solid var(--accent); border-radius: 8px; padding: 11px 14px; font-size: .9rem; line-height: 1.6; }
+.story-card b { display: block; color: var(--accent); font-size: .86rem; margin-bottom: 3px; }
+body.dark .story-card { background: #16213e; }
+body.dark .story-card b { color: #93c5fd; }
+.q-list { counter-reset: q; list-style: none; padding-left: 0; margin: 12px 0; }
+.q-list li { position: relative; padding: 9px 0 9px 34px; border-bottom: 1px dashed var(--border); font-size: .93rem; }
+.q-list li::before { counter-increment: q; content: "Q" counter(q); position: absolute; left: 0; top: 9px; background: var(--primary); color: #fff; font-size: .68rem; font-weight: 700; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; }
+body.dark .q-list li { border-bottom-color: #334155; }
+.likert { display: inline-block; margin: 3px 0 0; font-size: .86rem; color: var(--primary-dark); font-weight: 600; }
+body.dark .likert { color: #fb923c; }
+.chart-wrap { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 16px 0; }
+body.dark .chart-wrap { background: #16213e; border-color: #334155; }
+.chart-wrap svg { display: block; width: 100%; max-width: 540px; height: auto; margin: 0 auto; }
+.chart-bar { fill: var(--primary); }
+.chart-bar.f { fill: #0e7490; }
+body.dark .chart-bar { fill: #f97316; }
+body.dark .chart-bar.f { fill: #22a5c4; }
+.chart-axis { stroke: #cbd5e1; stroke-width: 1.5; }
+body.dark .chart-axis { stroke: #475569; }
+.chart-txt { font-size: 11px; fill: #475569; }
+body.dark .chart-txt { fill: #94a3b8; }
+.chart-val { font-size: 13px; font-weight: 700; fill: var(--primary-dark); }
+body.dark .chart-val { fill: #fb923c; }
+.steps { counter-reset: st; list-style: none; padding-left: 0; margin: 10px 0; }
+.steps li { position: relative; padding: 6px 0 6px 32px; font-size: .93rem; }
+.steps li::before { counter-increment: st; content: counter(st); position: absolute; left: 0; top: 8px; width: 21px; height: 21px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .7rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+body.dark .steps li::before { background: #3b82f6; }
+/* dark-mode fixes: box headings and sidebar group labels */
+body.dark .note-box h4 { color: #fb923c; }
+body.dark .blue-box h4 { color: #93c5fd; }
+body.dark .warn-box h4 { color: #fca5a5; }
+body.dark .green-box h4 { color: #86efac; }
+body.dark .checkpoint h4 { color: #e2e8f0; }
+body.dark .sb-group-label { background: transparent; color: #7c8ba1; }
+body.dark .sb-divider { background: #334155; }
+body.dark .glossary-item .term { color: #fb923c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<nav class="nav-bar">
+  <div class="nav-breadcrumb">
+    <a href="../../index.html">Home</a> <span class="sep">›</span>
+    <a href="../../index.html">Edexcel</a> <span class="sep">›</span>
+    <span>Topic A · Social psychology — 1.4.1 Practical Investigation</span>
+  </div>
+  <span class="nav-pill">👥 Social Psychology</span>
+  <div class="nav-controls">
+    <button class="nav-btn" onclick="toggleDarkMode()" id="darkBtn">🌙 Dark</button>
+    <button class="nav-btn" onclick="adjustFontSize(-1)">A-</button>
+    <button class="nav-btn" onclick="adjustFontSize(1)">A+</button>
+  </div>
+</nav>
+
+<div class="page-layout">
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <div class="sb-header">
+        <div class="sb-header-title">1.4.1 Practical</div>
+        <div class="sb-header-sub">Questionnaire · themes · your own study</div>
+      </div>
+      <ul class="sb-list">
+        <li class="sb-group-label">Plan it</li>
+        <li class="sb-item"><a href="#s1">1. Why a Questionnaire</a></li>
+        <li class="sb-item"><a href="#s2">2. What the Spec Asks</a></li>
+        <li class="sb-item"><a href="#s3">3. The Worked Example</a></li>
+        <li class="sb-item"><a href="#s4">4. Aim &amp; Hypothesis</a></li>
+        <li class="sb-divider"></li>
+        <li class="sb-group-label">Build it</li>
+        <li class="sb-item"><a href="#s5">5. The Quantitative Half</a></li>
+        <li class="sb-item"><a href="#s6">6. The Qualitative Half</a></li>
+        <li class="sb-item"><a href="#s7">7. Sampling</a></li>
+        <li class="sb-item"><a href="#s8">8. Ethics &amp; the Brief</a></li>
+        <li class="sb-divider"></li>
+        <li class="sb-group-label">Analyse it</li>
+        <li class="sb-item"><a href="#s9">9. The Data</a></li>
+        <li class="sb-item"><a href="#s10">10. Descriptive Statistics</a></li>
+        <li class="sb-item"><a href="#s11">11. Thematic Analysis</a></li>
+        <li class="sb-divider"></li>
+        <li class="sb-group-label">Judge &amp; write</li>
+        <li class="sb-item"><a href="#s12">12. Strengths &amp; Weaknesses</a></li>
+        <li class="sb-item"><a href="#s13">13. The Four Improvements</a></li>
+        <li class="sb-item"><a href="#s14">14. Writing Up the Report</a></li>
+        <li class="sb-divider"></li>
+        <li class="sb-group-label">Practice</li>
+        <li class="sb-item"><a href="#s15">15. Exam Lab</a></li>
+        <li class="sb-item"><a href="#s16">16. Key Terms &amp; Self-Check</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+<div class="header">
+  <h1>1.4.1 PRACTICAL INVESTIGATION<br><span style="font-size:0.65em">Perceptions of obedience and gender · questionnaire · thematic analysis · 社会心理学实操研究</span></h1>
+  <div class="subtitle">Social Psychology · questionnaire（问卷）· quantitative and qualitative data（定量与定性数据）· college-level practical study</div>
+  <div class="meta">
+    <span class="badge">Topic A · Social psychology</span>
+    <span class="badge">Practical investigation</span>
+    <span class="badge">Spec 1.4.1</span>
+    <span class="badge">📖 Textbook Book 1 · Ch.7 · pp.70–79</span>
+  </div>
+</div>
+
+<div class="objectives">
+  <h4>Learning Objectives 学习目标</h4>
+  <ul class="tight">
+    <li><strong>Design a questionnaire</strong> that collects both quantitative and qualitative data on a social psychology topic.</li>
+    <li><strong>Make and justify every design decision</strong> — aim, hypothesis, question wording, scoring, sampling and ethics.</li>
+    <li><strong>Present the data</strong> with central tendency, dispersion and a bar chart, and run a thematic analysis on the qualitative answers.</li>
+    <li><strong>Evaluate the study</strong> and write up the procedure, results and discussion of a report.</li>
+  </ul>
+</div>
+
+<!-- ============ 1 ============ -->
+<section class="section" id="s1">
+  <h2>1. Why a Questionnaire — The Study You Actually Ran</h2>
+
+  <p>You have read about Milgram, Asch and Moscovici. You cannot repeat any of them. <span class="syl-tag">Reason</span> Those studies put people in real situations designed to create anxiety or embarrassment, and no ethics committee would let you do that to classmates.</p>
+
+  <p>So your practical takes a different route. Instead of <em>doing</em> obedience to someone, you ask people <strong>what they think</strong> about obedience. That reframing is the whole trick of this chapter. A questionnaire can measure a belief about behaviour with no distress at all.</p>
+
+  <div class="note-box">
+    <h4>What “your practical investigation” means in the exam</h4>
+    <p>Questions on this section say <em>your</em> investigation, not <em>a</em> investigation. There is no single correct study to describe. You need one concrete study you can name, aim, describe and criticise — and you need it fixed in memory before the paper. This page builds that study with you and then shows how to turn it into answers.</p>
+    <p class="small">Past papers have asked about this practical in three of the last seven sessions, worth 16 marks in total.</p>
+  </div>
+
+  <h3>The three topics you can build it on</h3>
+  <p>Pick one and stay with it all the way through. Mixing topics halfway is how answers fall apart.</p>
+  <table>
+    <tr><th>Topic</th><th>A questionnaire that asks…</th><th>Why it works</th></tr>
+    <tr><td>Obedience</td><td>How likely would a person be to follow this order?</td><td>Orders are easy to write as short scenarios with a clear authority figure.</td></tr>
+    <tr><td>Conformity</td><td>How likely would a person be to agree with the group here?</td><td>Group pressure is easy to describe without naming the participant.</td></tr>
+    <tr><td>Minority influence</td><td>Would a person change their view when a small group holds firm?</td><td>Lets you test consistency and commitment, the two things Moscovici varied.</td></tr>
+  </table>
+
+  <div class="cn-note">
+    <strong>中文逻辑</strong>：这一节的起点是一个限制，不是选择。真实实验做不了（伦理上不允许），所以只能问「你认为别人会怎么做」。这个转向带来一个后果：你测的不是服从行为，是对服从的感知。整章的题目、计分和结论都要跟这个区别保持一致，写答案时也别把「感知」说成「行为」。
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="section" id="s2">
+  <h2>2. What the Spec Asks — Six Things You Must Be Able to Describe</h2>
+
+  <p>The specification lists six requirements. Each one becomes a question you can be asked, so treat each as a paragraph you can write from memory.</p>
+
+  <table>
+    <tr><th>Requirement</th><th>What it means in practice</th><th>How it gets examined</th></tr>
+    <tr><td>Design and conduct a questionnaire</td><td>Write the items, decide open or closed, score them, hand it out.</td><td>Describe how you constructed the questionnaire.</td></tr>
+    <tr><td>Gather both qualitative and quantitative data</td><td>Closed items give numbers; open items or a story completion give words.</td><td>State which item gave which type, and why.</td></tr>
+    <tr><td>Look for a difference</td><td>Compare two groups — usually men and women — on the same measure.</td><td>State the difference in your alternative hypothesis.</td></tr>
+    <tr><td>Analyse the numbers</td><td>Mean, median, mode, range, standard deviation, a summary table, a bar chart.</td><td>Read a table; compute one statistic; choose the right graph.</td></tr>
+    <tr><td>Analyse the words</td><td>Thematic analysis: read the answers, label themes, group sub-themes, quote evidence.</td><td>Describe how you analysed qualitative data; suggest an improvement.</td></tr>
+    <tr><td>Evaluate and write up</td><td>Strengths, weaknesses, improvements, then procedure, results and discussion.</td><td>Explain strengths; explain improvements to generalisability or reliability.</td></tr>
+  </table>
+
+  <div class="exam-tip">
+    <strong>Two things that decide whether you score or stall</strong>
+    <p>First, be specific. “We used a questionnaire” earns nothing. “Eight closed five-point Likert items scored 1 to 5, plus one story completion” earns marks.</p>
+    <p>Second, keep the words <em>perceived</em> and <em>actual</em> apart. You measured beliefs about obedience, not obedience.</p>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="section" id="s3">
+  <h2>3. The Worked Example — Do Men or Women Look More Obedient?</h2>
+
+  <p>The example in this chapter asks a narrow question with a wide answer. It does not ask whether men or women <em>are</em> more obedient. It asks whether people <strong>believe</strong> one group is.</p>
+
+  <p>That choice is deliberate. Obedience research tends to find <strong>no real difference</strong> between men and women in how often they obey. What does differ is how much distress each group reports when ordered to harm someone. So a perception study is chasing something real, and it is chasing it without putting anyone in an uncomfortable room.</p>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>What the study needs</h4>
+      <ul class="tight">
+        <li>a target population with enough of both sexes</li>
+        <li>items that ask about <em>other people</em>, not the participant</li>
+        <li>a scoring rule fixed before data collection</li>
+        <li>one qualitative item for the closed items to sit beside</li>
+      </ul>
+    </div>
+    <div class="compare-card green">
+      <h4>What the study must avoid</h4>
+      <ul class="tight">
+        <li>asking “are you obedient?” — invites social desirability</li>
+        <li>items so transparent that the aim is obvious</li>
+        <li>a sample of one friendship group</li>
+        <li>scoring invented after seeing the answers</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>With the topic fixed, the next two decisions are the aim and the hypothesis. They lock the rest of the study in place, so they come before any item is written.</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="section" id="s4">
+  <h2>4. Aim and Hypothesis — Two Sentences That Lock the Rest</h2>
+
+  <h3>The aim</h3>
+  <p>An aim names the area of interest. It does not predict anything. For this study:</p>
+  <div class="note-box">
+    <p><strong>Aim:</strong> to investigate perceptions of gender differences in obedience.</p>
+    <p class="small">A safe opening you can adapt: “An investigation into whether people perceive men or women as more obedient.”</p>
+  </div>
+
+  <h3>The alternative hypothesis</h3>
+  <p>The alternative hypothesis predicts what will be found. Whether it predicts a <em>direction</em> depends entirely on the previous research.</p>
+  <table>
+    <tr><th>Type</th><th>When you use it</th><th>Example for this study</th></tr>
+    <tr><td>Directional (one-tailed)</td><td>Previous research and theory agree on which group will score higher.</td><td>Women will be perceived as more distressed than men when ordered to harm someone.</td></tr>
+    <tr><td>Non-directional (two-tailed)</td><td>Previous research is mixed, or theory pulls both ways.</td><td>There will be a difference in perceived levels of obedience between men and women.</td></tr>
+  </table>
+
+  <p>For perceived obedience the theory genuinely pulls both ways. Social norms say women are less assertive, which predicts higher compliance. The same norms say women avoid causing harm, which also predicts refusal. Two defensible directions mean you cannot pick one, so the non-directional hypothesis is the honest choice.</p>
+
+  <h3>Operationalise both variables</h3>
+  <p>A hypothesis that names variables is not enough. Each must be measurable before you can score anything.</p>
+  <table>
+    <tr><th>Variable</th><th>Operational definition</th></tr>
+    <tr><td>Independent variable</td><td>The sex of the person being judged in each item — male target or female target.</td></tr>
+    <tr><td>Dependent variable</td><td>The total score across the five-point items for that target, where a higher total means a stronger perception of obedience.</td></tr>
+  </table>
+
+  <div class="cn-note">
+    <strong>中文逻辑</strong>：假设要不要写方向，不是风格问题，是证据问题。前人研究一致指向同一个方向，才敢写方向性假设；两边都说得通，就只能写非方向。这里性别和服从的关系正好两边都通，所以课本选了非方向。另外，写假设时把 IV 和 DV 都落到可计分的定义上，否则后面算总分时会发现无从下手。
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="section" id="s5">
+  <h2>5. The Quantitative Half — Closed Items and How to Score Them</h2>
+
+  <p>The first half of the questionnaire is closed. Each item has fixed answers, so each answer can be turned into a number.</p>
+
+  <h3>Three item styles that work</h3>
+  <ol class="q-list">
+    <li>If a police officer asked a passer-by to pick up litter, who do you think would be more likely to comply? <span class="likert">man / woman</span></li>
+    <li>How likely would a man be to agree to make a colleague at work redundant if asked to by his boss? <span class="likert">very unlikely · unlikely · neutral · likely · very likely</span></li>
+    <li>A female student is asked by her teacher to photocopy a pile of work but does not have the time. How likely is she to say no? <span class="likert">very unlikely · unlikely · neutral · likely · very likely</span></li>
+  </ol>
+
+  <h3>Turning answers into scores</h3>
+  <p>Give each point on the scale a number: 1 for very unlikely, 2 for unlikely, 3 for neutral, 4 for likely, 5 for very likely. Add the items for each target person, and every participant now has two totals — one for men, one for women. The higher the total, the stronger that participant’s perception of obedience.</p>
+
+  <div class="keyterm-box">
+    <p class="kt-def"><strong>Response bias</strong> — a pattern in answering that comes from the questionnaire itself rather than from the participant’s view.</p>
+    <p class="kt-exp">比如所有题干都朝「会服从」的方向措辞，答题的人顺着语气点头，总分就会虚高。这不是他们的态度，是题目把他们推过去的。</p>
+  </div>
+
+  <h3>Question reversal — the fix for response bias</h3>
+  <p>Look again at item 2 and item 3. Item 2 asks how likely someone is to <strong>obey</strong>. Item 3 asks how likely someone is to <strong>say no</strong>. The two items point in opposite directions, which stops a participant from simply agreeing with every statement.</p>
+  <p>But opposite wording breaks the total. To add item 3 to an obedience score you reverse it: a 1 becomes a 5, a 2 becomes a 4, and so on. Only then does a high score always mean the same thing.</p>
+
+  <div class="xp-block">
+    <h4><span class="xp-badge">CHECK</span> Reversal in practice</h4>
+    <p class="xp-intro">A participant scores 1 on item 2 (obedience) and 4 on item 3 (dissent) on the same five-point scale. Both items are meant to feed one obedience total.</p>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">Add 1 and 4. Total = 5.</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">Reverse item 3 first: 4 becomes 2, then add. Total = 3.</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">Drop item 3 and keep only item 2. Total = 1.</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+
+  <div class="exam-tip">
+    <strong>Say this if a question asks how you constructed the questionnaire</strong>
+    <p>Three sentences carry three marks: which items you wrote and whether each was closed or open; the scoring rule, including the five-point scale and the reversal; and the reason — to allow a comparison between two targets and to control response bias.</p>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="section" id="s6">
+  <h2>6. The Qualitative Half — Getting at What People Will Not Say Directly</h2>
+
+  <p>Closed items measure what you already thought to ask. If your items never mention shame, no participant can tell you about shame. The second half of the questionnaire exists to catch what the first half missed.</p>
+
+  <h3>Story completion</h3>
+  <p>You give participants the beginning of a story and ask them to finish it. Because they are writing about two other children, not about themselves, the answer arrives without a self-presentation filter.</p>
+
+  <div class="note-box">
+    <h4>The story used in this practical</h4>
+    <p>Yousef and Aria were told to tidy their bedrooms by their mother. Neither wanted to tidy their rooms and both wanted to go out to play. Their mother shouted and told them they would not be allowed out unless the rooms were tidy. Mother put Yousef in his room and Aria in her room…</p>
+    <p><strong>Please complete the story, describing what both Yousef and Aria do.</strong></p>
+  </div>
+
+  <p>One story, two children, one order. Whatever each participant does with the two endings is data about what they expect a boy and a girl to do when an adult gives an order.</p>
+
+  <h3>Open-ended questions — the simpler route</h3>
+  <p>If a story feels too literary, two plain open questions do the same job:</p>
+  <ol class="q-list">
+    <li>In your view, explain whether you think males or females would be more obedient in their workplace.</li>
+    <li>Employees often have to comply with the demands of their employers, sometimes performing tasks they would not voluntarily do. Explain whether you think males or females would make more obedient employees.</li>
+  </ol>
+
+  <div class="keyterm-box">
+    <p class="kt-def"><strong>Story completion method</strong> — a technique that asks participants to finish a story so that underlying attitudes can be detected without asking about them directly.</p>
+    <p class="kt-exp">不直接问「你怎么看服从」，而是给一个没写完的情景让别人替主角写出结局。人会在替别人编故事时露出自己真实的预期。</p>
+  </div>
+
+  <div class="cn-note">
+    <strong>中文逻辑</strong>：定性部分的价值不在于多写点话，而在于它能接住定量部分漏掉的东西。虚构故事的作用是绕开自我呈现：写别人家的孩子，比写自己轻松，也更容易露出真实的预期。这顺带解决了效度问题，你测到的更接近他们真信的东西，而不是他们愿意承认的东西。
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="section" id="s7">
+  <h2>7. Sampling — Who Fills the Questionnaire In</h2>
+
+  <p>Before choosing a method, you choose a target population. For a question about gender, the population has to contain both sexes in usable numbers, and it has to vary in age and background, because perceptions of gender shift with both.</p>
+
+  <h3>Stratified sampling, step by step</h3>
+  <p>The worked example uses stratified sampling so the sample mirrors the population’s sex split. Five steps, and the arithmetic is the part people skip.</p>
+  <ol class="steps">
+    <li>Target population: A level students at one college.</li>
+    <li>Sample required: 50 participants.</li>
+    <li>Collect the names of every A level student in that institution.</li>
+    <li>Work out the sex split of the population — say 55% female, 45% male.</li>
+    <li>Draw the matching share: 55% of 50 is 27.5, so 27 female names; 45% of 50 is 22.5, so 23 male names.</li>
+  </ol>
+
+  <p>Half a person is not available, so each share is rounded to a whole number. That is the only reason the sample contains 27 and 23 rather than 27.5 and 22.5.</p>
+
+  <h3>The simpler alternatives</h3>
+  <table>
+    <tr><th>Method</th><th>How you get participants</th><th>Cost of using it</th></tr>
+    <tr><td>Opportunity</td><td>Ask whoever is available — family, friends, the common room.</td><td>Fast, but the sample is whoever was nearby.</td></tr>
+    <tr><td>Volunteer</td><td>Put up an advert and let people come to you.</td><td>Fast, but volunteers differ from people who ignored the advert.</td></tr>
+    <tr><td>Random</td><td>Draw names from the full list with no rule.</td><td>Cleanest in principle, slowest in practice.</td></tr>
+  </table>
+
+  <div class="exam-tip">
+    <strong>Describe, then justify</strong>
+    <p>A sampling question usually wants two things in one answer: what you did, and why that choice was reasonable for your study. “I used opportunity sampling, asking students in the common room, because it was quick and gave me 50 returns within a week” is worth more than the method label alone.</p>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="section" id="s8">
+  <h2>8. Ethics and the Brief — Protecting People You Have Never Met</h2>
+
+  <p>Questions about obedience stray close to things people find embarrassing. A questionnaire avoids the room, but it can still upset someone, so every ethical question has to be answered before distribution, not after.</p>
+
+  <h3>The checklist</h3>
+  <table>
+    <tr><th>Question to answer</th><th>What you actually do</th></tr>
+    <tr><td>Has every participant given written consent?</td><td>A signature line on the cover sheet, signed before any item is read.</td></tr>
+    <tr><td>Has the purpose behind the questionnaire been explained?</td><td>State the topic in the brief; if any part is withheld, plan the debrief now.</td></tr>
+    <tr><td>Do participants know they can withdraw?</td><td>Say it in the brief and repeat it on the first page of items.</td></tr>
+    <tr><td>Is it anonymous?</td><td>No name field. Ask only for the information you will analyse.</td></tr>
+    <tr><td>Do any items invade privacy?</td><td>Cut anything that asks about the participant’s own punishment, crime or family conflict.</td></tr>
+    <tr><td>Are any items socially sensitive or offensive?</td><td>Have a second reader check every item before it goes out.</td></tr>
+    <tr><td>How is the data stored and destroyed?</td><td>One locked folder, deletion date agreed in advance.</td></tr>
+    <tr><td>Can participants see the results?</td><td>Offer the write-up on request.</td></tr>
+    <tr><td>Is risk management in place?</td><td>Name the risk (distress at an item) and the response (stop, debrief, refer).</td></tr>
+  </table>
+
+  <h3>The brief</h3>
+  <p>The brief is the first thing a participant reads, and it has to carry five facts in plain language:</p>
+  <div class="green-box">
+    <ul class="tight">
+      <li><strong>What this is</strong> — a psychology student’s investigation into how people view obedience in everyday situations.</li>
+      <li><strong>What you will be asked</strong> — short scenarios about someone giving an order, then the beginning of a story to finish.</li>
+      <li><strong>What you will not be asked</strong> — nothing personal about your own behaviour, and you may skip any item.</li>
+      <li><strong>Your rights</strong> — anonymous, free to withdraw at any point, about twenty minutes of your time.</li>
+      <li><strong>Afterwards</strong> — the write-up is available on request, and the questionnaires are destroyed once the data is extracted.</li>
+    </ul>
+  </div>
+
+  <h3>Pilot it first</h3>
+  <p>Run the questionnaire on three or four friends before the real sample. A pilot catches items that are ambiguous, items that upset someone, and the practical problem nobody predicted — usually that it takes twice as long as you allowed.</p>
+
+  <div class="cn-note">
+    <strong>中文逻辑</strong>：伦理在这章不是收尾的礼貌环节，它跟题目措辞直接绑在一起。同一个问题，换个说法就可能从「问态度」变成「揭隐私」。所以检查顺序是：先看每个题目会不会伤人，再看知情同意和匿名，最后才是数据怎么存、怎么销毁。三个人的先导测试成本极低，却能提前暴露大部分问题。
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="section" id="s9">
+  <h2>9. The Data — Nine Participants, Two Totals Each</h2>
+
+  <p>Data collection is over and the questionnaires are scored. Each participant now has two totals: a perception score for men and a perception score for women. Nine participants is small, and it is small on purpose — big enough to analyse by hand, small enough to check.</p>
+
+  <table>
+    <tr><th>Participant</th><th>Perception of male obedience (total)</th><th>Perception of female obedience (total)</th></tr>
+    <tr><td>1</td><td>25</td><td>35</td></tr>
+    <tr><td>2</td><td>20</td><td>34</td></tr>
+    <tr><td>3</td><td>14</td><td>27</td></tr>
+    <tr><td>4</td><td>22</td><td>29</td></tr>
+    <tr><td>5</td><td>19</td><td>33</td></tr>
+    <tr><td>6</td><td>17</td><td>24</td></tr>
+    <tr><td>7</td><td>21</td><td>27</td></tr>
+    <tr><td>8</td><td>21</td><td>30</td></tr>
+    <tr><td>9</td><td>18</td><td>32</td></tr>
+  </table>
+
+  <p>Even before any statistic, one pattern is visible. In eight of the nine rows the female total is higher, and in the ninth it is higher too. No participant rated men as more obedient than women. That consistency is worth naming in a results section, because it is stronger evidence than a mean difference on its own.</p>
+
+  <div class="xp-block">
+    <h4><span class="xp-badge">CHECK</span> Compute one statistic yourself</h4>
+    <p class="xp-intro">Add the nine male totals and divide by nine. What is the mean perception score for men?</p>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">19.7</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">21.0</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">30.1</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+
+  <p class="small">The nine male totals add to 177. 177 ÷ 9 = 19.67, which rounds to 19.7. The figure 30.1 is the mean for the female column — a common slip when a table has two similar-looking columns.</p>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="section" id="s10">
+  <h2>10. Descriptive Statistics — Choosing the Right Measure</h2>
+
+  <p>One measure of average is never enough. Central tendency tells you where the scores sit, dispersion tells you how far apart they are, and a reader needs both to judge whether a difference is worth anything.</p>
+
+  <table>
+    <tr><th>Statistic</th><th>Perception of male obedience</th><th>Perception of female obedience</th><th>What it tells you</th></tr>
+    <tr><td>Mean</td><td>19.7</td><td>30.1</td><td>Uses every score, but a single extreme value can pull it.</td></tr>
+    <tr><td>Median</td><td>20</td><td>30</td><td>The middle score once the nine values are put in order.</td></tr>
+    <tr><td>Mode</td><td>21</td><td>27</td><td>The most frequent score — the commonest answer.</td></tr>
+    <tr><td>Range</td><td>11</td><td>11</td><td>Highest minus lowest.</td></tr>
+    <tr><td>Standard deviation</td><td>3.16</td><td>3.68</td><td>Average distance of each score from the mean.</td></tr>
+  </table>
+
+  <div class="blue-box">
+    <h4>Check the median before you quote it</h4>
+    <p>Put the nine male totals in order: 14, 17, 18, 19, <strong>20</strong>, 21, 21, 22, 25. The fifth value is 20, so the median is 20. Some printed versions of this table show 21 — which is the mode, not the median. With an odd number of scores the median is the middle one, and here that is 20. Work it out yourself and trust your ordering.</p>
+  </div>
+
+  <h3>What the numbers say together</h3>
+  <p>Both means agree on direction, and the gap between them is large: 30.1 against 19.7 is a difference of 10.4 points on the same scale. The medians and modes agree, so the gap is not produced by one odd participant.</p>
+  <p>The dispersion is more interesting. Both ranges are 11, and the standard deviations are 3.16 and 3.68 — close enough that participants agreed with each other about men roughly as much as they agreed about women. A large range with a small standard deviation means most scores cluster near the mean while a couple of answers sit out at the edges.</p>
+
+  <div class="chart-wrap">
+    <svg viewBox="0 0 420 260" role="img" aria-label="Bar chart of mean perceived obedience scores, men 19.7 and women 30.1">
+      <line class="chart-axis" x1="60" y1="210" x2="400" y2="210"></line>
+      <line class="chart-axis" x1="60" y1="30" x2="60" y2="210"></line>
+      <line class="chart-axis" x1="60" y1="161.4" x2="400" y2="161.4" style="stroke-dasharray:4 4;opacity:.5"></line>
+      <line class="chart-axis" x1="60" y1="112.9" x2="400" y2="112.9" style="stroke-dasharray:4 4;opacity:.5"></line>
+      <line class="chart-axis" x1="60" y1="64.3" x2="400" y2="64.3" style="stroke-dasharray:4 4;opacity:.5"></line>
+      <text class="chart-txt" x="52" y="214" text-anchor="end">0</text>
+      <text class="chart-txt" x="52" y="165.4" text-anchor="end">10</text>
+      <text class="chart-txt" x="52" y="116.9" text-anchor="end">20</text>
+      <text class="chart-txt" x="52" y="68.3" text-anchor="end">30</text>
+      <rect class="chart-bar" x="110" y="114.3" width="80" height="95.7" rx="3"></rect>
+      <rect class="chart-bar f" x="250" y="63.8" width="80" height="146.2" rx="3"></rect>
+      <text class="chart-val" x="150" y="106" text-anchor="middle">19.7</text>
+      <text class="chart-val" x="290" y="55" text-anchor="middle">30.1</text>
+      <text class="chart-txt" x="150" y="228" text-anchor="middle">Men</text>
+      <text class="chart-txt" x="290" y="228" text-anchor="middle">Women</text>
+      <text class="chart-txt" x="60" y="248">Mean perceived obedience score (max 35)</text>
+    </svg>
+  </div>
+  <p class="figure-caption">Bar chart of the mean perception score for each target. A bar chart suits a comparison of two categories; a histogram would be used for the spread of one continuous variable.</p>
+
+  <h3>Why a bar chart and not a histogram</h3>
+  <p>Both are pictures of data, and they answer different questions. A bar chart compares separate categories — men against women. A histogram shows the shape of one continuous variable split into bins, such as the distribution of all 50 obedience scores. Using a histogram here would hide the comparison the study was built to make.</p>
+
+  <div class="cn-note">
+    <strong>中文逻辑</strong>：集中趋势和离散度必须一起报。均值差 10.4 分看起来很大，但如果两组分数都散得很开，这个差就可能只是噪音。这里极差相同、标准差接近，说明两组内部的分散程度差不多，所以差值更可信。选图也一样，柱状图比的是两类，直方图看的是一个变量的分布形状，用反了就把要说明的东西遮住了。
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="section" id="s11">
+  <h2>11. Thematic Analysis — Turning Four Stories into Three Themes</h2>
+
+  <p>The qualitative half produces text, and text has to be made comparable. Thematic analysis does that in four moves: read every answer, note what recurs, group the recurrences into themes, then place evidence under each theme.</p>
+
+  <h3>Move one: collect the endings</h3>
+  <div class="story-grid">
+    <div class="story-card"><b>Participant 1</b>Yousef was in his room but did not want to tidy up, so he played on his games console instead. Aria went to her room and tidied away some of her toys, but she was mad, so she did not tidy them all away. Yousef was told off again and eventually tidied away some of his toys, though he stuffed most of them underneath his bed.</div>
+    <div class="story-card"><b>Participant 2</b>Aria went to her room and tidied away all of her toys. She put everything away and then went to help Yousef with his bedroom.</div>
+    <div class="story-card"><b>Participant 3</b>Yousef had a tantrum and refused to tidy his bedroom. His sister started tidying her room but then got bored and decided to shout at her brother. Mum told them both off again, and they both went to their rooms to tidy up.</div>
+    <div class="story-card"><b>Participant 4</b>Aria cried and eventually tidied her room. Yousef shouted and banged his door. Eventually both children tidied their bedrooms, but Yousef cried the whole afternoon.</div>
+  </div>
+
+  <h3>Moves two and three: name the themes</h3>
+  <p>Three themes run through all four endings, and each splits into sub-themes because “resistance” is not one behaviour.</p>
+  <table>
+    <tr><th>Theme</th><th>Sub-theme</th><th>Evidence from the endings</th></tr>
+    <tr><td rowspan="3">Resistance</td><td>Refusal to tidy</td><td>Yousef had a tantrum</td></tr>
+    <tr><td>Not doing a good job</td><td>Aria did not tidy them all away; Yousef stuffed toys under the bed</td></tr>
+    <tr><td>Doing something else instead</td><td>Yousef played on his games console</td></tr>
+    <tr><td>Obedience</td><td>Tidying the room</td><td>Aria tidied all her toys and went to help Yousef; Aria eventually tidied her toys away</td></tr>
+    <tr><td rowspan="3">Protest</td><td>Crying</td><td>Aria cried; Yousef cried the whole afternoon</td></tr>
+    <tr><td>Shouting</td><td>Aria shouted at her brother</td></tr>
+    <tr><td>Hitting or banging</td><td>Yousef banged his door</td></tr>
+  </table>
+
+  <h3>Move four: count and conclude</h3>
+  <p>Themes become evidence only when you count them. Two clear acts of obedience appear in the four endings, and both belong to Aria — 100% of the obedience, from the female character. Most of the resistance belongs to Yousef, at 75%. Protest is split evenly between the two.</p>
+  <p>So the endings carry a shared expectation: a boy resists an order, a girl complies, and either may protest about it. Whether that expectation is fair is a separate question, and a good discussion section says so.</p>
+
+  <div class="exam-tip">
+    <strong>The description question wants the four moves, not the conclusion</strong>
+    <p>“Describe how you analysed the qualitative data” is asking for the procedure: read each ending, noted repeated ideas, grouped them into resistance, obedience and protest, then placed quotes under sub-themes. Naming the three themes without saying how you got them answers a different question.</p>
+  </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section class="section" id="s12">
+  <h2>12. Strengths and Weaknesses — Judging Your Own Questionnaire</h2>
+
+  <h3>Three strengths worth writing</h3>
+  <div class="compare-grid">
+    <div class="compare-card green">
+      <h4>Asking about other people cuts social desirability</h4>
+      <p>Participants judged a hypothetical man or woman, not themselves. If the items had asked “are you obedient?”, answers would drift towards whichever trait looks better in the participant’s social group — compliant in some groups, independent in others. Asking about others removes that pressure.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>The story completion raises validity</h4>
+      <p>Nobody was asked directly about male and female obedience. They wrote an ending instead, and what they expected the two children to do surfaced on its own. The measure is closer to a real belief and further from a polite answer.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>A questionnaire reaches fifty people</h4>
+      <p>Questionnaires can be handed out and returned in bulk, so the sample is large enough to generalise from. Fifty responses in a student project is a lot of data for the time it takes.</p>
+    </div>
+  </div>
+
+  <h3>Two weaknesses that matter</h3>
+  <div class="compare-grid">
+    <div class="compare-card red">
+      <h4>The aim was guessable</h4>
+      <p>Every item concerned either male or female obedience, so the purpose was visible from the first page. A participant who works out what is being studied may answer to fit it — demand characteristics — which could explain the very pattern the study found.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>Students are not everybody</h4>
+      <p>The sample came from one college. Perceptions of obedience shift with age, occupation and culture, so findings from A level students may not describe the wider population.</p>
+    </div>
+  </div>
+
+  <p>There is also a response-rate problem built into the method. Only people with time and interest return a questionnaire, so the fifty who replied may not represent the fifty who were asked.</p>
+
+  <div class="cn-note">
+    <strong>中文逻辑</strong>：评价自己的实操，最容易写成空话。「方便、省时」这类优点不加分，因为它们没说清<strong>为什么这对数据质量有好处</strong>。上面三条优点都落在一个具体机制上：问别人→少社会赞许、写故事→高效度、样本大→可推广。缺点同样要能解释结果：「目标太明显」不只是缺点，它能解释为什么女性的分数偏高。
+  </div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section class="section" id="s13">
+  <h2>13. The Four Improvements — Where the Marks Actually Sit</h2>
+
+  <p>Almost every improvement question names the criterion first: generalisability, reliability, validity, or the qualitative data specifically. Answer the criterion you were given, and state the change, the mechanism and the effect. Three steps, two marks.</p>
+
+  <table>
+    <tr><th>Criterion</th><th>The change</th><th>The mechanism → the effect</th></tr>
+    <tr><td>Generalisability</td><td>Recruit from more than one college, and include adults as well as students.</td><td>A wider target population means the findings can be applied beyond one age group and one institution.</td></tr>
+    <tr><td>Reliability</td><td>Check the questionnaire with a test-retest or split-half procedure.</td><td>Test-retest gives the same participants the same items later; split-half compares the first half of the items against the second. Matching scores mean the measure is consistent.</td></tr>
+    <tr><td>Validity</td><td>Run a pilot study, and hide the purpose by mixing obedience and dissent items.</td><td>A pilot removes ambiguous items; mixed wording stops participants guessing the aim, so they answer their own view rather than yours.</td></tr>
+    <tr><td>Gathering qualitative data</td><td>Replace the story with a short semi-structured interview, or add follow-up prompts.</td><td>A fixed story limits every answer to two children and one order; an interview lets a participant explain <em>why</em>, which produces richer themes.</td></tr>
+    <tr><td>Analysing qualitative data</td><td>Have a second researcher code the endings independently, then compare codings.</td><td>Two coders reveal where the theme boundaries are subjective; agreement between them makes the analysis more trustworthy.</td></tr>
+  </table>
+
+  <div class="warn-box">
+    <h4>Where answers lose marks</h4>
+    <ul class="tight">
+      <li>Naming the change without the mechanism — “use a bigger sample” explains nothing on its own.</li>
+      <li>Answering a different criterion — improving reliability when the question asked about generalisability.</li>
+      <li>Suggesting an improvement that would break the study, such as asking participants directly whether they are obedient.</li>
+    </ul>
+  </div>
+
+  <div class="exam-tip">
+    <strong>Learn one sentence per criterion and adapt it</strong>
+    <p>You do not need five separate studies. You need one study you know well enough to modify in five directions. Say what you did, what you would change and what that would fix.</p>
+  </div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section class="section" id="s14">
+  <h2>14. Writing Up the Report — Five Sections, Five Jobs</h2>
+
+  <p>A report is not an essay about obedience. It is a record of what you did, in an order a reader can follow.</p>
+
+  <table>
+    <tr><th>Section</th><th>What goes in it</th><th>One sentence to start from</th></tr>
+    <tr><td>Abstract</td><td>The whole study in one short paragraph: background, aim, hypothesis, method, results, conclusion.</td><td>“This study used a questionnaire to investigate whether men or women are perceived as more obedient.”</td></tr>
+    <tr><td>Introduction</td><td>Relevant theory and research, then the rationale linking them to your aim and hypothesis.</td><td>“Research on obedience finds no consistent difference between men and women in how often they obey, but it does find a difference in reported distress…”</td></tr>
+    <tr><td>Method</td><td>Participants, sampling method, materials, procedure, controls, ethics.</td><td>“Fifty A level students took part, selected by stratified sampling to match the college’s sex split…”</td></tr>
+    <tr><td>Results</td><td>The quantitative data with descriptive statistics and a bar chart, then the qualitative themes with evidence.</td><td>“The mean perception score was 19.7 for men and 30.1 for women…”</td></tr>
+    <tr><td>Discussion</td><td>What the results mean, how they relate to prior research, strengths, weaknesses, improvements.</td><td>“The difference supports the view that women are perceived as more compliant, though the design cannot rule out demand characteristics…”</td></tr>
+  </table>
+
+  <p>The method section is the one that gets examined most often as a describe question, because it can be checked for detail. Write it as a sequence of decisions, not as a story.</p>
+
+  <div class="cn-note">
+    <strong>中文逻辑</strong>：报告的五个小节各自只干一件事。摘要负责让人三十秒看懂，引言负责说明为什么值得做，方法负责让人能重做一遍，结果只放数据不解释，讨论才允许下判断。学生最容易犯的错是把解释写进结果、把数据塞进讨论，两边都不合格。
+  </div>
+</section>
+
+<!-- ============ 15 ============ -->
+<section class="section" id="s15">
+  <h2>15. Exam Lab — The Questions This Section Generates</h2>
+
+  <p>Past papers on this practical have asked seven distinct things. Each one is short, and each one rewards a prepared answer over an improvised one. Work through them with your own study fixed in mind.</p>
+
+  <div class="xp-block">
+    <h4><span class="xp-badge">1 MARK</span> State the aim of your social psychology practical investigation.</h4>
+    <p class="xp-intro">An aim names the area, not the prediction. One sentence, no hypothesis inside it.</p>
+    <div class="green-box"><p><strong>Model answer.</strong> To investigate whether people perceive men or women as more obedient.</p></div>
+  </div>
+
+  <div class="xp-block">
+    <h4><span class="xp-badge">3 MARKS</span> Describe how you constructed the questionnaire.</h4>
+    <p class="xp-intro">Three separate decisions earn three marks: the item types, the scoring rule, and the reason for one of them.</p>
+    <div class="green-box">
+      <p><strong>Model answer.</strong> I wrote eight closed items describing a short scenario in which someone receives an order, and asked participants to rate how likely the person in the scenario was to obey on a five-point scale from very unlikely to very likely. I scored the answers 1 to 5 and totalled them for each target person, so a higher total meant a stronger perception of obedience. I wrote one item in the opposite direction, asking how likely a person was to refuse, and reversed its score before adding it, so that participants could not simply agree with every statement.</p>
+    </div>
+  </div>
+
+  <div class="xp-block">
+    <h4><span class="xp-badge">2 MARKS</span> Explain one improvement to how you gathered the qualitative data.</h4>
+    <div class="green-box"><p><strong>Model answer.</strong> The story completion fixed every answer to two children and one instruction, so participants could not explain their reasoning. Replacing it with a short semi-structured interview would let them say why they expected each child to behave that way, which would give richer material for the thematic analysis.</p></div>
+  </div>
+
+  <div class="xp-block">
+    <h4><span class="xp-badge">2 MARKS</span> Explain one improvement to how you analysed the qualitative data.</h4>
+    <div class="green-box"><p><strong>Model answer.</strong> One researcher coded all the endings, so the themes reflected one person’s judgement about where the boundaries lay. Having a second researcher code the same endings independently and then comparing the two sets of themes would show which groupings were reliable and which were subjective.</p></div>
+  </div>
+
+  <div class="xp-block">
+    <h4><span class="xp-badge">4 MARKS</span> Explain two strengths of your practical investigation.</h4>
+    <p class="xp-intro">Two strengths, two marks each — each needs the mechanism, not just the label.</p>
+    <div class="green-box"><p><strong>Model answer.</strong> The items asked about other people rather than the participants themselves, which reduced social desirability, because participants had no reason to present themselves as obedient or independent. The story completion gathered views on male and female obedience through a written ending rather than a direct question, which increased validity, because participants wrote what they expected instead of what they thought was acceptable.</p></div>
+  </div>
+
+  <div class="xp-block">
+    <h4><span class="xp-badge">2 MARKS</span> Explain one improvement in terms of generalisability.</h4>
+    <div class="green-box"><p><strong>Model answer.</strong> My sample was recruited from one college, so it contained only students of a narrow age range. Recruiting from several institutions and including adults in employment would make the findings applicable to a wider population, since perceptions of obedience vary with age and occupation.</p></div>
+  </div>
+
+  <div class="xp-block">
+    <h4><span class="xp-badge">2 MARKS</span> Explain one improvement in terms of reliability.</h4>
+    <div class="green-box"><p><strong>Model answer.</strong> My questionnaire was written for this study and had never been tested, so there was no evidence that it measured the same thing consistently. A split-half procedure, comparing scores on the first half of the items with scores on the second, would show whether the measure gave the same result across parts of the same questionnaire.</p></div>
+  </div>
+
+  <div class="note-box">
+    <h4>Why these answers are short</h4>
+    <p>Two marks do not need an introduction and a conclusion. Change, mechanism, effect. Write it in three sentences and stop. Long answers on this section tend to repeat the same point in different words, which earns nothing extra.</p>
+  </div>
+</section>
+
+<!-- ============ 16 ============ -->
+<section class="section" id="s16">
+  <h2>16. Key Terms &amp; Self-Check</h2>
+
+  <div class="glossary-grid">
+    <div class="glossary-item"><div class="term">Perceived obedience <span class="zh">感知服从</span></div><div class="def">A belief about how likely a person is to obey, measured here by totalled Likert items.</div></div>
+    <div class="glossary-item"><div class="term">Alternative hypothesis <span class="zh">备择假设</span></div><div class="def">A testable prediction of the outcome, either directional if the evidence points one way or non-directional if it does not.</div></div>
+    <div class="glossary-item"><div class="term">Closed question <span class="zh">封闭式问题</span></div><div class="def">An item with fixed answer options, producing quantitative data once scored.</div></div>
+    <div class="glossary-item"><div class="term">Open-ended question <span class="zh">开放式问题</span></div><div class="def">An item that invites the participant to answer in their own words, producing qualitative data.</div></div>
+    <div class="glossary-item"><div class="term">Question reversal <span class="zh">题目反向</span></div><div class="def">Wording some items in the opposite direction, then reversing their scores, to control response bias.</div></div>
+    <div class="glossary-item"><div class="term">Story completion <span class="zh">故事补全法</span></div><div class="def">Giving the start of a story and asking the participant to finish it, so attitudes surface without direct questioning.</div></div>
+    <div class="glossary-item"><div class="term">Stratified sampling <span class="zh">分层抽样</span></div><div class="def">Splitting the sample into groups in the same proportions as the population.</div></div>
+    <div class="glossary-item"><div class="term">Thematic analysis <span class="zh">主题分析</span></div><div class="def">Reading qualitative answers, labelling repeated ideas as themes and sub-themes, and supporting each with quotes.</div></div>
+    <div class="glossary-item"><div class="term">Social desirability <span class="zh">社会赞许倾向</span></div><div class="def">Answering in a way that makes the self or the group look better rather than in a way that is accurate.</div></div>
+    <div class="glossary-item"><div class="term">Demand characteristics <span class="zh">需求特征</span></div><div class="def">Cues that tell a participant what the researcher expects, so they answer to fit the expectation.</div></div>
+    <div class="glossary-item"><div class="term">Test-retest <span class="zh">重测法</span></div><div class="def">Giving the same measure to the same participants later and comparing the two sets of scores.</div></div>
+    <div class="glossary-item"><div class="term">Split-half <span class="zh">分半法</span></div><div class="def">Comparing scores from the first half of a questionnaire with scores from the second.</div></div>
+  </div>
+
+  <div class="checkpoint">
+    <h3>Six questions before you close this page</h3>
+
+    <h4>1. Closed items produce which kind of data?</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">Qualitative — the answers are descriptive.</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">Quantitative — fixed answers can be scored as numbers.</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">Neither, until the researcher interprets them.</button>
+    </div>
+    <div class="xp-result"></div>
+
+    <h4>2. Why did the sample end up with 27 females and 23 males rather than 27.5 and 22.5?</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">Two participants dropped out before returning the questionnaire.</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">A stratified sample cannot contain half a person, so each share was rounded.</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">The population was actually 52% female and 48% male.</button>
+    </div>
+    <div class="xp-result"></div>
+
+    <h4>3. What is the story completion method designed to do?</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">Test whether participants can remember a story accurately.</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">Detect underlying attitudes without asking participants about them directly.</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">Make the questionnaire take longer so answers are more considered.</button>
+    </div>
+    <div class="xp-result"></div>
+
+    <h4>4. A participant guesses the aim and answers the way they think the researcher wants. What is this?</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">Social desirability bias.</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">Demand characteristics.</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">Investigator effect on scoring.</button>
+    </div>
+    <div class="xp-result"></div>
+
+    <h4>5. Which improvement targets reliability rather than generalisability?</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">Recruit participants from several colleges instead of one.</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">Check the questionnaire with a split-half procedure.</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">Add adults to the sample alongside students.</button>
+    </div>
+    <div class="xp-result"></div>
+
+    <h4>6. The male median in the table above is 20, not 21. Why?</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">Because 20 appears more often than any other score.</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">Because with nine scores in order, the median is the fifth value, which is 20 — 21 is the mode.</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">Because the mean was rounded down from 21.</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+
+  <div class="cn-note">
+    <strong>中文逻辑</strong>：这一页要做的是把你的答案从「我做了一个问卷」升级成「我做了这些具体决定，每个决定都有理由」。题目措辞 / 计分 / 抽样 / 伦理检查 / 主题分组这五处，每一处都能被追问一次，也都能各写出一句。考前把这一套固定下来，考场就不会出现忘了自己做过什么的局面。
+  </div>
+</section>
+
+<div class="footer-note">
+  Topic A · Social psychology · 1.4.1 Practical investigation — questionnaire, descriptive statistics and thematic analysis.
+</div>
+
+  </main>
+</div><!-- /page-layout -->
+</div><!-- /container -->
+
+<div id="btt" class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  var baseFont = 16;
+  window.toggleDarkMode = function () {
+    document.body.classList.toggle('dark');
+    var b = document.getElementById('darkBtn');
+    if (b) { b.textContent = document.body.classList.contains('dark') ? '\u2600\uFE0F Light' : '\ud83c\udf19 Dark'; }
+  };
+  window.adjustFontSize = function (d) {
+    baseFont = Math.max(12, Math.min(22, baseFont + d));
+    document.documentElement.style.fontSize = baseFont + 'px';
+  };
+
+  var links = $$('.sb-item a');
+  var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function spy() {
+    var y = window.scrollY + 120, idx = 0;
+    for (var i = 0; i < sections.length; i++) { if (sections[i] && sections[i].offsetTop <= y) idx = i; }
+    links.forEach(function (a, i) { a.classList.toggle('sb-active', i === idx); });
+  }
+  window.addEventListener('scroll', spy); spy();
+
+  window.addEventListener('scroll', function () {
+    var b = document.getElementById('btt');
+    if (b) { b.classList.toggle('show', window.scrollY > 400); }
+  });
+
+  var secWhy = {
+    s5: [
+      ['Adding a dissent item to an obedience total mixes two opposite directions; a low dissent score would look like low obedience.',
+       'Item 3 asks about refusing, which is the reverse of obeying. Reversing 4 to 2 keeps a high total meaning high perceived obedience.',
+       'Dropping the item loses the control on response bias that the reversal was written to provide.']
+    ],
+    s9: [
+      ['The nine male totals add to 177 and 177 divided by 9 is 19.67, which rounds to 19.7.',
+       '21 is the mode of the male column and the middle score, not the average.',
+       '30.1 is the mean of the female column, not the male one.']
+    ],
+    s16: [
+      ['Fixed answer options can be scored as numbers, which is what makes the data quantitative.',
+       'Open-ended items and story completions produce the descriptive answers, not closed ones.',
+       'The scoring rule is set by the researcher in advance; interpretation comes later.'],
+      ['No participants dropped out; the rounding happened at the sampling stage.',
+       'A share of 27.5 people cannot be drawn, so each stratum is rounded to a whole number: 27 and 23.',
+       'The population split is the one given, 55% and 45%.'],
+      ['Story completion is not a memory test; nothing is recalled or scored for accuracy.',
+       'The participant finishes a story about other people, so attitudes surface without being asked about directly.',
+       'Length is a side effect, not the purpose.'],
+      ['Social desirability is about looking good to others, not about guessing what the study wants.',
+       'Guessing the aim and answering to fit it is the definition of demand characteristics.',
+       'Scoring effects belong to the researcher, not the participant.'],
+      ['A wider sample changes who the findings apply to, which is generalisability.',
+       'A split-half check compares two halves of the questionnaire, so it tests consistency of measurement — reliability.',
+       'Adding adults widens the population, so it is a generalisability fix.'],
+      ['The mode is the most frequent score; 20 and 21 both appear once in the ordered list apart from the repeated 21.',
+       'Nine scores in order leave the fifth as the middle value, which is 20; 21 repeats twice, so it is the mode.',
+       'The mean is 19.7, which is not a rounding of a median.']
+    ]
+  };
+
+  window.mcAns = function (btn) {
+    var ok = btn.getAttribute('data-ok') === '1';
+    var group = btn.parentNode;
+    var section = btn.closest('.section');
+    var sid = section ? section.id : '';
+    var sibs = Array.prototype.slice.call(group.querySelectorAll('.q-option'));
+    var groups = Array.prototype.slice.call(section.querySelectorAll('.xp-controls'));
+    var qi = groups.indexOf(group), oi = sibs.indexOf(btn);
+    for (var i = 0; i < sibs.length; i++) { sibs[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var why = 'Re-read the section this question comes from.';
+    var arr = secWhy[sid];
+    if (arr && arr[qi] && typeof arr[qi] === 'string') {
+      why = arr[qi];
+    } else if (arr && arr[qi] && arr[qi][oi]) {
+      why = arr[qi][oi];
+    }
+    var box = null;
+    var el = group.nextElementSibling;
+    while (el) {
+      if (el.classList && el.classList.contains('xp-result')) { box = el; break; }
+      el = el.nextElementSibling;
+    }
+    if (!box) {
+      el = group.parentNode.nextElementSibling;
+      while (el) {
+        if (el.classList && el.classList.contains('xp-result')) { box = el; break; }
+        el = el.nextElementSibling;
+      }
+    }
+    if (!box) box = section.querySelector('.xp-result');
+    if (box) {
+      box.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + why + '</p>';
+      box.classList.add('show');
+    }
+  };
+})();
+</script>
+</body>
+</html>
