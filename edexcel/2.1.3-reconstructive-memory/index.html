@@ -230,6 +230,39 @@ body.dark .sc-ask-step.locked { opacity: .5; }
 body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
 body.dark .ask-land { color: #fde047; }
 @media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
 </style>
 <div class="container">
 <nav class="nav-bar">
@@ -394,7 +427,36 @@ body.dark .ask-land { color: #fde047; }
 
 <!-- ============ 3 ============ -->
 <section class="section" id="s3">
-  <h2>3. Evidence for Schemas</h2>
+<div class="figure">
+    <svg viewBox="0 0 680 250" role="img" aria-label="Flow diagram showing the schema acting twice, once at encoding and once at retrieval">
+      <defs>
+        <marker id="arSc" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 Z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <rect x="160" y="18" width="360" height="38" rx="8" fill="rgba(202,138,4,.16)" stroke="#ca8a04" stroke-width="1.6"/>
+      <text x="340" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Schema &#8212; what you already know</text>
+      <line x1="250" y1="56" x2="250" y2="98" stroke="currentColor" stroke-width="1.6" marker-end="url(#arSc)"/>
+      <line x1="430" y1="56" x2="430" y2="98" stroke="currentColor" stroke-width="1.6" marker-end="url(#arSc)"/>
+      <rect x="18" y="104" width="118" height="46" rx="7" fill="rgba(148,163,184,.16)" stroke="currentColor" stroke-opacity=".45"/>
+      <text x="77" y="132" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">The event</text>
+      <rect x="248" y="104" width="184" height="46" rx="7" fill="rgba(148,163,184,.16)" stroke="currentColor" stroke-opacity=".45"/>
+      <text x="340" y="125" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">What gets stored</text>
+      <text x="340" y="141" text-anchor="middle" font-size="10" fill="currentColor" opacity=".8">(already filtered)</text>
+      <rect x="516" y="104" width="146" height="46" rx="7" fill="rgba(148,163,184,.16)" stroke="currentColor" stroke-opacity=".45"/>
+      <text x="589" y="132" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">What you recall</text>
+      <line x1="138" y1="127" x2="242" y2="127" stroke="currentColor" stroke-width="1.8" marker-end="url(#arSc)"/>
+      <line x1="434" y1="127" x2="510" y2="127" stroke="currentColor" stroke-width="1.8" marker-end="url(#arSc)"/>
+      <text x="190" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".7">ENCODING</text>
+      <text x="472" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" opacity=".7">RETRIEVAL</text>
+      <text x="340" y="172" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".85">only what fits the schema survives</text>
+      <text x="589" y="172" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".85">gaps filled in from the schema</text>
+      <rect x="18" y="192" width="644" height="46" rx="8" fill="rgba(220,38,38,.09)" stroke="#dc2626" stroke-width="1.3"/>
+      <text x="340" y="220" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">Two chances to distort, not one: on the way in and on the way out.</text>
+    </svg>
+    <div class="figure-caption"><span class="fig-num">Diagram A</span> &#8212; The schema is drawn above the flow because it touches the memory twice. Read the two labels underneath: the first is loss, the second is invention. A witness who seems confident has usually been through both.</div>
+  </div>
+    <h2>3. Evidence for Schemas</h2>
   <h3>The office study: Brewer and Treyens (1981)</h3>
   <p>Participants waited in an office and were later asked to recall the items in it. Some objects were consistent with an office, such as a lamp; one was inconsistent, a skull. Participants were more likely to recall schema-consistent objects, and crucially also recalled objects that fit an office schema but were <strong>not actually there</strong>. They were reading from their office schema, not the room: direct evidence for schema-driven recall.</p>
   <p class="small">Back to the pitcher: when you <q>remembered</q> the glass smashing, you did exactly what the office participants did. You never stored a smashing; your kitchen schema supplied one at recall.</p>
@@ -459,7 +521,26 @@ body.dark .ask-land { color: #fde047; }
 
 <!-- ============ 6 ============ -->
 <section class="section" id="s6">
-  <h2>6. Checkpoint</h2>
+<div class="drag-quiz">
+    <p class="dq-head">Which study showed this?</p>
+    <p class="dq-sub">Drag each finding onto the study it came from. Three studies, two findings each.</p>
+    <div class="dq-pool">
+        <div class="dq-card" data-answer="office" data-why="The waiting room was the stimulus. Nobody told them it was a memory test.">Participants waited in an office, then were asked to recall what was in it</div>
+        <div class="dq-card" data-answer="office" data-why="The office schema supplied them. This is the cleanest evidence that recall reads from the schema, not the room.">They recalled objects that fit an office but were never in the room</div>
+        <div class="dq-card" data-answer="robbery" data-why="The researchers measured each witness&#8217;s robbery schema before showing any footage.">234 students first listed what they thought a robbery usually involves</div>
+        <div class="dq-card" data-answer="robbery" data-why="A schema-inconsistent detail was rewritten into a schema-consistent one across the three interviews.">Witnesses turned robbers in suits into robbers who left in a car</div>
+        <div class="dq-card" data-answer="zhu" data-why="Post-event information was the variable being manipulated.">Participants read an accurate or a false description after seeing the pictures</div>
+        <div class="dq-card" data-answer="zhu" data-why="Contamination. The description was absorbed into the memory of the picture, not stored alongside it.">The false details ended up inside what they remembered seeing</div>
+    </div>
+    <div class="dq-zones">
+      <div class="dq-zone" data-accept="office"><h5>Brewer &amp; Treyens (1981)</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="robbery"><h5>Tuckey &amp; Brewer (2003)</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="zhu"><h5>Zhu et al. (2012)</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
+  </div>
+    <h2>6. Checkpoint</h2>
   <p>Choose, then read the why.</p>
   <div class="xp-block">
     <h4>Q1 · Which of these is a characteristic of reconstructive memory?</h4>
@@ -708,6 +789,104 @@ body.dark .ask-land { color: #fde047; }
         }
       }
     });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () {
+        if (drag && drag.card === card) { drag = null; resetCard(card); }
+      });
+    });
+
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
   });
 })();
 </script>

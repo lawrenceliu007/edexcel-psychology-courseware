@@ -236,6 +236,41 @@ body.dark .ask-land { color: #fde047; }
 /* TB-KIT v2: textbook plate styling */
 .figure img { display: block; margin: 0 auto; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
 body.dark .figure img { background: #f1f5f9; border-color: #475569; }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
 </style>
 <div class="container">
 <nav class="nav-bar">
@@ -394,7 +429,33 @@ body.dark .figure img { background: #f1f5f9; border-color: #475569; }
 
 <!-- ============ 4 ============ -->
 <section class="section" id="s4">
-  <h2>4. Hypotheses: Predicting the Result</h2>
+<div class="figure">
+    <svg viewBox="0 0 680 262" role="img" aria-label="Diagram of one study showing the independent variable going in, the dependent variable coming out, and extraneous variables leaking in">
+      <defs>
+        <marker id="arVr" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 Z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <rect x="16" y="102" width="170" height="58" rx="8" fill="rgba(234,88,12,.13)" stroke="#ea580c" stroke-width="1.6"/>
+      <text x="101" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">IV</text>
+      <text x="101" y="142" text-anchor="middle" font-size="10.5" fill="currentColor">what you change</text>
+      <line x1="188" y1="131" x2="242" y2="131" stroke="currentColor" stroke-width="1.8" marker-end="url(#arVr)"/>
+      <rect x="250" y="96" width="180" height="70" rx="8" fill="rgba(148,163,184,.16)" stroke="currentColor" stroke-width="1.6"/>
+      <text x="340" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">The study</text>
+      <text x="340" y="145" text-anchor="middle" font-size="10" fill="currentColor" opacity=".8">two conditions, compared</text>
+      <line x1="432" y1="131" x2="486" y2="131" stroke="currentColor" stroke-width="1.8" marker-end="url(#arVr)"/>
+      <rect x="494" y="102" width="170" height="58" rx="8" fill="rgba(22,163,74,.13)" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="579" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">DV</text>
+      <text x="579" y="142" text-anchor="middle" font-size="10.5" fill="currentColor">what you measure</text>
+      <rect x="140" y="200" width="400" height="50" rx="8" fill="rgba(202,138,4,.12)" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="340" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Extraneous variables</text>
+      <text x="340" y="238" text-anchor="middle" font-size="10" fill="currentColor" opacity=".85">nobody manipulated these, but they can still move the DV</text>
+      <line x1="340" y1="196" x2="340" y2="172" stroke="#ca8a04" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arVr)"/>
+      <text x="340" y="32" text-anchor="middle" font-size="11" fill="currentColor" opacity=".75">Change one thing, measure one thing, keep everything else still.</text>
+    </svg>
+    <div class="figure-caption"><span class="fig-num">Diagram A</span> &#8212; Every experiment has this shape. The IV walks in, the DV walks out, and extraneous variables leak in through the walls. Most of the marks in a methods question come from naming what leaked and how you would block it.</div>
+  </div>
+    <h2>4. Hypotheses: Predicting the Result</h2>
   <p>An experiment begins with a prediction of what is likely to happen, based on previous knowledge, research or theory. This prediction is the <strong>experimental/alternative hypothesis</strong>（实验假设／备择假设：对研究结果清晰明确的预测）: a clear and precise statement predicting the results of the study.</p>
   <p>How bold you can be depends on the evidence behind the prediction:</p>
   <ul class="tight">
@@ -412,7 +473,27 @@ body.dark .figure img { background: #f1f5f9; border-color: #475569; }
 
 <!-- ============ 5 ============ -->
 <section class="section" id="s5">
-  <h2>5. Checkpoint</h2>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Name the variable</p>
+    <p class="dq-sub">Drag each detail of a study onto the role it plays. Two of each.</p>
+    <div class="dq-pool">
+        <div class="dq-card" data-answer="iv" data-why="The researcher decides this, and it is what the two conditions differ on. That is the definition of an IV.">Whether the participant watches the violent clip or the gentle one</div>
+        <div class="dq-card" data-answer="iv" data-why="Manipulated by the researcher, in levels. Nobody is assigned to a level by chance.">The number of hours of sleep each group is given</div>
+        <div class="dq-card" data-answer="dv" data-why="Measured, not manipulated. It is the outcome you compare between conditions.">The score on a ten-word memory test</div>
+        <div class="dq-card" data-answer="dv" data-why="A number produced by the participant&#8217;s behaviour. Measured, so it is the DV.">How many seconds pass before the participant presses the button</div>
+        <div class="dq-card" data-answer="ev" data-why="Nobody manipulated it, but it can move the DV. If it is worse in one condition than the other it becomes a confounding variable.">The noise from the corridor during testing</div>
+        <div class="dq-card" data-answer="ev" data-why="A difference between participants that the researcher did not control. Left alone, it can explain the result just as well as the IV.">Whether each participant had already seen the film</div>
+    </div>
+    <div class="dq-zones">
+      <div class="dq-zone" data-accept="iv"><h5>Independent variable</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="dv"><h5>Dependent variable</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="ev"><h5>Extraneous variable</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
+  </div>
+    <h2>5. Checkpoint</h2>
   <div class="xp-block">
     <h4>Q1 · What must a researcher do for a study to count as an experiment?</h4>
     <div class="xp-controls">
@@ -519,7 +600,7 @@ body.dark .figure img { background: #f1f5f9; border-color: #475569; }
   <div class="glossary-grid">
     <div class="keyterm-box"><span class="kt">experiment</span><br><span class="zh">实验：改动一个变量、测量其效果、控制其余变量，三步齐备才能说因果</span></div>
     <div class="keyterm-box"><span class="kt">aim</span><br><span class="zh">研究目的：以 To investigate… 开头的领域说明，指明研究的方向</span></div>
-    <div class="keyterm-box"><span class="kt">causality</span><br><span class="zh">因果：改动变量与测量结果之间确定的 cause-and-effect 关系</span></div>
+    <div class="keyterm-box"><span class="kt">causality</span><br><span class="zh">因果：能确定是改动的那一项造成了结果的变化</span></div>
     <div class="keyterm-box"><span class="kt">laboratory experiment</span><br><span class="zh">实验室实验：在受控环境中进行，控制强、生态效度弱</span></div>
     <div class="keyterm-box"><span class="kt">field experiment</span><br><span class="zh">现场实验：在行为自然发生的环境中进行，真实性强、控制弱</span></div>
     <div class="keyterm-box"><span class="kt">ecological validity</span><br><span class="zh">生态效度：结果能否推广到日常真实情境</span></div>
@@ -654,6 +735,104 @@ body.dark .figure img { background: #f1f5f9; border-color: #475569; }
         }
       }
     });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () {
+        if (drag && drag.card === card) { drag = null; resetCard(card); }
+      });
+    });
+
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
   });
 })();
 </script>

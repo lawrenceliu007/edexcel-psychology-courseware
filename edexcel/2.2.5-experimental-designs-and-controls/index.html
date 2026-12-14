@@ -236,6 +236,41 @@ body.dark .ask-land { color: #fde047; }
 /* TB-KIT v2: textbook plate styling */
 .figure img { display: block; margin: 0 auto; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
 body.dark .figure img { background: #f1f5f9; border-color: #475569; }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
 </style>
 <div class="container">
 <nav class="nav-bar">
@@ -376,7 +411,37 @@ body.dark .figure img { background: #f1f5f9; border-color: #475569; }
 
 <!-- ============ 3 ============ -->
 <section class="section" id="s3">
-  <h2>3. Operationalisation</h2>
+<div class="figure">
+    <svg viewBox="0 0 680 250" role="img" aria-label="Two rows showing AB and BA orders, with the practice effect landing on a different condition in each row">
+      <defs>
+        <marker id="arCb" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+          <path d="M0,0 L7,3 L0,6 Z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <text x="18" y="30" font-size="11.5" font-weight="700" fill="currentColor">Half the participants</text>
+      <rect x="150" y="52" width="120" height="42" rx="7" fill="rgba(234,88,12,.13)" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="210" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Condition A</text>
+      <line x1="274" y1="73" x2="318" y2="73" stroke="currentColor" stroke-width="1.6" marker-end="url(#arCb)"/>
+      <rect x="322" y="52" width="120" height="42" rx="7" fill="rgba(148,163,184,.16)" stroke="currentColor" stroke-opacity=".45"/>
+      <text x="382" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Condition B</text>
+      <rect x="450" y="52" width="96" height="42" rx="7" fill="rgba(202,138,4,.16)" stroke="#ca8a04" stroke-width="1.4"/>
+      <text x="498" y="71" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">+ practice</text>
+      <text x="498" y="85" text-anchor="middle" font-size="9.5" fill="currentColor">effect</text>
+      <text x="18" y="128" font-size="11.5" font-weight="700" fill="currentColor">The other half</text>
+      <rect x="150" y="150" width="120" height="42" rx="7" fill="rgba(148,163,184,.16)" stroke="currentColor" stroke-opacity=".45"/>
+      <text x="210" y="176" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Condition B</text>
+      <line x1="274" y1="171" x2="318" y2="171" stroke="currentColor" stroke-width="1.6" marker-end="url(#arCb)"/>
+      <rect x="322" y="150" width="120" height="42" rx="7" fill="rgba(234,88,12,.13)" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="382" y="176" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">Condition A</text>
+      <rect x="450" y="150" width="96" height="42" rx="7" fill="rgba(202,138,4,.16)" stroke="#ca8a04" stroke-width="1.4"/>
+      <text x="498" y="169" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor">+ practice</text>
+      <text x="498" y="183" text-anchor="middle" font-size="9.5" fill="currentColor">effect</text>
+      <rect x="18" y="206" width="644" height="34" rx="8" fill="rgba(22,163,74,.10)" stroke="#16a34a" stroke-width="1.3"/>
+      <text x="340" y="228" text-anchor="middle" font-size="11" font-weight="600" fill="#16a34a">Practice helps B for one half and A for the other, so across the whole group it cancels out.</text>
+    </svg>
+    <div class="figure-caption"><span class="fig-num">Diagram A</span> &#8212; Counterbalancing is not a way of removing order effects, it is a way of spreading them evenly. Each condition still gets the boost, just for half the group instead of all of it. That is why the write-up says the effect was <em>controlled</em>, not <em>eliminated</em>.</div>
+  </div>
+    <h2>3. Operationalisation</h2>
   <p><strong>Operationalisation</strong>（操作化：把变量定义得具体可测）means defining the variables specifically so they are directly tested: deciding exactly how the IV will be manipulated and exactly how the DV will be recorded. Operational definitions state what the variables are and how they are measured.</p>
   <p>Why it matters: precise operationalisation means the study can be exactly replicated to check the conclusions are reliable; it increases objectivity, because the DV is measured the same way by all researchers and is not open to interpretation; and it lets other psychologists assess whether the research is valid.</p>
   <div class="xp-case">
@@ -423,7 +488,27 @@ body.dark .figure img { background: #f1f5f9; border-color: #475569; }
 
 <!-- ============ 5 ============ -->
 <section class="section" id="s5">
-  <h2>5. Checkpoint</h2>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Which design is this?</p>
+    <p class="dq-sub">Drag each description onto the design it describes. Two of each.</p>
+    <div class="dq-pool">
+        <div class="dq-card" data-answer="ig" data-why="Different people in each condition, tested once. That is independent groups.">Two groups of children, each group sees only one version of the clip</div>
+        <div class="dq-card" data-answer="ig" data-why="One score per person is the signature of an independent design.">Each participant is tested once, in one condition only</div>
+        <div class="dq-card" data-answer="rm" data-why="The same people in both conditions. Every personal difference cancels itself out.">Everyone takes the memory test before and after the training</div>
+        <div class="dq-card" data-answer="rm" data-why="Two scores per person. The cost is order effects, which is why counterbalancing is needed.">Every participant experiences both levels of the IV</div>
+        <div class="dq-card" data-answer="mp" data-why="Two different people per pair, but deliberately matched on a variable that matters. For test selection it is treated as repeated measures.">Participants are paired on IQ first, then one of each pair goes to each condition</div>
+        <div class="dq-card" data-answer="mp" data-why="Matched pairs: the pairing does the work that random allocation cannot.">Twenty pairs are formed on reading age, then split across the two conditions</div>
+    </div>
+    <div class="dq-zones">
+      <div class="dq-zone" data-accept="ig"><h5>Independent groups</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="rm"><h5>Repeated measures</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="mp"><h5>Matched pairs</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
+  </div>
+    <h2>5. Checkpoint</h2>
   <div class="xp-block">
     <h4>Q1 · "An investigation to see if boys or girls are better at cognitive tasks." Which design?</h4>
     <div class="xp-controls">
@@ -684,6 +769,104 @@ body.dark .figure img { background: #f1f5f9; border-color: #475569; }
         }
       }
     });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () {
+        if (drag && drag.card === card) { drag = null; resetCard(card); }
+      });
+    });
+
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
   });
 })();
 </script>

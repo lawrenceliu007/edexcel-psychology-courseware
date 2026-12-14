@@ -238,6 +238,10 @@ body.dark .figure { color: #e2e8f0; }
 body.dark .figure-caption { color: #94a3b8; }
 .fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
 body.dark .fig-num { color: #fb923c; }
+.figure .dm-red { stroke: #dc2626; fill: rgba(220,38,38,.5); }
+.figure .dm-amber { stroke: #ca8a04; fill: rgba(202,138,4,.26); }
+body.dark .figure .dm-red { stroke: #f87171; fill: rgba(248,113,113,.42); }
+body.dark .figure .dm-amber { stroke: #fbbf24; fill: rgba(251,191,36,.13); }
 .sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
 .sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
 .sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
@@ -256,6 +260,41 @@ body.dark .sc-ask-step.locked { opacity: .5; }
 body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
 body.dark .ask-land { color: #fde047; }
 @media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
 </style>
 
 <div class="container">
@@ -369,13 +408,13 @@ body.dark .ask-land { color: #fde047; }
 <section class="section" id="s1">
   <h2>1. The Aim: Where Does Semantic Knowledge Live?</h2>
   <p>You have just spotted the difference between naming things and knowing what they mean: <strong>semantic memory</strong>（语义记忆：关于词义、事实与概念的长期记忆，不依赖某次具体经历）can stay intact even when a person cannot form new memories of events. Case studies of brain-damaged patients are valuable precisely because they draw boundaries between memory systems that blur together in a healthy brain. Damage to the <strong>temporal lobe</strong>（颞叶：大脑两侧靠耳朵的区域）is widely associated with anterograde and retrograde amnesia, yet well-established long-term semantic knowledge often survives.</p>
-  <p>Schmolck, Kensinger, Corkin and Squire set out to investigate the effects of specific brain damage on semantic memory, using case studies of brain-damaged patients compared with a control group of participants without brain damage. Two questions drove the study: <strong>what is the relationship between semantic test scores and the site of temporal lobe damage</strong>, and <strong>whether Henry Molaison (HM) was unique</strong> in how his damage affected his memory compared with similar damage in others.</p>
+  <p>Schmolck, Kensinger, Corkin and Squire wanted to know how the <em>site</em> of brain damage changes what a patient still knows about words and objects. They compared brain-damaged patients with a control group who had no damage. Two questions drove the study: <strong>what is the relationship between semantic test scores and the site of temporal lobe damage</strong>, and <strong>whether Henry Molaison (HM) was unique</strong> in how his damage affected his memory compared with similar damage in others.</p>
   <p>Before the numbers, fix the coordinate system. Three patient groups differ by how far the damage spread from the hippocampus towards the side of the temporal lobe:</p>
   <table>
     <tr><th>Group</th><th>Who</th><th>Damage</th><th>What the comparison tests</th></tr>
     <tr><td><strong>HF</strong></td><td>2 patients</td><td>Damage largely restricted to the <strong>hippocampus</strong>（海马：内侧颞叶深处、与形成新的情景记忆有关）</td><td>Whether the hippocampus itself is needed for semantic knowledge</td></tr>
     <tr><td><strong>MTL+</strong></td><td>3 patients</td><td>Encephalitis causing large <strong>medial temporal lobe</strong>（内侧颞叶，medial 意为靠近中线）plus <strong>anterolateral temporal cortex</strong>（前外侧颞叶皮层，anterolateral 意为靠前且靠侧面）damage</td><td>Whether damage spreading to the outer temporal cortex changes the picture</td></tr>
-    <tr><td><strong>HM</strong></td><td>1 patient</td><td>Medial temporal lobe damage with some lateral temporal lobe damage, following surgery to resolve his epilepsy</td><td>Whether the most famous amnesia case fits the same pattern as the others</td></tr>
+    <tr><td><strong>HM</strong></td><td>1 patient</td><td>Surgery to stop his epilepsy left the medial temporal lobe damaged and also took some tissue from the lateral side</td><td>Whether the most famous amnesia case fits the same pattern as the others</td></tr>
   </table>
   <p>All patients had <strong>bilateral</strong>（双侧：大脑两个半球都受累）damage to varying degrees, and the researchers compiled a biography of each patient. Eight control participants were matched to the patients on <strong>age (74), sex (male) and education (12.4 years)</strong>, apart from one female patient.</p>
   <p class="small">Back to the swan: patient 甲, whose definition was clean, behaves like the HF group; patient 乙, who could not even name it, behaves like the MTL+ group; the long, rambling answer belongs to HM. Section 3 puts the actual scores beside these three answers.</p>
@@ -387,12 +426,12 @@ body.dark .ask-land { color: #fde047; }
 <!-- ============ 2 ============ -->
 <section class="section" id="s2">
   <h2>2. Sample and the Thirteen Tests</h2>
-  <p>The tests were built around <strong>48 line drawings</strong>: 24 animals and 24 objects, split into eight groups of eight — domestic land animals, non-native land animals, water animals, birds, electrical household items, non-electrical household items, vehicles and musical instruments. Nine tests were conducted over three to five sessions (seven from an existing semantic test battery, two written by the researchers); a further four were given to some patients and controls, and of these HM received only test 10.</p>
+  <p>The tests were built around <strong>48 line drawings</strong>: 24 animals and 24 objects, split into eight groups of eight — land animals (domestic and non-native), water animals, birds, household items (electrical and non-electrical), vehicles, and musical instruments. Nine tests were conducted over three to five sessions (seven from an existing semantic test battery, two written by the researchers); a further four were given to some patients and controls, and of these HM received only test 10.</p>
   <table>
     <tr><th>Tests</th><th>What participants did</th></tr>
     <tr><td><strong>1–4</strong></td><td>Pointed to or named a picture when given its name or a description</td></tr>
-    <tr><td><strong>5</strong></td><td>Answered yes/no questions about the physical and associated features of an object</td></tr>
-    <tr><td><strong>6–7</strong></td><td>Category fluency and sorting: generated or sorted as many examples as possible within a category or class (living/non-living) without a picture cue</td></tr>
+    <tr><td><strong>5</strong></td><td>Answered yes/no questions about what an object looks like and what it is used for</td></tr>
+    <tr><td><strong>6–7</strong></td><td>Category fluency and sorting: listed examples from a named category, or split items into living and non-living, with no picture to work from</td></tr>
     <tr><td><strong>8–9</strong></td><td>Defined the 24 less common objects from a name or a picture</td></tr>
     <tr><td><strong>10</strong></td><td>Pyramid and palm tree test: chose which of two test pictures went with a target (a saddle goes with a horse, not a goat)</td></tr>
     <tr><td><strong>11</strong></td><td>Object/non-object discrimination: decided whether the object shown was real</td></tr>
@@ -408,7 +447,37 @@ body.dark .ask-land { color: #fde047; }
 
 <!-- ============ 3 ============ -->
 <section class="section" id="s3">
-  <h2>3. Evidence: The Scores by Damage Site</h2>
+<div class="figure">
+    <svg viewBox="0 0 680 300" role="img" aria-label="Side view of a brain: HF patients lost the hippocampus alone, MTL plus patients lost the hippocampus and the cortex around it, and HM lost medial plus some lateral temporal tissue">
+      <g transform="translate(50,-8) scale(0.88)">
+        <path d="M100,148 C98,122 106,100 124,84 C152,60 194,48 244,44 C302,39 358,45 410,60 C458,74 496,98 514,128 C524,146 524,164 514,178 C504,190 488,198 468,201 C460,214 442,224 420,220 C408,232 394,242 378,243 C364,244 356,236 352,224 C338,231 316,234 294,232 C260,235 226,228 202,212 C172,194 140,170 100,148 Z"
+              fill="rgba(148,163,184,.13)" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+        <g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".16" stroke-linecap="round">
+          <path d="M148,112 C186,92 234,86 282,94"/>
+          <path d="M132,146 C172,128 222,124 268,132"/>
+          <path d="M330,64 C368,62 404,72 432,92"/>
+          <path d="M372,112 C406,110 440,122 458,142"/>
+        </g>
+        <path d="M166,152 C200,176 246,191 296,196 C316,198 332,196 342,189 C333,204 314,212 292,212 C254,214 212,200 186,182 C174,172 166,164 166,152 Z"
+              fill="rgba(148,163,184,.42)" stroke="currentColor" stroke-width="1" opacity=".55"/>
+        <path d="M170,156 C204,176 248,188 292,192" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".22"/>
+        <ellipse cx="272" cy="196" rx="62" ry="21" class="dm-amber" stroke-width="1.7" stroke-dasharray="6 4" fill="none"/>
+        <ellipse cx="272" cy="196" rx="27" ry="9" class="dm-red" stroke-width="1.5"/>
+      </g>
+      <g font-size="10.5" fill="currentColor">
+        <ellipse cx="112" cy="231" rx="10" ry="5" class="dm-red" stroke-width="1.4"/>
+        <text x="132" y="235"><tspan font-weight="700">HF</tspan> &#8212; hippocampus only (2 patients)</text>
+        <ellipse cx="112" cy="256" rx="14" ry="6" class="dm-amber" stroke-width="1.4" stroke-dasharray="5 3" fill="none"/>
+        <text x="132" y="260"><tspan font-weight="700">MTL+</tspan> &#8212; hippocampus plus the cortex around it (3 patients)</text>
+        <ellipse cx="112" cy="281" rx="14" ry="6" class="dm-amber" stroke-width="1.4" stroke-dasharray="5 3" fill="none"/>
+        <ellipse cx="112" cy="281" rx="7" ry="3.2" class="dm-red" stroke-width="1.2"/>
+        <text x="132" y="285"><tspan font-weight="700">HM</tspan> &#8212; medial damage plus some lateral damage (1 patient)</text>
+      </g>
+      <text x="548" y="298" font-size="9.5" fill="currentColor" opacity=".62">schematic, not to scale</text>
+    </svg>
+    <div class="figure-caption"><span class="fig-num">Diagram A</span> &#8212; The whole study turns on this difference in <em>where</em> the damage stopped. HF patients lost the hippocampus and nothing else; MTL+ patients lost the hippocampus and the cortex around it. HM sits with the MTL+ group. Same illness, different radius &#8212; and the scores follow the radius, not the diagnosis.</div>
+  </div>
+    <h2>3. Evidence: The Scores by Damage Site</h2>
   <p>Read the tables as a single argument: the two HF patients, whose damage was largely restricted to the hippocampus, named, pointed to and answered questions about objects with considerable accuracy, and were comparable to the controls when generating category examples or giving definitions. The three MTL+ patients performed less well on naming, pointing and feature questions, had considerable difficulty generating examples in a category, and gave definitions with less detail and more errors. HM performed worst among these patients on definitions.</p>
   <table>
     <tr><th>Test</th><th>Controls</th><th>HM</th><th>HF</th><th>MTL+</th></tr>
@@ -462,7 +531,7 @@ body.dark .ask-land { color: #fde047; }
     <p class="small" style="line-height:1.9"><em>'Well … a swan … flies around sometime … but it goes on the water too … and goes after fish in a way … and it's got a very long neck … and … these is just scooped over a certain area and they find the fish … a lot of fish in there and they could swallow them … and uh, and the throat … so they can get everything down that way … white … some of them are white, some of them are brown … but you mostly think of a white swan.'</em></p>
     <p class="small">Rich in associated detail, thin on the concept itself — and full of the grammatical errors that made HM a special case.</p>
   </div>
-  <p>When participants were ranked by overall performance, their rank corresponded directly with the <strong>extent of brain damage</strong>: damage to the anterolateral temporal cortex seemed to cause the semantic impairment. On tests 10–13, two MTL+ participants performed well on the object decision task but one made eight errors; all MTL+ patients scored well on colouring; MTL+ patients and HM scored either below the required 90 per cent or below the controls on the pyramid and palm tree test; and while MTL+ patients produced regular plurals and verbs but struggled with irregular ones, <strong>HM performed well on both</strong>, suggesting the difficulty with irregular items is associated with anterolateral temporal cortex damage.</p>
+  <p>When participants were ranked by overall performance, their rank corresponded directly with the <strong>extent of brain damage</strong>: damage to the anterolateral temporal cortex seemed to cause the semantic impairment. On tests 10–13, two MTL+ participants performed well on the object decision task but one made eight errors; all MTL+ patients scored well on colouring; MTL+ patients and HM scored either below the required 90 per cent or below the controls on the pyramid and palm tree test; and while MTL+ patients produced regular plurals and verbs but struggled with irregular ones, <strong>HM performed well on both</strong>, which places the trouble with irregular forms in the anterolateral temporal cortex rather than in the hippocampus.</p>
   <div class="cn-note">
     <p><strong>中文理解：</strong>数字抓三个落点：① 命名指认（1–4 题）对照组 98.9、HM 96.5、MTL+ 只有 78.1，HF 组和对照组相当；② 类别流畅性（第 6 题）对照组平均说出 128.9 个、HM 只有 43 个，一位当过养犬人的 MTL+ 病人说不出任何犬种名；③ 定义评分（0 到 4）对照组 3.2、HM 1.8/2.0、HF 3.1/3.2、MTL+ 2.0/1.8。贯穿全表的规律：活物比非活物更难，整体排名和损伤范围一一对应，越靠外侧颞叶皮层受损越重。</p>
   </div>
@@ -471,7 +540,7 @@ body.dark .ask-land { color: #fde047; }
 <!-- ============ 4 ============ -->
 <section class="section" id="s4">
   <h2>4. Conclusions and the Special Case of HM</h2>
-  <p>The MTL+ data show that damage to the <strong>anterolateral temporal cortex</strong> is consistent with a loss of semantic knowledge: conceptual knowledge becomes 'blurred', so categories overlap and cause confusion. This knowledge is associated with the anterolateral region, <strong>not</strong> the medial temporal lobe — a conclusion consistent with patients with <strong>semantic dementia</strong>（语义性痴呆：语义记忆进行性丧失的神经退行性疾病）, whose impairment is restricted to the anterolateral temporal cortex while the medial temporal lobe is relatively unaffected. MRI scans also suggest that the more progressed the disease, the greater the anterolateral damage. Because HF patients performed like the controls, the researchers concluded that <strong>the hippocampus is not involved in semantic knowledge</strong>, and because HM was less affected than the MTL+ patients, that the anterolateral temporal cortex rather than the medial temporal lobe is involved.</p>
+  <p>The MTL+ scores point at the <strong>anterolateral temporal cortex</strong> as the place that holds semantic knowledge. When that area is damaged, concepts blur into each other: categories overlap, and the patient's answers drift. That puts the knowledge in the anterolateral region rather than the medial temporal lobe. Patients with <strong>semantic dementia</strong>（语义性痴呆：语义记忆进行性丧失的神经退行性疾病）fit the same picture — their damage sits in the anterolateral cortex while the medial temporal lobe is largely spared. MRI scans add a dose-response pattern: the further the disease has progressed, the more of the anterolateral cortex is gone. Because HF patients performed like the controls, the researchers concluded that <strong>the hippocampus is not involved in semantic knowledge</strong>, and because HM was less affected than the MTL+ patients, that the anterolateral temporal cortex rather than the medial temporal lobe is involved.</p>
   <p><strong>HM – a special case.</strong> He resembled the MTL+ patients on definitions, suggesting a similar physiological basis for that impairment, but in many other respects his semantic knowledge was in the normal range. Only HM produced a large number of <strong>grammatical errors</strong>. The researchers suggest this language-production deficit was unlikely to be related to his temporal lobe damage, but to other factors in his childhood: a seizure at age 10, low socioeconomic status and interrupted schooling. This is a nurture rather than nature explanation — though whether such errors can really be attributed solely to educational disruption and economic circumstances is itself questionable. The debate can never be resolved in this case, because HM's language was <em>not tested before the surgery</em>.</p>
   <p class="small">Back to the swan: the rambling answer is now readable twice over — as weak definitional accuracy (1.8–2.0 versus 3.2 for controls) and as a language-production pattern the researchers would not pin on the lesion. The study separates the two rather than collapsing them into one 'amnesia' label.</p>
   <div class="cn-note">
@@ -486,10 +555,10 @@ body.dark .ask-land { color: #fde047; }
     <div class="compare-card green">
       <h4>Strengths</h4>
       <ul class="tight">
-        <li><strong>Converging evidence.</strong> Case studies of brain-damaged patients are rare and therefore small in number, but findings from semantic dementia, neuroimaging, brain stimulation and unilateral lobectomy all support the conclusion that the anterolateral — especially the lateral — temporal cortex is involved in semantic knowledge, strongly reinforcing this study.</li>
+        <li><strong>Converging evidence.</strong> Brain-damaged patients are hard to find, so a sample of six will always be small. What rescues the conclusion is that other methods keep landing in the same place: semantic dementia, scanning, brain stimulation and surgery on one lobe all point at the anterolateral temporal cortex, and especially its lateral surface. Four independent lines of evidence carry more weight than one large sample would.</li>
         <li><strong>Objective scoring of qualitative data.</strong> The researchers used <strong>14 raters</strong> to judge the definitions and gave each a quality score from 0 to 4. Qualitative data is open to subjective analysis, but 14 independent raters made the scoring more objective.</li>
         <li><strong>A properly matched comparison.</strong> The eight controls were matched to the patients on age, sex and education, and the patient groups were defined by damage site with a biography compiled for each, so differences in test scores can be linked to the lesion rather than to obvious demographic differences.</li>
-        <li><strong>HM's case advanced the field.</strong> His surgery, however controversial, established that memory is a distinct cognitive process independent of language and thought, and helped neuroscience locate memory in the brain; he became the most researched individual in the field.</li>
+        <li><strong>HM's case advanced the field.</strong> His surgery, however controversial, showed that memory runs on its own track, separate from language and from general thinking, and it gave neuroscience a place to look for it in the brain. He became the most studied single individual in the field.</li>
       </ul>
     </div>
     <div class="compare-card red">
@@ -551,7 +620,27 @@ body.dark .ask-land { color: #fde047; }
 
 <!-- ============ 7 ============ -->
 <section class="section" id="s7">
-  <h2>7. Checkpoint</h2>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Which group produced this result?</p>
+    <p class="dq-sub">Drag each finding onto the group it came from.</p>
+    <div class="dq-pool">
+        <div class="dq-card" data-answer="hf" data-why="Damage stayed inside the hippocampus, and semantic knowledge was still reachable.">Naming and pointing scores were comparable to the controls</div>
+        <div class="dq-card" data-answer="hf" data-why="3.1 out of 4 against the controls&#8217; 3.2. No meaningful gap.">Definitions were rated about as highly as the controls&#8217;</div>
+        <div class="dq-card" data-answer="mtl" data-why="The damage had spread into the surrounding temporal cortex.">Naming and pointing fell to about 78 per cent against the controls&#8217; 99 per cent</div>
+        <div class="dq-card" data-answer="mtl" data-why="Category fluency collapsed. The knowledge itself was damaged, not merely hard to reach.">One patient could not name dog breeds despite having been a dog breeder</div>
+        <div class="dq-card" data-answer="hm" data-why="The lowest fluency score of any group in the study.">Generated 43 category examples where controls generated 129</div>
+        <div class="dq-card" data-answer="hm" data-why="Rated 1.8 and 2.0 out of 4 &#8212; below the MTL+ patients, not just below the controls.">Defined a swan with rich associations but little of the concept</div>
+    </div>
+    <div class="dq-zones">
+      <div class="dq-zone" data-accept="hf"><h5>HF patients</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="mtl"><h5>MTL+ patients</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="hm"><h5>HM</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
+  </div>
+    <h2>7. Checkpoint</h2>
   <div class="xp-block">
     <h4>Q1 · How many amnesia patients were compared with the controls?</h4>
     <div class="xp-controls">
@@ -752,6 +841,104 @@ body.dark .ask-land { color: #fde047; }
         if (nb) nb.disabled = false;
       }
     });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () {
+        if (drag && drag.card === card) { drag = null; resetCard(card); }
+      });
+    });
+
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
   });
 })();
 </script>

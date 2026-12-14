@@ -207,6 +207,67 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 /* TB-KIT v2: textbook plate styling */
 .figure img { display: block; margin: 0 auto; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
 body.dark .figure img { background: #f1f5f9; border-color: #475569; }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
 </style>
 </head>
 <body>
@@ -309,6 +370,20 @@ body.dark .figure img { background: #f1f5f9; border-color: #475569; }
 
 <!-- ============ 2 ============ -->
 <section class="section" id="s2">
+  <div class="sc-ask">
+    <h4>再往下想两步</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：要让「画板里有两个仓库」这个说法站得住，你需要看到什么样的实验结果？</p>
+      <button class="ask-toggle" data-target="ask-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-h1">需要看到一一对应的破坏：一个任务只伤外观、不伤位置，另一个只伤位置、不伤外观。如果两个任务都同时伤两种记忆，那就没法说它们是分开的，只能说画板整个被拖慢了。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：为什么光有脑损伤病人的证据，还不能下这个结论？</p>
+      <button class="ask-toggle" data-target="ask-h2">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-h2">因为病人的损伤范围不受控制，你看到的分离可能来自别处的损伤。用健康人加干扰任务，等于临时、可控地关掉一个成分，因果链干净得多。这也是 Darling 他们非要做这个实验的理由。</div>
+    </div>
+    <p class="ask-land">所以这一页的推理骨架是：预测（分开就该各伤各的）→ 设计（两种干扰对两种任务）→ 结果（对角线）→ 结论（成分分离）。</p>
+  </div>
   <h2>2. The Visuospatial Sketchpad — One Store or Two?</h2>
 
   <div class="keyterm-box">
@@ -555,6 +630,11 @@ body.dark .figure img { background: #f1f5f9; border-color: #475569; }
   <div class="cn-note">
     <strong>结论一句话：</strong>外观信息和位置信息在工作记忆里是<strong>分开访问</strong>的，所以视空间画板内部可能有两个独立成分。把结论扣回开头的问题：「长什么样」和「在哪里」确实是两套系统，脑损伤病人和健康人的证据在这里汇合了。
   </div>
+  <div class="green-box">
+    <h4>Close the loop: back to the letter that vanished</h4>
+    <p>The letter you could not describe at the start now has an answer. &#8220;What it looked like&#8221; and &#8220;where it was&#8221; are not one memory and not two separate memories: they are two components inside the same sketchpad, and either one can be occupied on its own. DVN fills the appearance channel with flicker that carries no pattern; tapping fills the location channel with movement. That is why the damage in this study runs diagonally, and why a patient can recognise a shape while losing its position.</p>
+    <p style="margin-top:8px"><strong>Reflect before the Exam Lab:</strong> if you were adding a third condition to strengthen the claim, what task would you add, and which channel would you design it to occupy?</p>
+  </div>
 </section>
 
 <!-- ============ 10 ============ -->
@@ -599,7 +679,27 @@ body.dark .figure img { background: #f1f5f9; border-color: #475569; }
 
 <!-- ============ 12 ============ -->
 <section class="section" id="s12">
-  <h2>12. Checkpoint</h2>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Which part of the sketchpad is loaded?</p>
+    <p class="dq-sub">Drag each task onto the subsystem it competes with.</p>
+    <div class="dq-pool">
+        <div class="dq-card" data-answer="app" data-why="It fills the visual channel with pattern-free flicker, so it competes with whatever you are holding visually.">Dynamic visual noise: a field of flickering squares</div>
+        <div class="dq-card" data-answer="app" data-why="This is the appearance task itself. It asks for the visual form, not the position.">The question &#8216;what did the square look like?&#8217;</div>
+        <div class="dq-card" data-answer="loc" data-why="Movement and position. It occupies the resource the location task needs.">Tapping the table in a fixed rhythm</div>
+        <div class="dq-card" data-answer="loc" data-why="This is the location task itself. Same grid, different question.">The question &#8216;where had the P been?&#8217;</div>
+        <div class="dq-card" data-answer="neither" data-why="Words go to the phonological loop. Neither visuospatial task should suffer, which is what makes it a control.">Repeating a word aloud during the delay</div>
+        <div class="dq-card" data-answer="neither" data-why="That loads the central executive. It is general distraction, not a visuospatial one.">Counting backwards in threes</div>
+    </div>
+    <div class="dq-zones">
+      <div class="dq-zone" data-accept="app"><h5>Visual appearance</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="loc"><h5>Spatial location</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="neither"><h5>Neither &#8212; a different system</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
+  </div>
+    <h2>12. Checkpoint</h2>
 
   <div class="checkpoint">
     <h3>Check what you have learned</h3>
@@ -869,6 +969,128 @@ body.dark .figure img { background: #f1f5f9; border-color: #475569; }
       box.classList.add('show');
     }
   };
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () {
+        if (drag && drag.card === card) { drag = null; resetCard(card); }
+      });
+    });
+
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
+  });
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
 })();
 </script>
 </body>
