@@ -207,6 +207,35 @@ body.dark .sc-predict h4 { color: #93c5fd; }
   table th, table td { font-size: .84em; padding: 9px 10px; }
   .figure svg, .chart-wrap svg { width: 100%; height: auto; }
 }
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* TB-KIT v2: textbook plate styling */
+.figure img { display: block; margin: 0 auto; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+body.dark .figure img { background: #f1f5f9; border-color: #475569; }
 </style>
 <div class="container">
 <nav class="nav-bar">
@@ -291,6 +320,20 @@ body.dark .sc-predict h4 { color: #93c5fd; }
     </div>
     <div class="xp-result"></div>
   </div>
+  <div class="sc-ask">
+    <h4>再往下想两步</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：既然第二次的提升分不清是训练还是熟练，怎么把「熟练」这条解释堵掉？</p>
+      <button class="ask-toggle" data-target="ask-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-h1">让一半人先做条件 A 再做 B，另一半反过来。如果两种顺序下差距方向一致，熟练就解释不了这个差距。这个动作叫平衡顺序（counterbalancing）。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：那换成两组不同的人分别做 A 和 B，熟练的问题解决了，新的漏洞是什么？</p>
+      <button class="ask-toggle" data-target="ask-h2">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-h2">两组人本来就不一样。你换来的是「个体差异」这个新漏洞。每个设计都在用一种误差换另一种误差，考场上要写的正是你换掉了什么、付出了什么代价。</div>
+    </div>
+    <p class="ask-land">任何设计都有代价，区别只在于你有没有把代价写清楚。</p>
+  </div>
 </section>
 
 <!-- ============ 1 ============ -->
@@ -298,51 +341,14 @@ body.dark .sc-predict h4 { color: #93c5fd; }
   <h2>1. Three Experimental Designs</h2>
   <p>Once the IV is operationalised and its levels chosen, every participant must be allocated to a condition. Three designs can do this, and each one trades a different weakness for a different gain.</p>
   <div class="figure">
-    <svg viewBox="0 0 680 310" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
-      <defs>
-        <marker id="arA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#334155"/></marker>
-      </defs>
-      <!-- column 1: independent groups -->
-      <text x="110" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">Independent groups</text>
-      <rect x="30" y="42" width="160" height="34" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-      <text x="110" y="63" text-anchor="middle" font-size="12" fill="#334155">8 participants</text>
-      <rect x="30" y="150" width="160" height="30" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-      <text x="110" y="169" text-anchor="middle" font-size="12" font-weight="600" fill="#c2410c">Condition A · 4 people</text>
-      <rect x="30" y="205" width="160" height="30" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-      <text x="110" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="#c2410c">Condition B · 4 people</text>
-      <path d="M95,76 L80,148" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arA)"/>
-      <path d="M125,76 L140,203" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arA)"/>
-      <text x="110" y="262" text-anchor="middle" font-size="11.5" fill="#475569">Different people in each</text>
-      <text x="110" y="279" text-anchor="middle" font-size="11.5" fill="#475569">condition; one test each</text>
-      <!-- column 2: repeated measures -->
-      <text x="340" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">Repeated measures</text>
-      <rect x="260" y="42" width="160" height="34" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-      <text x="340" y="63" text-anchor="middle" font-size="12" fill="#334155">8 participants</text>
-      <rect x="260" y="150" width="160" height="30" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-      <text x="340" y="169" text-anchor="middle" font-size="12" font-weight="600" fill="#c2410c">Condition A</text>
-      <rect x="260" y="205" width="160" height="30" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-      <text x="340" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="#c2410c">Condition B</text>
-      <path d="M325,76 L310,148" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arA)"/>
-      <path d="M355,76 L370,203" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arA)"/>
-      <text x="340" y="262" text-anchor="middle" font-size="11.5" fill="#475569">The same people do</text>
-      <text x="340" y="279" text-anchor="middle" font-size="11.5" fill="#475569">both conditions</text>
-      <!-- column 3: matched pairs -->
-      <text x="570" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">Matched pairs</text>
-      <rect x="490" y="42" width="160" height="34" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-      <text x="570" y="63" text-anchor="middle" font-size="12" fill="#334155">8 participants</text>
-      <rect x="490" y="102" width="160" height="26" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.3"/>
-      <text x="570" y="119" text-anchor="middle" font-size="11" fill="#1d4ed8">pre-tested &amp; matched</text>
-      <rect x="490" y="150" width="160" height="30" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-      <text x="570" y="169" text-anchor="middle" font-size="12" font-weight="600" fill="#c2410c">Condition A</text>
-      <rect x="490" y="205" width="160" height="30" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-      <text x="570" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="#c2410c">Condition B</text>
-      <line x1="570" y1="76" x2="570" y2="100" stroke="#334155" stroke-width="1.8" marker-end="url(#arA)"/>
-      <path d="M545,128 L530,148" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arA)"/>
-      <path d="M595,128 L610,203" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arA)"/>
-      <text x="570" y="262" text-anchor="middle" font-size="11.5" fill="#475569">Different people, but matched:</text>
-      <text x="570" y="279" text-anchor="middle" font-size="11.5" fill="#475569">one of each pair to A, one to B</text>
-    </svg>
-    <div class="figure-caption">Three ways to allocate participants to conditions (Figures 11.3 and 11.4, simplified): who is tested, and how often.</div>
+    <img src="img/fig-11-3-independent-groups.png" width="1523" height="314"
+         alt="Independent groups design: one pool of participants split into two separate groups, one per condition">
+    <div class="figure-caption"><span class="fig-num">Figure 11.3</span> &#8212; Independent groups. One pool, cut in two, each person tested once. The cost is that the two groups are never perfectly matched, so a difference between the conditions may really be a difference between the people in them.</div>
+  </div>
+  <div class="figure">
+    <img src="img/fig-11-4-repeated-measures.png" width="1539" height="446"
+         alt="Repeated measures design: the same participants tested in both conditions">
+    <div class="figure-caption"><span class="fig-num">Figure 11.4</span> &#8212; Repeated measures. The same people, twice. Every personal difference cancels itself out, which is why this design is so sensitive &#8212; and why order effects appear, because a second attempt is never a first attempt.</div>
   </div>
   <table>
     <tr><th style="width:18%">Design</th><th>Strengths</th><th>Weaknesses</th></tr>
@@ -386,6 +392,12 @@ body.dark .sc-predict h4 { color: #93c5fd; }
 
 <!-- ============ 4 ============ -->
 <section class="section" id="s4">
+<div class="figure">
+    <img src="img/fig-11-5-speedometers.png" width="666" height="427"
+         alt="Two car speedometers photographed in red light">
+    <div class="figure-caption"><span class="fig-num">Figure 11.5</span> &#8212; Two speedometers. "How fast was the car going?" is not measurable. "The reading on this dial, in miles per hour" is. Operationalisation is the step where a word becomes a reading, and the reading you pick decides what your study is able to find.</div>
+  </div>
+  
   <h2>4. Extraneous Variables &amp; the Control Toolkit</h2>
   <p>An experiment should control factors that might have an unwanted effect on the DV. An <strong>extraneous variable</strong>（无关变量：可能影响 DV 但不是 IV 的变量）may have affected the dependent variable even though it was not the independent variable. When an extraneous variable actually succeeds in influencing the DV, it makes the effect look as though it came from the IV: it is then a <strong>confounding variable</strong>（混淆变量：直接搅浑结果的变量，研究不再测量原本想测的东西）, and the study no longer measures what it intended.</p>
   <p>Extraneous variables come in two families:</p>
@@ -649,6 +661,30 @@ body.dark .sc-predict h4 { color: #93c5fd; }
       box.classList.add('show');
     }
   };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
 })();
 </script>
 </body>

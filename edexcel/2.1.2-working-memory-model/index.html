@@ -206,6 +206,35 @@ body.dark .sc-predict h4 { color: #93c5fd; }
   table th, table td { font-size: .84em; padding: 9px 10px; }
   .figure svg, .chart-wrap svg { width: 100%; height: auto; }
 }
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* TB-KIT v2: textbook plate styling */
+.figure img { display: block; margin: 0 auto; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+body.dark .figure img { background: #f1f5f9; border-color: #475569; }
 </style>
 <div class="container">
 <nav class="nav-bar">
@@ -293,6 +322,20 @@ body.dark .sc-predict h4 { color: #93c5fd; }
     </div>
     <div class="xp-result"></div>
   </div>
+  <div class="sc-ask">
+    <h4>再往下想两步</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：同一个实验里，让参与者「边打电话边默记一串数字」，数字是用眼睛看的。为什么视觉的东西也会被电话挤掉？</p>
+      <button class="ask-toggle" data-target="ask-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-h1">因为要把这串数字维持住，人还是会不自觉地在心里默念它们，把看到的符号转成语音编码。一旦转成语音，就进了同一条通道。所以被占住的是「心里默念」这条内部通道，跟耳朵忙不忙没关系。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：那「边听歌边跑步」为什么不丢步骤？</p>
+      <button class="ask-toggle" data-target="ask-h2">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-h2">跑步的步骤已经自动化，不需要占语音回路去维持。容量限制只咬住「需要同时维持信息」的任务；练到不占容量的动作，不受这条限制。这就是为什么同一句「同时做两件事会互相干扰」，有的成立、有的不成立。</div>
+    </div>
+    <p class="ask-land">所以这一页真正要问的是一句话：这两件事要不要抢同一条通道。能不能同时做两件事，本身不说明问题。</p>
+  </div>
 </section>
 
 <!-- ============ 1 ============ -->
@@ -302,54 +345,9 @@ body.dark .sc-predict h4 { color: #93c5fd; }
   <p>Working memory temporarily stores and <strong>manipulates</strong> the information currently in use. We rely on it for remembering phone numbers and lists, comprehending sentences, mental calculation and reasoning. It is also fragile: easily disturbed by distraction (someone talking while you hold a number in mind), overload (a long list) and overwork (complicated calculations).</p>
   <p>The original model had three parts: a <strong>central executive</strong> running the whole system, and two <strong>slave systems</strong>（从属系统：听命于总裁的分工部门）handling verbal and visual information. In 2000 a fourth component, the <strong>episodic buffer</strong>, was added.</p>
   <div class="figure">
-    <svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
-      <defs>
-        <marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#334155"/></marker>
-      </defs>
-      <!-- data from senses -->
-      <text x="52" y="66" font-size="11.5" font-weight="600" fill="#334155">Data from</text>
-      <text x="52" y="82" font-size="11.5" font-weight="600" fill="#334155">the senses</text>
-      <line x1="118" y1="74" x2="170" y2="96" stroke="#334155" stroke-width="2" marker-end="url(#ar2)"/>
-      <!-- central executive -->
-      <rect x="174" y="60" width="200" height="66" rx="10" fill="#1e3a5f"/>
-      <text x="274" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Central executive</text>
-      <text x="274" y="108" text-anchor="middle" font-size="10.5" fill="#cbd5e1">attentional controller · modality free</text>
-      <!-- arrows down to slave systems -->
-      <line x1="230" y1="126" x2="150" y2="178" stroke="#334155" stroke-width="2" marker-end="url(#ar2)"/>
-      <line x1="318" y1="126" x2="398" y2="178" stroke="#334155" stroke-width="2" marker-end="url(#ar2)"/>
-      <!-- phonological loop -->
-      <rect x="60" y="182" width="180" height="96" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
-      <text x="150" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">Phonological loop</text>
-      <rect x="74" y="218" width="70" height="46" rx="6" fill="#fff" stroke="#fdba74"/>
-      <text x="109" y="238" text-anchor="middle" font-size="10" fill="#c2410c">Phonological</text>
-      <text x="109" y="252" text-anchor="middle" font-size="10" fill="#c2410c">store</text>
-      <rect x="156" y="218" width="70" height="46" rx="6" fill="#fff" stroke="#fdba74"/>
-      <text x="191" y="234" text-anchor="middle" font-size="9.5" fill="#c2410c">Articulatory</text>
-      <text x="191" y="246" text-anchor="middle" font-size="9.5" fill="#c2410c">rehearsal</text>
-      <text x="191" y="258" text-anchor="middle" font-size="9.5" fill="#c2410c">system</text>
-      <text x="150" y="272" text-anchor="middle" font-size="9.5" fill="#94a3b8">sound-based · limited capacity</text>
-      <!-- VSSP -->
-      <rect x="440" y="182" width="180" height="96" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-      <text x="530" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">Visuospatial</text>
-      <text x="530" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">sketchpad</text>
-      <text x="530" y="242" text-anchor="middle" font-size="10" fill="#475569">visual + spatial information</text>
-      <text x="530" y="258" text-anchor="middle" font-size="10" fill="#475569">shape · colour · location</text>
-      <text x="530" y="272" text-anchor="middle" font-size="9.5" fill="#94a3b8">visual code · limited capacity</text>
-      <!-- episodic buffer -->
-      <rect x="240" y="182" width="170" height="60" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-      <text x="325" y="206" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">Episodic buffer</text>
-      <text x="325" y="224" text-anchor="middle" font-size="9.8" fill="#475569">integrates all sources · added 2000</text>
-      <!-- LTM -->
-      <rect x="240" y="284" width="170" height="36" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-      <text x="325" y="307" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Long-term memory</text>
-      <!-- buffer <-> LTM -->
-      <line x1="325" y1="242" x2="325" y2="284" stroke="#16a34a" stroke-width="1.8" marker-end="url(#ar2)"/>
-      <line x1="337" y1="284" x2="337" y2="242" stroke="#16a34a" stroke-width="1.8" marker-end="url(#ar2)"/>
-      <!-- buffer links to slave systems -->
-      <line x1="410" y1="215" x2="440" y2="215" stroke="#16a34a" stroke-width="1.8" marker-end="url(#ar2)"/>
-      <line x1="228" y1="215" x2="240" y2="215" stroke="#16a34a" stroke-width="1.8"/>
-    </svg>
-    <div class="figure-caption">The working memory model (Baddeley and Hitch, 1974; episodic buffer added 2000). The central executive allocates incoming data to the slave systems; the episodic buffer binds their output together with long-term memory.</div>
+    <img src="img/fig-9-1-working-memory-model.png" width="1424" height="832"
+         alt="The working memory model: a central executive controlling the phonological loop, episodic buffer and visuospatial sketchpad">
+    <div class="figure-caption"><span class="fig-num">Figure 9.1</span> &#8212; The working memory model. One control system on top, three stores under it, and the phonological loop split again into a store and a rehearsal process. Compare the shape with Figure 8.1 in the previous page: nothing here is a single box doing all the work.</div>
   </div>
   <div class="cn-note">
     <p><strong>中文理解：</strong>把工作记忆想成一个小团队。总裁（central executive）不存货，只管分配注意力：决定先看什么、先听什么，把材料分给两个干活的部门。语音回路管「声音」，视空间画板管「图像和位置」，两个部门各自容量都很小。2000 年新加的情节缓冲器是个连接器：把两个部门的产出和长时记忆里的旧知识绑在一起，解释了为什么我们能记住整句长句子。这页的考点是「每个部件干什么、证据是什么」，评价题专挑总裁「说不清、测不了」这一点打。</p>
@@ -691,6 +689,30 @@ body.dark .sc-predict h4 { color: #93c5fd; }
       box.classList.add('show');
     }
   };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
 })();
 </script>
 </body>

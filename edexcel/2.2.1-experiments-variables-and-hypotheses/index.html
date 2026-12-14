@@ -207,6 +207,35 @@ body.dark .sc-predict h4 { color: #93c5fd; }
   table th, table td { font-size: .84em; padding: 9px 10px; }
   .figure svg, .chart-wrap svg { width: 100%; height: auto; }
 }
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* TB-KIT v2: textbook plate styling */
+.figure img { display: block; margin: 0 auto; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+body.dark .figure img { background: #f1f5f9; border-color: #475569; }
 </style>
 <div class="container">
 <nav class="nav-bar">
@@ -292,6 +321,20 @@ body.dark .sc-predict h4 { color: #93c5fd; }
     </div>
     <div class="xp-result"></div>
   </div>
+  <div class="sc-ask">
+    <h4>再往下想两步</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：你选了「找两组水平差不多的同学」。为什么「水平差不多」这一步不能省？</p>
+      <button class="ask-toggle" data-target="ask-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-h1">因为如果两组本来就不同（一组本来成绩就好），最后测出来的差距就分不清是短视频造成的、还是本来就有的。把起点对齐，才有资格把差异归给自变量。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：如果只能做到「同一批同学，先两周照常刷、再两周不刷，比两次成绩」，这个设计好在哪、又差在哪？</p>
+      <button class="ask-toggle" data-target="ask-h2">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-h2">好在每个人都和自己比，个体差异被完全消掉；差在顺序效应，第二次测的时候人已经练过一次了，进步里混进了熟练。所以这种设计必须平衡顺序：一半人先刷后不刷，另一半反过来。</div>
+    </div>
+    <p class="ask-land">实验设计的全部功夫，就是一次次把「还能怎么解释这个差距」的旁路堵上。</p>
+  </div>
 </section>
 
 <!-- ============ 1 ============ -->
@@ -305,30 +348,9 @@ body.dark .sc-predict h4 { color: #93c5fd; }
   </ul>
   <p>Only the researcher-controlled change licenses a <strong>causal</strong>（因果：改动是原因、变化是结果的确定关系）claim: "this caused that". Studies that merely measure things that already differ, however carefully, can only describe.</p>
   <div class="figure">
-    <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif">
-      <defs>
-        <marker id="ar1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#334155"/></marker>
-        <marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#ea580c"/></marker>
-      </defs>
-      <rect x="30" y="80" width="130" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-      <text x="95" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Theory</text>
-      <text x="95" y="126" text-anchor="middle" font-size="12" fill="#475569">proposed</text>
-      <rect x="195" y="80" width="140" height="70" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-      <text x="265" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Hypothesis</text>
-      <text x="265" y="126" text-anchor="middle" font-size="12" fill="#475569">prediction made</text>
-      <rect x="370" y="80" width="140" height="70" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
-      <text x="440" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">IV manipulated</text>
-      <text x="440" y="126" text-anchor="middle" font-size="12" fill="#475569">one variable changed</text>
-      <rect x="545" y="80" width="120" height="70" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
-      <text x="605" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">DV measured</text>
-      <text x="605" y="126" text-anchor="middle" font-size="12" fill="#475569">outcome recorded</text>
-      <line x1="160" y1="115" x2="192" y2="115" stroke="#334155" stroke-width="2" marker-end="url(#ar1)"/>
-      <line x1="335" y1="115" x2="367" y2="115" stroke="#334155" stroke-width="2" marker-end="url(#ar1)"/>
-      <line x1="510" y1="115" x2="542" y2="115" stroke="#334155" stroke-width="2" marker-end="url(#ar1)"/>
-      <path d="M605,150 C605,215 95,215 95,152" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar2)"/>
-      <text x="350" y="222" text-anchor="middle" font-size="12" fill="#c2410c">Outcome: theory supported or refuted</text>
-    </svg>
-    <div class="figure-caption">The experimental method (Figure 11.1): a theory generates a prediction, the prediction is tested by manipulating the IV and measuring the DV, and the outcome feeds back to support or refute the theory.</div>
+    <img src="img/fig-11-1-experimental-design.png" width="1475" height="189"
+         alt="The experimental method: hypothesis, independent variable manipulated, dependent variable measured, theory supported or refuted">
+    <div class="figure-caption"><span class="fig-num">Figure 11.1</span> &#8212; The experimental method in four moves. The arrow you must not lose is the last one: a study that manipulates something and measures something but never returns to the theory has not tested anything.</div>
   </div>
   <p>Every experiment starts from an <strong>aim</strong>（研究目的：说明研究什么领域的一句话）: a general statement of the area being researched, usually beginning with "To investigate…". It directs the overall ambition of the study and should be as clear and precise as a hypothesis.</p>
   <div class="cn-note">
@@ -609,6 +631,30 @@ body.dark .sc-predict h4 { color: #93c5fd; }
       box.classList.add('show');
     }
   };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
 })();
 </script>
 </body>

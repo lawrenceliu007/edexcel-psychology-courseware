@@ -204,6 +204,32 @@ body.dark .sc-predict h4 { color: #93c5fd; }
   table th, table td { font-size: .84em; padding: 9px 10px; }
   .figure svg, .chart-wrap svg { width: 100%; height: auto; }
 }
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
 </style>
 <div class="container">
 <nav class="nav-bar">
@@ -326,6 +352,20 @@ body.dark .sc-predict h4 { color: #93c5fd; }
   </div>
   <div class="cn-note">
     <p><strong>中文理解：</strong>Bartlett 的核心比喻是「笔记」：事件发生时只记下几条潦草的要点，回忆时再对着笔记把故事「补写」完整。补写用的墨水来自你的旧知识（图式），所以补出来的故事难免走样。开头那个水罐小实验就是最好的证据：原文没说杯子碎了，但大家记忆里杯子都碎了，因为常识替你补上了这一幕。</p>
+  </div>
+  <div class="sc-ask">
+    <h4>再往下想两步</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：如果原文根本没写杯子碎了，你却「记得」它碎了，那个碎的画面是从哪来的？</p>
+      <button class="ask-toggle" data-target="ask-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-h1">从你自己的知识里补的。玻璃杯掉在地上会碎，这条常识在你读的时候就参与了编码，回忆时又被当成读到的内容取出来。这不是撒谎，是重构。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：那么「我记得很清楚」能不能当作「我记得很准」的证据？</p>
+      <button class="ask-toggle" data-target="ask-h2">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-h2">不能。重构出来的细节在主观上和真实细节一样清晰，有时还更清晰，因为它是顺着你的预期长出来的。所以目击者的自信度和准确度经常对不上。</div>
+    </div>
+    <p class="ask-land">记忆不是回放录像，是每次按现有知识重新搭一遍。</p>
   </div>
 </section>
 
@@ -645,6 +685,30 @@ body.dark .sc-predict h4 { color: #93c5fd; }
       box.classList.add('show');
     }
   };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
 })();
 </script>
 </body>
