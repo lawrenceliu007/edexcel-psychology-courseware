@@ -192,6 +192,60 @@ body.dark .sc-predict h4 { color: #93c5fd; }
 .small { font-size: .84em; color: var(--text-secondary); }
 .tight { margin: 6px 0; }
 .tight li { margin: 3px 0; }
+
+/* Socratic follow-up layer */
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+
+/* figures inherit body colour, so SVG text works in both themes */
+.figure { color: var(--text); }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; }
+body.dark .figure [fill="#dc2626"] { fill: #f87171; }
+body.dark .figure [stroke="#dc2626"] { stroke: #f87171; }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .45rem; padding: .55rem .9rem; }
+  .nav-controls { gap: .3rem; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  table th, table td { font-size: .84em; padding: 9px 10px; }
+  .figure svg { width: 100%; }
+}
+
+/* ---- mobile + anchor offset (topic B standard) ---- */
+.section[id] { scroll-margin-top: 78px; }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .45rem .7rem; }
+  .nav-breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .nav-pill { font-size: .74em; padding: .32rem .7rem; }
+  .nav-btn { padding: .28rem .5rem; font-size: .8em; }
+  .section[id] { scroll-margin-top: 104px; }
+  .nav-controls { gap: .3rem; }
+  .page-layout { grid-template-columns: 1fr; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  table th, table td { font-size: .84em; padding: 9px 10px; }
+  .figure svg, .chart-wrap svg { width: 100%; height: auto; }
+}
 </style>
 <div class="container">
 <nav class="nav-bar">
@@ -277,6 +331,27 @@ body.dark .sc-predict h4 { color: #93c5fd; }
     </div>
     <div class="xp-result"></div>
   </div>
+
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：这台每次稳定多报 2 公斤的秤，还能不能用来比较你和同学的体重差？</p>
+      <button class="ask-toggle" data-target="ask-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-h1">
+        <p class="hint-label">提示</p>
+        <p>能，但它只在那一个用途上成立。你俩各自都被多加 2 公斤，相减时 2 公斤正好抵消，差值仍然是对的。所以这台秤是「对比较有效，对绝对体重无效」。这就是为什么信度和效度不能互相替代：稳定是准确的前提，稳定了也可能一直错下去。</p>
+      </div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：同一段记忆测验，两位评分者给出的分数不一样。先坏的是信度还是效度？</p>
+      <button class="ask-toggle" data-target="ask-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-h2">
+        <p class="hint-label">提示</p>
+        <p>先坏信度：换个人评就换一个数，结果不可重复。效度随后被牵连，因为分数既然取决于「谁在评」，它就不再是对记忆的客观测量。修法有两条，一是把要做的事写清楚，二是先拟定评分标准再让两位评分者各评一遍，也就是下一节要讲的评分者间信度。</p>
+      </div>
+    </div>
+    <p class="ask-land">两个追问先放在心里。往下读：先看信度为什么只问「稳不稳」，再看效度为什么分成三种，最后看人和实验者怎么把效度弄坏。</p>
+  </div>
 </section>
 
 <!-- ============ 1 ============ -->
@@ -297,12 +372,65 @@ body.dark .sc-predict h4 { color: #93c5fd; }
 <section class="section" id="s2">
   <h2>2. Validity: Measuring What Was Intended</h2>
   <p><strong>Validity</strong>（效度：研究测到的确实是想测的东西）asks whether the study is measuring the behaviour or construct it intends to measure. Think about a car's speedometer: it is designed to tell you exactly what speed you are going. If it reads 30 km/h when you are actually travelling 20 km/h, it gives an invalid measure. If it keeps over-reading by the same 10 km/h every day, it is invalid, but consistent: reliable. And if it reads 30 one day and 40 the next while you travel the same 20, it is unreliable, and very likely invalid as well.</p>
+  <p>Trace the speedometer through the three cases and the vocabulary stops blurring. The diagram below puts the same idea on three target boards: reliability is about the shots landing together, validity is about them landing on the centre.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 680 290" role="img" aria-label="Three target boards: reliable and valid, reliable but invalid, unreliable">
+      <g fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="112" cy="100" r="72" opacity=".32"/>
+        <circle cx="112" cy="100" r="48" opacity=".22"/>
+        <circle cx="112" cy="100" r="24" opacity=".16"/>
+        <circle cx="340" cy="100" r="72" opacity=".32"/>
+        <circle cx="340" cy="100" r="48" opacity=".22"/>
+        <circle cx="340" cy="100" r="24" opacity=".16"/>
+        <circle cx="568" cy="100" r="72" opacity=".32"/>
+        <circle cx="568" cy="100" r="48" opacity=".22"/>
+        <circle cx="568" cy="100" r="24" opacity=".16"/>
+      </g>
+      <circle cx="112" cy="100" r="4" fill="currentColor" opacity=".55"/>
+      <circle cx="340" cy="100" r="4" fill="currentColor" opacity=".55"/>
+      <circle cx="568" cy="100" r="4" fill="currentColor" opacity=".55"/>
+
+      <g fill="#16a34a">
+        <circle cx="106" cy="94" r="5.5"/><circle cx="117" cy="97" r="5.5"/>
+        <circle cx="110" cy="106" r="5.5"/><circle cx="104" cy="104" r="5.5"/>
+        <circle cx="118" cy="107" r="5.5"/>
+      </g>
+      <g fill="#f59e0b">
+        <circle cx="366" cy="74" r="5.5"/><circle cx="377" cy="77" r="5.5"/>
+        <circle cx="370" cy="86" r="5.5"/><circle cx="364" cy="84" r="5.5"/>
+        <circle cx="378" cy="87" r="5.5"/>
+      </g>
+      <g fill="#dc2626">
+        <circle cx="534" cy="60" r="5.5"/><circle cx="610" cy="132" r="5.5"/>
+        <circle cx="552" cy="140" r="5.5"/><circle cx="616" cy="70" r="5.5"/>
+        <circle cx="568" cy="100" r="5.5"/>
+      </g>
+
+      <text x="112" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Reliable + valid</text>
+      <text x="112" y="216" text-anchor="middle" font-size="11" fill="currentColor" opacity=".72">每次都读同一个数，</text>
+      <text x="112" y="232" text-anchor="middle" font-size="11" fill="currentColor" opacity=".72">而且那个数就是真值</text>
+
+      <text x="340" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Reliable, invalid</text>
+      <text x="340" y="216" text-anchor="middle" font-size="11" fill="currentColor" opacity=".72">每次都是同一个数，</text>
+      <text x="340" y="232" text-anchor="middle" font-size="11" fill="currentColor" opacity=".72">但整组都偏了 2 kg</text>
+
+      <text x="568" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Unreliable</text>
+      <text x="568" y="216" text-anchor="middle" font-size="11" fill="currentColor" opacity=".72">数字到处跑，没有稳定值，</text>
+      <text x="568" y="232" text-anchor="middle" font-size="11" fill="currentColor" opacity=".72">也就谈不上准确</text>
+
+      <text x="340" y="268" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".8">Reliability: do the shots land together? Validity: do they land on the centre?</text>
+    </svg>
+    <div class="figure-caption">Figure 1 — Reliability and validity answer two different questions, so all four combinations exist. The middle board is the one exam scenarios usually describe.</div>
+  </div>
+
   <table>
     <tr><th style="width:24%">Type of validity</th><th>What it asks</th></tr>
     <tr><td><strong>Internal validity</strong>（内部效度：结果真是 IV 造成的）</td><td>How well the procedure establishes a causal link between the manipulated IV and the measured DV, or whether the result has been confounded by uncontrolled extraneous variables. It can be ensured by standardised procedures, controlling order effects and individual differences, and avoiding demand characteristics.</td></tr>
     <tr><td><strong>Predictive validity</strong>（预测效度：测量能预测相关表现）</td><td>The extent to which the performance being measured can predict future performance on a similar criterion. A test of intelligence that accurately predicts future academic success has predictive validity.</td></tr>
     <tr><td><strong>Ecological validity</strong>（生态效度：结果能否推广到日常情境）</td><td>The extent to which the research can be generalised to everyday situations. Memory experiments using artificial tasks such as meaningless word lists or trigrams may tell us little about how memory is used day to day; laboratory participants who know they are being studied also behave unnaturally.</td></tr>
   </table>
+  <p class="small">Back to the scale: it reads 2 kg heavy every single time, so it sits high on reliability and low on validity. Validity is the question reliability cannot answer, and the three rows above are the three shapes that answer can take.</p>
   <div class="cn-note">
     <p><strong>中文理解：</strong>效度回答「量的是不是那个东西」，信度回答「量得稳不稳」。两种病可以单独出现：稳定地错（可靠但无效，恒差 2 公斤的秤），也可以抖来抖去（不可靠，基本也会连累效度）。内部效度看「结果是不是 IV 干的」，生态效度看「实验室结论搬到日常生活还成立吗」，预测效度看「这个测验分数能不能预言以后的表现」。评价题先分清问的是哪一种，再开药方。</p>
   </div>
@@ -314,6 +442,7 @@ body.dark .sc-predict h4 { color: #93c5fd; }
   <p>Being <strong>objective</strong>（客观性：测量不受研究者主观判断影响）means being impartial and judgement-free. Imagine guessing the length of a table: your guess rests on your own opinion and will differ from other people's guesses. Guesses are subjective, so they are unlikely to be reliable or valid. Measure the same table with a ruler, and everyone who uses the same ruler records exactly the same number: an objective measurement, and therefore both reliable and valid.</p>
   <p>Cognitive psychology faces a special difficulty: memory and other mental processes cannot be directly observed or measured. Cognitive psychologists accept that mental processes themselves cannot be objectively measured, but the <strong>data</strong> they produce can. A short-term memory test recording a recall of five words is an objective measurement of the capacity of the short-term store; a PET scan objectively shows which brain regions are active during a memory task.</p>
   <p>This is also why operationalisation (the previous page) matters so much: a vague DV such as "how well the child reads" hands the judgement to the researcher's opinion, while a timed reading with recorded errors turns it into something like a ruler.</p>
+  <p class="small">Back to the table you guessed the length of: everyone's guess differed, the ruler gave everyone the same number. Objectivity is what makes the 2 kg error on your scale measurable at all, so it is the first of the three to check.</p>
   <div class="cn-note">
     <p><strong>中文理解：</strong>客观性的标尺就是「换谁来测，数都一样」。主观猜测各不相同，尺子人人同数。认知心理学测不了「记忆」本身，但测得了记忆留下的数据：回忆词数、脑区激活。这条链要背下来：操作化让测量客观，客观保证信度和效度，三者合起来才够格叫科学。</p>
   </div>
@@ -325,6 +454,63 @@ body.dark .sc-predict h4 { color: #93c5fd; }
   <p><strong>Experimenter effects</strong>（实验者效应：研究者的言行或在场影响结果）are the ways an experimenter may influence the outcome of an experiment by their actions or mere presence. Some are obvious: a female researcher asking a male participant about his attitudes towards gender equality, or a young researcher asking an older participant what they think about youth culture. Others are subtle: a nod or a smile that quietly affirms a particular behaviour.</p>
   <p>Closely related are <strong>demand characteristics</strong>（需求特征：参与者猜到研究目的后改变行为）: participants behave differently from normal because clues within the research setting lead them to change their behaviour. They may detect clues about the aim of the study and then behave as they believe they are expected to. Either problem threatens the validity of the findings, because the behaviour recorded is no longer the behaviour that occurs naturally.</p>
   <p>Both have named controls, and you have already met them on the previous page: single-blind procedures keep participants unaware of the aim, double-blind procedures also keep the conducting researcher ignorant of it, and standardised instructions remove the experimenter's chance to nod, smile or improvise. Laboratory studies are especially exposed to both problems, because participants are invited and the researcher is present; field studies avoid them partly by catching participants unaware.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 680 300" role="img" aria-label="Chain from experimenter expectation to demand characteristics and the control that cuts each link">
+      <defs>
+        <marker id="bAr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker>
+        <marker id="rAr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#dc2626"/></marker>
+      </defs>
+
+      <g fill="none" stroke="currentColor" stroke-width="1.3" opacity=".45">
+        <rect x="14" y="40" width="148" height="64" rx="9"/>
+        <rect x="178" y="40" width="148" height="64" rx="9"/>
+        <rect x="342" y="40" width="148" height="64" rx="9"/>
+        <rect x="506" y="40" width="148" height="64" rx="9"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1.3" opacity=".6" marker-end="url(#bAr)">
+        <line x1="162" y1="72" x2="174" y2="72"/>
+        <line x1="326" y1="72" x2="338" y2="72"/>
+        <line x1="490" y1="72" x2="502" y2="72"/>
+      </g>
+
+      <g font-size="11.5" fill="currentColor" text-anchor="middle">
+        <text x="88" y="66" font-weight="700">1 · Experimenter</text>
+        <text x="88" y="84">knows the aim</text>
+        <text x="252" y="66" font-weight="700">2 · Leaks a cue</text>
+        <text x="252" y="84">nod, smile, tone</text>
+        <text x="416" y="66" font-weight="700">3 · Participant</text>
+        <text x="416" y="84">guesses the aim</text>
+        <text x="580" y="66" font-weight="700">4 · Plays the part</text>
+        <text x="580" y="84">not their usual self</text>
+      </g>
+
+      <line x1="580" y1="104" x2="580" y2="126" stroke="#dc2626" stroke-width="1.4" marker-end="url(#rAr)"/>
+      <rect x="150" y="130" width="516" height="46" rx="9" fill="#dc2626" fill-opacity=".08" stroke="#dc2626" stroke-width="1.2"/>
+      <text x="408" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">What gets recorded is no longer natural behaviour</text>
+      <text x="408" y="167" text-anchor="middle" font-size="11" fill="#dc2626" opacity=".9">so internal validity is gone, even though the numbers look clean</text>
+
+      <g font-size="10.5" fill="currentColor">
+        <rect x="14" y="196" width="206" height="62" rx="9" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+        <text x="26" y="216" font-weight="700" font-size="11.5">Single-blind procedure</text>
+        <text x="26" y="234" opacity=".78">参加者不知道分组与目的，第 3 环失效</text>
+        <text x="26" y="250" opacity=".78">Most exam answers stop here</text>
+
+        <rect x="236" y="196" width="206" height="62" rx="9" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+        <text x="248" y="216" font-weight="700" font-size="11.5">Double-blind procedure</text>
+        <text x="248" y="234" opacity=".78">连施测的人也不知道，第 2、3 环失效</text>
+        <text x="248" y="250" opacity=".78">Cuts the expectation at its source</text>
+
+        <rect x="458" y="196" width="206" height="62" rx="9" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+        <text x="470" y="216" font-weight="700" font-size="11.5">Standardised instructions</text>
+        <text x="470" y="234" opacity=".78">同一套话，不给临场发挥，第 2 环失效</text>
+        <text x="470" y="250" opacity=".78">Cheap, and always worth naming</text>
+      </g>
+      <text x="340" y="286" text-anchor="middle" font-size="11" fill="currentColor" opacity=".72">Name the broken link, then name the control that cuts it — that pair is the evaluation sentence.</text>
+    </svg>
+    <div class="figure-caption">Figure 2 — Experimenter effects and demand characteristics are two links in one chain. A control is only useful if it cuts a link you have already identified.</div>
+  </div>
+
   <div class="green-box">
     <h4>Close the loop: diagnose the scale, diagnose the study</h4>
     <p>Your scale was reliably wrong: it over-reads by 2 kg consistently, so it is high on reliability and low on validity. Now apply the same diagnosis to research. A memory experiment that consistently finds the same serial position curve across replications is reliable; whether it is valid depends on which kind of validity you ask about. Its artificial word lists may limit ecological validity; a confounding variable would damage internal validity; and if participants guessed the aim and performed the way they thought the experimenter wanted, demand characteristics have quietly replaced real memory with polite cooperation. Reliable-but-questionably-valid is exactly the standard criticism of laboratory experiments, and it is the same 2 kg in a different costume.</p>
@@ -453,8 +639,11 @@ body.dark .sc-predict h4 { color: #93c5fd; }
   <div class="footer-note">Spec 2.2.9–2.2.10 · Content sourced from Book 1 Ch.11 (pp.108–110) · Next: 2.2.12 Inferential statistics</div>
 </section>
 
+</main>
+
 <button class="back-to-top" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
-</div>
+</div><!-- /page-layout -->
+</div><!-- /container -->
 
 <script>
 (function () {
@@ -502,24 +691,24 @@ body.dark .sc-predict h4 { color: #93c5fd; }
     ],
     s5: [
       ['Objectivity is about removing researcher judgement; wildly varying results point to a consistency problem.',
-       'Correct. Results that change on every repetition lack consistency: that is exactly what reliability measures.',
+       'Results that change on every repetition lack consistency: that is exactly what reliability measures.',
        'Predictive validity concerns forecasting future performance, not the stability of repeated results.'],
-      ['Correct. Consistent over-reporting is high reliability combined with low validity: stable but wrong.',
+      ['Consistent over-reporting is high reliability combined with low validity: stable but wrong.',
        'It cannot be valid: validity requires measuring the true weight, and it never does.',
        'It is not valid (it always reads 2 kg high), so this combination is impossible.'],
-      ['Correct. Agreement between independent scorers is the definition of inter-rater reliability.',
+      ['Agreement between independent scorers is the definition of inter-rater reliability.',
        'Internal validity concerns whether the IV caused the DV, not scorer agreement.',
        'Ecological validity concerns generalising to everyday settings, not scorer agreement.'],
-      ['Correct. Accurately forecasting future performance on a similar criterion is predictive validity.',
+      ['Accurately forecasting future performance on a similar criterion is predictive validity.',
        'Ecological validity is about generalising to real-life settings, not forecasting.',
        'Internal validity is about the causal link between IV and DV within the study.'],
-      ['Correct. Clues let participants guess the aim and change behaviour to match expectations: demand characteristics.',
+      ['Clues let participants guess the aim and change behaviour to match expectations: demand characteristics.',
        'Experimenter effects come from the researcher\u2019s actions or presence, not from participants guessing.',
        'A confounding variable distorts the DV, but the described mechanism is participant behaviour shaped by guessed expectations.'],
-      ['Correct. A nod or smile that affirms behaviour is a subtle experimenter effect.',
+      ['A nod or smile that affirms behaviour is a subtle experimenter effect.',
        'Situational variables come from the setting (noise, temperature, time of day), not from the researcher\u2019s gestures.',
        'Standardisation removes such gestures by fixing the instructions; it is the control, not the problem.'],
-      ['Correct. Same ruler, same number from everyone: judgement removed, so the measurement is objective.',
+      ['Same ruler, same number from everyone: judgement removed, so the measurement is objective.',
        'Estimating by eye rests on personal opinion, so results differ between people: subjective.',
        'A 1-10 feeling rating is an arbitrary subjective scale; different raters would give different numbers.']
     ]
@@ -548,6 +737,27 @@ body.dark .sc-predict h4 { color: #93c5fd; }
       box.classList.add('show');
     }
   };
+})();
+
+/* Socratic sc-ask: progressive reveal */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    var hint = document.getElementById(btn ? btn.getAttribute('data-target') : '');
+    if (!btn || !hint) return;
+    btn.addEventListener('click', function () {
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open && i + 1 < steps.length) {
+        var next = steps[i + 1];
+        next.classList.remove('locked');
+        var nb = next.querySelector('.ask-toggle');
+        if (nb) nb.disabled = false;
+      }
+    });
+  });
 })();
 </script>
 </body>
