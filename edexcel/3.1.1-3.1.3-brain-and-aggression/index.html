@@ -389,6 +389,17 @@
       .sidebar { display: none; }
       .main-content { max-width: 100%; }
     }
+    @media(max-width:600px){
+      .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .45rem .7rem; }
+      .nav-breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+      .nav-pill { font-size: .74em; padding: .32rem .7rem; }
+      .nav-btn { padding: .28rem .5rem; font-size: .8em; }
+      .section[id] { scroll-margin-top: 104px; }
+      .nav-controls { gap: .3rem; }
+      table { display: block; width: 100%; overflow-x: auto; }
+      table th, table td { font-size: .84em; padding: 9px 10px; }
+      .figure svg, .chart-wrap svg { width: 100%; height: auto; }
+    }
 
     /* ===== DARK MODE (Orange Theme) ===== */
     body.dark { background: #0f172a; color: #e2e8f0; transition: background .3s, color .3s; }
@@ -439,7 +450,42 @@
     body.dark .cn-summary-body li { color: #d1d5db; }
     body.dark a { color: #60a5fa; }
     body.dark a:hover { color: #93c5fd; }
-  </style>
+  /* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 
@@ -592,7 +638,7 @@
     <div class="sh-ask-step">
       <p class="sh-ask-q">如果抽血的结果显示，两个人的睾酮一样高呢？</p>
       <button class="sh-ask-btn">看提示</button>
-      <div class="sh-ask-a">这正是激素这一层最尴尬的地方：找到了睾酮，不等于找到了答案。Dabbs et al. (1991) 在监狱里同时测了睾酮和皮质醇，最暴力的一组不是睾酮最高的，而是睾酮高、皮质醇低的那一组。皮质醇调节睾酮的作用，所以单独一个睾酮数字说明不了这个人会不会动手。</div>
+      <div class="sh-ask-a">这正是激素这一层最尴尬的地方：找到了睾酮，不等于找到了答案。Dabbs et al. (1991) 在监狱里同时测了睾酮和皮质醇，最暴力的一组，睾酮往往不是最高。真正的危险组合是睾酮高、皮质醇低的那一组。皮质醇调节睾酮的作用，所以单独一个睾酮数字说明不了这个人会不会动手。</div>
     </div>
   </div>
 
@@ -608,7 +654,7 @@
     <ol>
       <li><strong>CNS = Brain + Spinal Cord</strong> — the control centre（中枢 = 大脑 + 脊髓）</li>
       <li><strong>PNS = Somatic (voluntary) + Autonomic (involuntary)</strong>（周围神经 = 躯体 + 自主）</li>
-      <li><strong>ANS: Sympathetic (fight-or-flight) vs Parasympathetic (rest-and-digest)</strong>（交感 vs 副交感）</li>
+      <li><strong>ANS: Sympathetic (fight-or-flight) vs Parasympathetic (rest-and-digest)</strong>（交感对副交感）</li>
       <li><strong>Exam favourite:</strong> Draw Figure 15.2 hierarchy diagram!（考试必画：神经系统层级图）</li>
     </ol>
   </div>
@@ -677,7 +723,7 @@
     <ol>
       <li>CNS = Brain + Spinal Cord（中枢神经 = 大脑 + 脊髓）</li>
       <li>PNS = Somatic (voluntary) + Autonomic (involuntary)（周围神经 = 躯体 + 自主）</li>
-      <li>ANS = Sympathetic (arousal) vs Parasympathetic (calm)（自主 = 交感 vs 副交感）</li>
+      <li>ANS = Sympathetic (arousal) vs Parasympathetic (calm)（自主 = 交感对副交感）</li>
       <li>Sympathetic releases adrenaline → 'fight or flight'（交感释放肾上腺素 → 战斗或逃跑）</li>
       <li>Parasympathetic restores homeostasis（副交感恢复稳态）</li>
     </ol>
@@ -699,6 +745,26 @@
 
 <!-- SECTION 2: NEURON STRUCTURE -->
 <div class="section" id="s2">
+  <div class="drag-quiz">
+    <p class="dq-head">Sort each item into the right branch of the nervous system</p>
+    <p class="dq-sub">Drag a card onto a branch, or tap the card then tap the branch.</p>
+    <div class="dq-pool">
+        <div class="dq-card" data-answer="cns" data-why="The brain and the spinal cord are the two parts of the central nervous system — the control centre.">The brain</div>
+        <div class="dq-card" data-answer="cns" data-why="Together with the brain, the spinal cord makes up the CNS.">The spinal cord</div>
+        <div class="dq-card" data-answer="somatic" data-why="Moving skeletal muscles on purpose is the somatic branch's job.">Waving a hand</div>
+        <div class="dq-card" data-answer="sympathetic" data-why="The sympathetic branch fires the body up, ready to fight or run.">Heart racing before a fight</div>
+        <div class="dq-card" data-answer="sympathetic" data-why="Pupil widening is an automatic 'rev up' response, so it belongs to the sympathetic branch.">Pupils dilating</div>
+        <div class="dq-card" data-answer="parasympathetic" data-why="Rest-and-digest work — slowing things down to recover — is the parasympathetic branch.">Digesting lunch while you rest</div>
+    </div>
+    <div class="dq-zones dq-four">
+      <div class="dq-zone" data-accept="cns"><h5>Central (CNS)</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="somatic"><h5>Somatic (voluntary)</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="sympathetic"><h5>Sympathetic (fight-or-flight)</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="parasympathetic"><h5>Parasympathetic (rest-and-digest)</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
+  </div>
   <h2>2️⃣ Structure and Role of the Neuron（神经元的结构与功能）</h2>
 
   <div class="quick-summary">
@@ -1103,7 +1169,7 @@
   <div class="summary-card-body">
     <ol>
       <li>4 lobes: Frontal (front), Parietal (top-back), Temporal (sides), Occipital (back)（4脑叶：额顶颞枕）</li>
-      <li>Frontal = reasoning, motor, speech (Broca's), personality（额叶 = 推理、运动、语言、人格）</li>
+      <li>Frontal = reasoning, motor, speech (Broca's), personality（额叶 = 推理、运动、语言和人格）</li>
       <li>Parietal = sensory, spatial, attention（顶叶 = 感觉、空间、注意）</li>
       <li>Temporal = hearing, memory, language comprehension (Wernicke's)（颞叶 = 听觉、记忆、语言理解）</li>
       <li>Occipital = visual processing only（枕叶 = 仅视觉处理）</li>
@@ -1116,8 +1182,8 @@
   </button>
   <div class="cn-summary-content">
     <p><strong>🧠 四个脑叶，从前往后各管一块：</strong></p>
-    <p>• <strong>Frontal Lobe（额叶）</strong>：最前，管推理、决策、运动控制、语言（Broca 区）、人格。</p>
-    <p>• <strong>Parietal Lobe（顶叶）</strong>：管体感——触摸、温度、痛觉、空间位置。</p>
+    <p>• <strong>Frontal Lobe（额叶）</strong>：最前，管推理、决策、运动控制和语言（Broca 区），也管人格。</p>
+    <p>• <strong>Parietal Lobe（顶叶）</strong>：管体感——触摸、温度、痛觉和空间位置。</p>
     <p>• <strong>Temporal Lobe（颞叶）</strong>：管听觉、语言理解（Wernicke 区）、长期记忆（海马体）。</p>
     <p>• <strong>Occipital Lobe（枕叶）</strong>：最后，管视觉——颜色、形状、运动。</p>
     <p><strong>🔑 记住：</strong>FPTO 从前往后 = 额（想/动/说）→ 顶（摸）→ 颞（听）→ 枕（看）。</p>
@@ -1126,6 +1192,24 @@
 
 <!-- SECTION 6: BRAIN AREAS -->
 <div class="section" id="s6">
+  <div class="drag-quiz">
+    <p class="dq-head">Match each job to the lobe that does it</p>
+    <p class="dq-sub">The four lobes each specialise. Drag each job to its lobe.</p>
+    <div class="dq-pool">
+        <div class="dq-card" data-answer="frontal" data-why="The frontal lobe, at the front, handles planning, decisions and voluntary movement.">Planning and controlling movement</div>
+        <div class="dq-card" data-answer="temporal" data-why="The temporal lobe sits by the ears and processes sound and language.">Hearing and language</div>
+        <div class="dq-card" data-answer="parietal" data-why="The parietal lobe receives bodily sensation and maps the space around you.">Touch, temperature and spatial sense</div>
+        <div class="dq-card" data-answer="occipital" data-why="The occipital lobe at the back of the brain turns light into what you see.">Vision</div>
+    </div>
+    <div class="dq-zones dq-four">
+      <div class="dq-zone" data-accept="frontal"><h5>Frontal lobe</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="temporal"><h5>Temporal lobe</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="parietal"><h5>Parietal lobe</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="occipital"><h5>Occipital lobe</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
+  </div>
   <h2>6️⃣ Key Brain Areas（关键脑区）</h2>
 
   <div class="quick-summary">
@@ -1134,7 +1218,7 @@
       <li><strong>🔴 Promote aggression:</strong> Amygdala (emotion/fear) + Hypothalamus (attack centres)（促进攻击性）</li>
       <li><strong>🟢 Inhibit aggression:</strong> Prefrontal Cortex (impulse control)（抑制攻击性：前额叶的冲动控制）</li>
       <li><strong>⚪ Indirect roles:</strong> Hippocampus (memory/learning) + Thalamus (sensory relay)（间接作用）</li>
-      <li><strong>Balance model:</strong> Limbic system (aggression) ↔ PFC (control)（平衡模型：边缘系统 vs 前额叶）</li>
+      <li><strong>Balance model:</strong> Limbic system (aggression) ↔ PFC (control)（平衡模型：边缘系统对前额叶）</li>
     </ol>
   </div>
 
@@ -1326,7 +1410,7 @@
       <li>PFC = impulse control/inhibits aggression（前额叶 = 冲动控制/抑制攻击性）</li>
       <li>Hippocampus = memory → learns aggressive behaviours（海马体 = 记忆 → 学习攻击性行为）</li>
       <li>Thalamus = sensory relay → indirect role via arousal（丘脑 = 感觉中继 → 通过唤醒间接作用）</li>
-      <li>Balance: Limbic system (aggression) vs PFC (control)（平衡：边缘系统 vs 前额叶皮层）</li>
+      <li>Balance: Limbic system (aggression) vs PFC (control)（平衡：边缘系统对前额叶皮层）</li>
     </ol>
   </div>
   
@@ -1601,7 +1685,7 @@
       <li><strong>Testosterone:</strong> Organisational (prenatal) + Activational (adult) effects（睾酮：组织化 + 激活两段作用）</li>
       <li><strong>Cortisol:</strong> High = calm; Low = impulsive/aggressive（皮质醇：高=冷静，低=冲动）</li>
       <li><strong>Key interaction:</strong> Low cortisol + High testosterone = highest aggression risk（低皮质醇 + 高睾酮 = 最高攻击风险）</li>
-      <li><strong>Key studies:</strong> D'Andrade (1966), Mazur (1983), Dabbs (1991), Popma (2007)</li>
+      <li><strong>Key studies:</strong> D'Andrade (1966), Mazur (1983), Dabbs et al. (1991), van Honk et al. (2003)</li>
       <li><strong>AO3 issues:</strong> Correlation ≠ causation, reductionism, determinism, ethics</li>
     </ol>
   </div>
@@ -1695,16 +1779,15 @@
       <div class="study-card-header">
         <span class="study-icon">🔬</span>
         <span class="study-name">Hawke (1951) — Castration Study（阉割研究）</span>
-        <span class="study-badge experimental">Experimental · Unethical</span>
+        <span class="study-badge experimental">Case studies · Unethical</span>
       </div>
       <div class="study-card-body">
-        <p><strong>Design:</strong> Compared reoffending rates（比较再犯率）</p>
-        <table style="width:100%; margin:8px 0; font-size:.88em;">
-          <tr><th style="background:#fef3c7; padding:6px;">Group</th><th style="background:#fef3c7; padding:6px;">Reoffending Rate</th></tr>
-          <tr><td>Castrated offenders（阉割罪犯）</td><td><strong style="color:#16a34a;">3%</strong></td></tr>
-          <tr><td>Non-castrated offenders（非阉割罪犯）</td><td><strong style="color:#dc2626;">46%</strong></td></tr>
-        </table>
-        <p class="eval-tag">✅ <strong>AO3 Strength:</strong> Strong evidence for causal role, but highly unethical today（强因果证据，但今天极不道德）</p>
+        <p><strong>Finding:</strong> Cases of violent offenders castrated then showed <strong>removal of aggression</strong>（暴力罪犯阉割后攻击性消失）</p>
+        <ul>
+          <li>Seems to support the idea that testosterone drives aggression（似乎支持睾酮驱动攻击）</li>
+          <li>But these early reports <strong>had no control group</strong>, so they lack scientific rigour（但这些早期报告没有对照组，缺乏科学严谨性）</li>
+        </ul>
+        <p class="eval-tag"><strong>AO3 Issue:</strong> No control group and no objective measures — weak evidence（无对照组、无客观测量，证据弱）</p>
       </div>
     </div>
 
@@ -1716,12 +1799,12 @@
         <span class="study-badge longitudinal">Longitudinal</span>
       </div>
       <div class="study-card-body">
-        <p><strong>Sample:</strong> Men who voluntarily chose castration to control sexual aggression（自愿选择阉割控制性攻击的男性）</p>
+        <p><strong>Sample:</strong> 104 voluntarily castrated offenders vs 53 non-castrated offenders（104 名自愿阉割罪犯 对 53 名未阉割罪犯）</p>
         <ul>
-          <li>Reoffending rate <strong>dropped dramatically after castration</strong>（阉割后再犯率急剧下降）</li>
-          <li>However, some participants still showed <strong>some aggressive tendencies</strong>（一些参与者仍表现攻击倾向）</li>
+          <li><strong>3%</strong> of castrated offenders reoffended, versus <strong>46%</strong> of non-castrated offenders（阉割组再犯 3%，未阉割组 46%）</li>
+          <li>Seems to suggest castration prevents crime（似乎说明阉割能防再犯）</li>
         </ul>
-        <p class="eval-tag">💡 <strong>AO3 Insight:</strong> Testosterone is NOT the only factor affecting aggression（睾酮不是唯一因素）</p>
+        <p class="eval-tag"><strong>AO3 Issue:</strong> Volunteer bias — the men who chose castration may value freedom more and try harder to avoid reoffending（志愿者偏差：选择阉割的人可能更珍惜自由、更努力避免再犯）</p>
       </div>
     </div>
 
@@ -1795,16 +1878,16 @@
     <div class="study-card">
       <div class="study-card-header">
         <span class="study-icon">📖</span>
-        <span class="study-name">Popma et al. (2007) — Adolescent Aggression（青少年攻击性）</span>
-        <span class="study-badge longitudinal">Longitudinal ⭐</span>
+        <span class="study-name">van Honk et al. (2003) — Low Cortisol &amp; Fearlessness（低皮质醇与无畏）</span>
+        <span class="study-badge correlational">Correlational</span>
       </div>
       <div class="study-card-body">
-        <p><strong>Sample:</strong> Adolescents with disruptive behaviour disorders（行为障碍青少年）</p>
+        <p><strong>Sample:</strong> Individuals with psychopathic tendencies（精神病态倾向个体）</p>
         <ul>
-          <li>Adolescents with behaviour problems had <strong>lower cortisol levels</strong>（行为问题青少年皮质醇较低）</li>
-          <li>Lower cortisol <strong>predicted more aggressive acts over time</strong>（较低皮质醇预测随时间推移更多攻击行为）</li>
+          <li>Low cortisol is <strong>linked to fearlessness</strong>（低皮质醇与无畏相关）</li>
+          <li>Found in people with psychopathic tendencies, who show a <strong>reduced stress response</strong> and are not motivated to avoid punishment（见于精神病态倾向者，压力反应减弱，不因怕被惩罚而克制）</li>
         </ul>
-        <p class="eval-tag">✅ <strong>AO3 Strength:</strong> Longitudinal design strengthens causal claims（纵向设计加强因果主张）</p>
+        <p class="eval-tag"><strong>AO3 Issue:</strong> Captures the emotional core of aggression, but correlational — direction unclear（抓住攻击的情感内核，但仅相关，方向不明）</p>
       </div>
     </div>
 
@@ -1864,7 +1947,7 @@
     <p><strong>💊 激素解释攻击，靠两条相反的路：</strong></p>
     <p>• <strong>Testosterone（睾酮）</strong>：让人更想争支配、更少恐惧。它有两段作用——产前「组织化」（永久塑造脑结构）+ 成年后「激活」（即时影响行为）。</p>
     <p>• <strong>Cortisol（皮质醇）</strong>：压力时分泌，让人冷静、克制冲动。水平过低 → 克制失灵 → 容易冲动攻击。</p>
-    <p><strong>🎯 最危险的组合：</strong>低皮质醇（克制失灵）+ 高睾酮（想争支配）= 最可能冲动攻击。这就是 Dabbs (1991) 在囚犯里发现的交互：激素不是单独起作用，而是互相调节。</p>
+    <p><strong>🎯 最危险的组合：</strong>低皮质醇（克制失灵）+ 高睾酮（想争支配）= 最可能冲动攻击。这就是 Dabbs (1991) 在囚犯里发现的交互：激素从不单独起作用，它们互相调节。</p>
     <p><strong>🔑 记住：</strong>睾酮 = 组织化（塑形）+ 激活（即时）；低皮质醇 + 高睾酮 = 最高风险。</p>
     <p><strong>AO3 批判：</strong>① 多数是相关研究，不能证明因果；② 还原论（只讲激素，忽略社会/认知）；③ 决定论（暗示人无法自控）；④ 伦理（阉割研究不道德）。</p>
   </div>
@@ -1881,7 +1964,7 @@
       <li><strong>⭐ MAOA "warrior gene":</strong> Low activity variant → high neurotransmitters → aggression（MAOA战士基因）</li>
       <li><strong>⭐⭐⭐ Caspi (2002):</strong> MAOA-L + maltreatment = high risk; alone = normal（基因×环境交互！）</li>
       <li><strong>XYY syndrome:</strong> Weak link — most XYY men are NOT violent（XYY理论太弱）</li>
-      <li><strong>Adoption studies:</strong> Support genetic influence (Hutchings & Mednick 1975)</li>
+      <li><strong>Adoption studies:</strong> Support genetic influence (Tuvblad &amp; Baker 2013)</li>
     </ol>
   </div>
 
@@ -1947,11 +2030,11 @@
     <p>Meta-analyses suggest approximately <strong>50% heritability（约50%遗传率）</strong> for aggressive behaviour — meaning about half of the variation in aggression can be explained by genetic differences.（荟萃分析表明攻击性约50%可归因于遗传——意味着约一半的攻击性变异可用遗传差异解释。）</p>
   </div>
 
-  <h3 id="s9-maoa">9.2 The MAOA Gene（MAOA 基因 — "Warrior Gene" 战士基因）</h3>
+  <h3 id="s9-maoa">9.2 The MAOA Gene（MAOA基因 — "Warrior Gene" 战士基因）</h3>
 
   <div class="key-box">
     <h4>📌 Key Term: MAOA (Monoamine Oxidase A)（单胺氧化酶A）</h4>
-    <p>The <strong>MAOA gene</strong> codes for an enzyme that breaks down (<strong>metabolises 分解</strong>) neurotransmitters including dopamine, serotonin, and noradrenaline in the brain.（MAOA 基因编码一种酶，分解大脑中的多巴胺、血清素和去甲肾上腺素等神经递质。）</p>
+    <p>The <strong>MAOA gene</strong> codes for an enzyme that breaks down (<strong>metabolises 分解</strong>) neurotransmitters including dopamine, serotonin, and noradrenaline in the brain.（MAOA基因编码一种酶，分解大脑中的多巴胺、血清素和去甲肾上腺素等神经递质。）</p>
   </div>
 
   <h4>The MAOA-L Variant（MAOA-L 低活性变异型）</h4>
@@ -1993,7 +2076,7 @@
       <div class="study-card-body">
         <p><strong>Sample:</strong> A large Dutch family with history of violent criminal behaviour（有暴力犯罪史的大型荷兰家族）</p>
         <ul>
-          <li>All affected males had a <strong>mutation in the MAOA gene</strong>（所有受影响男性都有 MAOA 基因突变）</li>
+          <li>All affected males had a <strong>mutation in the MAOA gene</strong>（所有受影响男性都有 MAOA基因突变）</li>
           <li>Mutation produced a <strong>non-functional enzyme</strong>（产生无功能酶）</li>
           <li>Behaviours: impulsive aggression, arson, attempted rape（行为：冲动攻击、纵火、强奸未遂）</li>
         </ul>
@@ -2010,7 +2093,7 @@
       </div>
       <div class="study-card-body">
         <p><strong>Sample:</strong> 1,037 children followed from birth to age 26（1037名儿童从出生跟踪到26岁）</p>
-        <p><strong>Method:</strong> Measured MAOA gene type + childhood maltreatment（测量 MAOA 基因型 + 童年虐待）</p>
+        <p><strong>Method:</strong> Measured MAOA gene type + childhood maltreatment（测量 MAOA基因型 + 童年虐待）</p>
 
         <div style="background:#fff; border-left:4px solid #f59e0b; padding:12px; margin:10px 0; border-radius:6px;">
           <p><strong>🔑 Critical Discovery（关键发现）:</strong></p>
@@ -2071,14 +2154,14 @@
     <div class="study-card">
       <div class="study-card-header">
         <span class="study-icon">🔬</span>
-        <span class="study-name">Jacobs (1961) — Prisoner Screening（囚犯筛查）⭐</span>
+        <span class="study-name">Jacobs (1961) — Offender Screening（罪犯筛查）⭐</span>
         <span class="study-badge correlational">Correlational</span>
       </div>
       <div class="study-card-body">
-        <p><strong>Sample:</strong> Male patients in a high-security mental hospital（高安全性精神医院男性患者）</p>
+        <p><strong>Sample:</strong> High-risk offenders in a high-security psychiatric hospital in Scotland（苏格兰高安全精神医院的高风险罪犯）</p>
         <ul>
-          <li><strong>3% had XYY syndrome</strong> — much higher than general population (~0.1%)（3%患XYY，远高于一般人群~0.1%）</li>
-          <li>Many incarcerated for <strong>violent or sexual crimes</strong>（许多因暴力或性犯罪被监禁）</li>
+          <li><strong>3% had XYY syndrome</strong> — far higher than the ~0.1% in the general population（3%患XYY，远高于一般人群约 0.1%）</li>
+          <li>Suggests a <strong>disproportionate number of offenders</strong> carried the genetic condition（说明罪犯中携带该基因变异的比例异常偏高）</li>
         </ul>
         <p class="eval-tag"><strong>AO3 Issue:</strong> Sample biased (mental hospital) — not representative（样本有偏差，不具代表性）</p>
       </div>
@@ -2120,25 +2203,25 @@
     <div class="ao-zone-header ao1" style="margin-top:18px;">
       <span>📘</span>
       <span>AO1 Zone: Key Adoption Study（关键收养研究）</span>
-      <span class="ao-zone-desc">Focus on: Nature vs Nurture in criminality（犯罪行为中的先天vs后天）</span>
+      <span class="ao-zone-desc">Focus on: Nature vs Nurture in criminality（犯罪行为中的先天对后天）</span>
     </div>
 
-    <!-- Study Card: Hutchings & Mednick -->
+    <!-- Study Card: Tuvblad & Baker -->
     <div class="study-card">
       <div class="study-card-header">
         <span class="study-icon">👨‍👦‍👦</span>
-        <span class="study-name">Hutchings & Mednick (1975) — Danish Adoption Study（丹麦收养研究）⭐</span>
+        <span class="study-name">Tuvblad &amp; Baker (2013) — Twin &amp; Adoption Review（双生子与收养综述）⭐</span>
         <span class="study-badge longitudinal">Longitudinal ⭐</span>
       </div>
       <div class="study-card-body">
-        <p><strong>Sample:</strong> Sons whose biological fathers had criminal records（生父有犯罪记录的儿子）</p>
-        <p><strong>Design:</strong> Compared those adopted into non-criminal homes vs controls（比较被收养到非犯罪家庭与对照组）</p>
+        <p><strong>Design:</strong> A literature review of twin and adoption research into aggression（对双生子与收养攻击性研究的文献综述）</p>
         <ul>
-          <li><strong>Finding:</strong> Sons with criminal biological fathers had <strong>higher rates of criminality</strong> even when raised in good homes（即使成长在良好家庭，生父有犯罪记录的儿子犯罪率更高）</li>
-      <li><strong>Conclusion:</strong> Supports genetic influence on antisocial/aggressive behaviour（支持遗传对反社会/攻击性行为的影响）</li>
-      <li><strong>Evaluation:</strong> Classic adoption study design; strong evidence for genetic component（经典收养研究设计；强遗传成分证据）</li>
-    </ul>
-  </div>
+          <li><strong>Finding:</strong> Around <strong>half of the variance in aggression</strong> is genetic, half environmental（攻击性差异约一半来自基因，一半来自环境）</li>
+          <li><strong>Conclusion:</strong> Genes matter, but they are never the whole story（基因有影响，但从不构成全部）</li>
+          <li><strong>Evaluation:</strong> A review pulls many studies together, so it is more robust than any single study（综述汇总多项研究，比单一研究更稳健）</li>
+        </ul>
+      </div>
+    </div>
 
     <div class="ao-zone-header ao3">
       <span>📙</span>
@@ -2162,7 +2245,7 @@
       <li><strong>Biological determinism（生物决定论）:</strong> Suggests behaviour is genetically determined, removing free will and personal responsibility（暗示行为由遗传决定，消除自由意志和个人责任）</li>
       <li><strong>Could be used as legal defence（可作为法律辩护）:</strong> "My genes made me do it" argument（"我的基因让我这样做"的论点）</li>
       <li><strong>Reductionism（还原论）:</strong> Complex behaviour reduced to single genes or chromosomes（复杂行为简化为单个基因或染色体）</li>
-      <li><strong>Ignoring environmental factors（忽略环境因素）:</strong> Social learning, culture, parenting, poverty also strongly influence aggression（社会学习、文化、教养、贫困也强烈影响攻击性）</li>
+      <li><strong>Ignoring environmental factors（忽略环境因素）:</strong> Social learning, culture, parenting, poverty also strongly influence aggression（社会学习、文化、教养和贫困也强烈影响攻击性）</li>
       <li><strong>Individual differences（个体差异）:</strong> Not everyone with "aggressive genes" becomes aggressive（并非每个有"攻击性基因"的人都变得具有攻击性）</li>
       <li><strong>Cultural bias（文化偏见）:</strong> Most studies conducted in Western, individualistic cultures（大多数研究在西方个人主义文化中进行）</li>
       <li><strong>Ethical concerns（伦理担忧）:</strong> Genetic screening could lead to discrimination or stigmatization（基因筛查可能导致歧视或污名化）</li>
@@ -2183,7 +2266,7 @@
       <li>Brunner (1993): Dutch family with MAOA mutation → violent behaviour（Brunner 1993: 荷兰家族MAOA突变→暴力行为）</li>
       <li>Caspi (2002): MAOA-L + maltreatment = high risk; MAOA-L alone = normal（Caspi 2002: MAOA-L+虐待=高风险; 单独MAOA-L=正常）</li>
       <li>XYY syndrome: extra Y chromosome (~1/1000 males) → weak link to aggression（XYY: 多一条Y染色体→与攻击性弱关联）</li>
-      <li>Jacobs (1961): 3% XYY in mental hospital prisoners; Theilgaard (1984): most XYY men normal</li>
+      <li>Jacobs (1961): 3% XYY in high-risk offenders at a secure psychiatric hospital; Theilgaard (1984): most XYY men normal</li>
       <li>AO3 strengths: consistent evidence, scientific credibility, practical applications</li>
       <li>AO3 limitations: determinism, reductionism, ignores environment, ethical concerns</li>
     </ol>
@@ -2216,7 +2299,7 @@
     <p><strong>🔑 钥匙3：XYY综合征（已被证伪的理论）</strong></p>
     <p>• 正常男性：XY（46条染色体）</p>
     <p>• XYY男性：多一条Y染色体（47条）→ 身材高大、学习困难</p>
-    <p>• Jacobs (1961)：监狱中3%有XYY（高于一般人群）</p>
+    <p>• Jacobs (1961)：高安全精神医院的罪犯中3%有XYY（远高于一般人群约0.1%）</p>
     <p>• ❌ <strong>但是！Theilgaard (1984)：大多数XYY男性完全正常！</strong></p>
     <p>• <strong>结论：XYY理论太弱，考试不要重点写！</strong></p>
 
@@ -2243,13 +2326,32 @@
 
 <!-- SECTION 10: WIDER ISSUES AND DEBATES -->
 <div class="section" id="s10">
+  <div class="drag-quiz">
+    <p class="dq-head">Sort each finding into its explanation for aggression</p>
+    <p class="dq-sub">Biological explanations split into three levels. Drag each finding to the right one.</p>
+    <div class="dq-pool">
+        <div class="dq-card" data-answer="nt" data-why="Serotonin is a neurotransmitter; low levels are tied to impulsive, reactive aggression.">Low serotonin linked to impulsive aggression</div>
+        <div class="dq-card" data-answer="nt" data-why="Dopamine is a neurotransmitter; too much is linked to aggression driven by reward.">High dopamine linked to reward-driven aggression</div>
+        <div class="dq-card" data-answer="hormone" data-why="Testosterone is a hormone; higher levels are linked to aggressive, dominant behaviour.">High testosterone linked to more violence</div>
+        <div class="dq-card" data-answer="hormone" data-why="Cortisol is a hormone too. The dangerous mix is high testosterone with low cortisol, which normally holds testosterone back.">Low cortisol + high testosterone = highest risk (Dabbs et al.)</div>
+        <div class="dq-card" data-answer="gene" data-why="MAOA is a gene; the short version is linked to higher aggression.">MAOA gene (short version = 'warrior gene')</div>
+        <div class="dq-card" data-answer="gene" data-why="Caspi (2002) showed the gene only raises risk when the environment is harsh — a gene × environment interaction.">Caspi: MAOA-L + childhood maltreatment = high risk</div>
+    </div>
+    <div class="dq-zones">
+      <div class="dq-zone" data-accept="nt"><h5>Neurotransmitters</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="hormone"><h5>Hormones</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="gene"><h5>Genetics</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
+  </div>
   <h2>🔟 Wider Issues and Debates in Biological Psychology（生物心理学的广泛议题与辩论）</h2>
 
   <div class="quick-summary">
     <h4>🎯 Quick Summary（本章要点）</h4>
     <ol>
-      <li><strong>Reductionism vs Holism:</strong> Bio explanations simplify → lose richness（还原论vs整体论）</li>
-      <li><strong>Determinism vs Free Will:</strong> "Genes made me do it" → legal defence issues（决定论vs自由意志）</li>
+      <li><strong>Reductionism vs Holism:</strong> Bio explanations simplify → lose richness（还原论对整体论）</li>
+      <li><strong>Determinism vs Free Will:</strong> "Genes made me do it" → legal defence issues（决定论对自由意志）</li>
       <li><strong>⭐ Nature × Nurture:</strong> Caspi (2002) diathesis-stress model（先天 × 后天交互）</li>
       <li><strong>Ethics:</strong> Animal welfare, castration, genetic discrimination（伦理：动物福利、阉割、基因歧视）</li>
       <li><strong>Exam tip:</strong> Always discuss BOTH sides with Topic C examples!</li>
@@ -2258,7 +2360,7 @@
 
   <p>When evaluating biological explanations of aggression, you should consider these key debates（评估生物解释时应考虑这些关键辩论）:</p>
 
-  <h3 id="s10-reduc">10.1 Reductionism vs Holism（还原论 vs 整体论）</h3>
+  <h3 id="s10-reduc">10.1 Reductionism vs Holism（还原论对整体论）</h3>
 
   <div class="debate-box">
     <h4>🔄 The Debate（辩论）</h4>
@@ -2289,7 +2391,7 @@
     <p>Biological explanations are <strong>reductionist</strong> because they simplify complex aggressive behaviour to hormones, genes, or brain structures. While this allows for scientific measurement and objective research, it <strong>ignores important cognitive, social, and cultural factors</strong> that also influence aggression.（生物解释是还原论的，因为它们将复杂的攻击性行为简化为激素、基因或脑结构。虽然这允许科学测量和客观研究，但它忽略了同样影响攻击性的重要认知、社会和文化因素。）</p>
   </div>
 
-  <h3 id="s10-determ">10.2 Determinism vs Free Will（决定论 vs 自由意志）</h3>
+  <h3 id="s10-determ">10.2 Determinism vs Free Will（决定论对自由意志）</h3>
 
   <div class="debate-box">
     <h4>⚖️ The Debate（辩论）</h4>
@@ -2324,7 +2426,7 @@
     </ul>
   </div>
 
-  <h3 id="s10-natnur">10.3 Nature vs Nurture（先天 vs 后天）</h3>
+  <h3 id="s10-natnur">10.3 Nature vs Nurture（先天对后天）</h3>
 
   <div class="debate-box">
     <h4>🧬🌱 The Interactionist View（交互主义观点）⭐</h4>
@@ -2407,19 +2509,19 @@
   <div class="cn-summary-content">
     <p><strong>⚖️ 生物解释攻击，引出了四个辩论：</strong></p>
 
-    <p><strong>🔄 辩论1：还原论 vs 整体论</strong></p>
+    <p><strong>🔄 辩论1：还原论对整体论</strong></p>
     <p>• <strong>还原论（生物学的立场）</strong>：把攻击简化为「就是血清素低」「就是睾酮高」。</p>
     <p>• <strong>好处</strong>：可以科学测量、精确操作、客观研究。</p>
-    <p>• <strong>代价</strong>：丢掉了攻击的复杂成因——贫穷、童年创伤、文化、群体压力都可能是原因。</p>
+    <p>• <strong>代价</strong>：丢掉了攻击的复杂成因——贫穷、童年创伤、文化和群体压力都可能是原因。</p>
 
-    <p><strong>⚖️ 辩论2：决定论 vs 自由意志</strong></p>
+    <p><strong>⚖️ 辩论2：决定论对自由意志</strong></p>
     <p>• <strong>决定论</strong>：行为已经被基因/激素决定，人没有选择。</p>
     <p>• <strong>后果</strong>：① 可能被用来当法律辩护（「是基因让我犯罪的」）；② 可能导向「吃药/手术」而非「承担责任」；③ 可能被用来强制「治疗」某些人。</p>
     <p>• <strong>反驳</strong>：康复项目有效，说明人有改变能力；道德责任需要自由意志。</p>
 
-    <p><strong>🧬🌱 辩论3：先天 vs 后天 → 交互</strong></p>
-    <p>• 不是「先天」或「后天」二选一，而是两者交互（nature AND nurture）。</p>
-    <p>• <strong>Caspi 2002 是关键证据</strong>：只有 MAOA-L 基因 = 正常；只有童年虐待 = 中等风险；基因 + 虐待同时存在 = 高风险。这个「基因 × 环境」的模式叫 <strong>Diathesis-Stress Model（素质-压力模型）</strong>。</p>
+    <p><strong>🧬🌱 辩论3：先天对后天 → 交互</strong></p>
+    <p>• 这不是「先天」或「后天」二选一：两者是交互的（nature AND nurture）。</p>
+    <p>• <strong>Caspi 2002 是关键证据</strong>：只有 MAOA-L基因 = 正常；只有童年虐待 = 中等风险；基因 + 虐待同时存在 = 高风险。这个「基因 × 环境」的模式叫 <strong>Diathesis-Stress Model（素质-压力模型）</strong>。</p>
 
     <p><strong>🔬 辩论4：伦理问题</strong></p>
     <p>• <strong>动物实验</strong>：为理解攻击而伤害动物，是否值得？</p>
@@ -2602,7 +2704,7 @@
     <h4>📚 Exam Tips for Topic C（Topic C 考试技巧）</h4>
     <ul>
       <li><strong>AO1 questions:</strong> Be precise with terminology (use "depolarisation" not "firing"; "synaptic cleft" not "gap")（精确使用术语）</li>
-      <li><strong>AO3 questions:</strong> Always consider <strong>reductionism vs holism</strong>（还原论vs整体论）and <strong>nature-nurture interaction</strong>（先天-后天交互）</li>
+      <li><strong>AO3 questions:</strong> Always consider <strong>reductionism vs holism</strong>（还原论对整体论）and <strong>nature-nurture interaction</strong>（先天-后天交互）</li>
       <li><strong>Diagrams:</strong> If asked to label, practise the neuron diagram (Fig 15.3) and brain areas diagram（练习标注神经元图和脑区图）</li>
       <li><strong>Application:</strong> For 16-mark essays, link each point back to <strong>aggression examples</strong>（16分论文要将每点联系攻击性实例）</li>
       <li><strong>Hormones:</strong> Remember the interaction: Low Cortisol + High Testosterone = Highest Risk ⭐（记住交互作用：低皮质醇+高睾酮=最高风险）</li>
@@ -2612,37 +2714,86 @@
     </ul>
 
     <div style="background:#e0f2fe;border-left:4px solid #0284c7;padding:12px;margin-top:15px;border-radius:8px;">
-      <h4>🎯 High-Priority Studies for Exams（考试高优先级研究）</h4>
+      <h4>🎯 AO3 研究速查表（全部来自课本，可放心引用）</h4>
+      <p style="margin:4px 0 8px;font-size:.85em;">每一条都回答三件事：这个研究<strong>证明了什么</strong>、它的<strong>弱点</strong>（评价点）、它<strong>怎么和攻击性挂钩</strong>。</p>
       <table style="width:100%;font-size:.85em;">
         <tr>
-          <th style="background:#0284c7;color:white;">Topic</th>
-          <th style="background:#0284c7;color:white;">Study</th>
-          <th style="background:#0284c7;color:white;">Key Finding</th>
+          <th style="background:#0284c7;color:white;">Study（研究）</th>
+          <th style="background:#0284c7;color:white;">证明了什么</th>
+          <th style="background:#0284c7;color:white;">AO3 弱点</th>
+          <th style="background:#0284c7;color:white;">怎么联系攻击性</th>
         </tr>
         <tr>
-          <td><strong>Brain areas</strong></td>
-          <td>Raine et al. (1997)</td>
-          <td>Murderers: ↓PFC activity, ↑limbic activity</td>
+          <td><strong>Raine et al. (1997)</strong></td>
+          <td>杀人犯前额叶(PFC)葡萄糖代谢↓</td>
+          <td>相关研究，不能证明大脑导致犯罪；样本特殊</td>
+          <td>PFC是攻击的「刹车」，刹车失灵→更难克制暴力</td>
         </tr>
         <tr>
-          <td><strong>Neurotransmitters</strong></td>
-          <td>Crockett & Passamonti (2011)</td>
-          <td>Serotonin depletion → ↑amygdala activity</td>
+          <td><strong>Crockett &amp; Passamonti (2011)</strong></td>
+          <td>低 5-羟色胺→杏仁核与额叶沟通变弱</td>
+          <td>实验室情境，与真实攻击有距离</td>
+          <td>沟通变弱→更难控制攻击，一点就着</td>
         </tr>
         <tr>
-          <td><strong>Hormones</strong></td>
-          <td>Dabbs et al. (1991)</td>
-          <td>Low cortisol + high T = aggressive prisoners</td>
+          <td><strong>Dabbs et al. (1991)</strong></td>
+          <td>高睾酮 + 低皮质醇 = 最暴力</td>
+          <td>相关、仅男性罪犯</td>
+          <td>激素从不单独起作用，看的是两者平衡</td>
         </tr>
         <tr>
-          <td><strong>Genetics</strong></td>
-          <td>Caspi et al. (2002) ⭐⭐⭐</td>
-          <td>MAOA-L + maltreatment = antisocial behaviour</td>
+          <td><strong>Mazur &amp; Booth (1998)</strong></td>
+          <td>睾酮随地位升降；高睾酮者更可能被捕/用武器</td>
+          <td>因果方向难定</td>
+          <td>睾酮可能是支配的「结果」，不是「原因」</td>
         </tr>
         <tr>
-          <td><strong>Twin studies</strong></td>
-          <td>Eley (1999)</td>
-          <td>MZ=0.82, DZ=0.45 for aggression</td>
+          <td><strong>van Honk et al. (2003)</strong></td>
+          <td>低皮质醇→无畏，见于精神变态倾向者</td>
+          <td>相关研究</td>
+          <td>不怕惩罚→更容易冲动攻击</td>
+        </tr>
+        <tr>
+          <td><strong>Wille &amp; Beier (1989)</strong></td>
+          <td>自愿阉割组再犯 3%，未阉割组 46%</td>
+          <td>志愿者偏差（自愿者更想改过）</td>
+          <td>似乎支持睾酮→攻击，但自愿动机是混淆变量</td>
+        </tr>
+        <tr>
+          <td><strong>Caspi et al. (2002) ⭐⭐⭐</strong></td>
+          <td>MAOA-L基因 × 童年虐待 → 反社会行为</td>
+          <td>单一基因不决定行为，需环境触发</td>
+          <td>基因只在恶劣环境下才升高攻击风险</td>
+        </tr>
+        <tr>
+          <td><strong>Brunner et al. (1993)</strong></td>
+          <td>荷兰家族 MAOA突变 → 暴力</td>
+          <td>单个家族、突变罕见，无法推广</td>
+          <td>极端案例，说明 MAOA与攻击有关但罕见</td>
+        </tr>
+        <tr>
+          <td><strong>Jacobs et al. (1961)</strong></td>
+          <td>高安全精神医院罪犯中 3%有XYY</td>
+          <td>样本有偏差、XYY极罕见</td>
+          <td>早期认为 Y染色体→攻击，后被推翻</td>
+        </tr>
+        <tr>
+          <td><strong>Stochholm et al. (2012)</strong></td>
+          <td>XYY/XXY犯罪率略高，调整社会经济后关联变弱</td>
+          <td>无法区分生物与社会污名</td>
+          <td>染色体与攻击的关联比过去认为的更弱</td>
+        </tr>
+        <tr>
+          <td><strong>Tuvblad &amp; Baker (2013)</strong></td>
+          <td>攻击性差异约一半来自基因、一半来自环境</td>
+          <td>双生子/收养研究有前提假设</td>
+          <td>纯生物解释过度简化，环境同样重要</td>
+        </tr>
+        <tr>
+          <td><strong>Eley et al. (1999)</strong></td>
+          <td>瑞典双生子：MZ 0.82 vs DZ 0.45</td>
+          <td>双生子研究假设同卵/异卵环境相同</td>
+          <td>遗传对攻击有实质影响</td>
         </tr>
       </table>
     </div>
@@ -2837,7 +2988,7 @@ document.addEventListener('DOMContentLoaded', function() {
   var answer = 1;
   var why = [
     '环境和学习当然会影响一个人怎么反应，但它解释的是他这些年学到了什么，不是为什么同一秒里他比别人快半步。这一章先不讲这一层。',
-    '这一章拆的就是这一层：神经递质、脑区、激素、基因。它们都能被测量，也都能写进论文。选它不等于说家庭和性格不重要，只是这一章只负责把生物这一层讲透。',
+    '这一章拆的就是这一层：神经递质、脑区、激素和基因。它们都能被测量，也都能写进论文。选它不等于说家庭和性格不重要，只是这一章只负责把生物这一层讲透。',
     '性格评价是对行为的总结，不是对行为的解释。说他脾气暴，只是把问题换了个说法，没有告诉你身体里发生了什么。这一章要的是能量、能测、能被别人重复的东西。'
   ];
   if (opts.length && fb) {
@@ -2865,6 +3016,104 @@ document.addEventListener('DOMContentLoaded', function() {
       btn.textContent = '已展开';
       if (steps[i + 1]) steps[i + 1].querySelector('.sh-ask-btn').disabled = false;
     });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () {
+        if (drag && drag.card === card) { drag = null; resetCard(card); }
+      });
+    });
+
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
   });
 })();
 </script>
