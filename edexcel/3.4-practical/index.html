@@ -202,6 +202,108 @@ details[open] summary { margin-bottom: 8px; }
   nav, .sidebar, .back-to-top { display: none; }
   .section { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
 }
+/* ===== TC-KIT: scenario + predict + ask + close-loop + drag quiz ===== */
+.q-option { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 8px 14px; font-size: .9rem; font-weight: 500; color: #374151; cursor: pointer; margin: 4px 6px 4px 0; transition: all .15s; }
+.q-option:hover { border-color: var(--primary); color: var(--primary-dark); }
+.q-option.chosen-best { border-color: #16a34a; background: #f0fdf4; color: #166534; font-weight: 600; }
+.q-option.chosen-bad { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+.dark-mode .q-option { background: #292524; border-color: #57534e; color: #d6d3d1; }
+.xp-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0 4px; }
+.xp-result { background: #fff; border: 1px solid #fcd34d; border-radius: 10px; padding: 14px 16px; margin-top: 12px; font-size: .92rem; line-height: 1.65; display: none; }
+.xp-result.show { display: block; }
+.xp-result .xp-verdict { font-weight: 700; }
+.dark-mode .xp-result { background: #1c1917; border-color: #57534e; color: #d6d3d1; }
+
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-badge { display: inline-block; background: #f59e0b; color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+.dark-mode .sc-item { background: #292524; border-color: #57534e; color: #d6d3d1; }
+.dark-mode .sc-badge { background: #3b82f6; }
+.dark-mode .sc-predict { background: rgba(59,130,246,.10); border-color: #3b82f6; }
+.dark-mode .sc-predict h4 { color: #93c5fd; }
+.dark-mode .sc-ask { background: rgba(202,138,4,.10); border-color: #ca8a04; }
+.dark-mode .sc-ask h4 { color: #fde047; }
+.dark-mode .sc-ask-step { background: #292524; border-color: #57534e; }
+.dark-mode .sc-ask-step.locked { opacity: .5; }
+.dark-mode .ask-toggle { background: #292524; border-color: #57534e; color: #a8a29e; }
+.dark-mode .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+.dark-mode .ask-hint { border-top-color: #57534e; }
+.dark-mode .ask-hint .hint-label { color: #78716c; }
+.dark-mode .ask-hint p { color: #d6d3d1; }
+.dark-mode .ask-land { color: #fde047; }
+
+.green-box { background: #f0fdf4; border: 1px solid #86efac; border-left: 5px solid #16a34a; border-radius: 10px; padding: 14px 18px; margin: 18px 0; }
+.green-box h4 { margin: 0 0 8px; color: #15803d; }
+.green-box p, .green-box li { color: #14532d; }
+.dark-mode .green-box { background: rgba(22,163,74,.10); border-color: #16a34a; }
+.dark-mode .green-box h4 { color: #4ade80; }
+.dark-mode .green-box p, .dark-mode .green-box li { color: #bbf7d0; }
+
+.figure svg { background: #fff; border: 1px solid var(--border); border-radius: 10px; max-width: 100%; height: auto; box-shadow: 0 3px 12px rgba(0,0,0,.08); display: block; margin: 14px auto; }
+
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+.dq-ordered { grid-template-columns: repeat(6, 1fr); }
+.dq-ordered .dq-zone { min-width: 0; }
+.dark-mode .drag-quiz { background: #292524; border-color: #57534e; }
+.dark-mode .dq-card { background: #1c1917; border-color: #57534e; color: #e7e5e4; }
+.dark-mode .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+.dark-mode .dq-why { color: #86efac; border-top-color: #166534; }
+.dark-mode .dq-zone { background: #1c1917; border-color: #57534e; }
+.dark-mode .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+.dark-mode .dq-zone h5, .dark-mode .dq-head { color: #fdba74; }
+.dark-mode .dq-status.done { color: #86efac; }
+.dark-mode .dq-reset { border-color: #57534e; color: #a8a29e; }
+@media(max-width:900px){ .dq-ordered { grid-template-columns: repeat(3, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } .dq-ordered { grid-template-columns: repeat(2, 1fr); } }
+
+@media(max-width:600px){
+  .page-layout { min-width: 0; }
+  .page-layout > main, .section { min-width: 0; }
+  .nav-inner { flex-wrap: wrap; gap: .4rem; padding: 10px 12px; }
+  .breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .nav-btn { padding: .3rem .55rem; font-size: .8em; }
+  .nav-controls { gap: .3rem; }
+  .section[id] { scroll-margin-top: 104px; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  .figure svg { width: 100%; height: auto; }
+  .fig { max-width: 100% !important; height: auto; }
+}
+
 </style>
 </head>
 <body>
@@ -229,6 +331,7 @@ details[open] summary { margin-bottom: 8px; }
   <div class="sb-legend">数字 = 9 套真题中考过该环节的套数</div>
   <ul class="sb-list">
     <li class="sb-group"><span class="sb-t">Part 1 · Plan 设计</span></li>
+    <li class="sb-item"><a href="#s0"><span class="sb-t">Start Here</span></a></li>
     <li class="sb-item"><a href="#s1"><span class="sb-t">📋 Step 0 — The output</span></a></li>
     <li class="sb-item"><a href="#s2"><span class="sb-t">🎯 Step 1 — Aim &amp; variables</span></a></li>
     <li class="sb-item"><a href="#s3"><span class="sb-t">🔬 Step 2 — Design decisions</span></a></li>
@@ -257,6 +360,44 @@ details[open] summary { margin-bottom: 8px; }
 </div>
 
 <!-- ============ STEP 0 ============ -->
+<!-- SECTION 0 -->
+<div class="section" id="s0">
+  <h2>Start Here: 你的实操报告</h2>
+  <div class="sc-item"><span class="sc-badge">背景</span>实操考试要求你自己设计一个相关研究：睡眠时长和成绩的关系。你收了30个同学的数据，算出Spearman相关系数rₛ = +0.42。</div>
+  <div class="sc-item"><span class="sc-badge">角色</span>你是这份报告的作者，也是唯一检查它的人。</div>
+  <div class="sc-item"><span class="sc-badge">任务</span>先猜下面这题，再回答两个追问。最后你会知道报告里哪句话能写、哪句话写了会扣分。</div>
+  <div class="sc-item"><span class="sc-badge">目标</span>把「相关研究的边界」变成报告里能落笔的句子。</div>
+  <div class="sc-predict">
+    <h4><span class="sc-badge" style="background:#3b82f6">先猜</span>rₛ = +0.42。下面哪一句可以写进Discussion？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">睡眠不足导致了成绩下降</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">睡眠时长和成绩之间存在中等强度的正相关，但本研究不能证明因果</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">睡眠时长和成绩之间没有关系</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+  <div class="sc-ask">
+    <h4><span class="sc-badge" style="background:#ca8a04">追问</span>猜完先别走：下面两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：要把「睡眠时长」和「成绩」变成能算相关的数据，你分别要怎么测？</p>
+      <button class="ask-toggle" data-target="ch19-ask1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ch19-ask1">
+        <p class="hint-label">提示</p>
+        <p>睡眠时长用自报的一周平均睡眠小时数，成绩用最近一次统一测验的百分制分数。两个都要落到数字上，不能写「睡眠好不好」「成绩好不好」，那没法排位，也算不出Spearman。</p>
+      </div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：报告里只让你改一个地方来提高可信度，你会改什么？</p>
+      <button class="ask-toggle" data-target="ch19-ask2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ch19-ask2">
+        <p class="hint-label">提示</p>
+        <p>三个方向挑一个说清楚。样本方面，说清怎么抽样，多少人，年龄和性别；控制方面，说清同一周，同一次测验，统一施测方式；检验方面，说清数据是顺序数据就用Spearman，报告rₛ并和临界值比较。关键是把「改什么」和「减少哪一类偏差」连起来说。</p>
+      </div>
+    </div>
+    <p class="ask-land">记住这三件事。下面八步就是一份实操报告的完整流程，每一步都对应一个得分点。</p>
+  </div>
+</div>
+
 <div class="section" id="s1">
   <h2>📋 Step 0 — What you will produce</h2>
 
@@ -435,6 +576,25 @@ details[open] summary { margin-bottom: 8px; }
       <li><strong>Operationalisation of co-variable 2:</strong><div class="answer-line"></div></li>
     </ol>
   </div>
+  <div class="drag-quiz">
+    <p class="dq-head">🖱️ Drag &amp; Drop: Operationalised or not?</p>
+    <p class="dq-sub">把每张卡拖进「可以测」或「还太虚」。操作化就是把抽象概念变成能落到数字上的测量方式。</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="yes" data-why="有单位、有时间范围，别人照这句话就能重复测。">Hours of sleep per night, averaged over one week.</div>
+      <div class="dq-card" data-answer="no" data-why="抽象概念，没有说怎么量、量到什么程度，没法收集数据。">How aggressive the participant is.</div>
+      <div class="dq-card" data-answer="yes" data-why="这是课本给的操作化例子：攻击性被变成一个可以数的分数。">Number of characters knocked down in a violent video game.</div>
+      <div class="dq-card" data-answer="no" data-why="同样太虚。要说清楚用什么量表、多少个题、几分制。">Happiness.</div>
+      <div class="dq-card" data-answer="yes" data-why="课本的另一个例子：masculinity被变成0到100的分数。">Score out of 100 on a standardised masculinity quiz.</div>
+      <div class="dq-card" data-answer="no" data-why="没有指明用哪个测验、怎么算分，就只是一个概念。">Intelligence.</div>
+    </div>
+    <div class="dq-zones">
+      <div class="dq-zone" data-accept="yes"><h5>✅ 可以测</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="no"><h5>❌ 还太虚</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">↺ Reset</button>
+  </div>
+
 </div>
 
 <!-- ============ STEP 2 ============ -->
@@ -734,6 +894,36 @@ details[open] summary { margin-bottom: 8px; }
       <li><strong>Critical value at p&lt;0.05 for my n:</strong> _______ (look it up).</li>
     </ol>
   </div>
+  <div class="figure">
+  <svg viewBox="0 0 680 210" role="img" aria-label="Five steps of the Spearman rank calculation, then compare with the critical value">
+    <defs>
+      <marker id="arSp" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#9a3412"/></marker>
+    </defs>
+    <rect x="16" y="34" width="116" height="60" rx="9" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="74" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a3412">1 Rank</text>
+    <text x="74" y="76" text-anchor="middle" font-size="10.5" fill="#57534e">each variable</text>
+    <rect x="150" y="34" width="116" height="60" rx="9" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="208" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a3412">2 Find d</text>
+    <text x="208" y="76" text-anchor="middle" font-size="10.5" fill="#57534e">rank 1 − rank 2</text>
+    <rect x="284" y="34" width="116" height="60" rx="9" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="342" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a3412">3 Square</text>
+    <text x="342" y="76" text-anchor="middle" font-size="10.5" fill="#57534e">d² removes minus</text>
+    <rect x="418" y="34" width="116" height="60" rx="9" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="476" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a3412">4 Add up</text>
+    <text x="476" y="76" text-anchor="middle" font-size="10.5" fill="#57534e">Σd²</text>
+    <rect x="552" y="34" width="112" height="60" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="608" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">5 Plug in</text>
+    <text x="608" y="76" text-anchor="middle" font-size="10.5" fill="#57534e">get rₛ</text>
+    <line x1="134" y1="64" x2="148" y2="64" stroke="#9a3412" stroke-width="2" marker-end="url(#arSp)"/>
+    <line x1="268" y1="64" x2="282" y2="64" stroke="#9a3412" stroke-width="2" marker-end="url(#arSp)"/>
+    <line x1="402" y1="64" x2="416" y2="64" stroke="#9a3412" stroke-width="2" marker-end="url(#arSp)"/>
+    <line x1="536" y1="64" x2="550" y2="64" stroke="#9a3412" stroke-width="2" marker-end="url(#arSp)"/>
+    <text x="340" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#1c1917">rₛ = 1 − (6 × Σd²) ÷ (n(n² − 1))</text>
+    <text x="340" y="158" text-anchor="middle" font-size="11.5" fill="#57534e">Tied scores: give both the average rank, then skip the next number.</text>
+    <text x="340" y="180" text-anchor="middle" font-size="11.5" fill="#57534e">Finally compare rₛ with the critical value for your n (and one- or two-tailed).</text>
+  </svg>
+  </div>
+
 </div>
 
 <!-- ============ STEP 5 ============ -->
@@ -971,6 +1161,60 @@ details[open] summary { margin-bottom: 8px; }
     <p><em>"Your practical investigation is like any other classic or contemporary study you have learned, so you need to know the <strong>aims, procedure, results, conclusions and improvements</strong> in addition to <strong>strengths and weaknesses</strong>. You could be asked to write an essay evaluating your practical investigation, so this should be prepared in the same way as preparing for evaluating a classic or contemporary study."</em></p>
     <p>Treat your practical as <strong>the named study</strong> for any Unit 2 question that says "your practical investigation". AMSPRC skeleton + 3 evaluation axes (validity, reliability, generalisability) = full marks.</p>
   </div>
+  <div class="figure">
+  <svg viewBox="0 0 680 180" role="img" aria-label="Four sections of a practical report and what each one contains">
+    <rect x="18" y="36" width="145" height="118" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="90" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">Introduction</text>
+    <text x="30" y="80" font-size="10.5" fill="#334155">Why the study</text>
+    <text x="30" y="96" font-size="10.5" fill="#334155">was done</text>
+    <text x="30" y="116" font-size="10.5" fill="#334155">• background</text>
+    <text x="30" y="132" font-size="10.5" fill="#334155">• aim</text>
+    <rect x="181" y="36" width="145" height="118" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="253" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a3412">Method</text>
+    <text x="193" y="80" font-size="10.5" fill="#334155">What you did</text>
+    <text x="193" y="100" font-size="10.5" fill="#334155">• participants</text>
+    <text x="193" y="116" font-size="10.5" fill="#334155">• materials</text>
+    <text x="193" y="132" font-size="10.5" fill="#334155">• procedure, ethics</text>
+    <rect x="344" y="36" width="145" height="118" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="416" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">Results</text>
+    <text x="356" y="80" font-size="10.5" fill="#334155">What you found</text>
+    <text x="356" y="100" font-size="10.5" fill="#334155">• table, scatter</text>
+    <text x="356" y="116" font-size="10.5" fill="#334155">• mean, median,</text>
+    <text x="356" y="132" font-size="10.5" fill="#334155">  mode, range, rₛ</text>
+    <rect x="507" y="36" width="155" height="118" rx="9" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+    <text x="584" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#854d0e">Discussion</text>
+    <text x="519" y="80" font-size="10.5" fill="#334155">What it means</text>
+    <text x="519" y="100" font-size="10.5" fill="#334155">• interpretation</text>
+    <text x="519" y="116" font-size="10.5" fill="#334155">• limitations</text>
+    <text x="519" y="132" font-size="10.5" fill="#334155">• improvements</text>
+  </svg>
+  </div>
+
+  <div class="drag-quiz">
+    <p class="dq-head">🖱️ Drag &amp; Drop: Which section of the report?</p>
+    <p class="dq-sub">把每句话拖进报告里它该在的位置。写错位置，考官会认为你没分清procedure和results。</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="intro" data-why="Introduction放背景和理由，说明为什么值得做这个研究。">Previous research suggests a link between sleep and academic performance.</div>
+      <div class="dq-card" data-answer="method" data-why="Method只写做了什么、怎么做的，不写结果。">Participants were 30 students aged 16 to 18, tested in one session.</div>
+      <div class="dq-card" data-answer="results" data-why="Results报数字和统计结果，不做解释。">The Spearman correlation was rₛ = +0.42, which exceeded the critical value.</div>
+      <div class="dq-card" data-answer="discussion" data-why="Discussion放解释、限制和改进，评价都在这里。">One limitation is that sleep was self-reported, which may be inaccurate.</div>
+      <div class="dq-card" data-answer="method" data-why="假设怎么定、为什么这么定，属于方法里的设计说明。">A one-tailed hypothesis was used because previous studies predicted a positive relationship.</div>
+      <div class="dq-card" data-answer="discussion" data-why="解释结果意味着什么，是Discussion的工作，不是Results。">These findings suggest a moderate positive relationship, not a causal one.</div>
+    </div>
+    <div class="dq-zones">
+      <div class="dq-zone" data-accept="intro"><h5>Introduction</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="method"><h5>Method</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="results"><h5>Results</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="discussion"><h5>Discussion</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">↺ Reset</button>
+  </div>
+
+  <div class="green-box">
+    <h4>🔁 Close the Loop</h4>
+    <p>回到开头那份报告：rₛ = +0.42 只能写成「中等强度的正相关，不能证明因果」。能写的是方向和强度，不能写的是「导致」。写报告时把这条边界放进Discussion，再把睡眠靠自报、样本只有30人、只测了一次这三处限制写成「限制 + 一句具体改法」，一份实操报告就完整了。</p>
+  </div>
 </div>
 
 <!-- ============ GLOSSARY ============ -->
@@ -1061,6 +1305,144 @@ details[open] summary { margin-bottom: 8px; }
   const btt = document.getElementById('btt');
   window.addEventListener('scroll', () => {
     btt.classList.toggle('show', window.scrollY > 400);
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var secWhy = {
+    's0': [
+      ['这一句把相关说成了因果。研究没有操纵睡眠，也没有前后测，所以只能写「有关系」，不能写「导致」。这一句是报告里最常见也最贵的扣分点。',
+       '这是正确的写法。正相关说明两个变量同向变化，中等强度说明关系不算弱也不算强；后半句主动承认不能证明因果，正好踩中评分点。',
+       '方向说反了。+0.42是正相关，说明睡眠越多成绩越高，不是「没有关系」。要写「没有关系」，rₛ应该接近0。']
+    ]
+  };
+  window.mcAns = function (btn) {
+    var ok = btn.getAttribute('data-ok') === '1';
+    var group = btn.parentNode;
+    var section = btn.closest('.section');
+    var sid = section ? section.id : '';
+    var sibs = Array.prototype.slice.call(group.querySelectorAll('.q-option'));
+    var groups = Array.prototype.slice.call(section.querySelectorAll('.xp-controls'));
+    var qi = groups.indexOf(group), oi = sibs.indexOf(btn);
+    for (var i = 0; i < sibs.length; i++) { sibs[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var why = '回到这一节再读一遍。';
+    var arr = secWhy[sid];
+    if (arr && arr[qi] && typeof arr[qi] === 'string') why = arr[qi];
+    else if (arr && arr[qi] && arr[qi][oi]) why = arr[qi][oi];
+    var box = (btn.closest('.xp-block') || section).querySelector('.xp-result');
+    if (box) {
+      box.innerHTML = '<p><span class="xp-verdict">' + (ok ? '对。' : '不对。') + '</span> ' + why + '</p>';
+      box.classList.add('show');
+    }
+  };
+})();
+
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    var hint = document.getElementById(btn ? btn.getAttribute('data-target') : '');
+    if (!btn || !hint) return;
+    btn.addEventListener('click', function () {
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open && i + 1 < steps.length) {
+        var next = steps[i + 1];
+        next.classList.remove('locked');
+        var nb = next.querySelector('.ask-toggle');
+        if (nb) nb.disabled = false;
+      }
+    });
+  });
+})();
+
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
   });
 })();
 </script>
