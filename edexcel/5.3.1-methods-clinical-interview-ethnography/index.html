@@ -225,6 +225,80 @@ body.dark .ask-land { color: #fde047; }
 .small { font-size: .84em; color: var(--text-secondary); }
 .tight { margin: 6px 0; }
 .tight li { margin: 3px 0; }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
 </style>
 
 <div class="container">
@@ -294,6 +368,49 @@ body.dark .ask-land { color: #fde047; }
     <li><strong>Ethnography trades speed for richness.</strong> Punch lived in rural Bolivia for years, watching how children decide between school and work.</li>
     <li><strong>Every design pays a price.</strong> Longitudinal studies lose people (attrition); cross-sectional studies compare groups with different life histories (cohort effects).</li>
   </ol>
+</div>
+
+<div class="tc-map">
+  <svg viewBox="0 0 680 246" role="img" aria-label="Topic map: clinical interviewing, ethnographic fieldwork, Punch in Bolivia, longitudinal and cross-sectional designs, evaluation">
+  <defs><marker id="arA8" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#64748b"/></marker></defs>
+  <rect x="8" y="12" width="208" height="86" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="18" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">① 临床访谈（§1）</text>
+  <text x="18" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">非结构化：每个回答决定下一问</text>
+  <text x="18" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">Bowlby 诊断 44 小偷；Piaget 半临床</text>
+  <text x="18" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">问幼儿三招：混熟、快、问题简单</text>
+  <rect x="236" y="12" width="208" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="246" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">② 民族志（§2）</text>
+  <text x="246" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">住进社区、参与、写田野笔记</text>
+  <text x="246" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">emic：从文化内部看，不套外部尺子</text>
+  <text x="246" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">难点：大人永远不是孩子的同龄人</text>
+  <rect x="464" y="12" width="208" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="474" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">③ Punch 在玻利维亚（§3）</text>
+  <text x="474" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">四年纵向、18 户、参与观察+访谈</text>
+  <text x="474" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">画画 / 拍照 / 蛛网图 / 日记 / 赴阿根廷随访</text>
+  <text x="474" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">7% 上学 / 42% 本地 / 52% 外出</text>
+  <rect x="8" y="124" width="208" height="86" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="18" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">④ 纵向（§4）</text>
+  <text x="18" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">同一批人反复测：避开同龄组效应</text>
+  <text x="18" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">弱：流失、研究者变主观、贵而慢</text>
+  <text x="18" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">例：Ding、Rutter、Malone</text>
+  <rect x="236" y="124" width="208" height="86" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="246" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">⑤ 横断（§4）</text>
+  <text x="246" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">同一时点比不同年龄组：快、无流失</text>
+  <text x="246" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">弱：年龄不能随机分配、cohort effect</text>
+  <text x="246" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">例：三山 4–8 岁、Berko、Martorano</text>
+  <rect x="464" y="124" width="208" height="86" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="474" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">⑥ 评价（§5）</text>
+  <text x="474" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">强：三角互证、原话、视觉工具</text>
+  <text x="474" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">弱：画画失效、权力差、相机同意</text>
+  <text x="474" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">裁决：对儿童没有干净的方法</text>
+  <line x1="216" y1="55" x2="234" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA8)"/>
+  <line x1="444" y1="55" x2="462" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA8)"/>
+  <line x1="216" y1="167" x2="234" y2="167" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA8)"/>
+  <line x1="444" y1="167" x2="462" y2="167" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA8)"/>
+  <line x1="340" y1="98" x2="340" y2="122" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA8)"/>
+  <text x="8" y="226" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">One line: interviews follow the child, ethnography lives with the child, and the two time designs put that child inside a cohort.</text>
+  <text x="8" y="242" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">Numbers to keep: Punch 4 years, 18 households · 7% / 42% / 52% · Piaget semi-clinical (Elkind, 1964).</text>
+  </svg>
 </div>
 
 <!-- ============ 0 ============ -->
@@ -504,6 +621,38 @@ body.dark .ask-land { color: #fde047; }
     </div>
   </div>
   <p class="small">Back to the school visit: if you want to know how friendship changes from age five to age ten, you must choose which rock to trip on — wait and lose children, or compare and risk comparing different worlds.</p>
+  <div class="sim-box" id="sim-coh">
+  <h4>🧪 Concept slider: what does "age 10" hide in a cross-sectional study?</h4>
+  <p class="sim-sub">Slide the year a class of ten-year-olds is tested. The first marker is the year they were born; the second is the test. When the space between them crosses the red band, their school years included closures.</p>
+  <div class="sim-row">
+    <label for="cohY">Year tested</label>
+    <input type="range" id="cohY" min="2000" max="2024" step="1" value="2024">
+    <span class="sim-val" id="cohYv">2024</span>
+  </div>
+  <div class="sim-out">
+    <svg viewBox="0 0 600 130" role="img" aria-label="Timeline from 1990 to 2024 showing birth year and test year of a class of ten-year-olds">
+      <line x1="30.0" y1="96" x2="30.0" y2="102" stroke="#94a3b8" stroke-width="1"/>
+      <text x="30.0" y="114" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">1990</text>
+      <line x1="188.8" y1="96" x2="188.8" y2="102" stroke="#94a3b8" stroke-width="1"/>
+      <text x="188.8235294117647" y="114" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">2000</text>
+      <line x1="347.6" y1="96" x2="347.6" y2="102" stroke="#94a3b8" stroke-width="1"/>
+      <text x="347.6470588235294" y="114" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">2010</text>
+      <line x1="506.5" y1="96" x2="506.5" y2="102" stroke="#94a3b8" stroke-width="1"/>
+      <text x="506.47058823529414" y="114" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">2020</text>
+      <rect x="506.5" y="34" width="31.8" height="56" fill="rgba(220,38,38,.12)" stroke="#dc2626" stroke-width="1" stroke-dasharray="3 2"/>
+      <text x="522.3529411764706" y="26" font-size="9" fill="#991b1b" font-weight="600" text-anchor="middle">school closures 2020-21</text>
+      <line x1="30" y1="84" x2="570" y2="84" stroke="#cbd5e1" stroke-width="2"/>
+      <line id="cohLink" x1="30" y1="64" x2="570" y2="64" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <circle id="cohB" cx="30" cy="64" r="6" fill="#94a3b8"/>
+      <circle id="cohT" cx="570" cy="64" r="6" fill="#ea580c"/>
+      <text id="cohBl" x="30" y="50" text-anchor="middle" font-size="10" fill="#334155">born</text>
+      <text id="cohTl" x="570" y="50" text-anchor="middle" font-size="10" fill="#9a3412">tested at 10</text>
+    </svg>
+    <p class="sim-verdict" id="cohVerdict"></p>
+    <p class="sim-note">This is the cohort effect the textbook describes: a cross-sectional comparison reads a difference between ages as development, but the two age groups were also born in different years and lived through different events. The timeline is a teaching model; only the 2020-21 school closures are historical.</p>
+    <button class="sim-reset" type="button" id="cohReset">↺ Reset</button>
+  </div>
+</div>
   <div class="cn-note">
     <p><strong>中文理解：</strong>纵向 = 同一批人反复测，坑有三个：人会流失，研究者跟参加者熟了会变主观，再加上又贵又慢难复制。横断 = 一次测多个年龄组，坑有两个：一是无法随机分配年龄，二是同龄组效应（cohort effects，COVID 封控那一届就是现成例子）。两者的取舍：横断便宜快、流失少、对参加者更伦理；纵向避开同龄组效应但代价大。本单元两边的例子都要记几个：纵向有 Ding、Rutter 和 Malone，还有追踪 22 年的 Koluchová；横断有 Piaget 三山、Berko 和 Martorano 钟摆。</p>
   </div>
@@ -534,6 +683,48 @@ body.dark .ask-land { color: #fde047; }
   </div>
   <p class="small">A fair verdict: with children, no method is clean. Interviews need warmth and speed, ethnography needs years and humility, and both time designs carry a signature flaw. The exam rewards saying exactly which flaw belongs to which method.</p>
   <div class="exam-tip"><strong>Exam tip:</strong> a common 2-mark question asks for one similarity and one difference between ethnographic fieldwork and cross-cultural research. Similarity: both can be used to study developmental change (and both may collect qualitative or quantitative data). Difference: ethnography is immersive and emic, living inside one culture; cross-cultural research compares standardised data across cultures and takes an etic approach.</div>
+  <h3 id="s5-ev">📌 AO3 Evidence Card（证据速查：方法、数字与评价 → 概念）</h3>
+<p>这页考的是「方法本身值多少」。<strong>临床访谈</strong>：深度和灵活性来自跟着回答走，代价是标准化低、难重复。<strong>民族志</strong>：Punch 四年、18 户、参与观察加访谈得到孩子的原话；代价是画画没测到态度、成人与孩子的权力差、相机带来的同意问题。<strong>两种时间设计</strong>：纵向避开同龄组效应却怕流失，横断快而省却怕 cohort effect。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td>Clinical interview (Bowlby; Piaget)</td><td>Unstructured, conversational: each answer shapes the next question, with themes rather than fixed questions. Bowlby used it when diagnosing the 44 Thieves; Piaget combined standardised closed questions with open follow-ups (the clinical method, a semi-clinical interview; Elkind, 1964).</td><td>Depth and flexibility: the child can explain their reasoning and the interviewer can probe</td><td>Low standardisation: different children get different questions, so reliability and replication suffer</td></tr>
+<tr><td>Working with young children</td><td>Spend time getting to know the child first, get the information quickly because attention is limited, and simplify questions because language is still developing.</td><td>Practical adaptations that raise the validity of child interviews</td><td>Warm-up costs time; each adaptation makes the interview a little less standardised</td></tr>
+<tr><td>Ethnographic fieldwork</td><td>Living in the community for months or years, joining in, and writing detailed field notes; an emic approach that sees the culture from inside.</td><td>Rich contextual, qualitative data in natural settings</td><td>Very time-consuming; the researcher shapes the setting; hard to replicate</td></tr>
+<tr><td>The child-specific problem</td><td>An adult researcher can never become one of the children; the age gap gives power and authority, and in cultures where children are rarely asked for opinions a direct question can leave them stuck.</td><td>Limits how far participant observation can capture a child's-eye view</td><td>Applies equally to observing elderly people; weakens the emic claim</td></tr>
+<tr><td>Punch (2002a, 2002b) in Churquiales</td><td>Four-year longitudinal study using participant observation and interviews with family members from 18 households in a small, isolated, poor Bolivian community.</td><td>Triangulation over time produced rich qualitative data in the participants' own words</td><td>One tiny community; cannot be generalised; the researcher is an outsider adult</td></tr>
+<tr><td>Punch — child-friendly tools</td><td>Drawings, photographs, worksheets on family and work, spider diagrams, daily diaries, classroom activities to prompt discussion, and follow-up interviews with migrants in Argentina.</td><td>Visual and activity methods ease language barriers and let children express feelings</td><td>Rural children rarely saw cartoons and drew only what school taught (flowers, houses, animals) - the method measured art lessons, not attitudes</td></tr>
+<tr><td>Punch — leaving school at 13</td><td>After five compulsory years, children chose between continuing (expensive, moving away), working at home or locally, or migrating. Her figures: 7% still at school, 42% working at home or locally, 52% working in towns or Argentina; boys more often migrated, girls more often stayed.</td><td>The choice is a negotiated interdependence between child, family and economic limits</td><td>Figures describe one community; migration also depends on networks and role models</td></tr>
+<tr><td>Punch — ethics of the camera</td><td>Children loved using cameras, but parents who could not afford cameras disapproved.</td><td>Consent is needed for every aspect of a study, protecting children and parents from harm</td><td>Shows ethical approval is not one-off; each method brings its own risk</td></tr>
+<tr><td>Longitudinal design — examples</td><td>Same people measured repeatedly: Ding et al. (14-18 months and again at three years); Rutter's Romanian orphans reassessed many times; Malone et al. (30-47 then 75-85).</td><td>Tracks change within the same people and avoids cohort effects</td><td>Attrition, researcher subjectivity from repeated contact, expensive and slow</td></tr>
+<tr><td>Cross-sectional design — examples</td><td>Different age groups compared at one time: Piaget and Inhelder (four- to eight-year-olds on Three Mountains), Berko (four- to seven-year-olds on grammar), Martorano (80 females aged 11-17).</td><td>Quick, no attrition, arguably more ethical than binding people for years</td><td>No random allocation of age; cohort effects mean age differences may be historical</td></tr>
+</table>
+<div class="drag-quiz">
+  <p class="dq-head">🖱️ Drag &amp; Drop: clinical interview, ethnography, longitudinal or cross-sectional?</p>
+  <p class="dq-sub">每张卡要么是某方法的应用，要么是它的发现或它的签名缺陷。放进它属于的那一格。</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="CI" data-why="非结构、会话式的临床访谈。">Bowlby 诊断 44 个小偷时用的方法：主题清单在手，但问题跟着回答走。</div>
+    <div class="dq-card" data-answer="CI" data-why="半临床访谈（临床方法）：标准问题 + 开放追问。">Piaget 先问所有孩子同一道封闭题，再请孩子解释理由，反复追问。</div>
+    <div class="dq-card" data-answer="CI" data-why="临床访谈的核心动作：跟着孩子的回答走。">五岁孩子只答了一个词就低头看地板，访谈者顺着这句加一个澄清问题。</div>
+    <div class="dq-card" data-answer="ETH" data-why="民族志田野调查：长时间住在社区里。">研究者住进 18 户家庭，参与日常、写田野笔记，一住四年。</div>
+    <div class="dq-card" data-answer="ETH" data-why="适合儿童的民族志工具，减轻语言障碍。">用画画、拍照、蛛网图和日记让孩子说自己的想法。</div>
+    <div class="dq-card" data-answer="ETH" data-why="民族志的签名缺陷：工具测到的是美术课，不是态度。">玻利维亚农村孩子只画出学校教的房子、花、动物。</div>
+    <div class="dq-card" data-answer="ETH" data-why="民族志对儿童的特殊弱点。">成人永远进不了孩子的同伴圈，高权力差让孩子的直接回答卡住。</div>
+    <div class="dq-card" data-answer="L" data-why="纵向：同一批人隔时间反复测。">Punch 四年里跟着同一群孩子和家庭反复访谈，还追到阿根廷。</div>
+    <div class="dq-card" data-answer="L" data-why="纵向设计：跨几十年的同一批人。">Malone 等先在 30–47 岁测，再在 75–85 岁测同一批人。</div>
+    <div class="dq-card" data-answer="L" data-why="纵向的两个签名缺陷：流失与主观性。">风险：参加者搬走，剩下的人不再代表原群体；研究者越来越主观。</div>
+    <div class="dq-card" data-answer="X" data-why="横断：同时测不同年龄组。">同一时间比较 5 岁班和 10 岁班，不必等五年。</div>
+    <div class="dq-card" data-answer="X" data-why="横断设计的经典例子。">Piaget 与 Inhelder 同时比较 4–8 岁孩子在三山任务上的表现。</div>
+    <div class="dq-card" data-answer="X" data-why="cohort effect 同龄组效应：横断的签名缺陷。">2020 年爱封控的一届和没被封控的一届，年龄差异里混进了经历差异。</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="CI"><h5>临床访谈</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="ETH"><h5>民族志田野</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="L"><h5>纵向设计</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="X"><h5>横断设计</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
   <div class="green-box">
     <h4>Close the loop</h4>
     <p class="small">Your first child interview now has a toolkit. Warm up before the formal questions (clinical interviewing knows why), expect silence in cultures where children are not consulted (the power gap explains it), and if you later want to measure change over years, you already know which rock each design trips on. Punch's four years in Bolivia show the best and hardest of ethnography in one study.</p>
@@ -799,6 +990,128 @@ body.dark .ask-land { color: #fde047; }
     });
   });
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+(function () {
+  var r = document.getElementById('cohY');
+  if (!r) return;
+  var out = document.getElementById('cohVerdict'), vv = document.getElementById('cohYv');
+  function X(yr) { return 30 + (yr - 1990) * (540 / 34); }
+  function upd() {
+    var y = +r.value, b = y - 10;
+    vv.textContent = y;
+    var xb = X(b), xt = X(y);
+    document.getElementById('cohB').setAttribute('cx', xb.toFixed(1));
+    document.getElementById('cohT').setAttribute('cx', xt.toFixed(1));
+    document.getElementById('cohBl').setAttribute('x', xb.toFixed(1));
+    document.getElementById('cohTl').setAttribute('x', Math.min(xt, 552).toFixed(1));
+    var L = document.getElementById('cohLink');
+    L.setAttribute('x1', xb.toFixed(1)); L.setAttribute('x2', xt.toFixed(1));
+    var ageIn2020 = 2020 - b;
+    var t;
+    if (b >= 2018) {
+      t = 'Tested in ' + y + ': born in ' + b + '. They were ' + ageIn2020 + ' in 2020, not yet in school, so the closures did not touch their classes.';
+    } else if (b >= 2002) {
+      t = 'Tested in ' + y + ': born in ' + b + '. In 2020-21 they were ' + ageIn2020 + ' and in school through the closures. A cross-sectional study still labels the difference "age 10".';
+    } else {
+      t = 'Tested in ' + y + ': born in ' + b + '. In 2020-21 they were ' + ageIn2020 + ', past those school years - the closures did not affect this cohort.';
+    }
+    out.textContent = t;
+    out.style.color = document.body.classList.contains('dark') ? '#fdba74' : '#9a3412';
+  }
+  r.addEventListener('input', upd);
+  document.getElementById('cohReset').addEventListener('click', function () { r.value = 2024; upd(); });
+  upd();
+})();
+
 </script>
 </body>
 </html>

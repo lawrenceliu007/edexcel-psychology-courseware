@@ -225,6 +225,80 @@ body.dark .ask-land { color: #fde047; }
 .small { font-size: .84em; color: var(--text-secondary); }
 .tight { margin: 6px 0; }
 .tight li { margin: 3px 0; }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
 </style>
 
 <div class="container">
@@ -294,6 +368,49 @@ body.dark .ask-land { color: #fde047; }
     <li><strong>The answer is mostly yes, with fine print.</strong> Social-emotional competence and wellbeing improved clearly. Problem behaviour fell in the older class but not the younger one. Reading barely moved.</li>
     <li><strong>The honest questions are about the delivery.</strong> Teachers changed the lessons, and the same teachers scored the children — both are real weaknesses, and both have counter-arguments.</li>
   </ol>
+</div>
+
+<div class="tc-map">
+  <svg viewBox="0 0 680 246" role="img" aria-label="Topic map: YCDI programme, RCT method, measures, results, evaluation and conclusions">
+  <defs><marker id="arA7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#64748b"/></marker></defs>
+  <rect x="8" y="12" width="208" height="86" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="18" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">① 背景（§1）</text>
+  <text x="18" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">SEL：情绪和关系可以教、可以练</text>
+  <text x="18" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">YCDI：五大能力 × 12 个思考习惯</text>
+  <text x="18" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">理论根：Vygotsky 的自我对话</text>
+  <rect x="236" y="12" width="208" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="246" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">② 设计与样本（§2）</text>
+  <text x="246" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">RCT 等待名单对照：99 人，5–6 岁</text>
+  <text x="246" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">Prep 与 Grade One 各随机选一班</text>
+  <text x="246" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">3×20 分钟/周 × 10 周；老师训 2 小时</text>
+  <rect x="464" y="12" width="208" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="474" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">③ 怎么测（§2）</text>
+  <text x="474" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">ACER 幸福 50 题 4 点量表</text>
+  <text x="474" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">SSRS 30 社交 + 18 问题 + 9 学业</text>
+  <text x="474" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">独立阅读 0–28；前后各测一次</text>
+  <rect x="8" y="124" width="208" height="86" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="18" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">④ 结果（§3）</text>
+  <text x="18" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">社情能力与幸福感：两个年级都升</text>
+  <text x="18" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">问题行为：只有 Grade One 降</text>
+  <text x="18" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">阅读无差，除最弱的 G1 读者</text>
+  <rect x="236" y="124" width="208" height="86" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="246" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">⑤ 评价（§5）</text>
+  <text x="246" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">强：RCT、定量、普通老师就能教</text>
+  <text x="246" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">弱：老师知道分组、保真度破、单校</text>
+  <text x="246" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">只有前后两点，不知道持久性</text>
+  <rect x="464" y="124" width="208" height="86" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="474" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">⑥ 结论（§4）</text>
+  <text x="474" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">10 周让 5–6 岁社情与幸福显著提升</text>
+  <text x="474" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">Grade One 比 Prep 更明显</text>
+  <text x="474" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">当情感课卖，不当阅读课卖</text>
+  <line x1="216" y1="55" x2="234" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA7)"/>
+  <line x1="444" y1="55" x2="462" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA7)"/>
+  <line x1="216" y1="167" x2="234" y2="167" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA7)"/>
+  <line x1="444" y1="167" x2="462" y2="167" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA7)"/>
+  <line x1="340" y1="98" x2="340" y2="122" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA7)"/>
+  <text x="8" y="226" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">One line: a fair test - random classes, a wait-list control and ordinary teachers - found clear gains in feelings and wellbeing, not in reading.</text>
+  <text x="8" y="242" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">Numbers to keep: 99 children (45 / 54) · 3 x 20 min x 10 weeks · 2 hours training · ACER 50 items · reading 0-28.</text>
+  </svg>
 </div>
 
 <!-- ============ 0 ============ -->
@@ -410,6 +527,64 @@ body.dark .ask-land { color: #fde047; }
   </ul>
   <p>Teachers also rated independent reading from 0 to 28 (5 is average for Prep, 20 for Grade One).</p>
   <p class="small">Back to the headteacher: this design answers her question the strongest way a school can. The one thing a control group cannot tell you is what happened inside each classroom — and that is where the problems start.</p>
+  <div class="sim-box" id="sim-dos">
+  <h4>🧪 Concept slider: how much of the programme had a class received?</h4>
+  <p class="sim-sub">Slide from week 0 to week 10. Each dot is one 20-minute YCDI session; a full week holds three. Watch how the dose builds before the teacher scores the children again.</p>
+  <div class="sim-row">
+    <label for="dosW">Weeks completed</label>
+    <input type="range" id="dosW" min="0" max="10" step="1" value="0">
+    <span class="sim-val" id="dosWv">0</span>
+  </div>
+  <div class="sim-out">
+    <svg viewBox="0 0 600 138" role="img" aria-label="Ten weeks of YCDI sessions, three 20-minute sessions per week">
+      <rect id="dosHi" x="-200" y="48" width="44" height="28" rx="6" fill="rgba(234,88,12,.12)" stroke="#ea580c" stroke-width="1.3" stroke-dasharray="3 3"/>
+      <circle class="ycDot" data-w="1" cx="44" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="1" cx="59" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="1" cx="74" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="59" y="104" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">1</text>
+      <circle class="ycDot" data-w="2" cx="96" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="2" cx="111" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="2" cx="126" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="111" y="104" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">2</text>
+      <circle class="ycDot" data-w="3" cx="148" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="3" cx="163" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="3" cx="178" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="163" y="104" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">3</text>
+      <circle class="ycDot" data-w="4" cx="200" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="4" cx="215" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="4" cx="230" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="215" y="104" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">4</text>
+      <circle class="ycDot" data-w="5" cx="252" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="5" cx="267" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="5" cx="282" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="267" y="104" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">5</text>
+      <circle class="ycDot" data-w="6" cx="304" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="6" cx="319" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="6" cx="334" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="319" y="104" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">6</text>
+      <circle class="ycDot" data-w="7" cx="356" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="7" cx="371" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="7" cx="386" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="371" y="104" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">7</text>
+      <circle class="ycDot" data-w="8" cx="408" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="8" cx="423" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="8" cx="438" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="423" y="104" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">8</text>
+      <circle class="ycDot" data-w="9" cx="460" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="9" cx="475" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="9" cx="490" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="475" y="104" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">9</text>
+      <circle class="ycDot" data-w="10" cx="512" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="10" cx="527" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle class="ycDot" data-w="10" cx="542" cy="62" r="5" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="527" y="104" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">10</text>
+      <text x="40" y="38" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="start">Each dot = one 20-minute session (3 per week)</text>
+    </svg>
+    <p class="sim-verdict" id="dosVerdict"></p>
+    <p class="sim-note">Dose follows the method text (Book 2, Ch.4): three 20-minute sessions a week for ten weeks, taught by the children's usual teachers after two hours of training. So a full course is 30 sessions and 600 minutes.</p>
+    <button class="sim-reset" type="button" id="dosReset">↺ Reset</button>
+  </div>
+</div>
   <div class="cn-note">
     <p><strong>中文理解：</strong>方法记住三件事。一，这是 RCT：随机分班，一组上 YCDI，一组对照（研究结束后也给他们上，是等待名单设计，公平）。二，样本：99 人（45女54男），五六岁，低 SES、多数家里说英语以外的语言。三，测法：老师前后各填两份问卷（ACER 50 题 4 点量表 + SSRS 测技能/问题/学业），再加阅读分 0–28。授课的就是孩子自己的老师，只培训了 2 小时。</p>
   </div>
@@ -497,6 +672,48 @@ body.dark .ask-land { color: #fde047; }
   </div>
   <p class="small">A fair verdict: the design is the strongest a school can offer, and the core finding — better social-emotional competence and wellbeing — survives the criticisms. The two soft spots, fidelity and teacher raters, both point in the same direction: they qualify <em>how much</em> we trust the size of the effect, not whether the programme is worth trying.</p>
   <div class="exam-tip"><strong>Exam tip:</strong> for the 8-mark question on whether this study is scientific, argue both ways. Scientific side: RCT, random allocation, quantitative data, statistical significance testing. Unscientific side: fidelity broke down, teacher raters could bias scores, single school limits generalisability, no long-term follow-up. Finish with a judgement: scientific in design, limited in execution.</div>
+  <h3 id="s5-ev">📌 AO3 Evidence Card（证据速查：数字与评价 → 概念）</h3>
+<p>这页的 8 分题问「这项研究算不算科学」。<strong>算</strong>：RCT 随机分班、等待名单对照、定量量表、显著性检验、普通老师可教。<strong>打折</strong>：打分的老师知道分组（期待效应）、Prep 老师改了活动（保真度）、单校低 SES 多 ESL、只有前后两个时点。下表每个数字都配好它能撑哪一边。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td>Background — Payton et al. (2008); Nelson et al. (2003)</td><td>Earlier work showed social-emotional programmes worked with preschoolers and might even lift academic performance; Bernard and Walton (2011) had shown YCDI worked with older children.</td><td>Establishes SEL and the gap the study fills (4–7-year-olds)</td><td>Prior evidence is only for other ages or programmes, so this test was needed</td></tr>
+<tr><td>Design — randomised controlled trial with wait-list control</td><td>One Prep class and one Grade One class were randomly chosen for YCDI; the other Prep and Grade One classes formed the control and received the programme after the study.</td><td>Strongest design for cause and effect; waiting-list control is equitable</td><td>Randomisation at class level with one class per condition per year</td></tr>
+<tr><td>Sample — 99 children, 5–6 years</td><td>45 girls and 54 boys, low socioeconomic backgrounds, most speaking English as a second language at home, in a Catholic school in Melbourne's west.</td><td>Tested where help is most needed; effect held across language backgrounds</td><td>One school only, so generalising to other intakes is limited</td></tr>
+<tr><td>Dose and delivery</td><td>Three 20-minute sessions a week for ten weeks by the usual classroom teachers, who received just two hours of training.</td><td>Shows the programme can run with ordinary staff, not specialists</td><td>The Prep teacher significantly modified activities and the Grade One teacher added her own (fidelity)</td></tr>
+<tr><td>Measures — ACER, SSRS and reading</td><td>ACER Well-being Survey: 50 statements on a four-point scale; SSRS: 30 statements on social skills, 18 on problem behaviour, 9 on academic competence; independent reading 0–28 (average 5 for Prep, 20 for Grade One).</td><td>Quantitative pre- and post-scores allow significance testing</td><td>Teacher-raters knew which group each child was in (expectancy effect); Likert scores are teacher judgements</td></tr>
+<tr><td>Results — competence and wellbeing</td><td>Social-emotional competence and wellbeing rose significantly in the YCDI group compared with controls in both Prep and Grade One.</td><td>The clean, predicted headline result</td><td>Teachers rated both the behaviour and the improvement they expected</td></tr>
+<tr><td>Results — problem behaviour and social skills</td><td>Problem behaviours fell in Grade One but not significantly in Prep; social skills stayed flat in Prep, and Grade One controls actually slipped between tests.</td><td>Gains were clearer in Grade One — the school should expect less in the first year</td><td>Prep null result coincides with the teacher changing the activities</td></tr>
+<tr><td>Results — reading exception</td><td>Reading was mostly unrelated to YCDI, except that children who started with the weakest reading improved more after the programme.</td><td>A possible application for behind readers in Grade One</td><td>An exception, not the rule; back it with the reading scores only</td></tr>
+<tr><td>Results — gender and language</td><td>Across the sample boys showed more problem behaviours and lower competence, wellbeing and social skills than girls, but effectiveness did not differ by gender or home language.</td><td>The programme worked equally for boys and girls, and for ESL children</td><td>Subgroup comparisons with 99 children are small</td></tr>
+<tr><td>Fidelity — observer records</td><td>Researchers observed lessons: the Prep teacher changed activities significantly and the Grade One teacher added her own material.</td><td>Limits how far the whole programme can be credited, especially the Prep result</td><td>Low fidelity also means the reported effect may understate the design</td></tr>
+<tr><td>Time points — pre and post only</td><td>Children were scored before the course and immediately after ten weeks.</td><td>Shows short-term effect clearly</td><td>Durability is unknown; slower gains in Prep could be missed entirely</td></tr>
+</table>
+<div class="drag-quiz">
+  <p class="dq-head">🖱️ Drag &amp; Drop: design, result, strength or weakness?</p>
+  <p class="dq-sub">每张卡要么描述怎么做、要么是结果、要么是评价。放进它最该去的一格。</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="D" data-why="随机分班的等待名单对照（RCT）。">一个 Prep 班和一个 Grade One 班随机分到 YCDI，其余班等研究结束后再上。</div>
+    <div class="dq-card" data-answer="D" data-why="干预剂量与实施者。">每周三次、每次 20 分钟，共十周；授课的是原来的班主任，只培训两小时。</div>
+    <div class="dq-card" data-answer="D" data-why="定量测量、前测后测。">前后各测一次：ACER 50 题四点量表 + SSRS（30/18/9）+ 阅读 0–28。</div>
+    <div class="dq-card" data-answer="R" data-why="两个年级都出现的核心正向结果。">YCDI 组的社会情绪能力和幸福感，在 Prep 与 Grade One 都显著高于对照组。</div>
+    <div class="dq-card" data-answer="R" data-why="年级差异：混合的大结果里藏着 null。">问题行为只在 Grade One 下降；Prep 没有显著下降。</div>
+    <div class="dq-card" data-answer="R" data-why="对照组自然变化，必须写进结果解释。">Prep 社交技能没变；Grade One 对照组前后反而变差。</div>
+    <div class="dq-card" data-answer="R" data-why="唯一与学业有关的例外。">阅读基本无关，只有起点最弱的那批 Grade One 读者上过课进步更大。</div>
+    <div class="dq-card" data-answer="S" data-why="能建立因果，又公平。">分班随机 + 等待名单对照，最后所有孩子都接受课程。</div>
+    <div class="dq-card" data-answer="S" data-why="可推广、跨群体一致。">普通班主任就能教，效果在男生女生、不同母语之间一致。</div>
+    <div class="dq-card" data-answer="W" data-why="期待效应；但同一位老师也更了解孩子。">给孩子打分的老师知道每个孩子在哪一组，也知道研究想看到什么。</div>
+    <div class="dq-card" data-answer="W" data-why="保真度破：Prep 没进步可能不是课没用。">观察员记录：Prep 老师大幅改了活动，Grade One 老师加了自己的内容。</div>
+    <div class="dq-card" data-answer="W" data-why="单校限制推广；看不到效果能否持续。">只在一所天主教学校、低 SES、多 ESL，而且只有前后两个时间点。</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="D"><h5>设计与方法</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="R"><h5>结果</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="S"><h5>评价：强项</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="W"><h5>评价：弱点</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
   <div class="green-box">
     <h4>Close the loop</h4>
     <p class="small">The headteacher's question now has an evidence-based answer. Ten weeks of YCDI, taught by ordinary teachers, significantly improved social-emotional competence and wellbeing in five- to six-year-olds, with the clearest gains in Grade One. Reading stayed flat for most children, so the programme should be sold as an emotional-skills course, not an academic one. And the two doubts you raised at the start — the teachers who scored their own pupils, and the lessons that drifted from the script — are exactly the points where the study's confidence should be tempered.</p>
@@ -755,6 +972,127 @@ body.dark .ask-land { color: #fde047; }
     });
   });
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+(function () {
+  var r = document.getElementById('dosW');
+  if (!r) return;
+  var out = document.getElementById('dosVerdict'), vv = document.getElementById('dosWv');
+  var hi = document.getElementById('dosHi');
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.ycDot'));
+  function upd() {
+    var w = +r.value;
+    vv.textContent = w;
+    dots.forEach(function (d) {
+      var on = +d.getAttribute('data-w') <= w;
+      d.setAttribute('fill', on ? '#16a34a' : '#fff');
+      d.setAttribute('stroke', on ? '#16a34a' : '#cbd5e1');
+    });
+    if (w === 0) {
+      hi.setAttribute('x', '-200');
+      out.textContent = 'Week 0: nothing taught yet. Teachers rate every child on ACER, SSRS and reading so each class has a baseline.';
+    } else {
+      hi.setAttribute('x', String(44 + (w - 1) * 52 - 8));
+      var sess = w * 3, mins = w * 60;
+      out.textContent = 'Week ' + w + ': ' + sess + ' of 30 sessions, ' + mins + ' of 600 minutes' +
+        (w === 10 ? ' - the course is complete; teachers score every child again immediately.' :
+          (w === 5 ? ' - half way; nothing is scored until the end.' : '.'));
+    }
+    out.style.color = document.body.classList.contains('dark') ? '#fdba74' : '#9a3412';
+  }
+  r.addEventListener('input', upd);
+  document.getElementById('dosReset').addEventListener('click', function () { r.value = 0; upd(); });
+  upd();
+})();
+
 </script>
 </body>
 </html>

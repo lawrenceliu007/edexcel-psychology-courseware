@@ -226,6 +226,80 @@ body.dark .ask-land { color: #fde047; }
 .small { font-size: .84em; color: var(--text-secondary); }
 .tight { margin: 6px 0; }
 .tight li { margin: 3px 0; }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
 </style>
 <div class="container">
 <nav class="nav-bar">
@@ -295,6 +369,49 @@ body.dark .ask-land { color: #fde047; }
     <li><strong>Evaluate the procedure</strong> on standardisation, inter-rater reliability, demand characteristics, ethnocentrism and social sensitivity.</li>
     <li><strong>Interpret cross-cultural findings</strong> (Grossman 1991, Takahashi 1990) as a test of universality and of the procedure's validity.</li>
   </ul>
+</div>
+
+<div class="tc-map">
+  <svg viewBox="0 0 680 246" role="img" aria-label="Topic map: Uganda and Baltimore, Strange Situation, three types, evaluation, cross-cultural research, sensitivity hypothesis">
+  <defs><marker id="arA2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#64748b"/></marker></defs>
+  <rect x="8" y="12" width="208" height="86" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="18" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">① 从乌干达到巴尔的摩</text>
+  <text x="18" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">乌干达：26 个家庭、九个月</text>
+  <text x="18" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">巴尔的摩 1963：自然观察 + 实验室</text>
+  <text x="18" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">照顾假说：安全感来自敏感性</text>
+  <rect x="236" y="12" width="208" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="246" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">② 陌生情境程序（8 幕）</text>
+  <text x="246" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">9×9 英尺房间、16 格、20 分钟</text>
+  <text x="246" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">每 15 秒打点（每幕满 12 分）</text>
+  <text x="246" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">四类行为：安全基地 / 陌生人 / 分离 / 重聚</text>
+  <rect x="464" y="12" width="208" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="474" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">③ 三种类型（70 / 20 / 10）</text>
+  <text x="474" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">A 回避：探索不看妈妈，分离不哭</text>
+  <text x="474" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">B 安全：妈妈在才探索，重聚求安慰</text>
+  <text x="474" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">C 反抗：黏人，分离最激烈，重聚又推又抱</text>
+  <rect x="8" y="124" width="208" height="86" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="18" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">④ 评价程序：两面</text>
+  <text x="18" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">强：高度标准化、评分者信度 0.93</text>
+  <text x="18" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">弱：需求特征、单一文化样本、社会敏感</text>
+  <text x="18" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">含义：同一行为在不同文化意义不同</text>
+  <rect x="236" y="124" width="208" height="86" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="246" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">⑤ 跨文化检验（§5）</text>
+  <text x="246" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">德国：A 49 / B 33 / C 18</text>
+  <text x="246" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">日本：A 0 / B 68 / C 32</text>
+  <text x="246" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">结论：安全型普遍，不安全型受文化影响</text>
+  <rect x="464" y="124" width="208" height="86" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="474" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">⑥ 照顾假说站得住吗（§6）</text>
+  <text x="474" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">支持：自身数据相关 .78</text>
+  <text x="474" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">质疑：元分析 .24（母）/.13（父）</text>
+  <text x="474" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">共享解释：气质（Fuertes 2009、Kagan）</text>
+  <line x1="216" y1="55" x2="234" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA2)"/>
+  <line x1="444" y1="55" x2="462" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA2)"/>
+  <line x1="216" y1="167" x2="234" y2="167" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA2)"/>
+  <line x1="444" y1="167" x2="462" y2="167" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA2)"/>
+  <line x1="340" y1="98" x2="340" y2="122" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA2)"/>
+  <text x="8" y="226" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">One line: the procedure is standardised, so behaviour can be scored; the same behaviour can mean different things in different cultures.</text>
+  <text x="8" y="242" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">Every claim in §6 needs a number: .78 in Ainsworth's own data, .24 and .13 in the 1997 meta-analysis.</text>
+  </svg>
 </div>
 
 <!-- ============ 0 ============ -->
@@ -433,6 +550,59 @@ body.dark .ask-land { color: #fde047; }
   <div class="cn-note">
     <p><strong>中文理解：</strong>陌生情境是「故意制造轻微压力」的标准流程：8 幕、约 20 分钟，关键节点是两次分离（第 3 幕尾和第 5 幕尾）和两次重聚（第 5 幕和第 8 幕）。记录分两层。定量层：每 15 秒打一次点（时间取样，每幕满分 12）。量表层：1 到 7 的强度评分。判型看四件事：敢不敢探索（安全基地行为），怕不怕陌生人，分离时多难受，重聚时怎么表现。记住一个设计要点：压力是逐级加码的，不是一下子把宝宝扔进陌生人怀抱。</p>
   </div>
+<div class="sim-box" id="sim-ss">
+  <h4>🧪 Concept slider: walk through the eight episodes</h4>
+  <p class="sim-sub">Slide from episode 1 to episode 8. Filled dots show who is in the room; empty dots show who has left. Watch the two separations (end of episode 3 and end of episode 5) and the two reunions (episodes 5 and 8).</p>
+  <div class="sim-row">
+    <label for="ssEp">Episode</label>
+    <input type="range" id="ssEp" min="1" max="8" step="1" value="1">
+    <span class="sim-val" id="ssEpV">1</span>
+  </div>
+  <div class="sim-out">
+    <svg viewBox="0 0 600 150" role="img" aria-label="Who is present in each of the eight episodes">
+      <rect id="ssHi" x="66" y="10" width="48" height="118" rx="8" fill="rgba(234,88,12,.10)" stroke="#ea580c" stroke-dasharray="4 3"/>
+      <text x="14" y="50" font-size="10.5" fill="#334155" font-weight="700" text-anchor="start">Mother</text>
+      <circle cx="90" cy="46" r="8" fill="#ea580c"/>
+      <circle cx="154" cy="46" r="8" fill="#ea580c"/>
+      <circle cx="218" cy="46" r="8" fill="#ea580c"/>
+      <circle cx="282" cy="46" r="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle cx="346" cy="46" r="8" fill="#ea580c"/>
+      <circle cx="410" cy="46" r="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle cx="474" cy="46" r="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle cx="538" cy="46" r="8" fill="#ea580c"/>
+      <text x="14" y="82" font-size="10.5" fill="#334155" font-weight="700" text-anchor="start">Infant</text>
+      <circle cx="90" cy="78" r="8" fill="#2563eb"/>
+      <circle cx="154" cy="78" r="8" fill="#2563eb"/>
+      <circle cx="218" cy="78" r="8" fill="#2563eb"/>
+      <circle cx="282" cy="78" r="8" fill="#2563eb"/>
+      <circle cx="346" cy="78" r="8" fill="#2563eb"/>
+      <circle cx="410" cy="78" r="8" fill="#2563eb"/>
+      <circle cx="474" cy="78" r="8" fill="#2563eb"/>
+      <circle cx="538" cy="78" r="8" fill="#2563eb"/>
+      <text x="14" y="114" font-size="10.5" fill="#334155" font-weight="700" text-anchor="start">Stranger</text>
+      <circle cx="90" cy="110" r="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle cx="154" cy="110" r="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle cx="218" cy="110" r="8" fill="#16a34a"/>
+      <circle cx="282" cy="110" r="8" fill="#16a34a"/>
+      <circle cx="346" cy="110" r="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle cx="410" cy="110" r="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle cx="474" cy="110" r="8" fill="#16a34a"/>
+      <circle cx="538" cy="110" r="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="90" y="26" font-size="10.5" fill="#64748b" font-weight="700" text-anchor="middle">1</text>
+      <text x="154" y="26" font-size="10.5" fill="#64748b" font-weight="700" text-anchor="middle">2</text>
+      <text x="218" y="26" font-size="10.5" fill="#64748b" font-weight="700" text-anchor="middle">3</text>
+      <text x="282" y="26" font-size="10.5" fill="#64748b" font-weight="700" text-anchor="middle">4</text>
+      <text x="346" y="26" font-size="10.5" fill="#64748b" font-weight="700" text-anchor="middle">5</text>
+      <text x="410" y="26" font-size="10.5" fill="#64748b" font-weight="700" text-anchor="middle">6</text>
+      <text x="474" y="26" font-size="10.5" fill="#64748b" font-weight="700" text-anchor="middle">7</text>
+      <text x="538" y="26" font-size="10.5" fill="#64748b" font-weight="700" text-anchor="middle">8</text>
+      <text x="14" y="142" font-size="10" fill="#64748b">filled = in the room · empty = out of the room</text>
+    </svg>
+    <p class="sim-verdict" id="ssVerdict"></p>
+    <p class="sim-note">Episodes follow the textbook's description of the Strange Situation (Book 2, Ch.1, p.18). Four behaviours are scored across the whole sequence: safe-base behaviour, stranger response, separation behaviour and reunion behaviour.</p>
+    <button class="sim-reset" type="button" id="ssReset">↺ Reset</button>
+  </div>
+</div>
 </section>
 
 <!-- ============ 3 ============ -->
@@ -577,6 +747,42 @@ body.dark .ask-land { color: #fde047; }
   <div class="cn-note">
     <p><strong>中文理解：</strong>评价照顾假说记「一高一低一共享」。高：Ainsworth 自己的数据里依恋类型与母亲敏感性相关 .78，非常强。低：1997 年元分析把数字拉到母亲 .24、父亲 .13（部分研究观察时间太短可能稀释了关联）。共享：婴儿气质也是预测因素（Fuertes 2009、Kagan 1984 的气质假说），所以敏感性是重要解释，不是全部解释。答题时给一侧证据加一个判断即可。</p>
   </div>
+<h3 id="s6-ev">📌 AO3 Evidence Card（证据速查：课本数据与评价 → 概念）</h3>
+<p>这一页的评价题几乎都从同一个入口出：<strong>程序标准化 / 评分者信度</strong>给分，<strong>需求特征 / 样本单一 / 社会敏感</strong>扣分，跨文化那两列数字则是「同一行为不一定同一含义」的证据。下表把数字和它支撑的概念配好，背的时候连同最右一列一起记。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td>Ainsworth & Bell (1970)</td><td>Inter-rater reliability was very high for 14 randomly selected infants — e.g. 0.93 for proximity- and contact-seeking behaviours.</td><td>High inter-rater reliability raises the scientific status of the classifications</td><td>One sample; rates agreement, not validity of the categories</td></tr>
+<tr><td>Ainsworth, Uganda (1967)</td><td>Nine-month study of 26 families near Kampala, visited twice a month for two hours; secure infants explored more with the mother present and cried less.</td><td>Origins of the sensitivity hypothesis</td><td>Ethnographic, small, unstandardised; observer may import own norms</td></tr>
+<tr><td>Ainsworth, Baltimore (1963)</td><td>Home observations then a 20-minute laboratory procedure (9 × 9-foot room, 16 squares, 8 episodes, 15-second time sampling, 1–7 rating scales); pilot sample 23.</td><td>Structured observation that pulls attachment behaviour out on demand</td><td>Artificial setting; mothers knew they were observed</td></tr>
+<tr><td>US distribution (Ainsworth)</td><td>Roughly 70% secure (B), 20% insecure-avoidant (A), 10% insecure-resistant (C).</td><td>Baseline that every later study is compared with</td><td>Middle-class US sample; not a universal norm</td></tr>
+<tr><td>Grossman et al. (1991), Bielefeld</td><td>49 families followed from before birth: Type A 49%, B 33%, C 18%. Type A German mothers' sensitivity did not differ significantly from Type B American mothers.</td><td>Culture can raise Type A by teaching self-reliance — not insensitive parenting</td><td>Self-reliance norm; longitudinal observations</td></tr>
+<tr><td>Takahashi et al. (1990), Sapporo</td><td>60 middle-class infants: Type A 0%, B 68%, C 32%. Some infants became so distressed the trials had to be ended.</td><td>Imposed etic: separation is rare at home, so distress may not mean resistant attachment</td><td>Separate classroom of experience; procedure validity</td></tr>
+<tr><td>Main & Weston (1981)</td><td>Repeated the standardised procedure with fathers and found the same classification structure.</td><td>Standardisation makes replication possible</td><td>Shows replicability, not the same distribution</td></tr>
+<tr><td>de Wolff & van IJzendoorn (1997) — meta-analysis</td><td>Correlations between sensitivity and attachment were only 0.24 for mothers and 0.13 for fathers.</td><td>Replications shrink the .78 link (challenge to the caregiving hypothesis)</td><td>Some studies used very short observations, which may dilute the link</td></tr>
+<tr><td>Fuertes et al. (2009)</td><td>48 Portuguese mother–infant pairs: infant temperament in the first months also significantly predicted attachment type at 12 months.</td><td>Temperament shares the explanation (Kagan, 1984)</td><td>Portuguese sample; correlational</td></tr>
+<tr><td>The .78 figure (Ainsworth)</td><td>Strange Situation results together with naturalistic home observations supported a strong correlation (.78) between attachment type and maternal sensitivity.</td><td>Strongest support for the caregiving hypothesis</td><td>Own sample: correlations from one research group</td></tr>
+</table>
+<div class="drag-quiz">
+  <p class="dq-head">🖱️ Drag &amp; Drop: which pattern does the behaviour show?</p>
+  <p class="dq-sub">每张卡只描述一段看得见的行为或一个跨文化发现。把行为卡放进 A / B / C，把不属于「类型」的发现放进第四格「文化误读」；那一格里的结果不能直接当成依恋类型。</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="A" data-why="探索不看妈妈，分离没有不适，重聚回避：Type A 回避型的三个标志。">妈妈在场也一个人玩得很远；妈妈离开时没有哭；妈妈回来时继续玩积木。</div>
+    <div class="dq-card" data-answer="B" data-why="妈妈是安全基地；分离痛苦，重聚求安慰又易安抚：Type B 安全型。">妈妈在场时才敢离开她去玩；妈妈离开大哭；妈妈回来一抱就安静下来。</div>
+    <div class="dq-card" data-answer="C" data-why="分离反应最激烈，重聚又接近又抗拒：Type C 反抗型。">妈妈在场反而黏着不玩；妈妈离开哭得最凶；妈妈回来扑上去却又踢又推。</div>
+    <div class="dq-card" data-answer="A" data-why="对陌生人也不回避，分离不闹，与 Type A 的回避模式一致。">陌生人进来时很平静，甚至愿意接受陌生人的安慰。</div>
+    <div class="dq-card" data-answer="C" data-why="抗拒接触，推开妈妈：Type C。">回来时不要抱，被抱起后扭头把妈妈推开。</div>
+    <div class="dq-card" data-answer="X" data-why="同样的行为在「自立」的规范下被读成回避，不是不敏感的养育。">德国样本 A 型 49%，但 A 型母亲的敏感性与美国 B 型母亲没有显著差异。</div>
+    <div class="dq-card" data-answer="X" data-why="婴儿在家很少经历分离，分离本身成了强压力源，属于程序不适配，不是依恋类型分布。">日本样本没有任何 A 型，C 型 32%，部分婴儿哭到试验被迫中止。</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="A"><h5>Type A 回避</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="B"><h5>Type B 安全</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="C"><h5>Type C 反抗</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="X"><h5>文化误读：不能算类型</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
 </section>
 
 <!-- ============ 7 ============ -->
@@ -692,6 +898,7 @@ body.dark .ask-land { color: #fde047; }
   <div class="keyterm-box"><span class="kt">universal</span><br><span class="zh">普遍性：不论文化养育差异如何都适用于全人类的特征</span></div>
 </section>
 
+</main>
 <button class="back-to-top" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 </div>
 
@@ -841,6 +1048,124 @@ body.dark .ask-land { color: #fde047; }
     });
   });
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+(function () {
+  var r = document.getElementById('ssEp');
+  if (!r) return;
+  var out = document.getElementById('ssVerdict'), vv = document.getElementById('ssEpV');
+  var hi = document.getElementById('ssHi');
+  var TXT = {
+    1: 'Episode 1 (30 s): the observer shows mother and infant into the playroom, then leaves. Nothing is scored yet.',
+    2: 'Episode 2 (3 min): the mother sits quietly; the infant plays with toys; the mother responds if the infant seeks attention. Safe-base behaviour and stranger response start here.',
+    3: 'Episode 3 (3 min): the stranger enters, is silent for 1 min, talks to the mother for 1 min, then approaches the infant with a toy. The mother leaves quietly - the first separation.',
+    4: 'Episode 4 (3 min): the stranger interacts with the infant and comforts if distressed. Separation behaviour is watched here.',
+    5: 'Episode 5 (3 min): the mother returns and the stranger leaves; she engages the infant, then says "bye-bye" and leaves again - the second separation. Reunion behaviour is scored, then separation again.',
+    6: 'Episode 6 (3 min): the infant is alone in the room. This is the most stressful part of the procedure.',
+    7: 'Episode 7 (3 min): the stranger returns and behaves as in episode 4.',
+    8: 'Episode 8 (3 min): the mother returns and the stranger leaves - the second reunion. Most of what separates Type A, B and C is read from episodes 5 and 8.'
+  };
+  function upd() {
+    var e = +r.value;
+    vv.textContent = e;
+    var x = 90 + (e - 1) * 64 - 24;
+    hi.setAttribute('x', x);
+    out.textContent = TXT[e];
+    out.style.color = document.body.classList.contains('dark') ? '#fdba74' : '#9a3412';
+  }
+  r.addEventListener('input', upd);
+  document.getElementById('ssReset').addEventListener('click', function () { r.value = 1; upd(); });
+  upd();
+})();
+
 </script>
 </body>
 </html>

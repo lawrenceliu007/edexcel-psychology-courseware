@@ -225,6 +225,80 @@ body.dark .ask-land { color: #fde047; }
 .small { font-size: .84em; color: var(--text-secondary); }
 .tight { margin: 6px 0; }
 .tight li { margin: 3px 0; }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
 </style>
 
 <div class="container">
@@ -294,6 +368,49 @@ body.dark .ask-land { color: #fde047; }
     <li><strong>The "why" is where it gets careful.</strong> The team suggested Catholic faith explains the low unresolved rate, but they never actually measured anyone's religiosity.</li>
     <li><strong>It is a meta-analysis, so its strengths and flaws are the meta-analysis ones.</strong> Big samples, but also experimenter bias, publication bias and a time window that may now be out of date.</li>
   </ol>
+</div>
+
+<div class="tc-map">
+  <svg viewBox="0 0 680 246" role="img" aria-label="Topic map: Italian attachment meta-analysis, method, infant and adult results, conclusions and evaluation">
+  <defs><marker id="arA6" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#64748b"/></marker></defs>
+  <rect x="8" y="12" width="208" height="86" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="18" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">① 背景与目的（§1）</text>
+  <text x="18" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">意大利：北方个人主义 + 南方家庭</text>
+  <text x="18" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">问四件事：分布；临床；性别；宗教</text>
+  <text x="18" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">工具：meta-analysis（同 5.2.1）</text>
+  <rect x="236" y="12" width="208" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="246" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">② 方法与样本（§2）</text>
+  <text x="246" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">67 项研究（1990–2009）</text>
+  <text x="246" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">17 项 SSP + 50 项成人访谈</text>
+  <text x="246" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">627 名儿童 + 2258 名成人</text>
+  <rect x="464" y="12" width="208" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="474" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">③ 婴儿结果（§3）</text>
+  <text x="474" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">非临床：A33 / B53 / C14</text>
+  <text x="474" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">美国基线：A21 / B67 / C12</text>
+  <text x="474" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">临床：B 仅 32%，A 40% 最多</text>
+  <rect x="8" y="124" width="208" height="86" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="18" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">④ 成人结果（§3）</text>
+  <text x="18" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">非临床母亲 22 / 59 / 19，近美国</text>
+  <text x="18" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">未解决：意 10% 对美 18%</text>
+  <text x="18" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">临床：B 38%；障碍父母 46%</text>
+  <rect x="236" y="124" width="208" height="86" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="246" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">⑤ 评价（§5）</text>
+  <text x="246" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">强：一致性 ≥.75、含未发表、零伦理</text>
+  <text x="246" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">弱：检索词偏差、未同行评审、时效</text>
+  <text x="246" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">天主教解释没测宗教性，社会敏感</text>
+  <rect x="464" y="124" width="208" height="86" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="474" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">⑥ 结论（§4）</text>
+  <text x="474" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">意大利大体像全球：安全型仍多数</text>
+  <text x="474" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">回避偏高 = 教养，不是天生</text>
+  <text x="474" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">「why」弱于「what」：关联不是机制</text>
+  <line x1="216" y1="55" x2="234" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA6)"/>
+  <line x1="444" y1="55" x2="462" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA6)"/>
+  <line x1="216" y1="167" x2="234" y2="167" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA6)"/>
+  <line x1="444" y1="167" x2="462" y2="167" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA6)"/>
+  <line x1="340" y1="98" x2="340" y2="122" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA6)"/>
+  <text x="8" y="226" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">One line: Italy fits the pattern, but its babies are more avoidant and its adults fewer unresolved - and the reason given was never measured.</text>
+  <text x="8" y="242" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">Numbers to keep: 67 studies · 627 children / 2258 adults · 33 / 53 / 14 vs 21 / 67 / 12 · 32% clinical · unresolved 10% vs 18%.</text>
+  </svg>
 </div>
 
 <!-- ============ 0 ============ -->
@@ -465,6 +582,37 @@ body.dark .ask-land { color: #fde047; }
   <p>The adult data looked a lot like the American baseline. Non-clinical Italian mothers were 22% dismissive, 59% secure, 19% preoccupied — very close to the US. Fathers were more often <strong>dismissive</strong>（疏离型：把关系的重要性看得很轻、回避亲密、强调自立） than preoccupied, but statistical tests found no significant gender difference. On the <strong>unresolved</strong> category, though, only <strong>10 per cent</strong> of non-clinical Italian mothers were unresolved, against <strong>18 per cent</strong> of American mothers.</p>
   <p>In the clinical group, only <strong>38 per cent</strong> were secure. Where the unresolved rating was used, it made up <strong>33 per cent</strong> of the sample. Children with psychological disorders had parents who were especially likely to land in the unresolved category, at <strong>46 per cent</strong>. Parents in families exposed to violence were similar, at <strong>42 per cent</strong>.</p>
   <p class="small">Back to the briefing: the two twists you predicted are both here — babies lean avoidant, adults lean away from unresolved. The next question is what those numbers actually mean.</p>
+  <div class="sim-box" id="sim-cr">
+  <h4>🧪 Concept slider: who is securely attached, group by group</h4>
+  <p class="sim-sub">Slide down the four groups from the study. The bar length is the share of infants classified secure (Type B). Watch where the rate drops fastest.</p>
+  <div class="sim-row">
+    <label for="crG">Group (top to bottom)</label>
+    <input type="range" id="crG" min="0" max="3" step="1" value="1">
+    <span class="sim-val" id="crGv">2</span>
+  </div>
+  <div class="sim-out">
+    <svg viewBox="0 0 600 188" role="img" aria-label="Secure attachment rate for four groups in the Cassibba study">
+      <rect id="crHi" x="8" y="30" width="584" height="28" rx="8" fill="rgba(234,88,12,.10)" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text x="150" y="48" font-size="10.5" fill="#0f172a" font-weight="600" text-anchor="end">US non-clinical baseline</text>
+      <rect x="160" y="34" width="361.8" height="20" rx="4" fill="#94a3b8" opacity="0.9"/>
+      <text x="527.8" y="48" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="start">67%</text>
+      <text x="150" y="82" font-size="10.5" fill="#0f172a" font-weight="600" text-anchor="end">Italy, non-clinical</text>
+      <rect x="160" y="68" width="286.2" height="20" rx="4" fill="#fdba74" opacity="0.9"/>
+      <text x="452.20000000000005" y="82" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="start">53%</text>
+      <text x="150" y="116" font-size="10.5" fill="#0f172a" font-weight="600" text-anchor="end">Italy, clinical sample</text>
+      <rect x="160" y="102" width="172.8" height="20" rx="4" fill="#f87171" opacity="0.9"/>
+      <text x="338.8" y="116" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="start">32%</text>
+      <text x="150" y="150" font-size="10.5" fill="#0f172a" font-weight="600" text-anchor="end">Mother at risk / disorder</text>
+      <rect x="160" y="136" width="151.2" height="20" rx="4" fill="#dc2626" opacity="0.9"/>
+      <text x="317.20000000000005" y="150" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="start">28%</text>
+      <text x="160" y="178" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="start">secure (Type B) rate, 0–100%</text>
+      <line x1="160" y1="18" x2="160" y2="170" stroke="#cbd5e1" stroke-width="1"/>
+    </svg>
+    <p class="sim-verdict" id="crVerdict"></p>
+    <p class="sim-note">Rates are from the results text (Book 2, Ch.4): US non-clinical baseline 67% secure, Italian non-clinical 53%, Italian clinical sample 32%, and 28% where the mother had a psychological disorder or was considered at risk. The Type D comparison (Italy 22% vs US 15%) is reported separately.</p>
+    <button class="sim-reset" type="button" id="crReset">↺ Reset</button>
+  </div>
+</div>
   <div class="cn-note">
     <p><strong>中文理解：</strong>结果分两半。婴儿：非临床意大利分布是 A 33% / B 53% / C 14%，对比美国基线 A 21% / B 67% / C 12%。意大利回避型明显偏高、安全型偏低；Type D 意大利 22% 对美国 15%。临床样本更极端：只有 32% 安全，回避型 40% 成主力，母亲有心理障碍的婴儿安全率最低（28%）。成人：意大利非临床母 22/59/19 跟美国几乎一样，但未解决依恋只有 10%（美国 18%）；临床组只有 38% 安全，父母有心理障碍的 46% 是未解决型。</p>
   </div>
@@ -506,6 +654,49 @@ body.dark .ask-land { color: #fde047; }
   </div>
   <p class="small">A fair verdict: the "what" is solid — Italy looks mostly like the global pattern, with more avoidant babies and fewer unresolved adults. The "why" is weaker, because the religiosity claim rests on an association, not a measurement.</p>
   <div class="exam-tip"><strong>Exam tip:</strong> for a 2-mark application question, give one concrete use and say who it helps. Example: "the finding that infants of mothers with psychological disorders are least likely to be secure means these families should be prioritised for parenting intervention programmes, to help them build secure attachments."</div>
+  <h3 id="s5-ev">📌 AO3 Evidence Card（证据速查：数字与评价 → 概念）</h3>
+<p>这页的 6 分评价题认两样东西：<strong>what</strong>（意大利婴儿 A 33 / B 53 / C 14，成人未解决 10% 对美国 18%）和 <strong>why</strong>（回避偏高归因教养，未解决偏低归因天主教——但宗教信仰从未被测量）。下表把每个数字配好它支撑或削弱的结论。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td>Method — 67 studies (1990–2009)</td><td>17 Italian replications of the Strange Situation Procedure and 50 studies using the Adult Attachment Interview or a similar schedule.</td><td>Same meta-analytic tool as 5.2.1, now on one country</td><td>Only secondary data, and the search terms shaped which studies were found</td></tr>
+<tr><td>Sample — 627 children, 2258 adults</td><td>Infant and adult data compared with 21 non-clinical US samples for babies and published US adult samples.</td><td>Large samples for both age groups; a direct US comparison</td><td>Italian only; comparison uses studies not matched samples</td></tr>
+<tr><td>US baseline for infants: 21 / 67 / 12</td><td>Type A 21%, Type B 67%, Type C 12% — the global pattern from 5.2.1.</td><td>Reference point for deciding whether Italy differs</td><td>The baseline comes from different studies, not from the same sample</td></tr>
+<tr><td>Italy, non-clinical infants: 33 / 53 / 14</td><td>Type A 33%, Type B 53%, Type C 14%; where Type D was coded, Italy 22% against the US 15%.</td><td>Secure is still the majority, but Italian babies lean more avoidant — evidence for nurture through child-rearing beliefs</td><td>The cultural beliefs are inferred, not measured in the study</td></tr>
+<tr><td>Italy, clinical infants</td><td>Only 32% secure, with Type A the most common insecure type at 40%; infants of mothers with a psychological disorder or at risk were the least likely to be secure (28%).</td><td>Real application: priority for parenting support in these families</td><td>Clinical definition across studies varies; small numbers in subgroups</td></tr>
+<tr><td>Italy, non-clinical mothers</td><td>22% dismissive, 59% secure, 19% preoccupied — close to the US baseline. Fathers were more often dismissive than preoccupied, but no significant gender difference overall.</td><td>Adults look like the US pattern, so attachment types may be similar across cultures</td><td>Self-report interview; no direct link to their own infant's type</td></tr>
+<tr><td>Unresolved in adults: 10% vs 18%</td><td>Non-clinical Italian mothers 10% unresolved against 18% of American mothers. In the clinical group only 38% were secure; unresolved was 33% where rated, 46% for parents with a psychological disorder and 42% for families exposed to violence.</td><td>The clearest cultural difference in the study</td><td>The "Catholic faith" explanation was never tested — religiosity was not measured</td></tr>
+<tr><td>Reliability cut-off 0.75</td><td>Adult interview studies were included only if coders agreed at 0.75 or better.</td><td>Classification is not one researcher's subjective judgement</td><td>Excluding low-agreement studies may remove real variation</td></tr>
+<tr><td>Unpublished doctoral and conference work included</td><td>The team used unpublished research as well as journals.</td><td>Avoids publication bias and the file-drawer effect</td><td>Unpublished work is not peer-reviewed, so coding flaws may go unnoticed</td></tr>
+<tr><td>Temporal validity: 1990–2009</td><td>All included data predate 2010.</td><td>Warning against applying the figures to Italy today</td><td>Italian society has changed (less religious, more globalised) since 2012</td></tr>
+<tr><td>The Catholic explanation</td><td>Low unresolved rates were attributed to Catholic faith helping adults process trauma and loss.</td><td>A socially sensitive claim that could be used to support political objectives</td><td>No measure of religiosity, so an association was turned into a mechanism</td></tr>
+</table>
+<div class="drag-quiz">
+  <p class="dq-head">🖱️ Drag &amp; Drop: infants, adults, or evaluation?</p>
+  <p class="dq-sub">每张卡是一项发现或一条评价。放进它的位置：婴儿结果 / 成人结果 / 强项 / 弱点。</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="R1" data-why="婴儿结果：安全型仍多数，但回避型明显高于美国。">意大利非临床婴儿：A 33%、B 53%、C 14%（美国基线 21/67/12）。</div>
+    <div class="dq-card" data-answer="R1" data-why="临床组结果：安全型大幅下降，回避型占首位。">意大利临床样本只有 32% 安全，回避型 40% 是最常见的非安全类型。</div>
+    <div class="dq-card" data-answer="R1" data-why="结果中最脆弱的一组的依恋分布。">母亲有心理障碍或被评为高风险的婴儿，安全率只有 28%。</div>
+    <div class="dq-card" data-answer="R1" data-why="婴儿结果：混乱型也略高。">在有编码 Type D 的样本里，意大利 22% 对大样本美国 15%。</div>
+    <div class="dq-card" data-answer="R2" data-why="成人结果：与美国的分布很接近。">非临床意大利母亲：22% 疏离、59% 安全、19% 专注；父亲更常疏离，但性别差异不显著。</div>
+    <div class="dq-card" data-answer="R2" data-why="成人结果的关键差异：意大利未解决型偏低。">未解决型：意大利非临床母亲 10%，美国 18%；临床样本中有评定时占 33%。</div>
+    <div class="dq-card" data-answer="R2" data-why="临床成人结果：风险越高，未解决型的比例越高。">父母有心理障碍的家庭 46% 未解决；暴露于暴力的家庭 42%。</div>
+    <div class="dq-card" data-answer="S" data-why="分类可靠，不是某一个人的主观判断。">成人访谈研究只收编码者一致性 ≥ 0.75 的。</div>
+    <div class="dq-card" data-answer="S" data-why="避开文件柜效应与发表偏差，且不新增伦理成本。">纳入未发表的博士论文与会议论文；全部为二次数据。</div>
+    <div class="dq-card" data-answer="W" data-why="实验者偏差：可能只收符合假设的研究。">检索只用固定的关键词找研究。</div>
+    <div class="dq-card" data-answer="W" data-why="SSP 或访谈的编码缺陷可能没被发现。">未发表工作没经过同行评审。</div>
+    <div class="dq-card" data-answer="W" data-why="时间效度：今天的意大利可能已经不同。">所有数据都来自 1990–2009 年。</div>
+    <div class="dq-card" data-answer="W" data-why="社会敏感，且把关联当成机制，结论没有依据。">「天主教信仰帮助处理创伤」这个说法，研究从未测量宗教信仰。</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="R1"><h5>婴儿结果</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="R2"><h5>成人结果</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="S"><h5>评价：强项</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="W"><h5>评价：弱点</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
   <div class="green-box">
     <h4>Close the loop</h4>
     <p class="small">The two questions from the start now have answers. Italy mostly fits the global pattern — secure is still the biggest group — but the avoidant type runs higher in babies and the unresolved type runs lower in adults. And the Catholic explanation for that second difference is exactly the kind of claim a meta-analysis can suggest but not prove, because it was never measured.</p>
@@ -767,6 +958,119 @@ body.dark .ask-land { color: #fde047; }
     });
   });
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+(function () {
+  var r = document.getElementById('crG');
+  if (!r) return;
+  var out = document.getElementById('crVerdict'), vv = document.getElementById('crGv');
+  var hi = document.getElementById('crHi');
+  var T = [
+    'US non-clinical baseline: 67% secure (21% avoidant, 12% resistant). This is the number the Italian figures are read against.',
+    'Italy, non-clinical infants: 53% secure (33% avoidant, 14% resistant). Secure is still the majority, yet more avoidant and fewer secure than the US baseline - and Type D runs 22% against 15%.',
+    'Italy, clinical sample: only 32% secure; avoidant is the commonest insecure type at 40%. Distress in this group is not just a classification detail.',
+    'Infants whose mother had a psychological disorder or was considered at risk: 28% secure, the lowest rate in the study - and the clearest practical application.'
+  ];
+  function upd() {
+    var i = +r.value;
+    vv.textContent = i + 1;
+    hi.setAttribute('y', 30 + i * 34);
+    out.textContent = T[i];
+    out.style.color = document.body.classList.contains('dark') ? '#fdba74' : '#9a3412';
+  }
+  r.addEventListener('input', upd);
+  document.getElementById('crReset').addEventListener('click', function () { r.value = 1; upd(); });
+  upd();
+})();
+
 </script>
 </body>
 </html>

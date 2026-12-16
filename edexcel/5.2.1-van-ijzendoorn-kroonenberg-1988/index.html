@@ -225,6 +225,80 @@ body.dark .ask-land { color: #fde047; }
 .small { font-size: .84em; color: var(--text-secondary); }
 .tight { margin: 6px 0; }
 .tight li { margin: 3px 0; }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
 </style>
 
 <div class="container">
@@ -293,6 +367,49 @@ body.dark .ask-land { color: #fde047; }
     <li><strong>Similar across, different within.</strong> Secure (Type B) attachment was the majority type everywhere, but variation <em>within</em> countries was 1.5 times the variation <em>between</em> them — so a small local sample cannot stand in for a nation.</li>
     <li><strong>The method has its own trade-offs.</strong> Strict selection criteria and the Bonferroni correction protected validity, but socioeconomic status was never controlled and whole regions (South America, Africa, Eastern Europe) were missing from the data.</li>
   </ol>
+</div>
+
+<div class="tc-map">
+  <svg viewBox="0 0 680 246" role="img" aria-label="Topic map: meta-analysis of 32 studies, global distribution, conclusions, strengths, weaknesses, textbook erratum">
+  <defs><marker id="arA5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#64748b"/></marker></defs>
+  <rect x="8" y="12" width="208" height="86" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="18" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">① 设计与样本（§1）</text>
+  <text x="18" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">元分析：32 项 SSP 研究、1990 对</text>
+  <text x="18" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">八国 + 一组华裔美国样本</text>
+  <text x="18" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">门槛：≤2 岁、≥35 对、无双胞胎</text>
+  <rect x="236" y="12" width="208" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="246" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">② 结果（§2）</text>
+  <text x="246" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">整体：B 65% / A 21% / C 14%</text>
+  <text x="246" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">个体主义国 A 多；日本 0 个 A 型</text>
+  <text x="246" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">国内差异是国间的 1.5 倍</text>
+  <rect x="464" y="12" width="208" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="474" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">③ 结论（§3）</text>
+  <text x="474" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">安全型处处多数 → Bowlby 普遍性</text>
+  <text x="474" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">小样本不可推广到整个国家</text>
+  <text x="474" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">跨国差异温和：西媒推动趋同</text>
+  <rect x="8" y="124" width="208" height="86" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="18" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">④ 评价：强项（§4）</text>
+  <text x="18" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">纳入标准让 32 项研究可比</text>
+  <text x="18" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">Bonferroni 压低假阳性</text>
+  <text x="18" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">近 2000 对、美国 18 项合并</text>
+  <rect x="236" y="124" width="208" height="86" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="246" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">⑤ 评价：弱点（§4）</text>
+  <text x="246" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">SES 未控：职业家庭对低收入</text>
+  <text x="246" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">南美、非洲、东欧零研究</text>
+  <text x="246" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">日本：imposed etic；只有定量</text>
+  <rect x="464" y="124" width="208" height="86" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="474" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">⑥ 课本勘误（§2）</text>
+  <text x="474" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">正文：A 型在 7/8 国是众数</text>
+  <text x="474" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">表 4.1 却写 B 65% / A 21%</text>
+  <text x="474" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">按原表：A 不可能是众数</text>
+  <line x1="216" y1="55" x2="234" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA5)"/>
+  <line x1="444" y1="55" x2="462" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA5)"/>
+  <line x1="216" y1="167" x2="234" y2="167" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA5)"/>
+  <line x1="444" y1="167" x2="462" y2="167" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA5)"/>
+  <line x1="340" y1="98" x2="340" y2="122" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA5)"/>
+  <text x="8" y="226" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">One line: 32 studies, 1990 pairs: secure is the majority type everywhere, but one country's labs differ more than countries do.</text>
+  <text x="8" y="242" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">Numbers to keep: 32 studies · 1990 pairs · 65% secure · 1.5x within-country variation · Bonferroni 0.05/32 = 0.0016.</text>
+  </svg>
 </div>
 
 <!-- ============ 0 ============ -->
@@ -385,6 +502,41 @@ body.dark .ask-land { color: #fde047; }
   </ul>
 
   <p class="small">Back to the briefing: your supervisor's rule was "database only, no new infants". The researchers worked under exactly that constraint — and turned it into a strength, because those inclusion criteria made 32 different labs' data comparable in the first place.</p>
+  <div class="sim-box" id="sim-t1">
+  <h4>🧪 Concept slider: how many comparisons before chance hands you a "finding"?</h4>
+  <p class="sim-sub">Each test is run at the usual 5% level. Slide the number of comparisons and watch the chance of at least one false positive (a Type 1 error). This is the risk the Bonferroni approach was there to control.</p>
+  <div class="sim-row">
+    <label for="t1N">Number of comparisons</label>
+    <input type="range" id="t1N" min="1" max="32" step="1" value="10">
+    <span class="sim-val" id="t1Nv">10</span>
+  </div>
+  <div class="sim-out">
+    <svg viewBox="0 0 600 168" role="img" aria-label="Curve of the probability of at least one false positive against the number of comparisons">
+      <line x1="50" y1="140" x2="570" y2="140" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="44" y="143" font-size="9" fill="#64748b" font-weight="400" text-anchor="end">0%</text>
+      <line x1="50" y1="110.0" x2="570" y2="110.0" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="44" y="113.0" font-size="9" fill="#64748b" font-weight="400" text-anchor="end">25%</text>
+      <line x1="50" y1="80.0" x2="570" y2="80.0" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="44" y="83.0" font-size="9" fill="#64748b" font-weight="400" text-anchor="end">50%</text>
+      <line x1="50" y1="50.0" x2="570" y2="50.0" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="44" y="53.0" font-size="9" fill="#64748b" font-weight="400" text-anchor="end">75%</text>
+      <line x1="50" y1="20" x2="570" y2="20" stroke="#e2e8f0" stroke-width="1"/>
+      <text x="44" y="23" font-size="9" fill="#64748b" font-weight="400" text-anchor="end">100%</text>
+      <text x="66.25" y="156" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">1</text>
+      <text x="180.0" y="156" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">8</text>
+      <text x="310.0" y="156" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">16</text>
+      <text x="440.0" y="156" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">24</text>
+      <text x="570.0" y="156" font-size="9.5" fill="#64748b" font-weight="400" text-anchor="middle">32</text>
+      <path d="M66.2,134.0 L82.5,128.3 L98.8,122.9 L115.0,117.7 L131.2,112.9 L147.5,108.2 L163.8,103.8 L180.0,99.6 L196.2,95.6 L212.5,91.8 L228.8,88.3 L245.0,84.8 L261.2,81.6 L277.5,78.5 L293.8,75.6 L310.0,72.8 L326.2,70.2 L342.5,67.7 L358.8,65.3 L375.0,63.0 L391.2,60.9 L407.5,58.8 L423.8,56.9 L440.0,55.0 L456.2,53.3 L472.5,51.6 L488.8,50.0 L505.0,48.5 L521.2,47.1 L537.5,45.8 L553.8,44.5 L570.0,43.2" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+      <line id="t1Stem" x1="212.5" y1="91.9" x2="212.5" y2="140" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <circle id="t1Dot" cx="212.5" cy="91.9" r="5.5" fill="#ea580c"/>
+      <text x="310" y="166" text-anchor="middle" font-size="9.5" fill="#64748b">number of separate tests</text>
+    </svg>
+    <p class="sim-verdict" id="t1Verdict"></p>
+    <p class="sim-note">The curve is P(at least one false positive) = 1 - 0.95<sup>n</sup>, the textbook's point about running many tests at once. Van IJzendoorn and Kroonenberg used the Bonferroni approach so that the 32 studies did not produce a finding that was only chance.</p>
+    <button class="sim-reset" type="button" id="t1Reset">↺ Reset</button>
+  </div>
+</div>
   <div class="cn-note">
     <p><strong>中文理解：</strong>方法先记三个数：一项元分析，合并了 32 项研究里的 1990 对母婴，数据全部是二次的。四条纳入门槛缺一不可：婴儿不超过 2 岁，样本至少 35 对，参加者为典型发展且没有双胞胎，每名婴儿只出现一次（样本重叠的研究直接剔除）。统计工具两件：chi-squared（卡方检验：看分类数据的差异是否超出碰巧范围）加 correspondence analysis（对应分析：比较国家内与国家间的分布），再加 Bonferroni 校正防「假阳性」。最容易被问到的点：这是二次数据研究，全程没有观察任何新婴儿。</p>
   </div>
@@ -504,6 +656,47 @@ body.dark .ask-land { color: #fde047; }
   </div>
   <p class="small">A fair verdict: the method is honest about its own limits. Selection criteria, Bonferroni and secondary data make the global picture trustworthy; the SES confound, the missing regions and the imposed etic mean the <em>cultural</em> interpretation of each gap needs caution.</p>
   <div class="exam-tip"><strong>Exam tip:</strong> the 8-mark evaluation is marked AO1 4 + AO3 4. Spend the AO1 marks on aim, method and findings (meta-analysis of 32 studies, 1990 pairs, B 65% / A 21% / C 14%, intra-cultural variation 1.5×), then make linked AO3 judgements — for example: strict selection criteria + Bonferroni <em>support</em> validity, but the SES confound + missing regions + imposed etic <em>limit</em> how far the "culture" part of the story can be pushed.</div>
+  <h3 id="s4-ev">📌 AO3 Evidence Card（证据速查：数字与评价 → 概念）</h3>
+<p>这页的 8 分题只考两件事：<strong>结果怎么读</strong>（B 65% 处处多数、国内 1.5 倍、华裔美国 B 50%）和<strong>评价怎么配数字</strong>（强项配 Bonferroni 与近 2000 对，弱点配 SES、地区缺口、日本 imposed etic）。数字对不上评价的答案拿不到 AO3。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td>Table 4.1 — overall distribution</td><td>B (secure) 65%, A (avoidant) 21%, C (resistant) 14% across the combined sample.</td><td>Secure attachment is the majority type — supports Bowlby's claim of a universal need for attachment</td><td>The same table contradicts the chapter text's "Type A was the mode in seven of eight countries" — see the erratum</td></tr>
+<tr><td>Table 4.1 — within vs between</td><td>Variation between studies inside one country was 1.5 times the variation between countries; widest in Germany and the US.</td><td>Culture at the national level explains less than local context — careful with small-sample national claims</td><td>Countries differ in modest ways only; domestic variation is where the real differences lie</td></tr>
+<tr><td>Li-Repac (1982) — Chinese American sample</td><td>Only 50% Type B; Type A and Type C were distributed equally at 25% each.</td><td>Even within one country a subgroup can fall below the secure norm — no simple "Western vs Eastern" split</td><td>One sample; cannot be generalised to all Chinese American families</td></tr>
+<tr><td>Selection criteria (32 studies)</td><td>Only studies with infants aged two or under, samples of 35+ pairs, typically developing singletons (no twins), and non-overlapping samples were included.</td><td>Strict, comparable selection increases validity</td><td>Excludes small or atypical studies — which may be exactly where unusual results hide</td></tr>
+<tr><td>Bonferroni approach</td><td>A correction was applied to reduce the likelihood of a Type 1 error when many comparisons were made.</td><td>Statistical caution; the reported differences are unlikely to be chance</td><td>Very conservative: with 32 studies the bar per test is 0.05/32 = 0.0016</td></tr>
+<tr><td>US subsample (18 studies)</td><td>The US data combined 18 studies and matched the global distribution, while several individual US studies showed more Type C than Type A.</td><td>Large-scale secondary data increases external validity within a culture</td><td>Also proves how misleading single small studies can be</td></tr>
+<tr><td>Socioeconomic status (SES)</td><td>Some included studies sampled professional families, others low-income areas.</td><td>A confounding variable: intra-cultural differences may be economic rather than cultural</td><td>SES was not controlled, so the cultural explanation is weakened</td></tr>
+<tr><td>Coverage of world regions</td><td>No studies came from South America, Africa or Eastern Europe, and only one from Asia.</td><td>Findings lack population validity</td><td>Remote, less globalised regions might show bigger cultural differences</td></tr>
+<tr><td>Japanese studies — imposed etic</td><td>Infants may have been classified Type C from extreme separation distress that was a temporary reaction to the testing situation, especially in traditional families.</td><td>A validity weakness of applying the SSP across cultures</td><td>No direct measure of whether the distress was typical</td></tr>
+<tr><td>Secondary data — ethics</td><td>Data already collected were re-analysed; no additional infant was put through the Strange Situation.</td><td>No ethical issues arise in the current study</td><td>The original participants' consent and distress are not re-examined here</td></tr>
+</table>
+<div class="drag-quiz">
+  <p class="dq-head">🖱️ Drag &amp; Drop: result, strength, weakness - or neither?</p>
+  <p class="dq-sub">把每张卡放进最该去的一格：这项研究发现了什么（结果）／哪些做法让它可信（强项）／哪里站不住（弱点）／不能当成结果的东西（课本印错的那句）。</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="F" data-why="全球总分布：安全型是多数类型。">合并 32 项研究：B 65%、A 21%、C 14%。</div>
+    <div class="dq-card" data-answer="F" data-why="文化单位内部的差异大于国家之间的差异。">一国之内的研究差异，是国与国之间差异的 1.5 倍。</div>
+    <div class="dq-card" data-answer="F" data-why="同一国内不同研究能差很多，合并后才回到总分布。">德国和美国的国内差异最大；美国 18 项研究合并后与全球分布接近。</div>
+    <div class="dq-card" data-answer="F" data-why="同一国家里的一个群体也会低于安全型常态。">Li-Repac (1982) 华裔美国样本：B 只有 50%，A 与 C 各 25%。</div>
+    <div class="dq-card" data-answer="S" data-why="严格纳入标准让 32 项研究可以放在同一张表里比较。">原始数据要同时满足：≤2 岁；≥35 对；无双胞胎；样本不重叠。</div>
+    <div class="dq-card" data-answer="S" data-why="降低 Type 1 错误（把碰巧当显著）的概率。">用 Bonferroni 校正处理大量比较。</div>
+    <div class="dq-card" data-answer="S" data-why="不用新招被试就得到大而多样的样本，外部效度更高。">用二次数据合并近 2000 对，美国部分覆盖 18 项研究多个州。</div>
+    <div class="dq-card" data-answer="W" data-why="SES 没有控制，国内差异可能来自经济而不是文化。">有的研究取职业家庭，有的取低收入社区。</div>
+    <div class="dq-card" data-answer="W" data-why="人口效度不足，结论不能直接套到所有文化。">研究缺南美、非洲与东欧，亚洲也仅一项。</div>
+    <div class="dq-card" data-answer="W" data-why="imposed etic：把美国程序套到别国，解释了不属于它的行为。">日本婴儿的极端分离哭闹，可能是对陌生实验室情境的暂时反应。</div>
+    <div class="dq-card" data-answer="W" data-why="只有定量数据，丢掉行为背后的意义。">全部分析都是分类百分比，没有访问这些东西对家庭意味着什么。</div>
+    <div class="dq-card" data-answer="X" data-why="课本正文这句与同页表 4.1（B 65% 对 A 21%）冲突，属于印刷错误，不能当结果引用。">「Type A 是八国中七国的众数」。</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="F"><h5>结果（数字）</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="S"><h5>评价：强项</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="W"><h5>评价：弱点</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="X"><h5>不是结果：印刷错误</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
   <div class="green-box">
     <h4>Close the loop</h4>
     <p class="small">Your two briefing questions now have answers. Cross-national generalisation is possible but modest: secure attachment is the majority type in every country (65% globally), so the big picture is similar, but with intra-cultural variation 1.5 times larger than the between-country gap, and whole regions missing from the data, a small local sample cannot stand in for a nation. The database, not the observation room, turned out to be the tool that could answer the question.</p>
@@ -628,6 +821,7 @@ body.dark .ask-land { color: #fde047; }
   <div class="keyterm-box"><span class="kt">population validity</span><br><span class="zh">人口效度：结论能否推广到更大范围的人群；南美、非洲、东欧零研究，亚洲只有一项，限制了本研究的推广</span></div>
 </section>
 
+</main>
 <button class="back-to-top" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 </div>
 
@@ -770,6 +964,120 @@ body.dark .ask-land { color: #fde047; }
     });
   });
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+(function () {
+  var r = document.getElementById('t1N');
+  if (!r) return;
+  var out = document.getElementById('t1Verdict'), vv = document.getElementById('t1Nv');
+  var dot = document.getElementById('t1Dot'), stem = document.getElementById('t1Stem');
+  function upd() {
+    var n = +r.value;
+    var p = 1 - Math.pow(0.95, n);
+    var x = 50 + n * (520 / 32), y = 140 - p * 120;
+    vv.textContent = n;
+    dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', y.toFixed(1));
+    stem.setAttribute('x1', x.toFixed(1)); stem.setAttribute('x2', x.toFixed(1));
+    stem.setAttribute('y1', y.toFixed(1));
+    var msg = n + ' tests at the 5% level: the chance of at least one false positive is ' + (p * 100).toFixed(1) + '%.';
+    if (n >= 10) msg += ' Bonferroni asks for p < 0.05/' + n + ' = ' + (0.05 / n).toFixed(4) + ' per test.';
+    else msg += ' Bonferroni would ask for p < 0.05/' + n + ' = ' + (0.05 / n).toFixed(4) + ' per test.';
+    out.textContent = msg;
+    out.style.color = document.body.classList.contains('dark') ? '#fdba74' : '#9a3412';
+  }
+  r.addEventListener('input', upd);
+  document.getElementById('t1Reset').addEventListener('click', function () { r.value = 10; upd(); });
+  upd();
+})();
+
 </script>
 </body>
 </html>

@@ -225,6 +225,80 @@ body.dark .ask-land { color: #fde047; }
 .small { font-size: .84em; color: var(--text-secondary); }
 .tight { margin: 6px 0; }
 .tight li { margin: 3px 0; }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
 </style>
 
 <div class="container">
@@ -299,6 +373,49 @@ body.dark .ask-land { color: #fde047; }
     <li><strong>How does language actually arrive?</strong> Five stages in a fixed order, but the ages are only guides. The big argument is <em>why</em>: rewarded habits (Skinner), an inborn language device (Chomsky), or a mix of biology and social interaction (the interactionists).</li>
     <li><strong>The recurring theme is "underestimated or overestimated?"</strong> Study after study shows children can do things earlier than Piaget claimed, when the task is made simpler or more familiar. That same question runs through every theory on this page.</li>
   </ol>
+</div>
+
+<div class="tc-map">
+  <svg viewBox="0 0 680 246" role="img" aria-label="Topic map: Piaget mechanism and four stages, Vygotsky ZPD, language stages, three language theories, evaluation">
+  <defs><marker id="arA3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#64748b"/></marker></defs>
+  <rect x="8" y="12" width="208" height="86" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="18" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">① Piaget 的机制（§1）</text>
+  <text x="18" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">图式：思维的单元，用来理解世界</text>
+  <text x="18" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">同化 = 用旧图式套新对象</text>
+  <text x="18" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">顺应 = 改图式；平衡 = 两者调平</text>
+  <rect x="236" y="12" width="208" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="246" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">② 四个阶段（§2–§3）</text>
+  <text x="246" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">感知运动 0–2：客体永久性</text>
+  <text x="246" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">前运算 2–7：自我中心、不守恒</text>
+  <text x="246" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">具体 7–11 → 形式 11+：演绎推理</text>
+  <rect x="464" y="12" width="208" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="474" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">③ Vygotsky 的 ZPD（§4）</text>
+  <text x="474" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">独立能做到 ↔ 有人帮才做到</text>
+  <text x="474" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">两者之间那一截就是 ZPD</text>
+  <text x="474" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">MKO 给脚手架，能力上去就撤</text>
+  <rect x="8" y="124" width="208" height="86" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="18" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">④ 语言阶段（§5，0–5 岁）</text>
+  <text x="18" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">0–12 月：分辨音位、咿呀</text>
+  <text x="18" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">18 月约 30 词；18–24 月电报式</text>
+  <text x="18" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">2–3 岁过度概括：goed、tooths</text>
+  <rect x="236" y="124" width="208" height="86" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="246" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">⑤ 三家语言理论（§6–§8）</text>
+  <text x="246" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">Skinner：强化塑造早期发音</text>
+  <text x="246" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">Chomsky：LAD、普遍语法、关键期</text>
+  <text x="246" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">互动论：LASS、儿向语、私人言语</text>
+  <rect x="464" y="124" width="208" height="86" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="474" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">⑥ 评价（§9–§10）</text>
+  <text x="474" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">低估幼儿：Borke 67–93%</text>
+  <text x="474" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">高估青少年：Martorano 10%</text>
+  <text x="474" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">语言：Hirsh-Pasek 20% 的句子错</text>
+  <line x1="216" y1="55" x2="234" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA3)"/>
+  <line x1="444" y1="55" x2="462" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA3)"/>
+  <line x1="216" y1="167" x2="234" y2="167" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA3)"/>
+  <line x1="444" y1="167" x2="462" y2="167" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA3)"/>
+  <line x1="340" y1="98" x2="340" y2="122" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA3)"/>
+  <text x="8" y="226" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">One line: Piaget builds the stages, Vygotsky adds the helper, and the language debate asks what the child brings versus what talk gives.</text>
+  <text x="8" y="242" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">Numbers to keep: 3.5 months (Baillargeon) · 63% (McGarrigle) · 10% vs 90% (Martorano vs Overton) · 20% (Hirsh-Pasek).</text>
+  </svg>
 </div>
 
 <!-- ============ 0 ============ -->
@@ -534,6 +651,36 @@ body.dark .ask-land { color: #fde047; }
     <text x="340" y="170" text-anchor="middle" font-size="11.5" fill="#475569">Figure: the ZPD sits between independent ability and what is unreachable.</text>
   </svg>
   <p class="small">Back to the parent: Vygotsky's answer is not "push harder" but "find the ZPD" — tasks just beyond the child's own reach, with a partner who adjusts help and then withdraws it.</p>
+  <div class="sim-box" id="sim-zpd">
+  <h4>🧪 Concept slider: where does this child sit against the task?</h4>
+  <p class="sim-sub">The task is fixed at difficulty 60 (the dashed line). Slide the child's current competence. Green means the child can already do it alone, orange is the ZPD where scaffolding works, red is too far beyond the ZPD even for a helper.</p>
+  <div class="sim-row">
+    <label for="zpdV">Child's current competence</label>
+    <input type="range" id="zpdV" min="0" max="100" step="1" value="48">
+    <span class="sim-val" id="zpdVv">48</span>
+  </div>
+  <div class="sim-out">
+    <svg viewBox="0 0 600 150" role="img" aria-label="ZPD bar with the task fixed at 60 and a moving pointer for the child's competence">
+      <rect x="50" y="70" width="189" height="26" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+      <rect x="239" y="70" width="135" height="26" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+      <rect x="374" y="70" width="216" height="26" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+      <text x="144" y="87" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">超出 ZPD</text>
+      <text x="306" y="87" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">ZPD</text>
+      <text x="482" y="87" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">独立完成</text>
+      <line x1="374" y1="52" x2="374" y2="104" stroke="#1e293b" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <text x="374" y="44" text-anchor="middle" font-size="10.5" fill="#1e293b">task = 60</text>
+      <text x="50" y="116" text-anchor="middle" font-size="9.5" fill="#64748b">0</text>
+      <text x="239" y="116" text-anchor="middle" font-size="9.5" fill="#64748b">35</text>
+      <text x="374" y="116" text-anchor="middle" font-size="9.5" fill="#64748b">60</text>
+      <text x="590" y="116" text-anchor="middle" font-size="9.5" fill="#64748b">100</text>
+      <path id="zpdPtr" d="M0,0 L-7,-11 L7,-11 z" transform="translate(309,70)" fill="#7c3aed"/>
+      <text x="50" y="140" font-size="10" fill="#64748b">Model only: the numbers mark the three zones described by the theory, not measured scores.</text>
+    </svg>
+    <p class="sim-verdict" id="zpdVerdict"></p>
+    <p class="sim-note">Definitions follow the textbook (Book 2, Ch.2): the ZPD is the gap between what a learner can do alone and what they can do with guidance from a more knowledgeable other (MKO). Scaffolding is the support that closes that gap and is withdrawn as competence grows.</p>
+    <button class="sim-reset" type="button" id="zpdReset">↺ Reset</button>
+  </div>
+</div>
   <div class="cn-note">
     <p><strong>中文理解：</strong>Vygotsky 和 Piaget 的分歧：一个靠自己探索，一个靠社会互动。ZPD 是「自己能做到的」和「有人帮才能做到的」之间的那一截；MKO 是有知识的人，scaffolding 是他给的支架，最好的支架会随孩子变强而逐步撤掉。证据两正一反：Conner 说亲子互动质量预测后来的独立表现（但只测了 2 岁）；Odden & Rochat 说萨摩亚社会等级高，成人很少 scaffold，理论可能民族中心；Haider & Yasmin 的同伴辅导让 10–11 岁孩子阅读显著进步，是应用证据。</p>
   </div>
@@ -804,6 +951,51 @@ body.dark .ask-land { color: #fde047; }
   </div>
   <p class="small">Verdict: the three theories are not simply rivals. Skinner best explains the shaping of early sounds, Chomsky the speed and rule-governed errors of grammar, and interactionists the role of the social partner. The exam rewards saying which evidence fits which claim.</p>
   <div class="exam-tip"><strong>Exam tip:</strong> for a 2-mark "explain one weakness", name the study and state the consequence, e.g. "Hirsh-Pasek et al. found mothers responded no differently to grammatical and ungrammatical speech, so parents do not reinforce correct grammar as Skinner claimed." For the 8-mark scenario question, apply the theory to the named child and the context given.</div>
+  <h3 id="s10-ev">📌 AO3 Evidence Card（证据速查：课本数据与评价 → 概念）</h3>
+<p>这一页的评价题只有两条主线。<strong>认知发展</strong>：说 Piaget 低估幼儿就报 Baillargeon、Borke、McGarrigle 的数字，说他高估青少年就报 Martorano（别忘 Overton 的反驳）。<strong>语言理论</strong>：说 Skinner 解释不了语法就报 Hirsh-Pasek 的 20%，说 Chomsky 的普遍语法站不住就报 Riau Indonesian 和 Jim，说互动论不能一刀切就报 Kaluli。下表把名字、数字和它们各自支撑的概念配在一起。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td>Baillargeon et al. (1987)</td><td>Babies as young as three and a half months looked longer at impossible events (the toy that vanished), taken as surprise and therefore object permanence.</td><td>Children are more competent than Piaget claimed — he underestimated infants</td><td>Looking time is indirect; Jackson and Sirois argued she overestimated, e.g. pupil dilation</td></tr>
+<tr><td>Borke (1975)</td><td>Simplifying the Three Mountains task (Grover puppet, turntable) gave four-year-olds 67% success; with a familiar scene of animals and people, 93%.</td><td>Egocentrism is partly produced by the task, not by the stage</td><td>A changed task is no longer Piaget's original measure</td></tr>
+<tr><td>McGarrigle &amp; Donaldson (1974)</td><td>63% of four- to six-year-olds passed conservation tasks when a playful teddy "accidentally" muddled the counters.</td><td>Demand characteristics of Piaget's procedure lowered children's scores</td><td>Naturalistic trick may not test the same concept; age range wide</td></tr>
+<tr><td>Martorano (1977)</td><td>80 females aged 11–17 on ten tasks including the pendulum: scores rose with age, yet under 60% of 17-year-olds passed the pendulum and only 10% reasoned formally across all ten.</td><td>Challenges the age at which formal operations are said to appear</td><td>Overton et al. (1987): over 90% of 17-year-olds succeeded when problems were phrased in familiar, meaningful ways</td></tr>
+<tr><td>Price-Williams et al. (1969)</td><td>Children from Mexican families who made pottery solved mass, number and liquid conservation much earlier than matched children.</td><td>Experience with the materials, not only age, sets the rate of development — ethnocentric critique</td><td>Specific tasks and culture; not a test of the whole stage</td></tr>
+<tr><td>Goldstein et al. (2003)</td><td>Eight-month-olds whose mothers smiled every time the baby made a sound babbled more and more maturely than the group whose mothers smiled non-contingently.</td><td>Supports Skinner: contingent reinforcement shapes early speech sounds</td><td>Sounds only, not grammar; laboratory setting</td></tr>
+<tr><td>Brown &amp; Hanlon (1970)</td><td>Three families observed for two years: parents responded to the meaning of what the child said and rarely disapproved of ungrammatical speech.</td><td>Against Skinner: parents do not reinforce grammatical accuracy</td><td>Only three families; observation cannot show what parents noticed internally</td></tr>
+<tr><td>Hirsh-Pasek et al. (1984)</td><td>Content analysis of 40 upper-middle-class American mothers: 20% of children's utterances were ungrammatical, yet approval did not differ for grammatical and ungrammatical speech.</td><td>Overgeneralisation errors would not survive reinforcement — evidence against Skinner</td><td>Middle-class American sample; approval coding coarse</td></tr>
+<tr><td>Greenberg (1963)</td><td>Proposed 45 language universals from 30 languages (e.g. Pakistan, Colombia, Senegal).</td><td>Basis of Chomsky's claim that all human languages share a universal grammar</td><td>Riau Indonesian does not share them — beta bias, ignores linguistic diversity</td></tr>
+<tr><td>Sachs et al. (1981) — Jim</td><td>A hearing child of deaf parents heard plenty of speech from television and radio but made extremely limited progress.</td><td>Input alone is not enough; interaction with a responsive speaker is needed</td><td>Single case; passive listening gives no feedback</td></tr>
+<tr><td>Genie (Curtiss, 1978; Jones, 1995)</td><td>Discovered in Los Angeles after 10 years of isolation: a large vocabulary and meaningful multi-word utterances ("I like hear music ice cream truck"), but syntax stayed primitive.</td><td>Supports Lenneberg's critical period for Chomsky</td><td>Jones (1995): her plateau may follow later trauma, not the loss of the critical period</td></tr>
+<tr><td>Ramírez-Esparza et al. (2017)</td><td>Parentese at 11 months correlated with language at 24 and 33 months; the most-parentese group produced on average 400 more words at 33 months.</td><td>Supports the interactionist LASS and parentese</td><td>Parents who used most parentese also talked more at 33 months — confound</td></tr>
+<tr><td>Ochs &amp; Schieffelin (1984) — Kaluli</td><td>Kaluli parents in Papua New Guinea do not speak to infants until the infants can talk back; no parentese, minimal interaction, language still acquired.</td><td>Parentese is not universal — limits the interactionist account</td><td>Ethnographic observation, one community</td></tr>
+</table>
+<div class="drag-quiz">
+  <p class="dq-head">🖱️ Drag &amp; Drop: which claim or theory does it belong to?</p>
+  <p class="dq-sub">每张卡是一段儿童行为或一条研究结果。放进它直接支撑（或直接挑战）的那一格：Piaget 机制；挑战 Piaget；Skinner；Chomsky；互动论。</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="P" data-why="同化 assimilation：把新对象放进旧图式来理解。">婴儿把每个新东西都塞进嘴里试一试，这是用已有图式去接纳新刺激。</div>
+    <div class="dq-card" data-answer="P" data-why="具体运算阶段：能去中心、能逆转操作。">七岁孩子能说出「倒回原来那个杯子就一样多」，守恒和可逆出现了。</div>
+    <div class="dq-card" data-answer="PX" data-why="低估幼儿：换任务后成绩上去了，说明原来的失败部分是任务造成的。">Borke (1975) 把三山简化成熟悉场景后，67–93% 的 4 岁幼儿能选对别人的视角。</div>
+    <div class="dq-card" data-answer="PX" data-why="需求特征：成人郑重其事拆开重排，孩子就以为数量一定变了。">McGarrigle &amp; Donaldson (1974)：木偶熊「不小心」弄乱饼干时，63% 的 4–6 岁幼儿通过守恒。</div>
+    <div class="dq-card" data-answer="PX" data-why="高估青少年：形式运算不像 Piaget 说的那样在 11 岁普遍出现。">Martorano (1977)：17 岁不到 60% 通过钟摆，只有 10% 在十项任务里都用形式运算。</div>
+    <div class="dq-card" data-answer="S" data-why="相倚强化：父母的笑随婴儿的声音出现，就塑造了发声。">Goldstein et al. (2003)：妈妈在孩子每次发声时都笑的那组，8 个月婴儿咿呀更多、更成熟。</div>
+    <div class="dq-card" data-answer="S" data-why="挑战 Skinner：父母没有在强化「说对语法」。">Brown &amp; Hanlon (1970)：父母只回应孩子说的意思，几乎不纠正不合语法的话。</div>
+    <div class="dq-card" data-answer="C" data-why="过度概括支持先天论：规则由内部形成，不是模仿来的。">孩子说出 "goed" 和 "tooths"，从没听大人这样说过，说明他们在自己推规则。</div>
+    <div class="dq-card" data-answer="C" data-why="关键期：LAD 需要在特定年龄窗口内被使用。">Lenneberg (1967)：青春期前没接触第一语言，之后就很难学会复杂语法。</div>
+    <div class="dq-card" data-answer="I" data-why="LASS 与儿向语：成人以儿童为中心说话的方式帮助语言习得。">Ramírez-Esparza et al. (2017)：11 个月听到最多儿向语的孩子，33 个月平均多会 400 个词。</div>
+    <div class="dq-card" data-answer="I" data-why="光有输入不够，需要有回应的社会互动。">Sachs et al. (1981)：Jim 从电视和广播听到大量语言，进步却极小。</div>
+    <div class="dq-card" data-answer="I" data-why="互动论不是一刀切：儿向语是常见但不是必需的。">Ochs &amp; Schieffelin (1984)：Kaluli 父母不跟婴儿说儿向语，孩子照样习得语言。</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="P"><h5>Piaget 的机制</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="PX"><h5>挑战 Piaget</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="S"><h5>Skinner 学习论</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="C"><h5>Chomsky 先天论</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="I"><h5>互动论（Vygotsky / Bruner）</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
   <div class="green-box">
     <h4>Close the loop</h4>
     <p class="small">Back to the parent who asked whether money and effort can speed up a child. The answer from this page is conditional. Piaget says the sequence cannot be skipped, so drilling a child into the next stage will not work; but the many "underestimated" findings show a well-chosen, familiar task reveals more than a standard test. Vygotsky says the useful investment is time with a partner who finds the ZPD and withdraws help. The language theories say input matters, but so do rules the child brings and the social context around them.</p>
@@ -951,6 +1143,7 @@ body.dark .ask-land { color: #fde047; }
   <div class="keyterm-box"><span class="kt">joint attention / neontocracy</span><br><span class="zh">共同注意 / 儿童中心文化：两人协调关注同一事物 / 高度重视儿童的文化（Lancy），会使其他文化被不公评判</span></div>
 </section>
 
+</main>
 <button class="back-to-top" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 </div>
 
@@ -1135,6 +1328,124 @@ body.dark .ask-land { color: #fde047; }
     });
   });
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+(function () {
+  var r = document.getElementById('zpdV');
+  if (!r) return;
+  var out = document.getElementById('zpdVerdict'), vv = document.getElementById('zpdVv');
+  var ptr = document.getElementById('zpdPtr');
+  var TASK = 60;
+  function upd() {
+    var v = +r.value, gap = TASK - v;
+    vv.textContent = v;
+    ptr.setAttribute('transform', 'translate(' + (50 + v * 5.4) + ',70)');
+    var t;
+    if (gap >= 25) {
+      t = 'Gap ' + gap + ' — beyond the ZPD. Even with an MKO beside the child, direct demonstration cannot land: break the task into smaller steps or go back to a part the child already knows.';
+    } else if (gap > 0) {
+      t = 'Gap ' + gap + ' — inside the ZPD. Scaffolding works here: model one step, direct attention, give immediate feedback, then withdraw each hint as the child takes it over.';
+    } else if (gap === 0) {
+      t = 'Level with the task (gap 0). The child can just manage it alone - withdraw the scaffolding before it turns into waiting for hints.';
+    } else {
+      t = 'Already independent (ahead of the task by ' + (-gap) + '). The task sits in the independent zone: the scaffolding should be withdrawn, or the child stops trying for itself.';
+    }
+    out.textContent = t;
+    out.style.color = document.body.classList.contains('dark') ? '#fdba74' : '#9a3412';
+  }
+  r.addEventListener('input', upd);
+  document.getElementById('zpdReset').addEventListener('click', function () { r.value = 48; upd(); });
+  upd();
+})();
+
 </script>
 </body>
 </html>

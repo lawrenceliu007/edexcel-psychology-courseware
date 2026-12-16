@@ -225,6 +225,80 @@ body.dark .ask-land { color: #fde047; }
 .small { font-size: .84em; color: var(--text-secondary); }
 .tight { margin: 6px 0; }
 .tight li { margin: 3px 0; }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
 </style>
 
 <div class="container">
@@ -292,6 +366,49 @@ body.dark .ask-land { color: #fde047; }
     <li><strong>Some of our best-known work fails the tests.</strong> Erikson's stage 7 cannot be falsified; Bowlby's 44 Thieves interviews cannot be replicated; Hazan and Shaver's love quiz ran on subjective memory.</li>
     <li><strong>Ethics is an "issue" only where people disagree.</strong> Genie's researchers were also her foster carers — was that care, exploitation, or both at once?</li>
   </ol>
+</div>
+
+<div class="tc-map">
+  <svg viewBox="0 0 680 246" role="img" aria-label="Topic map: scientific criteria, testing our own studies, evaluating theories and studies, ethics of Genie and Bowlby 44 Thieves, conclusions">
+  <defs><marker id="arA10" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#64748b"/></marker></defs>
+  <rect x="8" y="12" width="208" height="86" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="18" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">① 什么算科学（§1）</text>
+  <text x="18" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">理论要可证伪：错得出来才算科学</text>
+  <text x="18" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">研究要可复制、客观、实证</text>
+  <text x="18" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">Erikson 七阶段两头堵 → 不可证伪</text>
+  <rect x="236" y="12" width="208" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="246" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">② 测自己的研究（§2）</text>
+  <text x="246" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">Genie：追溯史、单个案 → 支持关键期</text>
+  <text x="246" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">Bowlby：访谈没录音 → 不可复制</text>
+  <text x="246" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">Hazan &amp; Shaver：回忆问卷有偏</text>
+  <rect x="464" y="12" width="208" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="474" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">③ 两套评价清单（§3）</text>
+  <text x="474" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">理论三条：证据、应用、对手比较</text>
+  <text x="474" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">五条：推广 / 应用 / 信度 / 效度 / 伦理</text>
+  <text x="474" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">两套别混：问理论别答伦理</text>
+  <rect x="8" y="124" width="208" height="86" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="18" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">④ 伦理：Genie（§4）</text>
+  <text x="18" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">反方：同意无意义、双重角色、隐私</text>
+  <text x="18" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">正方：关键期的真实检验、也在被照顾</text>
+  <text x="18" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">母亲起诉「过度测试」（PBS, 1997）</text>
+  <rect x="236" y="124" width="208" height="86" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="246" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">⑤ 伦理：Bowlby 1944（§4）</text>
+  <text x="246" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">1944 年英国没有伦理指南</text>
+  <text x="246" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">首字母匿名（Fred B）但细节可认人</text>
+  <text x="246" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">「cruel」敏感；转介家庭不知能退出</text>
+  <rect x="464" y="124" width="208" height="86" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="474" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">⑥ 结论（§2–§4）</text>
+  <text x="474" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">Genie 一案的三种判决要同时写</text>
+  <text x="474" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">作为研究：追溯、主观、不可复制</text>
+  <text x="474" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">证据要同伴，才改得动理论</text>
+  <line x1="216" y1="55" x2="234" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA10)"/>
+  <line x1="444" y1="55" x2="462" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA10)"/>
+  <line x1="216" y1="167" x2="234" y2="167" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA10)"/>
+  <line x1="444" y1="167" x2="462" y2="167" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA10)"/>
+  <line x1="340" y1="98" x2="340" y2="122" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA10)"/>
+  <text x="8" y="226" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">One line: first ask which checklist - falsifiability for theories; replicability, objectivity, evidence for studies; consent for ethics.</text>
+  <text x="8" y="242" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">Anchors: Erikson stage 7 (unfalsifiable) · Bowlby 1944 (unrecorded, initials) · Genie (dual roles, PBS 1997) · Hazan &amp; Shaver.</text>
+  </svg>
 </div>
 
 <!-- ============ 0 ============ -->
@@ -399,6 +516,34 @@ body.dark .ask-land { color: #fde047; }
   <p><strong>Objectivity.</strong> Hazan and Shaver asked adults to recall childhood from memory, and siblings remember the same home differently. Genie's researchers were also her therapists and foster carers — emotionally tied to her, and eager to see progress others might not. Dual roles damage objectivity; mindfulness researchers who taught their own classes had the same problem.</p>
   <p><strong>Empirical.</strong> Lorenz passes: goslings really do imprint on the first moving thing they see, and you can watch it happen. Evolutionary ideas are hard to test directly, but animal work makes them testable in part.</p>
   <p class="small">Back to Genie: one case, three verdicts — she weakens Bowlby's sensitive period, supports Lenneberg's critical period for grammar, and fails objectivity through its dual roles. That is exactly why the exam keeps returning to her.</p>
+  <div class="sim-box" id="sim-obj">
+  <h4>🧪 Concept slider: how close is the researcher to the person being taught or cared for?</h4>
+  <p class="sim-sub">Slide from an independent, blind observer to the researcher who is also the child's own carer. Watch what happens to objectivity: the closer the relationship, the more the researcher has expectations that can shape what they see - and the harder real consent becomes.</p>
+  <div class="sim-row">
+    <label for="objL">Researcher involvement</label>
+    <input type="range" id="objL" min="0" max="100" step="1" value="20">
+    <span class="sim-val" id="objLv">20</span>
+  </div>
+  <div class="sim-out">
+    <svg viewBox="0 0 600 132" role="img" aria-label="Colour scale of researcher involvement with a moving pointer">
+      <defs><linearGradient id="objG" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0%" stop-color="#16a34a"/><stop offset="50%" stop-color="#facc15"/><stop offset="100%" stop-color="#dc2626"/>
+      </linearGradient></defs>
+      <rect x="40" y="44" width="520" height="24" rx="6" fill="url(#objG)" opacity="0.85"/>
+      <path id="objPtr" d="M0,0 L-7,-11 L7,-11 z" transform="translate(144,46)" fill="#0f172a"/>
+      <text x="40" y="88" font-size="10" fill="#166534">independent / blind observer</text>
+      <text x="560" y="88" text-anchor="end" font-size="10" fill="#991b1b">also carer, teacher or therapist</text>
+      <text x="40" y="106" font-size="9.5" fill="#64748b">0</text>
+      <text x="170" y="106" text-anchor="middle" font-size="9.5" fill="#64748b">25</text>
+      <text x="300" y="106" text-anchor="middle" font-size="9.5" fill="#64748b">50</text>
+      <text x="430" y="106" text-anchor="middle" font-size="9.5" fill="#64748b">75</text>
+      <text x="560" y="106" text-anchor="end" font-size="9.5" fill="#64748b">100</text>
+    </svg>
+    <p class="sim-verdict" id="objVerdict"></p>
+    <p class="sim-note">The scale is a teaching model, not a measurement. Each band uses a real example from this topic: O'Connor's single-blind design; Ainsworth and Bell's two observers (0.93); teachers scoring their own pupils who knew the groups (Ashdown &amp; Bernard; Schonert-Reichl &amp; Lawlor); and Genie's researchers, who were also her therapists and foster carers.</p>
+    <button class="sim-reset" type="button" id="objReset">↺ Reset</button>
+  </div>
+</div>
   <div class="cn-note">
     <p><strong>中文理解：</strong>用四把尺子量本主题研究，记四组配对。可证伪性：Genie 支持语言关键期（词汇能补、语法补不回），Erikson 第七阶段两头堵、不可证伪，retrospective（追溯）让学习障碍这个替代解释永远排除不掉。可复制性：Bowlby 访谈没录音、笔记可能只记证实他的细节，复制不了；用公开 AAI 提纲的现代研究可以复制。客观性：Hazan &amp; Shaver 靠回忆问卷太主观；Genie 研究者身兼抚养人（dual role 双重角色）。实证性：Lorenz 印刻看得见，进化解释由此获得部分可测性。</p>
   </div>
@@ -508,6 +653,58 @@ body.dark .ask-land { color: #fde047; }
   <p>Bowlby's 44 Thieves raises the same issues from a different era. When he published in 1944, Britain had <strong>no ethical guidelines at all</strong> — the BPS code came decades later. He likely had parental consent, but mothers may not have known their children would appear in the report by first name. Anonymisation used initials (Fred B), yet so much family detail was included that people who knew them could identify them. One mother is described as "cruel" — sensitive information that could cause real psychological harm. And families referred by courts and schools may never have understood they could withdraw.</p>
   <div class="cn-note">
     <p><strong>中文理解：</strong>伦理议题用「正反两案」记。反方：Genie 无法给出同意，研究者和抚养人身份重叠造成利益冲突，退出权无法行使，隐私保不住；她母亲后来还起诉研究团队「过度残忍的测试」。正方：这个案例是两大关键期理论唯一的真实世界检验；研究者确实也在照顾和教她；伦理权衡本身就要算「不做研究的代价」。Bowlby 1944 年发表时英国没有任何伦理指南：可能有家长同意，但妈妈们未必知道孩子会以名字出现在报告里；用首字母匿名但细节多到能认人；一位母亲被描述为「cruel」（残忍）；被法院和学校转介来的家庭未必知道自己能退出。</p>
+  </div>
+<h3 id="s4-ev">📌 AO3 Evidence Card（证据速查：案例与数字 → 科学性与伦理标准）</h3>
+<p>这一页的 8 分和 4 分题只认<strong>两套清单</strong>与<strong>四个案例</strong>。理论用可证伪（Erikson 第七阶段两头堵）；研究用可复制、客观、实证（Bowlby 访谈没录音；Genie 追溯、双重角色；Lorenz 的鹅可观察）。伦理用「有人能不同意」：Genie 的母亲起诉、Bowlby 1944 年没有指南、首字母匿名仍能被认出。下表把每条证据配到它撑的那把尺子上。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td>Falsifiability (definition)</td><td>A theory is falsifiable if it is possible to show it is wrong; a theory that fits every possible outcome rules nothing out.</td><td>The single test a theory must pass to count as scientific</td><td>Judged at the level of the theory, not of one study</td></tr>
+<tr><td>Erikson — stage 7 (generativity)</td><td>High involvement (over-extension, burnout) and low involvement (stagnation) both count as negative outcomes, so helping helps and helping too much harms.</td><td>The textbook example of an unfalsifiable claim (Popper)</td><td>Applies to any stage theory that reads both extremes as failure</td></tr>
+<tr><td>Genie — the case as evidence</td><td>Found after years of isolation: a large vocabulary and meaningful multi-word utterances, but syntax stayed primitive; her history is retrospective.</td><td>Supports Lenneberg's critical period for grammar; weakens Bowlby's sensitive period for attachment</td><td>Retrospective history cannot rule out earlier learning difficulties; one case only</td></tr>
+<tr><td>Bowlby — 44 Thieves (1944)</td><td>Case notes were almost certainly never recorded as transcripts; notes may hold only the details that confirmed his diagnoses. Published before any British ethical guidelines; initials (Fred B) but enough family detail to identify; one mother described as "cruel"; families referred by courts and schools may not have known they could withdraw.</td><td>Fails replicability and raises consent, anonymity and confidentiality issues from a pre-guideline era</td><td>Selective recording cannot now be checked; the BPS code came decades later</td></tr>
+<tr><td>Genie — consent and dual roles</td><td>A vulnerable minor in state care; some of those testing her were also her foster carers and therapists.</td><td>Objectivity and ethics: conflict of interest; consent and withdrawal lose meaning</td><td>Dual roles also created genuine care and teaching, not only risk</td></tr>
+<tr><td>Genie — protection from harm</td><td>Her mother later sued the research team, accusing them of "excessive and outrageous testing" (PBS, 1997).</td><td>The case against the researchers</td><td>Hindsight judgement; the lawsuit is evidence of dispute, not of proven harm</td></tr>
+<tr><td>Genie — the case for research</td><td>A rare real-world test of critical periods for attachment and language that no experiment could create; researchers also taught her and one family fostered her.</td><td>Balancing protection against the cost of not doing research</td><td>One case cannot settle a theory; the knowledge gain is real but limited</td></tr>
+<tr><td>Hazan & Shaver — retrospective recall</td><td>Adults answered questionnaires about childhood attachment by recalling it; siblings remember the same home differently.</td><td>Objectivity threat: memory biases the data</td><td>Self-report about the past is not direct observation</td></tr>
+<tr><td>Lorenz — imprinting goslings</td><td>Goslings really do follow the first moving object they see, and the behaviour can be watched directly.</td><td>Empirical evidence in the classic sense</td><td>Animal evidence; evolutionary claims are only partly testable</td></tr>
+<tr><td>Modern attachment interviews (AAI)</td><td>A published schedule with standardised coding makes classification replicable.</td><td>Replicability strength of modern studies</td><td>Published procedure raises reliability but interview data still rely on coder judgement</td></tr>
+<tr><td>Computer models of language</td><td>Neural-network models test language theories without senses.</td><td>A challenge to the classic definition of "empirical"</td><td>Suggests definitions may lag behind methods rather than that the work is unscientific</td></tr>
+<tr><td>Evaluating theories versus studies</td><td>Theories: does supporting evidence outweigh conflicting evidence? Do applications work? How do they compare with rivals? Studies: generalisability, application, reliability, validity, ethics.</td><td>Two checklists that must not be mixed in the exam</td><td>A study can be reliable and still not test the theory the question asks about</td></tr>
+<tr><td>Gloria's observation (exam scenario)</td><td>Every pair observed for ten minutes, sampled in the same 30-second intervals; one slot may hold praise and taking-over, and coding may differ between observers.</td><td>Replicable plan (standardised), but inter-observer reliability not yet established</td><td>Coarse categories limit the validity of what the numbers mean</td></tr>
+</table>
+<div class="drag-quiz">
+  <p class="dq-head">🖱️ Drag &amp; Drop: which scientific or ethical test does it bear on?</p>
+  <p class="dq-sub">每张卡是一个事实或案例细节。放进它直接说明的那把尺子：可证伪性；可复制性；客观性；实证性；伦理。</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="F" data-why="可证伪性：两头都算对，就没办法证明它错。">Erikson 第七阶段：帮助别人有益，帮得太多也有害，所以任何结果都符合理论。</div>
+    <div class="dq-card" data-answer="F" data-why="关键期主张可被「过了关键期仍学会语法」的单个孩子推翻，所以它可证伪。">Genie 词汇能迅速扩大，语法却一直补不回来，支持 Lenneberg 的关键期。</div>
+    <div class="dq-card" data-answer="F" data-why="可证伪的检验必须是「原则上可能失败」的。">如果一个过了青春期才开始学语言的孩子说出了完整语法，Lenneberg 就被推翻。</div>
+    <div class="dq-card" data-answer="R" data-why="可复制性失败：别人无法重做，无法复查他的诊断。">Bowlby 的 44 小偷访谈几乎肯定没有录音，笔记可能只记了符合诊断的细节。</div>
+    <div class="dq-card" data-answer="R" data-why="程序写清、材料公开，别人能照做。">现代研究用公开发表、统一编码的成人依恋访谈提纲（AAI）。</div>
+    <div class="dq-card" data-answer="R" data-why="可复制性要求方法详细标准化、原始材料共享。">把观察程序写得含糊，问卷锁在抽屉里不公开。</div>
+    <div class="dq-card" data-answer="O" data-why="客观性：回忆带偏差，不是直接观察。">Hazan &amp; Shaver 让成人靠回忆童年来填问卷，同一家的兄弟姐妹记得各异。</div>
+    <div class="dq-card" data-answer="O" data-why="双重角色损害客观性（也损害同意与退出）。">Genie 的研究者同时是她的治疗师和寄养者，既想看到她进步，也在照顾她。</div>
+    <div class="dq-card" data-answer="O" data-why="期待效应：评分者知道预期，客观性受威胁。">老师给自家学生打分，又知道谁上了正念课（Schonert-Reichl；Ashdown）。</div>
+    <div class="dq-card" data-answer="EMP" data-why="实证性：通过感官观察到的证据。">劳伦兹让鹅跟着第一个移动物体走，这个现象能亲眼看到。</div>
+    <div class="dq-card" data-answer="EMP" data-why="算不算经典实证？挑战的是定义的边界。">用神经网络电脑模型检验语言理论，可机器没有感官。</div>
+    <div class="dq-card" data-answer="ETH" data-why="保护免受伤害：伦理争议真正闹到了法庭。">Genie 的母亲后来起诉研究团队「过度且离谱的测试」（PBS, 1997）。</div>
+    <div class="dq-card" data-answer="ETH" data-why="同意、隐私、保密的历史标准问题。">Bowlby 1944 年发表时英国没有任何伦理指南；首字母匿名但细节足以认人。</div>
+    <div class="dq-card" data-answer="ETH" data-why="退出权必须被真正告知。">经法院和学校转介来的家庭，可能从不知道自己随时可以退出。</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="F"><h5>可证伪性（理论）</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="R"><h5>可复制性（研究）</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="O"><h5>客观性</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="EMP"><h5>实证性</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="ETH"><h5>伦理</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
+  <div class="green-box">
+    <h4>Close the loop</h4>
+    <p class="small">Back to the girl in the basement. Genie is why this unit ends with two checklists. As <em>evidence</em> she weakens Bowlby's sensitive period for attachment and supports Lenneberg's critical period for grammar: her vocabulary grew quickly, her syntax did not. As a <em>study</em> she fails replicability and objectivity — her history is retrospective and the researchers were also her carers — and the ethics case cuts both ways: no meaningful consent or withdrawal, yet the knowledge was a rare real-world test no experiment could stage. Bowlby's 44 Thieves shows the same split from 1944: no ethical guidelines, initials-only anonymity, and interviews almost certainly never recorded, so his diagnoses cannot be re-checked. The rule for the exam: theories are judged by falsifiability, studies by replicability, objectivity and empirical evidence, and ethics by what reasonable people can disagree about.</p>
+    <p class="small"><strong>Reflect before the Exam Lab:</strong> suppose a new study of one boy who lived without language until eight reports that he now speaks in full sentences. Which single claim would he refute, and which feature of that study would you check first before believing the report?</p>
   </div>
 </section>
 
@@ -777,6 +974,118 @@ body.dark .ask-land { color: #fde047; }
     });
   });
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+(function () {
+  var r = document.getElementById('objL');
+  if (!r) return;
+  var out = document.getElementById('objVerdict'), vv = document.getElementById('objLv');
+  var ptr = document.getElementById('objPtr');
+  function upd() {
+    var v = +r.value;
+    vv.textContent = v;
+    ptr.setAttribute('transform', 'translate(' + (40 + v * 5.2).toFixed(1) + ',46)');
+    var t;
+    if (v <= 10) t = 'Independent and blind to condition: strongest objectivity. O\'Connor\'s single-blind design reduces researcher effects; double-blind reduces them further. The observer sees behaviour without knowing what is expected.';
+    else if (v <= 35) t = 'A separate coder, or two observers as a check. Ainsworth and Bell (1970) used a second observer to establish inter-observer reliability of 0.93 - that checks consistency of scoring, not unbiased interpretation.';
+    else if (v <= 65) t = 'The researcher is involved enough to have expectations: teachers scoring their own pupils who also knew the group (Ashdown &amp; Bernard; Schonert-Reichl &amp; Lawlor). Expectancy can shape the ratings - yet the same teachers know the children better than an outsider.';
+    else t = 'Dual role: the same person is researcher and therapist or foster carer (Genie). Consent and withdrawal lose their meaning, and the researcher badly wants to see progress. Harm to objectivity becomes an ethical conflict of interest as well.';
+    out.innerHTML = t;
+    out.style.color = document.body.classList.contains('dark') ? '#fdba74' : '#9a3412';
+  }
+  r.addEventListener('input', upd);
+  document.getElementById('objReset').addEventListener('click', function () { r.value = 20; upd(); });
+  upd();
+})();
+
 </script>
 </body>
 </html>

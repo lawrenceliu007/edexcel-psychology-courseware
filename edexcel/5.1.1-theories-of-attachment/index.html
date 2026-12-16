@@ -226,6 +226,80 @@ body.dark .ask-land { color: #fde047; }
 .small { font-size: .84em; color: var(--text-secondary); }
 .tight { margin: 6px 0; }
 .tight li { margin: 3px 0; }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
 </style>
 <div class="container">
 <nav class="nav-bar">
@@ -295,6 +369,48 @@ body.dark .ask-land { color: #fde047; }
     <li><strong>Describe the maternal deprivation hypothesis</strong> and the 44 Juvenile Thieves study, including the correct statistical test for its data.</li>
     <li><strong>Counter-pose evidence</strong>: Goldfarb and the Romanian orphans versus Bowlby's 1956 hospital study and the Koluchová twins.</li>
   </ul>
+</div>
+
+<div class="tc-map">
+  <svg viewBox="0 0 680 246" role="img" aria-label="Topic map: learning theories, O'Connor, Bowlby, deprivation vs privation, 44 thieves, evaluation">
+  <defs><marker id="arA1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#64748b"/></marker></defs>
+  <rect x="8" y="12" width="208" height="86" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="18" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">① 学习理论：爱是喂出来的</text>
+  <text x="18" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">经典条件反射：脸与食物配对</text>
+  <text x="18" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">操作条件反射：食物=初级强化物</text>
+  <text x="18" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">社会学习（Hay &amp; Vespo, 1988）：模仿</text>
+  <rect x="236" y="12" width="208" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="246" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">② O'Connor et al. (2013) RCT</text>
+  <text x="246" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">教家长更敏感（Incredible Years）</text>
+  <text x="246" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">家长行为变好：只在自由玩、收拾</text>
+  <text x="246" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">孩子的依恋类型：没有变</text>
+  <rect x="464" y="12" width="208" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="474" y="33" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">③ Bowlby：依恋是天生的</text>
+  <text x="474" y="52" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">社会释放器 · 关键期 / 敏感期</text>
+  <text x="474" y="67" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">单向性（7–12 个月）· 内部工作模型</text>
+  <text x="474" y="82" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">Harlow：安慰 &gt; 食物</text>
+  <rect x="8" y="124" width="208" height="86" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="18" y="145" font-size="12.5" fill="#0f172a" font-weight="700">④ 剥夺对私情缺失</text>
+  <text x="18" y="164" font-size="10.5" fill="#334155">Rutter (1981)：断掉 ≠ 从未形成</text>
+  <text x="18" y="179" font-size="10.5" fill="#334155">证据：罗马尼亚孤儿、Koluchová</text>
+  
+  <rect x="236" y="124" width="208" height="86" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="246" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">⑤ 44 Juvenile Thieves (1944)</text>
+  <text x="246" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">早期长期分离：小偷 39% vs 非 5%</text>
+  <text x="246" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">无情型中 86% vs 17%</text>
+  <text x="246" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">检验：卡方（独立组 + 称名数据）</text>
+  <rect x="464" y="124" width="208" height="86" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="474" y="145" font-size="12.5" fill="#0f172a" font-weight="700" text-anchor="start">⑥ 评价：两边都要有名字和数字</text>
+  <text x="474" y="164" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">支持：Linde 57% · Goldfarb 1943</text>
+  <text x="474" y="179" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">挑战：Bowlby 1956 · Kagan 1984</text>
+  <text x="474" y="194" font-size="10.5" fill="#334155" font-weight="400" text-anchor="start">判断：连续照顾 &gt; 喂食小时数（61% 无分离）</text>
+  <line x1="216" y1="55" x2="234" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA1)"/>
+  <line x1="444" y1="55" x2="462" y2="55" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA1)"/>
+  <line x1="216" y1="167" x2="234" y2="167" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA1)"/>
+  <line x1="444" y1="167" x2="462" y2="167" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA1)"/>
+  <line x1="340" y1="98" x2="340" y2="122" stroke="#64748b" stroke-width="1.6" marker-end="url(#arA1)"/>
+  <text x="8" y="226" font-size="10" fill="#64748b">One thread: learning theories put food first; Bowlby puts biology first; the 44 thieves put early separation on the table.</text><text x="8" y="240" font-size="10" fill="#64748b">§6 scores every claim from both sides, with a name and a number each.</text>
+  </svg>
 </div>
 
 <!-- ============ 0 ============ -->
@@ -479,6 +595,39 @@ body.dark .ask-land { color: #fde047; }
     <text x="340" y="155" text-anchor="middle" font-size="11" fill="#64748b">Age runs left to right; phase 3 is where Zhuangzhuang's behaviour would be easiest to see.</text>
   </svg>
   <p class="small">Back to Zhuangzhuang once more: he is around phase 3, where the preference for one figure peaks. His grandmother may be the busiest caregiver, but Bowlby predicts the hierarchy is organised by importance, not by feeding hours.</p>
+<div class="sim-box" id="sim-lorenz">
+  <h4>🧪 Concept slider: the imprinting window (Lorenz's goslings)</h4>
+  <p class="sim-sub">Slide to the age (hours after hatching) at which a gosling first sees a moving object. The marker shows where that moment falls on the time axis — this is the critical period Bowlby borrowed for human attachment.</p>
+  <div class="sim-row">
+    <label for="impH">Age at first sight of a moving object</label>
+    <input type="range" id="impH" min="0" max="40" step="1" value="18">
+    <span class="sim-val" id="impHV">18 h</span>
+  </div>
+  <div class="sim-out">
+    <svg viewBox="0 0 600 150" role="img" aria-label="Imprinting window on a time axis from 0 to 40 hours">
+      <rect x="60" y="55" width="150" height="34" rx="6" fill="#e2e8f0" stroke="#94a3b8"/>
+      <rect x="210" y="55" width="150" height="34" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+      <rect x="360" y="55" width="100" height="34" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+      <rect x="460" y="55" width="100" height="34" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+      <text x="135" y="76" font-size="10.5" fill="#334155" text-anchor="middle">窗口未开</text>
+      <text x="285" y="76" font-size="10.5" fill="#166534" text-anchor="middle" font-weight="700">印刻窗口</text>
+      <text x="410" y="76" font-size="10.5" fill="#854d0e" text-anchor="middle">关闭中</text>
+      <text x="510" y="76" font-size="10.5" fill="#991b1b" text-anchor="middle">无法印刻</text>
+      <text x="60" y="30" font-size="10" fill="#64748b" text-anchor="middle">0 h</text>
+      <text x="210" y="30" font-size="10" fill="#64748b" text-anchor="middle">12 h</text>
+      <text x="360" y="30" font-size="10" fill="#64748b" text-anchor="middle">24 h</text>
+      <text x="460" y="30" font-size="10" fill="#64748b" text-anchor="middle">32 h</text>
+      <text x="560" y="30" font-size="10" fill="#64748b" text-anchor="middle">40 h</text>
+      <line x1="60" y1="98" x2="560" y2="98" stroke="#cbd5e1" stroke-width="1"/>
+      <path id="impPtr" d="M0,0 L-7,-11 L7,-11 z" transform="translate(285,52)" fill="#ea580c"/>
+      <circle id="impDot" cx="285" cy="106" r="7" fill="#ea580c"/>
+      <text x="300" y="136" font-size="10" fill="#64748b">drag the slider: the pointer and dot move along the axis</text>
+    </svg>
+    <p class="sim-verdict" id="impVerdict"></p>
+    <p class="sim-note">Hours and the 12–24 h / 32 h boundaries are Lorenz's goslings as summarised in the textbook (Book 2, Ch.1). Human attachment uses Bowlby's softer <em>sensitive</em> period over roughly the first three years.</p>
+    <button class="sim-reset" type="button" id="impReset">↺ Reset</button>
+  </div>
+</div>
   <div class="cn-note">
     <strong>中文理解：五件套各记一个关键词</strong><br>
     ① <strong>天生论</strong>：依恋是进化产物，贴近保护者活下来的祖先把这个倾向写进了基因；② <strong>社会释放器</strong>：哭、笑、对视是「求照顾按钮」，天生会按；③ <strong>关键期与敏感期</strong>：从 Lorenz 的小鹅（12–24 小时内印刻、32 小时后不可能）搬到人类（约 3 岁的敏感期，错过难补）；④ <strong>单向性</strong>：7–12 个月出现对一个人的最强偏好，之后依恋按重要性排等级；⑤ <strong>内部工作模型</strong>：早期关系存成模板，指导以后的恋爱交友。Harlow 的绒布妈妈支持「安慰重于食物」；正反评价证据集中在 §6。
@@ -592,6 +741,45 @@ body.dark .ask-land { color: #fde047; }
     <h4>Exam tip: one claim, two sides, one judgement</h4>
     <p>Pick the claim the question targets, give one supporting and one challenging study, and end with a judgement rather than a list. Generic evaluation without naming studies and numbers scores nothing in levels-based 8-mark answers.</p>
   </div>
+<h3 id="s6-ev">📌 AO3 Evidence Card（证据速查：课本数据与评价 → 概念）</h3>
+<p>评价题拿分靠三样：<strong>谁做的（名字 + 年份）、看到了什么（数字或结论）、它支撑或推翻哪个概念</strong>。下面把这一页出现过的证据排成一张卡，背的时候连同最右一列的「限制」一起记，8 分题就有支持有挑战了。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td>Bowlby (1944) — 44 thieves</td><td>39% of thieves had early, prolonged separations vs 5% of non-thieves; among affectionless thieves 86% vs 17%; no control child was affectionless.</td><td>Early separation linked to the affectionless character (maternal deprivation)</td><td>Clinic sample; interviews not recorded; prior information bias</td></tr>
+<tr><td>Bowlby (1956) — 60 hospitalised children</td><td>Separated under age 4 while treated for tuberculosis; at 7 and 14 differences from matched controls were smaller than expected, and at least half formed positive relationships.</td><td>Evidence against an exaggerated deprivation claim</td><td>Bowlby's own later data: limits the hypothesis</td></tr>
+<tr><td>Goldfarb (1943)</td><td>Children who spent 4 months to age 3 in institutions were less intelligent and had weaker social skills and relationships at ages 10–14 than fostered children.</td><td>Deprivation harms development (both groups were separated)</td><td>Damage points to caregiver quality, not separation alone</td></tr>
+<tr><td>Rutter & Sonuga-Barke (2007) — Romanian orphans</td><td>165 adopted orphans (before/after 6 months) vs 52 never-institutionalised adoptees: late-adopted children were more overactive and related less well at 11; still visible at 15.</td><td>Privation can leave long-term marks; adoption earlier softens them</td><td>Privation, not deprivation; quasi-experiment</td></tr>
+<tr><td>Koluchová (1972, 1992) — Czech twins</td><td>Found at age 6 after severe abuse with cognitive and language delay; with two loving foster sisters they developed rapidly and by 20 were in work and long-term relationships.</td><td>Effects of privation can be reversed</td><td>Case study of two: weak generalisation</td></tr>
+<tr><td>O'Connor et al. (2013) — RCT</td><td>88 children received Incredible Years (12 weeks) + 6-week reading input, 86 were controls; parents became more positive and sensitive only in unstructured tasks, and the child's attachment type did not change significantly.</td><td>Teaching sensitivity changes parenting, not attachment type</td><td>Attendance median 2 of 18 sessions; 152/174 at follow-up; small subgroup</td></tr>
+<tr><td>Linde et al. (2020) — meta-analysis</td><td>57% of studies on breastfeeding and attachment found a positive correlation between feeding duration and security of attachment.</td><td>Feeding and attachment are associated</td><td>Correlational: feeding may index closeness, not food</td></tr>
+<tr><td>Jansen et al. (2008)</td><td>Breastfeeding triggers oxytocin, a hormone that promotes bonding.</td><td>Alternative (biological) route linking feeding to bonding</td><td>Weakens the learning account of “cupboard love”</td></tr>
+<tr><td>Schaffer & Emerson (1964) — Glasgow</td><td>39% of infants were attached to someone who did not feed them; by 18 months only 13% had one attachment figure and 31% had five or more.</td><td>Attachment is not just feeding; multiple attachments form early</td><td>Challenges monotropy; self-report diaries</td></tr>
+<tr><td>Harlow & Zimmerman (1959)</td><td>8 monkeys chose the cloth surrogate over the wire one; they spent only about 2 hours a day at the wire mother even when it fed them.</td><td>Comfort is the safe base, not food</td><td>Animal study: generalising to humans</td></tr>
+<tr><td>Hazan & Shaver (1987) — Love Quiz</td><td>Recalled parenting style was correlated with adult relationship patterns and divorce rates.</td><td>Continuity via the internal working model</td><td>Correlational, retrospective memory; Kagan (1984) temperament alternative</td></tr>
+</table>
+<div class="drag-quiz">
+  <p class="dq-head">🖱️ Drag &amp; Drop: which claim does the evidence pull on?</p>
+  <p class="dq-sub">把每张卡拖进它最能说明的那一格。格子有四格：支持学习理论；挑战学习理论；支持 Bowlby（天生 / 连续照顾）；挑战 Bowlby。每张卡只对应一个方向，先想清楚它展示的是「喂养 / 学习」还是「天生 / 剥夺」。</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="vs-learn" data-why="绒布妈妈不产奶，小猴仍把它当安全基地。依恋的对象不是食物来源。">Harlow &amp; Zimmerman (1959): 8 monkeys clung to the cloth surrogates; those fed by the wire one spent only about 2 h a day there.</div>
+    <div class="dq-card" data-answer="vs-learn" data-why="社会学习能改家长行为，孩子的依恋类型却没变：依恋类型不能只归因于学习。">O'Connor et al. (2013): teaching parents sensitivity changed parenting behaviour but the child's attachment type did not move.</div>
+    <div class="dq-card" data-answer="vs-learn" data-why="喂养与依恋的关联可能是激素在起作用，不是「食物—联想」的学习。">Jansen et al. (2008): breastfeeding triggers oxytocin, a hormone that promotes bonding.</div>
+    <div class="dq-card" data-answer="pro-learn" data-why="喂养时长与依恋安全存在相关，但相关不等于喂养就是原因。">Linde et al. (2020): 57% of studies found a positive correlation between breastfeeding duration and attachment security.</div>
+    <div class="dq-card" data-answer="pro-bowlby" data-why="早期缺乏有回应的照顾者，长期发展受损。">Goldfarb (1943): children 4 months–3 years in institutions were less intelligent and had weaker relationships at 10–14.</div>
+    <div class="dq-card" data-answer="pro-bowlby" data-why="关键期内的私情缺失会留下长期痕迹。">Rutter &amp; Sonuga-Barke (2007): orphans adopted after 6 months were still more overactive and had more social difficulty at 15.</div>
+    <div class="dq-card" data-answer="vs-bowlby" data-why="Bowlby 自己的数据：剥夺的后果可能被夸大。">Bowlby (1956): 60 tuberculosis children separated before 4 showed smaller differences than expected at 7 and 14; at least half formed positive relationships.</div>
+    <div class="dq-card" data-answer="vs-bowlby" data-why="重度私情缺失也可以逆转，关键期不是铁闸门。">Koluchová (1972, 1992): two severely deprived twins, found at 6, were in work and long-term relationships by 20.</div>
+    <div class="dq-card" data-answer="vs-bowlby" data-why="单向性（一人最优先）被挑战：多依恋形成得更早。">Schaffer &amp; Emerson (1964): at 18 months only 13% had one attachment figure and 31% had five or more.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="pro-learn"><h5>支持学习理论</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="vs-learn"><h5>挑战学习理论</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="pro-bowlby"><h5>支持 Bowlby</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="vs-bowlby"><h5>挑战 Bowlby</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
 </section>
 
 <!-- ============ 7 ============ -->
@@ -704,6 +892,7 @@ body.dark .ask-land { color: #fde047; }
   <div class="keyterm-box"><span class="kt">privation</span><br><span class="zh">私情缺失：在关键期内未能形成任何依恋（Rutter 区分：剥夺是联结断裂，私情缺失是从未形成）</span></div>
 </section>
 
+</main>
 <button class="back-to-top" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 </div>
 
@@ -853,6 +1042,121 @@ body.dark .ask-land { color: #fde047; }
     });
   });
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+(function () {
+  var r = document.getElementById('impH');
+  if (!r) return;
+  var out = document.getElementById('impVerdict'), vv = document.getElementById('impHV');
+  var dot = document.getElementById('impDot'), ptr = document.getElementById('impPtr');
+  function upd() {
+    var v = +r.value;
+    vv.textContent = v + ' h';
+    var x = 60 + v * 12.5;
+    dot.setAttribute('cx', x);
+    ptr.setAttribute('transform', 'translate(' + x + ',52)');
+    var dark = document.body.classList.contains('dark');
+    var t;
+    if (v < 12) t = 'Hour ' + v + ': the window has not opened yet. The gosling is not following anything in particular, so no imprint forms.';
+    else if (v <= 24) t = 'Hour ' + v + ': inside the imprinting window. The gosling follows the first moving thing it sees - Lorenz himself or its mother - with no food and no teaching involved. This is the critical period Bowlby borrowed.';
+    else if (v <= 32) t = 'Hour ' + v + ': the window is closing. Imprinting may still happen, but it is less certain than inside 12-24 hours.';
+    else t = 'Hour ' + v + ': past 32 hours goslings seem unable to imprint at all - the window has shut. Bowlby\'s human version is softer: a sensitive period over roughly the first three years.';
+    out.textContent = t;
+    out.style.color = dark ? '#fdba74' : '#9a3412';
+  }
+  r.addEventListener('input', upd);
+  document.getElementById('impReset').addEventListener('click', function () { r.value = 18; upd(); });
+  upd();
+})();
+
 </script>
 </body>
 </html>
