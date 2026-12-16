@@ -243,6 +243,108 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
   nav, .sidebar, .back-to-top { display: none; }
   .section { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
 }
+/* ===== TC-KIT: scenario + predict + ask + close-loop + drag quiz ===== */
+.q-option { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 8px 14px; font-size: .9rem; font-weight: 500; color: #374151; cursor: pointer; margin: 4px 6px 4px 0; transition: all .15s; }
+.q-option:hover { border-color: var(--primary); color: var(--primary-dark); }
+.q-option.chosen-best { border-color: #16a34a; background: #f0fdf4; color: #166534; font-weight: 600; }
+.q-option.chosen-bad { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+.dark-mode .q-option { background: #292524; border-color: #57534e; color: #d6d3d1; }
+.xp-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0 4px; }
+.xp-result { background: #fff; border: 1px solid #fcd34d; border-radius: 10px; padding: 14px 16px; margin-top: 12px; font-size: .92rem; line-height: 1.65; display: none; }
+.xp-result.show { display: block; }
+.xp-result .xp-verdict { font-weight: 700; }
+.dark-mode .xp-result { background: #1c1917; border-color: #57534e; color: #d6d3d1; }
+
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-badge { display: inline-block; background: #f59e0b; color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+.dark-mode .sc-item { background: #292524; border-color: #57534e; color: #d6d3d1; }
+.dark-mode .sc-badge { background: #3b82f6; }
+.dark-mode .sc-predict { background: rgba(59,130,246,.10); border-color: #3b82f6; }
+.dark-mode .sc-predict h4 { color: #93c5fd; }
+.dark-mode .sc-ask { background: rgba(202,138,4,.10); border-color: #ca8a04; }
+.dark-mode .sc-ask h4 { color: #fde047; }
+.dark-mode .sc-ask-step { background: #292524; border-color: #57534e; }
+.dark-mode .sc-ask-step.locked { opacity: .5; }
+.dark-mode .ask-toggle { background: #292524; border-color: #57534e; color: #a8a29e; }
+.dark-mode .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+.dark-mode .ask-hint { border-top-color: #57534e; }
+.dark-mode .ask-hint .hint-label { color: #78716c; }
+.dark-mode .ask-hint p { color: #d6d3d1; }
+.dark-mode .ask-land { color: #fde047; }
+
+.green-box { background: #f0fdf4; border: 1px solid #86efac; border-left: 5px solid #16a34a; border-radius: 10px; padding: 14px 18px; margin: 18px 0; }
+.green-box h4 { margin: 0 0 8px; color: #15803d; }
+.green-box p, .green-box li { color: #14532d; }
+.dark-mode .green-box { background: rgba(22,163,74,.10); border-color: #16a34a; }
+.dark-mode .green-box h4 { color: #4ade80; }
+.dark-mode .green-box p, .dark-mode .green-box li { color: #bbf7d0; }
+
+.figure svg { background: #fff; border: 1px solid var(--border); border-radius: 10px; max-width: 100%; height: auto; box-shadow: 0 3px 12px rgba(0,0,0,.08); display: block; margin: 14px auto; }
+
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+.dq-ordered { grid-template-columns: repeat(6, 1fr); }
+.dq-ordered .dq-zone { min-width: 0; }
+.dark-mode .drag-quiz { background: #292524; border-color: #57534e; }
+.dark-mode .dq-card { background: #1c1917; border-color: #57534e; color: #e7e5e4; }
+.dark-mode .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+.dark-mode .dq-why { color: #86efac; border-top-color: #166534; }
+.dark-mode .dq-zone { background: #1c1917; border-color: #57534e; }
+.dark-mode .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+.dark-mode .dq-zone h5, .dark-mode .dq-head { color: #fdba74; }
+.dark-mode .dq-status.done { color: #86efac; }
+.dark-mode .dq-reset { border-color: #57534e; color: #a8a29e; }
+@media(max-width:900px){ .dq-ordered { grid-template-columns: repeat(3, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } .dq-ordered { grid-template-columns: repeat(2, 1fr); } }
+
+@media(max-width:600px){
+  .page-layout { min-width: 0; }
+  .page-layout > main, .section { min-width: 0; }
+  .nav-inner { flex-wrap: wrap; gap: .4rem; padding: 10px 12px; }
+  .breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .nav-btn { padding: .3rem .55rem; font-size: .8em; }
+  .nav-controls { gap: .3rem; }
+  .section[id] { scroll-margin-top: 104px; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  .figure svg { width: 100%; height: auto; }
+  .fig { max-width: 100% !important; height: auto; }
+}
+
 </style>
 </head>
 <body>
@@ -269,6 +371,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
   </div>
   <div class="sb-legend">数字 = 9 套真题中考过该研究的套数</div>
   <ul class="sb-list">
+    <li class="sb-item"><a href="#s0"><span class="sb-t">Start Here</span></a></li>
     <li class="sb-item"><a href="#s1"><span class="sb-t">📚 Learning Objectives</span></a></li>
     <li class="sb-group"><span class="sb-t">Part 1 · Classic 经典</span></li>
     <li class="sb-item has-child" data-sec="s2"><a href="#s2"><span class="sb-t">Raine et al. (1997)</span><span class="sb-freq f-low">2/9</span></a></li>
@@ -315,6 +418,44 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <span class="badge">Topic C · Biological Psychology</span>
     <span class="badge">Studies</span>
     <span class="badge">Aggression · Sleep · PET · Twin · Gene</span>
+  </div>
+</div>
+
+<!-- SECTION 0 -->
+<div class="section" id="s0">
+  <h2>Start Here: 一条新闻标题</h2>
+  <div class="sc-item"><span class="sc-badge">背景</span>报纸头条写着「杀人犯的脑子有缺陷」。这是Raine团队用PET扫描41个因精神错乱被判无罪的杀人犯，再和 41 个配对的普通人比较之后得到的。</div>
+  <div class="sc-item"><span class="sc-badge">角色</span>你是读这条新闻的人。你手里只有这张扫描结果，和一个问题：它能证明什么？</div>
+  <div class="sc-item"><span class="sc-badge">任务</span>先猜下面这题，再回答两个追问。最后你会分清：扫描「显示了差异」和「证明了因果」之间差着多远。</div>
+  <div class="sc-item"><span class="sc-badge">目标</span>学会用「能说什么、不能说什么」去评价一个研究，这正是evaluation题的得分骨架。</div>
+  <div class="sc-predict">
+    <h4><span class="sc-badge" style="background:#3b82f6">先猜</span>扫描发现杀人犯的脑活动有差异。能不能直接说「脑缺陷导致了杀人」？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">能，扫描拍到的就是原因</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">不能，扫描只同时拍到了差异，说不出谁先谁后，也排不掉别的解释</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">不能，因为PET扫描拍不清楚大脑</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+  <div class="sc-ask">
+    <h4><span class="sc-badge" style="background:#ca8a04">追问</span>猜完先别走：下面两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：Raine 为什么必须找 41 个配对过的普通人当对照组，而不是随便找 41 个路人？</p>
+      <button class="ask-toggle" data-target="ch18-ask1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ch18-ask1">
+        <p class="hint-label">提示</p>
+        <p>因为那 41 个杀人犯里，6 人有精神分裂症、23 人有器质性脑损伤或头部外伤、3 人有物质滥用。这些都可能让脑活动不一样。对照组在年龄和性别上做了匹配，还全部做过体检和精神科访谈、扫描前两周停药，就是想让两组只剩「有没有杀人」这一条差别。不配对，你分不清差异是杀人带来的，还是这些因素带来的。</p>
+      </div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：就算配对好了，为什么还是只能说「相关」？</p>
+      <button class="ask-toggle" data-target="ch18-ask2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ch18-ask2">
+        <p class="hint-label">提示</p>
+        <p>因为扫描只做了一次，而且是在案发之后。你不知道这些脑差异是先天的，还是案发之后才出现的；也排不掉第三变量，比如头部外伤，它既可能改变脑活动、又可能推高暴力。要证明因果，得做前后测或者操纵变量，这在伦理上做不到。</p>
+      </div>
+    </div>
+    <p class="ask-land">把这条边界记住。下面四个研究，每一个都要用「它能说什么、不能说什么」来评价。</p>
   </div>
 </div>
 
@@ -506,6 +647,48 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <p>This study is socially sensitive: if criminality is seen as biologically determined, it may send the message that offenders are not responsible for their actions. Raine and colleagues insisted that their study was not intended for diagnosis or criminal responsibility — it only shows a correlation, not a cause.</p>
   </div>
 
+  <div class="drag-quiz">
+    <p class="dq-head">🖱️ Drag &amp; Drop: Which study is this?</p>
+    <p class="dq-sub">四张卡各写了一个研究的设计或样本。把它拖到对应的研究下面，卡下面会说明这个设计为什么能或不能说因果。</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="raine" data-why="Raine 用的是准实验：两组人早就存在，研究者没法随机分配谁去杀人。PET 通过放射性葡萄糖看哪些脑区更活跃。">PET scan with an FDG tracer; 41 NGRI murderers vs 41 matched controls.</div>
+      <div class="dq-card" data-answer="brendgen" data-why="Brendgen 是纵向双生子研究：同卵和异卵的相似程度一比，就能估计遗传作用有多大。">234 pairs of twins, followed from 5 months to age 6; teacher-rated aggression.</div>
+      <div class="dq-card" data-answer="mcdermott" data-why="McDermott 是实验室实验：随机分配条件，用给对手倒多少辣酱来量攻击行为，所以它能说因果。">78 male students; MAOA genotype; hot sauce amount after provocation.</div>
+      <div class="dq-card" data-answer="hoefelmann" data-why="Hoefelmann 用问卷收集睡眠和行为，没有操纵任何变量，所以只能说相关。">Self-report sleep questionnaires; no variable was manipulated.</div>
+    </div>
+    <div class="dq-zones">
+      <div class="dq-zone" data-accept="raine"><h5>Raine (1997)</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="brendgen"><h5>Brendgen (2005)</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="mcdermott"><h5>McDermott (2008)</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="hoefelmann"><h5>Hoefelmann (2006)</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">↺ Reset</button>
+  </div>
+
+  <div class="drag-quiz">
+    <p class="dq-head">🖱️ Drag &amp; Drop: Strengths and weaknesses of Raine's design</p>
+    <p class="dq-sub">把每条评价拖进「加强结论」或「削弱结论」。放对后，卡下面会说清这条评价靠什么成立。</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="strength" data-why="配对让两组在年龄和性别上一致；所有人扫描前两周停药，排除了药物对脑代谢的干扰。">Controls matched on age and gender; everyone medication-free for two weeks.</div>
+      <div class="dq-card" data-answer="strength" data-why="两组做同样的任务，脑活动差异就不能用「任务不同」来解释。">All participants were given the same Continuous Performance Task.</div>
+      <div class="dq-card" data-answer="strength" data-why="扫描给出的是代谢数据，不靠研究者的主观评分，减少了主观偏差。">Brain activity was measured with a standardised PET procedure, not self-report.</div>
+      <div class="dq-card" data-answer="weakness" data-why="23 个杀人犯有脑损伤或头部外伤，而对照组把有头部外伤的人排除了。这一条可能同时影响脑活动和暴力，是混淆变量。">23 of the murderer group had brain damage or head injury, but controls with head trauma were excluded.</div>
+      <div class="dq-card" data-answer="weakness" data-why="横截面设计分不清先后，也排不掉第三变量，所以只能说相关，不能说因果。">Scans were taken only once, after the murders.</div>
+      <div class="dq-card" data-answer="weakness" data-why="样本小，而且全是NGRI这一类人，结论不一定能推广到所有杀人犯。">Only 41 murderers, all pleading NGRI.</div>
+    </div>
+    <div class="dq-zones">
+      <div class="dq-zone" data-accept="strength"><h5>✅ 加强结论</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="weakness"><h5>❌ 削弱结论</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">↺ Reset</button>
+  </div>
+
+  <div class="green-box">
+    <h4>🔁 Close the Loop</h4>
+    <p>回到开头那条新闻：标题写得太满了。Raine的扫描确实显示NGRI杀人犯的某些脑区活动与配对对照组不同，但研究没有操纵任何变量，扫描也只做了一次。所以能说的是「两组人的脑活动有差异」，不能说「脑缺陷造成了杀人」。写evaluation时，先承认差异是真的，再点出横截面设计、样本只有 41 人、全是NGRI这几处限制。</p>
+  </div>
 </div>
 
 <div class="section" id="s3">
@@ -642,7 +825,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
       <div class="study-card-title">McDermott et al. (2008) — MAOA Gene Predicts Behavioural Aggression Following Provocation</div>
       <div class="study-card-year">Contemporary Choice A</div>
     </div>
-    <p><strong>Key question:</strong> Does the <strong>MAOA gene</strong>（单胺氧化酶 A 基因）affect how aggressively people respond when provoked?</p>
+    <p><strong>Key question:</strong> Does the <strong>MAOA gene</strong>（单胺氧化酶A基因）affect how aggressively people respond when provoked?</p>
   </div>
 
   <h3 id="s4-p1">1. Background & Aims</h3>
@@ -898,7 +1081,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--primary-dark); }
     <tr><td><strong>DZ twins</strong>（异卵双胞胎）</td><td>Dizygotic / non-identical twins; share about 50% of genes.</td></tr>
     <tr><td><strong>Social aggression</strong>（社会性攻击）</td><td>Aggressive behaviour that harms relationships, such as spreading rumours or excluding others.</td></tr>
     <tr><td><strong>Physical aggression</strong>（身体攻击）</td><td>Aggressive behaviour that causes physical harm, such as hitting or fighting.</td></tr>
-    <tr><td><strong>MAOA gene</strong>（单胺氧化酶 A 基因）</td><td>A gene that affects the breakdown of neurotransmitters such as serotonin and dopamine; low activity (MAOA-L) has been linked to aggression.</td></tr>
+    <tr><td><strong>MAOA gene</strong>（单胺氧化酶A基因）</td><td>A gene that affects the breakdown of neurotransmitters such as serotonin and dopamine; low activity (MAOA-L) has been linked to aggression.</td></tr>
     <tr><td><strong>Behavioural economics</strong>（行为经济学）</td><td>A field combining psychology and economics to study how individuals make decisions.</td></tr>
     <tr><td><strong>Cross-sectional design</strong>（横断设计）</td><td>Collecting data from a population or sample at a single point in time.</td></tr>
     <tr><td><strong>Prospective design</strong>（前瞻/纵向设计）</td><td>Collecting data from participants over a period of time to observe changes or trends.</td></tr>
@@ -965,6 +1148,144 @@ sbLinks.forEach(a => a.addEventListener('click', function(){
   this.classList.add('active');
 }));
 sbSpy();
+</script>
+
+<script>
+(function () {
+  var secWhy = {
+    's0': [
+      ['这一下正好踩中最大的陷阱。一起出现（相关）只能说明两组有差异，没法证明是谁导致谁。要下因果结论，得能操纵变量，光靠一次扫描不够。',
+       '这是研究的底线：扫描能显示两组脑活动不同，但设计上没操纵任何变量，也只拍了一次，所以只能说相关。把「有差异」说成「导致」，是evaluation里最容易丢分的错。',
+       '方向说反了。PET 能拍到脑区的代谢活动，问题不在仪器，而在设计：它只说明两组有差异，说不出因果。']
+    ]
+  };
+  window.mcAns = function (btn) {
+    var ok = btn.getAttribute('data-ok') === '1';
+    var group = btn.parentNode;
+    var section = btn.closest('.section');
+    var sid = section ? section.id : '';
+    var sibs = Array.prototype.slice.call(group.querySelectorAll('.q-option'));
+    var groups = Array.prototype.slice.call(section.querySelectorAll('.xp-controls'));
+    var qi = groups.indexOf(group), oi = sibs.indexOf(btn);
+    for (var i = 0; i < sibs.length; i++) { sibs[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var why = '回到这一节再读一遍。';
+    var arr = secWhy[sid];
+    if (arr && arr[qi] && typeof arr[qi] === 'string') why = arr[qi];
+    else if (arr && arr[qi] && arr[qi][oi]) why = arr[qi][oi];
+    var box = (btn.closest('.xp-block') || section).querySelector('.xp-result');
+    if (box) {
+      box.innerHTML = '<p><span class="xp-verdict">' + (ok ? '对。' : '不对。') + '</span> ' + why + '</p>';
+      box.classList.add('show');
+    }
+  };
+})();
+
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    var hint = document.getElementById(btn ? btn.getAttribute('data-target') : '');
+    if (!btn || !hint) return;
+    btn.addEventListener('click', function () {
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open && i + 1 < steps.length) {
+        var next = steps[i + 1];
+        next.classList.remove('locked');
+        var nb = next.querySelector('.ask-toggle');
+        if (nb) nb.disabled = false;
+      }
+    });
+  });
+})();
+
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
 </script>
 
 </body>
