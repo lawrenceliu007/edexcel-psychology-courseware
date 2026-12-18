@@ -199,6 +199,121 @@ body.dark .warmup .wu-question { color: #93c5fd; }
 .keyterm-box p.kt-def, .keyterm-box p.kt-exp { margin: 6px 0 0; font-size: .92rem; line-height: 1.65; }
 .keyterm-box p.kt-def strong, .keyterm-box p.kt-exp strong { color: #b45309; }
 body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong { color: #fbbf24; }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
+/* ev-table 抵掉全站斑马纹 */
+.ev-table tr:nth-child(even) { background: transparent; }
+body.dark .ev-table tr:nth-child(even) { background: transparent; }
+
+/* ===== TF-KIT: s0 Start Here 夹层式 + Socratic 追问 ===== */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+/* SVG 概念图固定用浅底：深色模式下保持可读 */
+.figure svg { background: #fff; border-radius: 10px; }
+body.dark .figure svg { background: #f8fafc; }
+body.dark .green-box h4 { color: #86efac; }
+
 </style>
 </head>
 <body>
@@ -228,6 +343,7 @@ body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong {
     <div class="sb-header-sub">SFP · Media SLT · ASPD · 犯罪与反社会行为的解释</div>
   </div>
   <ul class="sb-list">
+    <li class="sb-item"><a href="#s0">Start Here: One Fight, Three Explanations</a></li>
     <li class="sb-item"><a href="#s1">1. Getting Started</a></li>
     <li class="sb-item"><a href="#s2">2. Explanation Map</a></li>
     <li class="sb-item"><a href="#s3">3. Self-Fulfilling Prophecy</a></li>
@@ -274,6 +390,44 @@ body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong {
     <li><strong>Weaknesses follow one pattern:</strong> the evidence is only correlational, the research sits in education rather than crime, and no single explanation covers every offender.</li>
   </ol>
 </div>
+
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: One Fight, Three Explanations</h2>
+  <div class="sc-item"><span class="sc-tag">背景</span>Three fifteen-year-old boys from the same school are caught fighting behind the sports hall. Nobody was badly hurt. The head teacher wants to know why it keeps happening — and three adults in the room already have an answer.</div>
+  <div class="sc-item"><span class="sc-tag">角色</span>You are the trainee teacher sitting in on the meeting, taking notes on what each adult says.</div>
+  <div class="sc-item"><span class="sc-tag">任务</span>The class teacher says: "Everyone has always seen Danny as trouble. Teachers watch him, expect him to mess up, and now he does." A second teacher says: "He watches those fighting games every night and copies the champions." His uncle says: "His dad was the same. It is just how he is."</div>
+  <div class="sc-item"><span class="sc-tag">目标</span>Three adults, three explanations: one about how others treat him, one about what he watches, one about what he is like inside. Commit to a guess below, then read the page to find out which explanation each adult is using, and what evidence stands behind each one.</div>
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>三位大人给的解释里，哪一句把原因放在「别人怎么对待这个孩子」上？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">「他爸爸当年也这样，他天生就是这种人」</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">「大家一直把 Danny 当麻烦，老师盯着他，认定他会出事，现在他真的出事了」</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">「他每晚都看格斗游戏，学着里面的冠军打人」</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：三种解释里，哪一种讲的是「他自己出了问题」，而不是社会教出来的？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">
+        <p class="hint-label">提示</p>
+        <p>叔叔那句话是唯一指向「他自己」的：父亲也这样、一直都这样，所以毛病在他身上。这属于把原因放进个体内部，并且要由临床诊断来正式认定。另外两种都从外面来：一个来自别人的眼光和对待，一个来自屏幕里的榜样。</p>
+      </div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：三个大人听起来都很有道理。你凭什么判断哪一种解释更站得住？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">
+        <p class="hint-label">提示</p>
+        <p>凭证据，不凭听起来顺不顺：有没有研究真的检验过它，用的什么方法，拿到了什么数字，又漏掉了什么。这一页后面每个解释都配了自己的研究；看到数字时留意：实验做在什么场里，相关能不能推出因果，样本是什么人。</p>
+      </div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先分清两个词（犯罪和反社会行为），再看三层解释：别人怎么对你、你看了什么、你是谁。</p>
+  </div>
+</section>
 
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
@@ -482,7 +636,7 @@ body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong {
   </div>
 
   <div class="figure">
-    <img src="images/sfp_cycle.png" alt="The self-fulfilling prophecy cycle, Figure 7.1" style="max-width:340px">
+    <img src="images/sfp_cycle.png" alt="The self-fulfilling prophecy cycle, Figure 7.1" style="width:340px;max-width:100%">
     <div class="figure-caption">Figure 7.1: the SFP process (Pygmalion Effect). Our actions influence others' beliefs; others' beliefs cause others' actions; their actions impact our beliefs; our beliefs reinforce our actions.</div>
   </div>
 
@@ -492,8 +646,8 @@ body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong {
     <div class="compare-card green">
       <h4>Strengths</h4>
       <ul class="tight small">
-        <li><strong>Experimental support.</strong> Rosenthal and Jacobson ran a well-controlled study across a full school year and showed an expectation changing a measured outcome (IQ).</li>
-        <li><strong>It reaches real crime.</strong> Jahoda ties a label given at birth to violent offending in real court records, which carries the theory out of the classroom.</li>
+        <li><strong>Experimental support.</strong> <strong>Rosenthal and Jacobson</strong> ran a well-controlled study across a full school year and showed an expectation changing a measured outcome (IQ).</li>
+        <li><strong>It reaches real crime.</strong> <strong>Jahoda</strong> ties a label given at birth to violent offending in real court records, which carries the theory out of the classroom.</li>
         <li><strong>It explains isolation.</strong> Being treated with suspicion pushes a person away from normal society and toward criminal groups, which fits how labelling plays out in practice.</li>
       </ul>
     </div>
@@ -517,6 +671,16 @@ body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong {
     <strong>Exam tip:</strong> the command word <strong>"justify"</strong> asks you to give a reason for a decision. The best way to justify that a theory is credible is to name a study and state its finding — evidence makes a theory credible.
   </div>
 
+  <h3 id="s4-ev">📌 Evidence at a glance — self-fulfilling prophecy</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Rows 3 to 5 are evaluation directions, not studies.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Rosenthal and Jacobson (1968)</strong> — San Francisco school</td><td>Teachers were told some pupils were 'bloomers' who would surge ahead; in fact those pupils had been picked at random. Over the school year, the 'bloomers' gained significantly more IQ than the rest.</td><td>An expectation changes how pupils are treated, and that treatment changes measured performance</td><td>Not a crime study; teachers were deceived and taught some children less (ethical); no proven direct line from IQ to offending</td></tr>
+<tr><td><strong>Jahoda (1954)</strong> — Ashanti day-names, Ghana</td><td>Ashanti boys are named for the day they are born: Wednesday boys are expected to be aggressive, Monday boys quiet and placid. In five years of juvenile court records, almost 22% of violent offences came from Wednesday-born boys against 6.9% from Monday-born boys.</td><td>A label given at birth tracks real violent offending</td><td>Correlation: other variables may explain it; still the only direct SFP-and-crime study in the textbook</td></tr>
+<tr><td><strong>Evaluation direction</strong> — why no experiment</td><td>The ethical and moral problems of labelling children so that they go on to offend are too great. Experiments are prevented, so the link can be neither proven nor disproven experimentally.</td><td>The causal claim can only ever be correlational</td><td>Direction stays open: does the label produce offending, or do offenders attract the label?</td></tr>
+<tr><td><strong>Evaluation direction</strong> — where the evidence lives</td><td>Most SFP research sits in education (teacher–child relationships). Beliefs are usually studied by self-report, which relies on insight, honesty and self-disclosure.</td><td>Reach is limited and the key belief is hard to measure directly</td><td>Extending it to crime, peers or families is an inference</td></tr>
+<tr><td><strong>Wider debate</strong> — nature–nurture</td><td>SFP is a nurture explanation: it leaves out innate influences such as brain functioning and genetics, and other social variables such as peer pressure, politics and economic circumstances.</td><td>A one-sided account of offending</td><td>A dependable AO3 point against the explanation</td></tr>
+</table>
   <div class="cn-note">
     <strong>中文理解：两项证据和一堵墙</strong><br>
     证据侧记两句话：Rosenthal 和 Jacobson 证明<strong>期待能改变 IQ</strong>（「bloomer」标签是随机分的，IQ 却真的涨了），Jahoda 证明<strong>标签能挂到暴力犯罪上</strong>（星期三男孩 22% 对星期一 6.9%）。墙也有两面：伦理障碍让犯罪领域<strong>做不了实验</strong>，只能停在相关；研究又大多在教育里做，换到其他关系未必成立。合起来看：相关不等于因果，而且生理、同伴、经济这些别的变量也可能在起作用。
@@ -558,6 +722,39 @@ body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong {
     <li><strong>Reproduction</strong> — you must be <strong>able</strong> to do it yourself later.</li>
     <li><strong>Motivation</strong> — you must <strong>want</strong> to do it. This is where the reward matters.</li>
   </ul>
+
+  <div class="figure">
+    <svg viewBox="0 0 680 240" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Arial, sans-serif" role="img" aria-label="Social learning chain: attention, retention, reproduction, motivation, with vicarious reinforcement feeding the motivation step">
+      <rect x="40" y="24" width="132" height="84" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="106" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">1. Attention</text>
+      <text x="106" y="70" text-anchor="middle" font-size="10.5" fill="#475569">you notice the</text>
+      <text x="106" y="85" text-anchor="middle" font-size="10.5" fill="#475569">behaviour on screen</text>
+      <line x1="174" y1="66" x2="192" y2="66" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="196,66 185,60 185,72" fill="#94a3b8"/>
+      <rect x="196" y="24" width="132" height="84" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="262" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">2. Retention</text>
+      <text x="262" y="70" text-anchor="middle" font-size="10.5" fill="#475569">you remember how</text>
+      <text x="262" y="85" text-anchor="middle" font-size="10.5" fill="#475569">it was done</text>
+      <line x1="330" y1="66" x2="348" y2="66" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="352,66 341,60 341,72" fill="#94a3b8"/>
+      <rect x="352" y="24" width="132" height="84" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="418" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">3. Reproduction</text>
+      <text x="418" y="70" text-anchor="middle" font-size="10.5" fill="#475569">you are able to</text>
+      <text x="418" y="85" text-anchor="middle" font-size="10.5" fill="#475569">do it yourself</text>
+      <line x1="486" y1="66" x2="504" y2="66" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="508,66 497,60 497,72" fill="#94a3b8"/>
+      <rect x="508" y="24" width="132" height="84" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+      <text x="574" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#854d0e">4. Motivation</text>
+      <text x="574" y="70" text-anchor="middle" font-size="10.5" fill="#854d0e">you want to —</text>
+      <text x="574" y="85" text-anchor="middle" font-size="10.5" fill="#854d0e">the reward matters</text>
+      <line x1="574" y1="108" x2="574" y2="138" stroke="#ca8a04" stroke-width="2"/>
+      <polygon points="574,142 568,131 580,131" fill="#ca8a04"/>
+      <rect x="40" y="142" width="600" height="58" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+      <text x="340" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">Vicarious reinforcement: the model is rewarded and no punishment is shown</text>
+      <text x="340" y="186" text-anchor="middle" font-size="10.5" fill="#854d0e">On screen the offender is glamorised and the victim's suffering is sanitised — the reward is visible, the cost is not.</text>
+    </svg>
+    <div class="figure-caption">The SLT chain: each step has to be in place before the next. The media does most of its work at step 4, where the reward is shown and the punishment is cut, and at step 1, where offenders are given power, glamour or the viewer's own gender.</div>
+  </div>
 
   <div class="keyterm-box">
     <div class="kt">vicarious reinforcement <span class="zh">替代强化</span></div>
@@ -625,8 +822,30 @@ body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong {
     <p class="small">Read that number with three cautions. First, <strong>+0.19 is weak</strong>. Second, <strong>large samples</strong> can make small findings look significant when they are not. Third, a correlation shows a <strong>relationship only</strong> — no cause, no direction, no measure of third variables. Aggressive children may simply seek out violent programmes. Or a third variable such as social class may explain both: children of lower socioeconomic status watch more television and are also more likely to be delinquent（更可能成为少年犯/越轨者）(<strong>Flood-Page et al.</strong>, 2000). Sensation seeking（追求刺激）is another candidate (<strong>Slater et al.</strong>, 2004).</p>
   </div>
 
+  <div class="sim-box" id="sim-corr">
+    <h4>🧪 Concept slider: what does r = +0.19 look like?</h4>
+    <p class="sim-sub">Slide to change the correlation coefficient r for the scatter cloud below. Each dot is one study's data; the tighter the band, the stronger the correlation. Comstock and Paik's meta-analysis landed at r = +0.19.</p>
+    <div class="sim-row">
+      <label for="corrR">Correlation coefficient r</label>
+      <input type="range" id="corrR" min="0" max="0.80" step="0.01" value="0.19">
+      <span class="sim-val" id="corrRV">+0.19</span>
+    </div>
+    <div class="sim-out">
+      <svg id="corrSvg" viewBox="0 0 600 250" role="img" aria-label="Scatter cloud whose tightness changes with the correlation coefficient">
+        <line x1="50" y1="215" x2="570" y2="215" stroke="#94a3b8" stroke-width="1.5"/>
+        <line x1="50" y1="20" x2="50" y2="215" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="310" y="240" text-anchor="middle" font-size="11" fill="#64748b">television violence viewed (more →)</text>
+        <text x="18" y="118" text-anchor="middle" font-size="11" fill="#64748b" transform="rotate(-90 18 118)">aggression (more →)</text>
+        <g id="corrDots"></g>
+      </svg>
+      <p class="sim-verdict" id="corrVerdict"></p>
+      <p class="sim-note">Rule of thumb for reading r: 0 to 0.10 almost none, 0.10 to 0.30 weak, 0.30 to 0.50 moderate, above 0.50 strong. Even a tight cloud still cannot tell you which variable causes which, or whether a third variable is doing the work.</p>
+      <button class="sim-reset" type="button" id="corrReset">↺ Back to +0.19</button>
+    </div>
+  </div>
+
   <div class="figure">
-    <img src="images/tv_violence.png" alt="Does watching violence on television affect children? A discussion page" style="max-width:420px">
+    <img src="images/tv_violence.png" alt="Does watching violence on television affect children? A discussion page" style="width:420px;max-width:100%">
     <div class="figure-caption">How does watching violence on television affect children? Bandura's research link page (Student Book 1).</div>
   </div>
 
@@ -638,7 +857,7 @@ body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong {
     <div class="compare-card green">
       <h4>Strengths of the evidence base</h4>
       <ul class="tight small">
-        <li><strong>Multiple methods converge.</strong> A lab experiment (Bandura), a natural experiment (Williams) and a correlational meta-analysis (Comstock and Paik) all point the same way.</li>
+        <li><strong>Multiple methods converge.</strong> A lab experiment (<strong>Bandura</strong>), a natural experiment (<strong>Williams</strong>) and a correlational meta-analysis (<strong>Comstock and Paik</strong>) all point the same way.</li>
         <li><strong>Real-world relevance.</strong> Williams introduced actual television to a real community, so the setting had ecological validity that a laboratory lacks.</li>
       </ul>
     </div>
@@ -646,12 +865,23 @@ body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong {
       <h4>Weaknesses of the evidence base</h4>
       <ul class="tight small">
         <li><strong>Causality is missing.</strong> Correlations cannot establish cause, direction or third variables; the +0.19 coefficient is weak and inflated by large samples.</li>
-        <li><strong>Long-term effects unknown.</strong> Bandura's children were not followed up, so copying in the lab does not prove criminal development later.</li>
-        <li><strong>Alternative explanations survive.</strong> Williams blamed materialism, and social class plus sensation seeking both compete with media effects.</li>
+        <li><strong>Long-term effects unknown.</strong> <strong>Bandura</strong>'s children were not followed up, so copying in the lab does not prove criminal development later.</li>
+        <li><strong>Alternative explanations survive.</strong> <strong>Williams</strong> blamed materialism, and social class plus sensation seeking both compete with media effects.</li>
       </ul>
     </div>
   </div>
 
+  <h3 id="s6-ev">📌 Evidence at a glance — social learning from the media</h3>
+  <p class="small">Three studies that push the theory forward, two rows for the third variables that challenge it, and the textbook's overall conclusion.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Bandura, Ross and Ross (1963)</strong> — Bobo doll</td><td>Children who watched a filmed adult hit a Bobo doll copied the aggression, and were equally likely to copy it when the adult was a cartoon character dressed as a black cat.</td><td>Children model aggression from screen models, real or cartoon</td><td>Lab-based and short-term; no follow-up, so no evidence the copying became lasting antisocial behaviour</td></tr>
+<tr><td><strong>Williams (1986)</strong> — natural experiment, British Columbia</td><td>Television arrived in a small Canadian community. Of the 16 young people studied, after only two years their aggression was twice that of children in two control communities studied in nearby areas.</td><td>Real-world arrival of TV followed by a doubling of aggression</td><td>Williams herself argued materialism mattered more than TV violence; only 16 participants; not a controlled experiment</td></tr>
+<tr><td><strong>Comstock and Paik (1994)</strong> — meta-analysis</td><td>Pooled correlational studies gave a positive association between televised violence viewed and aggressive behaviour, overall r = +0.19.</td><td>A positive link exists, but it is weak</td><td>Weak (0.19); large samples make small findings look significant; correlation gives no cause and no direction</td></tr>
+<tr><td><strong>Flood-Page et al. (2000)</strong> — third variable</td><td>Children from lower socioeconomic households watch more television and are also more likely to be delinquent.</td><td>Social class could explain both measured variables</td><td>Undercuts a direct media-causes-aggression claim</td></tr>
+<tr><td><strong>Slater et al. (2004)</strong> — third variable</td><td>Sensation seeking may drive both the choice of violent programmes and aggression.</td><td>An individual difference could explain the link</td><td>Same point: correlation cannot say which comes first</td></tr>
+<tr><td><strong>Overall conclusion</strong> (textbook)</td><td>After a large amount of research using many methods, there is no unequivocal evidence that exposure to screen violence causes aggression or antisocial behaviour; the relationship is neither simple nor straightforward.</td><td>Some influence, no proof of causation</td><td>A direct AO3 line: the theory is not fully supported by its own evidence base</td></tr>
+</table>
   <div class="cn-note">
     <strong>中文理解：三个研究各补一块拼图</strong><br>
     Bandura 补「孩子确实会照搬」，连卡通版都照搬，但实验室里演的只是当下；Williams 补「真引进电视后攻击翻倍」，可她自己都承认可能是拜金风气在起作用；Comstock 和 Paik 补「整体相关只有 +0.19」，弱得撑不起因果。三块合起来收束成一句：<strong>证据很多，但没有一项确凿</strong>：媒体确有影响，但它既不简单也不直接。
@@ -745,7 +975,7 @@ body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong {
   </div>
 
   <div class="figure">
-    <img src="images/prefrontal_cortex.png" alt="Reduced grey matter and function in the prefrontal cortex may explain antisocial behaviour, Figure 7.2" style="max-width:300px">
+    <img src="images/prefrontal_cortex.png" alt="Reduced grey matter and function in the prefrontal cortex may explain antisocial behaviour, Figure 7.2" style="width:300px;max-width:100%">
     <div class="figure-caption">Figure 7.2: reduced grey matter and function in the prefrontal cortex may explain antisocial behaviour, because this region moderates aggression.</div>
   </div>
 
@@ -763,7 +993,7 @@ body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong {
       <h4>Strengths</h4>
       <ul class="tight small">
         <li><strong>Converging biological evidence.</strong> Twin data (38%, 50%, 56% heritability estimates) and brain scans (prefrontal cortex) all point the same way.</li>
-        <li><strong>Longitudinal support.</strong> Simonoff's 10–25 year follow-up shows childhood conduct problems predicting adult ASPD, matching the diagnostic age rule.</li>
+        <li><strong>Longitudinal support.</strong> <strong>Simonoff</strong>'s 10–25 year follow-up shows childhood conduct problems predicting adult ASPD, matching the diagnostic age rule.</li>
         <li><strong>It explains the offender profile.</strong> Impulsivity, aggression and lack of remorse map directly onto persistent, serious offending.</li>
       </ul>
     </div>
@@ -778,10 +1008,112 @@ body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong {
     </div>
   </div>
 
+  <h3 id="s8-ev">📌 Evidence at a glance — antisocial personality disorder</h3>
+  <p class="small">Six studies in the order the textbook uses them (genes → brain → childhood), then two evaluation directions that limit how far the evidence can go.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Torgersen et al. (2008)</strong> — 1,386 twin pairs, Norway</td><td>Structured interviews on personality traits, compared with DSM-IV criteria: genetic heritability accounted for 38 per cent of antisocial personality traits.</td><td>Genetic contribution to ASPD traits</td><td>A heritability estimate, not a diagnosis; environment still contributes</td></tr>
+<tr><td><strong>Mason and Frick (1994)</strong> — 12 twin and 3 adoption studies</td><td>This review suggested about 50 per cent of the variance in measures of antisocial behaviour was attributable to genetic factors.</td><td>Genetic influence across twin and adoption designs</td><td>Older review; antisocial behaviour is measured in different ways; the figure differs from Torgersen's 38%</td></tr>
+<tr><td><strong>Fergusen (2010)</strong> — meta-analysis, 38 studies</td><td>38 studies (1996–2006), combined sample of 96,918: genetic factors accounted for 56 per cent of the variance in antisocial personality and behaviour.</td><td>A large pooled estimate supports a biological basis</td><td>Estimates move with samples (38% → 50% → 56%); genetic influence is probabilistic</td></tr>
+<tr><td><strong>Yang and Raine (2009)</strong> — 43 brain-scan studies</td><td>Meta-analysis of structural and functional scans: significantly reduced grey matter and reduced function in the prefrontal cortex in people showing antisocial behaviour; differences also in the amygdala and temporal lobe.</td><td>The prefrontal cortex moderates aggression, so impairment there may explain antisocial behaviour</td><td>Inherited or acquired through brain damage? A scan difference cannot diagnose the disorder</td></tr>
+<tr><td><strong>Hodgins and Côté (1993)</strong></td><td>Offenders diagnosed with ASPD had a significant history of offending in childhood and more convictions in adulthood than offenders without ASPD.</td><td>The disorder carries a strong risk of offending and shows up earlier</td><td>Offenders only: does ASPD cause offending, or is it the label offenders attract?</td></tr>
+<tr><td><strong>Simonoff et al. (2004)</strong> — 225 childhood twin pairs</td><td>Children diagnosed with conduct disorder were followed up: childhood conduct disorder predicted ASPD in adulthood in those who showed criminal behaviour 10 to 25 years later.</td><td>Childhood roots: matches the rule that conduct issues appear before age 15</td><td>Selected follow-up sample; most children with conduct problems do not develop ASPD</td></tr>
+<tr><td><strong>Evaluation direction</strong> — comorbidity and environment</td><td>Diagnosis is complicated by comorbidity (anxiety, depression, substance misuse, ADHD); low socioeconomic status, urban living and adverse childhood circumstances are linked to ASPD.</td><td>They may contribute to the disorder, or create a group that looks like it and gets misdiagnosed</td><td>Leaves the cause, and even the boundary of the diagnosis, contested</td></tr>
+<tr><td><strong>Evaluation direction</strong> — risk is not destiny</td><td>Some people with ASPD never commit offences and hold jobs and relationships; symptom severity, comorbid conditions and upbringing shift the risk.</td><td>ASPD raises the probability of offending; it does not decide it</td><td>Deterministic versions of the explanation overstate the link</td></tr>
+</table>
   <div class="cn-note">
     <strong>中文理解：一串数字背出生物证据</strong><br>
     生物证据按「遗传到脑」的顺序背：<strong>Torgersen 双胞胎 1386 对 38%、Mason 和 Frick 50%、Ferguson 96918 人 56%、Yang 和 Raine 43 项脑扫描发现前额叶灰质减少</strong>。注意这条线的趋势：样本越大、合并越多，遗传信号越强。前额叶管压制攻击，功能弱了人就更容易动手。反向证据也要备着：共病（comorbidity，一个人身上同时有多个障碍）搅浑诊断，环境因素（低收入、城市生活）既是原因也可能是误诊来源，而且 ASPD 患者不犯罪、正常生活的也大有人在。证据和限制各管一头，都要备齐。
   </div>
+  <h3 id="s8-recap">One-page recap — three explanations side by side</h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 348" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Arial, sans-serif" role="img" aria-label="Three-panel recap of self-fulfilling prophecy, social learning from the media, and antisocial personality disorder: cause, key evidence, main doubt, and who used it in the starting scenario">
+      <rect x="14" y="8" width="210" height="332" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="119" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">SELF-FULFILLING</text>
+      <text x="119" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">PROPHECY</text>
+      <text x="26" y="76" font-size="9.5" font-weight="700" fill="#ea580c">CAUSE</text>
+      <text x="119" y="92" text-anchor="middle" font-size="10" fill="#334155">A false label. Others expect</text>
+      <text x="119" y="107" text-anchor="middle" font-size="10" fill="#334155">trouble and treat him accordingly;</text>
+      <text x="119" y="122" text-anchor="middle" font-size="10" fill="#334155">he internalises it and acts it out.</text>
+      <text x="26" y="146" font-size="9.5" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="119" y="162" text-anchor="middle" font-size="10" fill="#334155">Rosenthal and Jacobson (1968):</text>
+      <text x="119" y="177" text-anchor="middle" font-size="10" fill="#334155">random 'bloomers' gained more IQ;</text>
+      <text x="119" y="192" text-anchor="middle" font-size="10" fill="#334155">Jahoda (1954): 22% vs 6.9%</text>
+      <text x="26" y="232" font-size="9.5" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="119" y="248" text-anchor="middle" font-size="10" fill="#334155">Correlation only: ethics block</text>
+      <text x="119" y="263" text-anchor="middle" font-size="10" fill="#334155">experiments; mostly education</text>
+      <text x="119" y="278" text-anchor="middle" font-size="10" fill="#334155">studies; beliefs self-reported.</text>
+      <text x="26" y="306" font-size="9.5" font-weight="700" fill="#94a3b8">IN THE SCENARIO</text>
+      <text x="26" y="322" font-size="10" font-style="italic" fill="#475569">the class teacher</text>
+
+      <rect x="236" y="8" width="210" height="332" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="341" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">SOCIAL LEARNING</text>
+      <text x="341" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">FROM THE MEDIA</text>
+      <text x="248" y="76" font-size="9.5" font-weight="700" fill="#ea580c">CAUSE</text>
+      <text x="341" y="92" text-anchor="middle" font-size="10" fill="#334155">Watch a model, see it rewarded</text>
+      <text x="341" y="107" text-anchor="middle" font-size="10" fill="#334155">(vicarious reinforcement),</text>
+      <text x="341" y="122" text-anchor="middle" font-size="10" fill="#334155">copy it now or much later.</text>
+      <text x="248" y="146" font-size="9.5" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="341" y="162" text-anchor="middle" font-size="10" fill="#334155">Bandura et al. (1963): Bobo doll;</text>
+      <text x="341" y="177" text-anchor="middle" font-size="10" fill="#334155">Williams (1986): TV town, aggression</text>
+      <text x="341" y="192" text-anchor="middle" font-size="10" fill="#334155">doubled; Comstock and Paik r = +0.19</text>
+      <text x="248" y="232" font-size="9.5" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="341" y="248" text-anchor="middle" font-size="10" fill="#334155">Weak and correlational, no cause</text>
+      <text x="341" y="263" text-anchor="middle" font-size="10" fill="#334155">or direction; third variables (class,</text>
+      <text x="341" y="278" text-anchor="middle" font-size="10" fill="#334155">sensation seeking).</text>
+      <text x="248" y="306" font-size="9.5" font-weight="700" fill="#94a3b8">IN THE SCENARIO</text>
+      <text x="248" y="322" font-size="10" font-style="italic" fill="#475569">the gaming teacher</text>
+
+      <rect x="458" y="8" width="210" height="332" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="563" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">ANTISOCIAL</text>
+      <text x="563" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">PERSONALITY DISORDER</text>
+      <text x="470" y="76" font-size="9.5" font-weight="700" fill="#ea580c">CAUSE</text>
+      <text x="563" y="92" text-anchor="middle" font-size="10" fill="#334155">An enduring disorder: genes,</text>
+      <text x="563" y="107" text-anchor="middle" font-size="10" fill="#334155">brain differences, persistent</text>
+      <text x="563" y="122" text-anchor="middle" font-size="10" fill="#334155">disregard for others' rights.</text>
+      <text x="470" y="146" font-size="9.5" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="563" y="162" text-anchor="middle" font-size="10" fill="#334155">Torgersen (2008): 38% heritable;</text>
+      <text x="563" y="177" text-anchor="middle" font-size="10" fill="#334155">Fergusen (2010): 56%, n = 96,918;</text>
+      <text x="563" y="192" text-anchor="middle" font-size="10" fill="#334155">Yang and Raine (2009): 43 scans,</text>
+      <text x="563" y="207" text-anchor="middle" font-size="10" fill="#334155">less prefrontal grey matter.</text>
+      <text x="470" y="232" font-size="9.5" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="563" y="248" text-anchor="middle" font-size="10" fill="#334155">Comorbidity and environment blur</text>
+      <text x="563" y="263" text-anchor="middle" font-size="10" fill="#334155">diagnosis; risk is not destiny;</text>
+      <text x="563" y="278" text-anchor="middle" font-size="10" fill="#334155">the cause is still debated.</text>
+      <text x="470" y="306" font-size="9.5" font-weight="700" fill="#94a3b8">IN THE SCENARIO</text>
+      <text x="470" y="322" font-size="10" font-style="italic" fill="#475569">the uncle</text>
+    </svg>
+    <div class="figure-caption">Recap: the three explanations, one panel each — cause, key evidence, main doubt, and who used it in the starting scenario. Use this as the one-page check before the exam.</div>
+  </div>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the staff room</h4>
+    <p class="small">The class teacher was using self-fulfilling prophecy (an expectation), the second teacher was using social learning theory (an observed model), and the uncle was using antisocial personality disorder (an enduring disorder inside the person). All three are examinable explanations, and each one has its own evidence and its own doubt. The sharper question is not "which adult is right?" but "what would each adult have to show before you believed them?"</p>
+    <p class="small"><strong>Reflect:</strong> Which explanation would you choose for Danny, and which single piece of evidence from this page would you put on the table first?</p>
+  </div>
+
+<div class="drag-quiz">
+  <p class="dq-head">🗂 Sort it: the nine key terms from the textbook checkpoint</p>
+  <p class="dq-sub">Each card is a key term. Drop it into the explanation it belongs to. The reason appears once a card lands in the right zone.</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="slt" data-why="Watching a model being rewarded motivates copying: a social learning term.">Vicarious reinforcement</div>
+    <div class="dq-card" data-answer="sfp" data-why="A false label is applied to a person: the start of the self-fulfilling prophecy loop.">Labelling</div>
+    <div class="dq-card" data-answer="aspd" data-why="ASPD is identified through clinical criteria such as DSM-V or ICD-11, from age 18.">Formal diagnosis</div>
+    <div class="dq-card" data-answer="sfp" data-why="The expectation changes how others act towards the person: the second link of the SFP loop.">Treated differently</div>
+    <div class="dq-card" data-answer="aspd" data-why="One of the seven ASPD characteristics; three or more are needed for diagnosis.">Impulsivity</div>
+    <div class="dq-card" data-answer="sfp" data-why="What others believe about the person: the belief that starts the self-fulfilling prophecy.">Expectation</div>
+    <div class="dq-card" data-answer="aspd" data-why="Reckless disregard for own or others' safety: an ASPD characteristic, e.g. reckless driving.">Reckless behaviour</div>
+    <div class="dq-card" data-answer="slt" data-why="Someone we look up to, higher status or the same gender, whose behaviour is copied.">Role model</div>
+    <div class="dq-card" data-answer="slt" data-why="Step 1 of the SLT chain: noticing the behaviour before it can be retained.">Attention</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="sfp"><h5>Self-fulfilling prophecy</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="slt"><h5>Social learning from the media</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="aspd"><h5>Antisocial personality disorder</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
 </section>
 
 <!-- ============ 9 ============ -->
@@ -989,6 +1321,11 @@ body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong {
 
   /* ---------- multiple choice: one why per option ---------- */
   var secWhy = {
+    s0: [
+      ['这一句讲的是反社会人格障碍：把原因放在这个人的遗传和性格里。它也是三大解释之一，但它回答的是「他是个什么样的人」，不是「别人怎么对他」。',
+       '这一句属于自我实现预言：一个假的标签先贴上去，周围人照着标签待他，他最后真的活成了标签的样子。起点是别人的期待。',
+       '这一句属于社会学习理论：屏幕里的冠军成了榜样，赢了又没受罚，这就是替代强化。原因落在观察和模仿上。']
+    ],
     s1: [
       ['Frequency is not the line the law draws. An act can happen once and still be a crime, or every night and still only be antisocial behaviour — what matters is whether a law was broken.',
        'One act breaks a law, so it can be prosecuted; the other only causes distress, so it is antisocial behaviour, not a crime.',
@@ -1073,6 +1410,168 @@ body.dark .keyterm-box p.kt-def strong, body.dark .keyterm-box p.kt-exp strong {
     }
   };
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+
+/* ===== TF-KIT: progressive reveal for the Socratic 追问 layer ===== */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+
+
+/* ===== TF-KIT: correlation scatter slider (Comstock and Paik +0.19) ===== */
+(function () {
+  var r = document.getElementById('corrR');
+  if (!r) return;
+  var g = document.getElementById('corrDots');
+  var vv = document.getElementById('corrRV'), out = document.getElementById('corrVerdict');
+  var N = 48, cx = 310, cy = 118, halfW = 240, halfH = 76;
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var xs = [], ns = [];
+  for (var i = 0; i < N; i++) {
+    xs.push(((rnd() + rnd() + rnd() + rnd() - 2) / 0.577) * 0.55);
+    ns.push(((rnd() + rnd() + rnd() + rnd() - 2) / 0.577) * 0.55);
+  }
+  var dots = [];
+  for (var k = 0; k < N; k++) {
+    var c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('r', 4); c.setAttribute('fill', '#ea580c'); c.setAttribute('fill-opacity', '.6');
+    g.appendChild(c); dots.push(c);
+  }
+  function upd() {
+    var val = +r.value;
+    vv.textContent = '+' + val.toFixed(2);
+    for (var i = 0; i < N; i++) {
+      var x = xs[i];
+      var y = val * x + Math.sqrt(Math.max(0, 1 - val * val)) * ns[i];
+      var px = cx + x * halfW; if (px < 56) px = 56; if (px > 564) px = 564;
+      var py = cy - y * halfH; if (py < 26) py = 26; if (py > 208) py = 208;
+      dots[i].setAttribute('cx', px.toFixed(1));
+      dots[i].setAttribute('cy', py.toFixed(1));
+    }
+    var t;
+    if (val < 0.05) t = 'r = 0.00: the cloud is round. Knowing how much television someone watches tells you almost nothing about their aggression.';
+    else if (val < 0.10) t = 'r = +' + val.toFixed(2) + ': barely a tilt. At this level the dots still look like a cloud.';
+    else if (val < 0.30) t = 'r = +' + val.toFixed(2) + ': weak. Comstock and Paik landed at +0.19: a real positive link, but a weak one, and large samples make small findings look significant.';
+    else if (val < 0.50) t = 'r = +' + val.toFixed(2) + ': moderate. The cloud starts to lean. No media study comes close to this.';
+    else t = 'r = +' + val.toFixed(2) + ': strong. The dots thin into a clear band. Comstock and Paik were nowhere near here.';
+    out.textContent = t;
+    out.style.color = document.body.classList.contains('dark') ? '#fdba74' : '#9a3412';
+  }
+  r.addEventListener('input', upd);
+  document.getElementById('corrReset').addEventListener('click', function () { r.value = 0.19; upd(); });
+  upd();
+})();
+
 </script>
 </body>
 </html>
