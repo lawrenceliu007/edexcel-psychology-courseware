@@ -198,6 +198,122 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
 .small { font-size: .84em; color: var(--text-secondary); }
 .tight { margin: 6px 0; }
 .tight li { margin: 3px 0; }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
+/* ev-table 抵掉全站斑马纹 */
+.ev-table tr:nth-child(even) { background: transparent; }
+body.dark .ev-table tr:nth-child(even) { background: transparent; }
+
+/* ===== TF-KIT: s0 Start Here 夹层式 + Socratic 追问 ===== */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+/* SVG 概念图固定用浅底：深色模式下保持可读 */
+.figure svg { background: #fff; border-radius: 10px; }
+body.dark .figure svg { background: #f8fafc; }
+body.dark .green-box h4 { color: #86efac; }
+body.dark .figure-caption { color: #94a3b8; }
+
 </style>
 </head>
 <body>
@@ -227,6 +343,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <div class="sb-header-sub">Cognitive interview · Case formulation · 认知访谈与个案概念化</div>
   </div>
   <ul class="sb-list">
+    <li class="sb-item"><a href="#s0">Start Here: Two Rooms, Two Jobs</a></li>
     <li class="sb-item"><a href="#s1">1. Getting Started</a></li>
     <li class="sb-item"><a href="#s2">2. The Cognitive Interview</a></li>
     <li class="sb-item"><a href="#s3">3. The Four Techniques</a></li>
@@ -273,6 +390,44 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <li><strong>A formulation has two phases.</strong> Offence analysis collects the facts (contingencies and criminogenic factors); case formulation applies psychological theory to explain the function of the offending and plan treatment.</li>
   </ol>
 </div>
+
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: Two Rooms, Two Jobs</h2>
+  <div class="sc-item"><span class="sc-tag">背景</span>昨天上午，四名蒙面人闯进城南一家银行，柜台被洗劫，金库被搬空。今天上午，一位目击者坐在警局的询问室里，等一名受过训练的警员来问话。同一天下午，看守所里，一位心理学家约见一名已经定罪的惯偷。他不上庭，也不用去找在逃的嫌疑人。</div>
+  <div class="sc-item"><span class="sc-tag">角色</span>你是实习记录员，两个房间各坐十分钟，只听，只记下最要紧的两句话。</div>
+  <div class="sc-item"><span class="sc-tag">任务</span>第一间，警员说：「先别急着回答我一连串问题。闭上眼睛，把大堂那一刻重新走一遍，听到什么，闻到什么，手心是什么感觉，都说出来，哪怕你觉得不重要。」第二间，心理学家说：「先不谈这次偷窃。先讲讲你小时候，你的家人，你走过的事，还有你自己怎么看这些事。」</div>
+  <div class="sc-item"><span class="sc-tag">目标</span>两个房间就是两个不同的专业动作：认知访谈（cognitive interview）和个案概念化（psychological (case) formulation）。先判断下面哪一句属于「个案概念化」，再往下读，把两边的地基、工具和证据各看一遍。</div>
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>下面哪一句说的是「个案概念化」，而不是「认知访谈」？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">「它是心理学家和警方一起设计的一套问话方式，目的是让目击者说出的信息尽可能准确」</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">「它分析的是一个已经被定罪的人：关系，生理与社会处境，人生事件，还有他怎样解释这些事件」</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">「它的两条地基来自两个记忆理论：重建记忆和情境依存记忆」</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：认知访谈有四条技术，其中三条都在拦「图式替你补故事」，只有一条管的是另一件事。是哪一条，它管什么？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">
+        <p class="hint-label">提示</p>
+        <p>报告一切（report everything）不靠哪个理论专门撑它，它堵的是证人自己的习惯：在开口之前就把自以为不重要的细节丢掉。可一个小细节可能正是勾出关键信息的线索。所以四条技术不是平均分给两个理论，每条各有自己拦的那个漏洞。</p>
+      </div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：你凭什么相信「认知访谈比普通问话好」？一个方法听起来合理，够不够？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">
+        <p class="hint-label">提示</p>
+        <p>要三样东西：有没有研究真的比较过，用的什么方法，拿到什么数字。后面你会看到 89 名大学生看完 4 分钟影片，48 小时后对比出 41.15 对 29.40 个正确项目；也会看到真实案件里受训警员多拿到 47% 的有用信息；还会看到 221 名一线警员说没时间用。支持与限制一起读，才算证据。</p>
+      </div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看认知访谈的两条地基和四条技术，再看证据把它夸到哪一步，又限到哪一步。后半页换一个人，一个已定罪的人，心理学家怎样给他写一份「人生小传」，再照着小传定矫治。</p>
+  </div>
+</section>
 
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
@@ -498,7 +653,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
       <text x="255" y="222" text-anchor="middle" font-size="10.5" font-weight="600" fill="#166534">Stops: useful detail</text>
       <text x="255" y="238" text-anchor="middle" font-size="10.5" fill="#475569">being dropped — a trivial</text>
       <text x="255" y="254" text-anchor="middle" font-size="10.5" fill="#475569">bit can cue key facts</text>
-      <text x="255" y="278" text-anchor="middle" font-size="10" font-style="italic" fill="#94a3b8">cue-dependent memory</text>
+      <text x="255" y="278" text-anchor="middle" font-size="10" font-style="italic" fill="#94a3b8">trivial detail as a cue</text>
       <rect x="348" y="96" width="155" height="205" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
       <text x="426" y="120" text-anchor="middle" font-size="12.5" font-weight="700" fill="#854d0e">3 · Change</text>
       <text x="426" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="#854d0e">the order</text>
@@ -543,6 +698,28 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     </div>
     <div class="xp-result" id="res-s3"></div>
   </div>
+<div class="drag-quiz">
+  <p class="dq-head">🗂 Sort it: which technique is the officer using?</p>
+  <p class="dq-sub">Each card is a question an officer asks a witness. Drop it into the technique it belongs to. The reason appears once a card lands in the right zone.</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="reinstate" data-why="Smell is part of the context stored with the event, so bringing it back can act as a cue.">What could you smell in the bank that morning?</div>
+    <div class="dq-card" data-answer="reinstate" data-why="The emotional state at the time is encoded with the event, so reinstating it can jog the memory.">What were you feeling while you waited in the queue?</div>
+    <div class="dq-card" data-answer="everything" data-why="Report everything: a trivial detail the witness would drop may be the cue that unlocks a key fact.">Mention even small things you think are unimportant.</div>
+    <div class="dq-card" data-answer="everything" data-why="Free recall without interruption comes first; questions to clarify details come after.">Tell me the whole account without anyone interrupting you.</div>
+    <div class="dq-card" data-answer="order" data-why="Change the order: reverse recall interrupts schema activation and stops story formation.">Tell it again, but begin with the robbers leaving and work backwards.</div>
+    <div class="dq-card" data-answer="order" data-why="A different sequence breaks the expected story shape, so the schema has no tidy script to fill.">Give the account starting from the vault, then move to the entrance.</div>
+    <div class="dq-card" data-answer="perspective" data-why="Change the perspective: another viewpoint can surface details, but the witness reports only what they know.">What did the cashier notice from behind the counter? Only what you actually saw.</div>
+    <div class="dq-card" data-answer="perspective" data-why="Change the perspective from a prominent character in the incident; it counters own-schema guessing.">Take the viewpoint of the security guard at the door.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="reinstate"><h5>Reinstate the context</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="everything"><h5>Report everything</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="order"><h5>Change the order</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="perspective"><h5>Change the perspective</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
 </section>
 
 <!-- ============ 4 ============ -->
@@ -621,6 +798,36 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
 
   <p class="small">The conclusion: recall with the cognitive interview was <strong>significantly better</strong> than with a standard interview (41.15 vs 29.40 correct items). Hypnosis may have worked for the same reason — it also encouraged mentally recreating the context. There was <strong>no significant difference in errors</strong> between interview types, so the techniques really did improve recall rather than just loosening the witness's tongue.</p>
 
+  <div class="sim-box" id="sim-ci">
+    <h4>🧪 Concept slider: more correct details — is it still accurate?</h4>
+    <p class="sim-sub">The standard interview recalled 29.40 correct items and 6.10 incorrect ones (Geiselman et al., 1985). Slide the extra recall the cognitive interview brings. Both correct and incorrect details grow together, so watch what happens to the accuracy rate — the share of everything recalled that is correct.</p>
+    <div class="sim-row">
+      <label for="ciGain">Extra details recalled vs standard</label>
+      <input type="range" id="ciGain" min="0" max="70" step="1" value="40">
+      <span class="sim-val" id="ciGainV">+40%</span>
+    </div>
+    <div class="sim-out">
+      <svg id="ciSvg" viewBox="0 0 600 218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stacked bars comparing correct and incorrect details recalled in a standard interview and a cognitive interview; the accuracy rate stays the same as both grow together">
+        <text x="8" y="58" font-size="12" font-weight="700" fill="#334155">Standard</text>
+        <text x="8" y="74" font-size="11" fill="#64748b">interview</text>
+        <text id="ciStdNums" x="100" y="36" font-size="11" fill="#475569">29.40 correct + 6.10 incorrect · 82.8% accurate</text>
+        <rect id="ciStdC" x="100" y="44" width="226.4" height="36" rx="3" fill="#16a34a"/>
+        <rect id="ciStdI" x="326.4" y="44" width="47.0" height="36" rx="3" fill="#dc2626"/>
+        <text x="8" y="152" font-size="12" font-weight="700" fill="#334155">Cognitive</text>
+        <text x="8" y="168" font-size="11" fill="#64748b">interview</text>
+        <text id="ciBioNums" x="100" y="130" font-size="11" fill="#475569">41.16 correct + 8.54 incorrect · 82.8% accurate</text>
+        <rect id="ciBioC" x="100" y="138" width="316.9" height="36" rx="3" fill="#16a34a"/>
+        <rect id="ciBioI" x="416.9" y="138" width="65.8" height="36" rx="3" fill="#dc2626"/>
+        <rect x="100" y="190" width="12" height="12" rx="2" fill="#16a34a"/>
+        <text x="118" y="200" font-size="10.5" fill="#64748b">Correct details</text>
+        <rect x="230" y="190" width="12" height="12" rx="2" fill="#dc2626"/>
+        <text x="248" y="200" font-size="10.5" fill="#64748b">Incorrect details</text>
+      </svg>
+      <p class="sim-verdict" id="ciVerdict"></p>
+      <p class="sim-note">An explanatory model: both kinds of detail grow in the same proportion. The real figures from Geiselman et al. (1985): cognitive interview 41.15 correct and 7.30 incorrect (84.9% accurate), standard interview 29.40 correct and 6.10 incorrect (82.8%). Köhnken et al. (1999) pooled 42 studies (55 comparisons, 2,447 interviews) and found the overall accuracy rate was no worse than the standard interview.</p>
+      <button class="sim-reset" type="button" id="ciReset">↺ Back to +40%</button>
+    </div>
+  </div>
   <h3>The wider evidence, both ways</h3>
 
   <div class="compare-grid">
@@ -643,13 +850,26 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     </div>
   </div>
 
+  <h3 id="s5-ev">📌 Evidence at a glance — the cognitive interview under test</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Rows 1 to 6 are studies; rows 7 and 8 are evaluation directions, not studies.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Geiselman et al. (1985)</strong> — 89 university students, California</td><td>48 hours after a four-minute film of a violent crime, each student was interviewed by one of 17 trained interviewers using a standard interview, hypnosis or the cognitive interview. Correct items: 41.15 (cognitive) vs 29.40 (standard). Errors did not differ significantly between interview types.</td><td>The four techniques raise accurate recall — the classic lab comparison</td><td>Undergraduates, a film and trained specialist interviewers: an artificial setting, so ecological validity is limited</td></tr>
+<tr><td><strong>Fisher et al. (1989)</strong> — field test on real crimes</td><td>After training, detectives gained as much as 47 per cent more useful information from witnesses to real crimes than untrained officers did.</td><td>The techniques hold up outside the lab, with real witnesses</td><td>Counts useful information rather than measured accuracy; depends on the quality of training</td></tr>
+<tr><td><strong>Köhnken et al. (1999)</strong> — meta-analysis</td><td>42 studies, 55 comparisons, 2,447 interviews: significantly more correct details than the standard interview, and more incorrect details too, but the overall accuracy rate was no worse.</td><td>A reliable effect that does not cost accuracy</td><td>Pools very different studies (film clips and real crimes), so the size of the gain varies</td></tr>
+<tr><td><strong>Holliday (2003)</strong> — children aged 4–5 and 9–10</td><td>Older children gave more correct information under the cognitive interview and were less influenced by misleading information given afterwards.</td><td>The interview strengthens the memory and can inoculate older children against misinformation</td><td>Very young children may struggle with techniques such as changing perspective</td></tr>
+<tr><td><strong>Memon et al. (1997)</strong> — film clip of a shooting</td><td>Participants recalled more information, but also made more errors and confabulated details.</td><td>Asking for another perspective can invite speculation despite instructions</td><td>A warning that more recalled detail is not automatically better quality</td></tr>
+<tr><td><strong>Dando et al. (2008)</strong> — survey of 221 less experienced officers</td><td>Officers did not see the benefits equally, felt inadequately trained, and reported that time constraints often prevented them from using the interview.</td><td>Street-level barriers limit use in policing</td><td>Measures officers' perceptions, not recall; a chaotic scene needs immediate information a full interview cannot give</td></tr>
+<tr><td><strong>Evaluation direction</strong> — the laboratory</td><td>Film clips of crimes in a controlled setting remove real-life variables; participants might respond very differently to a real crime.</td><td>Ecological validity: a controlled method cannot guarantee real-world validity</td><td>Says little about how the interview performs inside a live investigation</td></tr>
+<tr><td><strong>Evaluation direction</strong> — the four components</td><td>Further research is needed to establish whether all four components are required, or whether one contributes more to success than another.</td><td>The package may be more than the witness needs, which matters for training time</td><td>We do not yet know which technique carries the effect, especially with young children</td></tr>
+</table>
   <div class="cn-note">
     <strong>中文理解：一表两线记评价</strong><br>
     数据表先锁死：认知访谈 <strong>41.15</strong> 对标准访谈 <strong>29.40</strong>，错误数没差多少，所以涨的是「量」而不是「猜」。评价走两条线：<strong>支持线</strong>是真实案件里多拿 47% 信息加 42 项研究的元分析；<strong>受限线</strong>是 221 名警员说时间不够、训练不足，Memon 又发现信息多了错误也多了。两条线合起来读：认知访谈确实让人<strong>拿到更多</strong>，但拿到多不等于拿得准。
   </div>
 
   <div class="exam-tip">
-    <strong>Exam tip:</strong> a question may ask you to <strong>justify</strong> why police use the cognitive interview. Pull from the research above to show how it sharpens witness recall — for examp<strong>le Geiselman et al.</strong>'s significant recall advantage, or <strong>Fisher et al.</strong>'s 47 per cent gain with real-crime witnesses.
+    <strong>Exam tip:</strong> a question may ask you to <strong>justify</strong> why police use the cognitive interview. Pull from the research above to show how it sharpens witness recall — for example <strong>Geiselman et al.</strong>'s significant recall advantage, or <strong>Fisher et al.</strong>'s 47 per cent gain with real-crime witnesses.
   </div>
 
   <div class="xp-block">
@@ -769,6 +989,10 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <tr><td>Behaviour</td><td>Shouted at him; hit him</td></tr>
   </table>
 
+  <div class="figure">
+    <img src="images/criminogenic_factors.png" alt="Textbook Figure 8.1: criminogenic factors associated with a specific offence, running from early experiences and core beliefs through triggers and situation to thoughts, physical symptoms, feelings and behaviour" style="width:420px;max-width:100%">
+    <div class="figure-caption">Textbook Figure 8.1 (Student Book 2, p.108): one offender's criminogenic factors, from early experiences down to the hit. The table above reads out the same layers in the textbook's words.</div>
+  </div>
   <div class="cn-note">
     <strong>中文理解：从童年一路推到那一拳</strong><br>
     这张表自下而上读才见功力：出手看起来是冲动，但<strong>童年被欺负、家里用打架解决问题</strong>养出了「被欺负就必须打回去」的核心信念，餐厅里被人当朋友面羞辱正好踩中触发条件，身体先紧、心跳加快，然后才有喊叫和那一拳。出手看似冲动，实则每一步都有来路。contingencies 和 criminogenic factors 要分清：前者是<strong>某类罪</strong>的常伴因素，后者是<strong>这个人</strong>身上的致罪因素。
@@ -809,7 +1033,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
       <ul class="tight small">
         <li><strong>Detailed, multi-source insight.</strong> Information is gathered from many agencies — police, mental health professionals, forensic psychologists and probation officers — giving the best available basis for offender management and rehabilitation that reduces reoffending risk.</li>
         <li><strong>It explains the person to themselves.</strong> Telling the offender what led to the offence helps them understand how to manage future situations, an important first step toward change.</li>
-        <li><strong>It improves staff knowledge</strong> of offenders, giving staff confidence in managing behaviour; case studies such as Mr C (<strong>Whitehead et al.</strong>, 2007) show behavioural theory connecting criminogenic factors to rehabilitation, helping the man build a steadier identity and real goals.</li>
+        <li><strong>It improves staff knowledge</strong> of offenders, giving staff confidence in managing behaviour; case studies such as Mr C (<strong>Whitehead et al., 2007</strong>) show behavioural theory connecting criminogenic factors to rehabilitation, helping the man build a steadier identity and real goals.</li>
       </ul>
     </div>
     <div class="compare-card red">
@@ -823,6 +1047,18 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     </div>
   </div>
 
+  <h3 id="s8-ev">📌 Evidence at a glance — evaluating psychological formulation</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Row 1 is the one study in the chapter; the other rows are evaluation directions, not studies.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Whitehead et al. (2007)</strong> — case of Mr C</td><td>Mr C was a high-risk, violent repeat offender. Behavioural theory was used to explain his learned criminal behaviour; linking his criminogenic factors to theory supported his rehabilitation and helped him build a more coherent sense of self with life goals.</td><td>A formulation can link criminogenic factors to theory and guide rehabilitation</td><td>A single case study: it supports the use of formulations but cannot show they work for offenders in general</td></tr>
+<tr><td><strong>Evaluation direction</strong> — multi-agency detail</td><td>Information comes from the police, mental health professionals, forensic psychologists and probation officers, giving a detailed insight into offending and its causes.</td><td>The best available basis for offender management and rehabilitation to reduce the risk of reoffending</td><td>Depends on cooperation and on the accuracy of what each agency provides</td></tr>
+<tr><td><strong>Evaluation direction</strong> — understanding and staff knowledge</td><td>Explaining to offenders what led them to offend helps them manage future situations, and formulations improve staff knowledge and confidence in managing behaviour.</td><td>A first step toward change, and a practical benefit for staff</td><td>The clearest evidence for this is case-study material such as Mr C</td></tr>
+<tr><td><strong>Evaluation direction</strong> — retrospective data</td><td>A lot of the information is gathered directly from the offender: recalling past crimes and childhood experiences relies on the accuracy of their memory.</td><td>The formulation is only as good as the information that informs it</td><td>Retrospective memory may be unreliable, so the foundation can be shaky</td></tr>
+<tr><td><strong>Evaluation direction</strong> — interpretation bias</td><td>The psychologist interprets and summarises the information, giving some factors more significance than others.</td><td>An offence analysis is not a purely objective account</td><td>Experience and training can introduce bias toward a preferred theory</td></tr>
+<tr><td><strong>Evaluation direction</strong> — measuring effectiveness</td><td>Effectiveness is judged by reoffending, but reoffending can go undetected, so we can only really measure whether someone is caught and reconvicted.</td><td>Reconviction undercounts reoffending</td><td>It is difficult to establish whether a formulation really worked</td></tr>
+<tr><td><strong>Evaluation direction</strong> — a snapshot</td><td>A formulation is conducted at one point in time, typically when the offender is convicted.</td><td>It is a picture of one moment in a person's life</td><td>Circumstances may change, which can make the formulation no longer relevant</td></tr>
+</table>
   <div class="cn-note">
     <strong>中文理解：好用的工具自带四个软肋</strong><br>
     优点落在「信息全、能解释、能带队」：多机构供料所以细节丰富，能把犯罪功能讲给本人听所以促改变，还能提升狱警的理解与信心。软肋按来源记：<strong>材料靠回忆所以可能失真</strong>，<strong>解读靠心理学家所以可能带偏见</strong>，<strong>成效靠再犯率但漏罪抓不到</strong>，<strong>结论定在判决时点而人会变</strong>。Whitehead 等 2007 年的 Mr C 案例是单案支持证据，justify 时可以点它，但要记得个案研究不能推广。
@@ -841,6 +1077,69 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
       <button class="q-option" onclick="mcAns(this)">Because formulations never aim to reduce reoffending</button>
     </div>
     <div class="xp-result" id="res-s8"></div>
+  </div>
+  <h3 id="s8-recap">One-page recap — two rooms, two professional tools</h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 412" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Arial, sans-serif" role="img" aria-label="Two-panel recap of the cognitive interview and psychological case formulation: what it is, its foundations or phases, key evidence, main doubt, and who used it in the opening scenario">
+      <rect x="16" y="8" width="320" height="392" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="32" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c2410c">COGNITIVE INTERVIEW</text>
+      <text x="176" y="48" text-anchor="middle" font-size="9.5" fill="#64748b">6.1.2 · questioning a witness</text>
+      <text x="30" y="72" font-size="9.5" font-weight="700" fill="#ea580c">WHAT IT IS</text>
+      <text x="176" y="88" text-anchor="middle" font-size="10" fill="#334155">A way of questioning a witness to</text>
+      <text x="176" y="102" text-anchor="middle" font-size="10" fill="#334155">maximise accuracy. The witness leads</text>
+      <text x="176" y="116" text-anchor="middle" font-size="10" fill="#334155">with free recall and open questions.</text>
+      <text x="30" y="138" font-size="9.5" font-weight="700" fill="#ea580c">TWO FOUNDATIONS</text>
+      <text x="176" y="154" text-anchor="middle" font-size="10" fill="#334155">Bartlett (1932) reconstructive memory:</text>
+      <text x="176" y="168" text-anchor="middle" font-size="10" fill="#334155">schemas fill gaps → change order</text>
+      <text x="176" y="182" text-anchor="middle" font-size="10" fill="#334155">and change perspective interrupt them.</text>
+      <text x="176" y="196" text-anchor="middle" font-size="10" fill="#334155">Tulving (1974) context-dependent:</text>
+      <text x="176" y="210" text-anchor="middle" font-size="10" fill="#334155">context and state cues → reinstate context.</text>
+      <text x="30" y="232" font-size="9.5" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="176" y="248" text-anchor="middle" font-size="10" fill="#334155">Geiselman et al. (1985): 41.15 vs 29.40</text>
+      <text x="176" y="262" text-anchor="middle" font-size="10" fill="#334155">correct items. Fisher et al. (1989): +47%</text>
+      <text x="176" y="276" text-anchor="middle" font-size="10" fill="#334155">more information. Köhnken et al. (1999):</text>
+      <text x="176" y="290" text-anchor="middle" font-size="10" fill="#334155">42 studies, accuracy rate no worse.</text>
+      <text x="30" y="312" font-size="9.5" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="176" y="328" text-anchor="middle" font-size="10" fill="#334155">Dando et al. (2008): 221 officers lack</text>
+      <text x="176" y="342" text-anchor="middle" font-size="10" fill="#334155">time and training. Memon et al. (1997):</text>
+      <text x="176" y="356" text-anchor="middle" font-size="10" fill="#334155">more errors too. Lab film clips remove</text>
+      <text x="176" y="370" text-anchor="middle" font-size="10" fill="#334155">real-life variables.</text>
+      <text x="30" y="392" font-size="9.5" font-weight="700" fill="#94a3b8">IN THE SCENARIO</text>
+      <text x="210" y="392" text-anchor="middle" font-size="10" font-style="italic" fill="#475569">the first room</text>
+
+      <rect x="344" y="8" width="320" height="392" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="504" y="32" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">CASE FORMULATION</text>
+      <text x="504" y="48" text-anchor="middle" font-size="9.5" fill="#64748b">6.1.3 · understanding a convicted offender</text>
+      <text x="358" y="72" font-size="9.5" font-weight="700" fill="#16a34a">WHAT IT IS</text>
+      <text x="504" y="88" text-anchor="middle" font-size="10" fill="#334155">The personal story of a person already</text>
+      <text x="504" y="102" text-anchor="middle" font-size="10" fill="#334155">convicted: relationships, biological and</text>
+      <text x="504" y="116" text-anchor="middle" font-size="10" fill="#334155">social circumstances, events, meanings.</text>
+      <text x="358" y="138" font-size="9.5" font-weight="700" fill="#16a34a">TWO PHASES</text>
+      <text x="504" y="154" text-anchor="middle" font-size="10" fill="#334155">1 Offence analysis: contingencies</text>
+      <text x="504" y="168" text-anchor="middle" font-size="10" fill="#334155">(common to the offence) + this person's</text>
+      <text x="504" y="182" text-anchor="middle" font-size="10" fill="#334155">criminogenic factors. 2 Case formulation:</text>
+      <text x="504" y="196" text-anchor="middle" font-size="10" fill="#334155">behavioural, cognitive or psychodynamic</text>
+      <text x="504" y="210" text-anchor="middle" font-size="10" fill="#334155">theory explains the function of offending.</text>
+      <text x="358" y="232" font-size="9.5" font-weight="700" fill="#16a34a">KEY EVIDENCE</text>
+      <text x="504" y="248" text-anchor="middle" font-size="10" fill="#334155">Whitehead et al. (2007), Mr C: a</text>
+      <text x="504" y="262" text-anchor="middle" font-size="10" fill="#334155">behavioural formulation linked his</text>
+      <text x="504" y="276" text-anchor="middle" font-size="10" fill="#334155">criminogenic factors to rehabilitation and</text>
+      <text x="504" y="290" text-anchor="middle" font-size="10" fill="#334155">a more coherent sense of self and goals.</text>
+      <text x="358" y="312" font-size="9.5" font-weight="700" fill="#16a34a">MAIN DOUBT</text>
+      <text x="504" y="328" text-anchor="middle" font-size="10" fill="#334155">Retrospective memory may be unreliable;</text>
+      <text x="504" y="342" text-anchor="middle" font-size="10" fill="#334155">interpretation bias; reconviction hides</text>
+      <text x="504" y="356" text-anchor="middle" font-size="10" fill="#334155">undetected reoffending; a snapshot</text>
+      <text x="504" y="370" text-anchor="middle" font-size="10" fill="#334155">taken at one point in time.</text>
+      <text x="358" y="392" font-size="9.5" font-weight="700" fill="#94a3b8">IN THE SCENARIO</text>
+      <text x="540" y="392" text-anchor="middle" font-size="10" font-style="italic" fill="#475569">the second room</text>
+    </svg>
+    <div class="figure-caption">Recap: the two tools of this chapter side by side — what each one is, what stands underneath it, the evidence, the main doubt, and who used it in the opening scenario. Use this as the one-page check before the exam.</div>
+  </div>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the two rooms</h4>
+    <p class="small">In the first room the officer was using the cognitive interview: the witness leads, and four techniques (reinstate the context, report everything, change the order, change the perspective) each block a different way memory goes wrong. In the second room the psychologist was starting a psychological (case) formulation: offence analysis gathers contingencies and criminogenic factors, then theory explains the function of the offending. Both tools live or die by the evidence. <strong>Geiselman et al. (1985)</strong> raised correct recall from 29.40 to 41.15 items; <strong>Dando et al. (2008)</strong> found 221 officers could not fit the interview into a chaotic scene. A formulation draws on every agency that knows the offender; its weak spot is that it rests on an offender's memory and one psychologist's reading of it.</p>
+    <p class="small"><strong>Reflect:</strong> which room would you rather work in, and which single limitation on this page would you most want to fix first?</p>
   </div>
 </section>
 
@@ -1036,6 +1335,11 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
 
   /* ---------- multiple choice: one why per option ---------- */
   var secWhy = {
+    s0: [
+      ['这一句是认知访谈的定义：它问的是证人，对象是还没定罪的人，目的是让信息尽量准确。',
+       '个案概念化处理的是一个已经被定罪的人，把他的人生事件和解释串成一条线，用来说明犯罪的功能、评估风险和安排矫治。',
+       '两条记忆理论撑着的是认知访谈；个案概念化借的是行为、认知和心理动力理论来解释一个人为什么犯罪。']
+    ],
     s1: [
       ['"Describe the ringleader from head to toe" is an open question — it gives no features, so it does not plant anything.',
        'The words "tall" and "threatening" hand the witness two features they never reported, and the witness may fold them into the memory.',
@@ -1146,6 +1450,154 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     }
   };
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+
+/* ===== TF-KIT: progressive reveal for the Socratic 追问 layer ===== */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+
+
+/* ===== TF-KIT: CJ accuracy slider (Geiselman et al. 1985 + Kohnken et al. 1999) ===== */
+(function () {
+  var r = document.getElementById('ciGain');
+  if (!r) return;
+  var vv = document.getElementById('ciGainV'), out = document.getElementById('ciVerdict');
+  var barC = document.getElementById('ciBioC'), barI = document.getElementById('ciBioI');
+  var nums = document.getElementById('ciBioNums'), reset = document.getElementById('ciReset');
+  var baseC = 29.40, baseI = 6.10, px = 7.7, x0 = 100;
+  function upd() {
+    var pct = +r.value, g = pct / 100;
+    var c = baseC * (1 + g), ic = baseI * (1 + g);
+    var acc = c / (c + ic) * 100;
+    vv.textContent = '+' + pct + '%';
+    barC.setAttribute('width', (c * px).toFixed(1));
+    barI.setAttribute('x', (x0 + c * px).toFixed(1));
+    barI.setAttribute('width', (ic * px).toFixed(1));
+    nums.textContent = c.toFixed(2) + ' correct + ' + ic.toFixed(2) + ' incorrect · ' + acc.toFixed(1) + '% accurate';
+    var t;
+    if (pct === 0) {
+      t = 'At 0% the cognitive interview is no different from the standard interview: 29.40 correct and 6.10 incorrect, so 82.8% of what it recalls is accurate.';
+    } else {
+      t = 'At +' + pct + '% the witness recalls ' + c.toFixed(2) + ' correct and ' + ic.toFixed(2) + ' incorrect details. Both rose in the same proportion, so the accuracy rate is still ' + acc.toFixed(1) + '%, the same as the standard interview. More errors do not by themselves mean less accurate: what counts is errors as a share of everything recalled.';
+    }
+    out.textContent = t;
+    out.style.color = document.body.classList.contains('dark') ? '#fdba74' : '#9a3412';
+  }
+  r.addEventListener('input', upd);
+  if (reset) reset.addEventListener('click', function () { r.value = 40; upd(); });
+  upd();
+})();
+
 </script>
 </body>
 </html>
