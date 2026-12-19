@@ -200,6 +200,122 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
 .tight li { margin: 3px 0; }
 .three-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 14px 0; }
 @media(max-width:900px){ .three-grid { grid-template-columns: 1fr; } }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
+/* ev-table 抵掉全站斑马纹 */
+.ev-table tr:nth-child(even) { background: transparent; }
+body.dark .ev-table tr:nth-child(even) { background: transparent; }
+
+/* ===== TF-KIT: s0 Start Here 夹层式 + Socratic 追问 ===== */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+/* SVG 概念图固定用浅底：深色模式下保持可读 */
+.figure svg { background: #fff; border-radius: 10px; }
+body.dark .figure svg { background: #f8fafc; }
+body.dark .green-box h4 { color: #86efac; }
+body.dark .figure-caption { color: #94a3b8; }
+
 </style>
 </head>
 <body>
@@ -229,6 +345,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <div class="sb-header-sub">Four factors · 目击证词可靠性的四个因素</div>
   </div>
   <ul class="sb-list">
+    <li class="sb-item"><a href="#s0">Start Here: Four Attacks on One Witness</a></li>
     <li class="sb-item"><a href="#s1">1. Getting Started</a></li>
     <li class="sb-item"><a href="#s2">2. Why Eyewitnesses Matter</a></li>
     <li class="sb-item"><a href="#s3">3. The Four Factors — Map</a></li>
@@ -278,6 +395,44 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <li><strong>Wrongful convictions are the stakes.</strong> Miscarriages of justice have been traced again and again to unreliable eyewitness testimony.</li>
   </ol>
 </div>
+
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: Four Attacks on One Witness</h2>
+  <div class="sc-item"><span class="sc-tag">背景</span>城东一家便利店昨晚被持刀抢劫。收银员在法庭上指着被告：「就是他。」今天上午，辩方律师起身，对陪审团讲了四件事：案发那一刻他吓得脑子几乎空白，事后只记得零碎片段；歹徒把刀举在他面前，他的眼睛一直盯在刀上；他和被告不是同一个族裔；案发后一周，他看过本地新闻，也跟另一位当班同事聊过这件事。</div>
+  <div class="sc-item"><span class="sc-tag">角色</span>你是律所实习生，坐在旁听席，给这四条攻击各写一页笔记。</div>
+  <div class="sc-item"><span class="sc-tag">任务</span>律师反复讲一句：证人在说真话，只是记忆在四个不同环节坏了。笔记要回答两件事：每一条是什么时候动的手，是还在看的时候，还是看完之后；每条背后有哪个研究，哪个数字。</div>
+  <div class="sc-item"><span class="sc-tag">目标</span>把四个因素按「发生时」和「发生后」分两列，给每个因素各配一个数字和一个反例。先猜：四条攻击里，哪一条在案发之后才动手改写记忆？</div>
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>下面四条攻击里，哪一条发生在案发之后，动手改写已经存好的记忆？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">歹徒举着刀，收银员只顾盯着刀，脸没看清</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">案发一周后，收银员看过本地新闻，还跟另一位当班同事聊过</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">收银员和被告不是同一个族裔，跨族裔的脸更难区分</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：四条攻击里，有三条是在「看的时候」动的手。为什么目击者往往察觉不到自己当时没记全？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">
+        <p class="hint-label">提示</p>
+        <p>因为它们偷走的是「编码」这一步：紧张让注意范围变窄，刀占住视线，外族脸只被当成一个类别看。没被编码的东西，事后不会以「我忘了」的样子出现，证人反而常觉得画面很鲜活、很确定。感觉确定，和记得准确，是两回事。</p>
+      </div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：实验室研究几乎都显示记忆会被弄坏，真实案件里的证人却常常扛住了。两边都有数据，你凭什么判断该信哪一边？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">
+        <p class="hint-label">提示</p>
+        <p>先问方法差在哪：实验室受试者知道自己在看片子，唤醒低，也不是事件当事人；真实案件里情绪是真的，场面也乱。再问你要回答哪个问题：机制存不存在，还是现实里影响有多大。能用方法差异把这组矛盾讲通，就是评价题的高分答法。</p>
+      </div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看四个因素的时间线，再逐个看每个因素的实验室证据与真实案件证据，最后用一页速查表把四个因素收齐。</p>
+  </div>
+</section>
 
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
@@ -449,7 +604,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
 
   <div class="cn-note">
     <strong>中文理解：记忆不是录像，是每讲一次就改一次的作文</strong><br>
-    记忆不等于硬盘里的录像文件。你朋友说一句「那人戴了红帽子吧」，下次回忆时，「红帽子」可能就真的出现在你的画面里了。不是你撒谎，是作文被补写了一笔。Loftus 把这叫 <strong>misinformation effect（错误信息效应）</strong>：记忆因为接触事后信息而变得不准确。诱导性问题的共同点是<strong>把答案塞进问题里</strong>。
+    记忆不等于硬盘里的录像文件。你朋友说一句「那人戴了红帽子吧」，下次回忆时，「红帽子」可能就真的出现在你的画面里了。不是你撒谎，是作文被补写了一笔。<strong>Loftus</strong> 把这叫 <strong>misinformation effect（错误信息效应）</strong>：记忆因为接触事后信息而变得不准确。诱导性问题的共同点是<strong>把答案塞进问题里</strong>。
   </div>
 
   <div class="xp-block">
@@ -471,7 +626,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
   <h3>The lab evidence</h3>
   <p>The cleanest proof comes from studies that can control exactly what each witness sees.</p>
 
-  <p><strong>Gabbert, Memon and Allen (2003)</strong> asked a sharp question: if two witnesses see slightly different things, and then talk, does the discussion change what they report? They tested <strong>120 students</strong> in pairs, each watching a video of a girl in a university office. One partner saw her <strong>return a book</strong>; the other saw her <strong>steal it</strong>. Half the pairs recalled alone; the other half <strong>discussed first</strong>. The result: <strong>71 per cent</strong> of the witnesses who had talked recalled details that were <strong>not in their own video</strong> — the details came from the discussion. And <strong>60 per cent</strong> of them now believed the girl had stolen the book, even though their own video showed no theft at all. This is <strong>memory conformity</strong>（记忆从众：讨论让证词变得像一个模子刻出来的）.</p>
+  <p><strong>Gabbert, Memon and Allen (2003)</strong> asked a sharp question: if two witnesses see slightly different things, and then talk, does the discussion change what they report? They tested <strong>120 students</strong> in pairs, each watching a video of a girl in a university office. One partner saw her <strong>return a book</strong>; the other saw her <strong>steal it</strong>. In one condition the pairs recalled alone; in another they <strong>discussed first</strong>. The result: <strong>71 per cent</strong> of the witnesses who had talked recalled details that were <strong>not in their own video</strong> — the details came from the discussion. And <strong>60 per cent</strong> of them now believed the girl had stolen the book, even though their own video showed no theft at all. This is <strong>memory conformity</strong>（记忆从众：讨论让证词变得像一个模子刻出来的）.</p>
 
   <p><strong>Poole and Lindsay (1995)</strong> showed how easily this works on children. Children aged <strong>3–4</strong> and <strong>5–7</strong> did a science activity with a character called Mr Science, and were first interviewed accurately. <strong>Three months later</strong> their parents read them a story about Mr Science that included two activities the child had <strong>never done</strong>. In a second interview, <strong>95 per cent</strong> of the children answered at least one leading question incorrectly about an activity they had not experienced — and they could not tell what they had done from what they had been read.</p>
 
@@ -494,23 +649,35 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <div class="compare-card green">
       <h4>Strengths</h4>
       <ul class="tight small">
-        <li><strong>Strong experimental support.</strong> Loftus's misinformation effect and Gabbert's 71% show post-event information reliably changes memory, with tight control over what each witness saw.</li>
+        <li><strong>Strong experimental support.</strong> <strong>Loftus</strong>'s misinformation effect and <strong>Gabbert</strong>'s 71% show post-event information reliably changes memory, with tight control over what each witness saw.</li>
         <li><strong>It explains real harm.</strong> False convictions have been traced to contaminated memory; the cognitive interview (open, non-leading questions) is a direct fix built on this research.</li>
       </ul>
     </div>
     <div class="compare-card red">
       <h4>Weaknesses</h4>
       <ul class="tight small">
-        <li><strong>Lab vs real life.</strong> Lab studies minimise emotional stress — participants know the crime is not real — so they may overstate how fragile real memories are. Real witnesses (Yuille and Cutshall; Odinot) resisted contamination.</li>
-        <li><strong>Field-study limits.</strong> Yuille and Cutshall used a small sample, and Odinot's witnesses may have reconciled the TV errors during workplace discussion.</li>
+        <li><strong>Lab vs real life.</strong> Lab studies minimise emotional stress — participants know the crime is not real — so they may overstate how fragile real memories are. Real witnesses (<strong>Yuille and Cutshall</strong>; <strong>Odinot</strong>) resisted contamination.</li>
+        <li><strong>Field-study limits.</strong> <strong>Yuille and Cutshall</strong> used a small sample, and <strong>Odinot</strong>'s witnesses may have reconciled the TV errors during workplace discussion.</li>
         <li><strong>Ethical issues.</strong> Research can expose participants to traumatic footage, and questioning real witnesses forces them to relive the event.</li>
       </ul>
     </div>
   </div>
 
+  <h3 id="s5-ev">📌 Evidence at a glance — post-event information</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Rows 1 to 4 are studies; rows 5 to 7 are evaluation directions, not studies.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Gabbert, Memon and Allen (2003)</strong> — 120 students in pairs</td><td>Each pair watched a video of a girl in a university office: one saw her return a book, the other saw her steal it. 71 per cent of those who discussed recalled items that were not in their own video; 60 per cent came to believe she had stolen it.</td><td>Memory conformity: discussion with another witness contaminates memory</td><td>Lab video, not a real crime; discussion was structured, so it may not match real conversations</td></tr>
+<tr><td><strong>Poole and Lindsay (1995)</strong> — children aged 3–4 and 5–7</td><td>After an accurate first interview, parents read a story with two activities the children had never done. Three months later 95 per cent answered at least one leading question incorrectly about an activity they had not experienced.</td><td>Leading questions plant false details, especially in children</td><td>Children could not tell what they had done from what they had been read; very young children may be more suggestible</td></tr>
+<tr><td><strong>Yuille and Cutshall (1986)</strong> — real shop robbery and shooting, Canada</td><td>Real witnesses gave detailed, accurate accounts matched against police records, and were not misled by two leading questions (a 'busted headlight'; a 'yellow quarter panel' that was actually blue).</td><td>Leading questions have limited effect on accurate real-life accounts</td><td>Small sample of witnesses; a single field case cannot be controlled like a lab study</td></tr>
+<tr><td><strong>Odinot (2008)</strong> — 28 supermarket employees, Netherlands</td><td>Interviewed three months after an armed robbery, witnesses were 84 per cent accurate against CCTV. A televised reconstruction they had watched, with errors in it, did not change their memories.</td><td>Real witnesses can resist misleading post-event information</td><td>Witnesses may have reconciled the TV errors during workplace discussion</td></tr>
+<tr><td><strong>Evaluation direction</strong> — lab vs real life</td><td>Lab participants know the crime is not real, so they are less emotionally involved and less invested in remembering; real witnesses are experiencing the event themselves.</td><td>Ecological validity: lab studies may overstate how fragile real memory is</td><td>Removes the noise and stress of a real crime scene, which is exactly where the effect is needed</td></tr>
+<tr><td><strong>Evaluation direction</strong> — ethics</td><td>Research can expose participants to traumatic footage, and questioning real witnesses forces them to relive the incident.</td><td>Protection from psychological harm matters in eyewitness research</td><td>Distress risk must be weighed against the value of the evidence</td></tr>
+<tr><td><strong>Evaluation direction</strong> — reconstructive memory and schemas</td><td>Post-event information can activate a schema (an expectation of how an event 'should' be), which colours what is recalled; information given after an unusual event can have more influence.</td><td>Explains why new details get written into the memory</td><td>The same theory predicts the size of the effect depends on how unusual the event was</td></tr>
+</table>
   <div class="cn-note">
     <strong>中文理解：两条线并排读</strong><br>
-    实验室说「事后信息会污染记忆」（Gabbert 71% 被带偏）；真实案件说「未必」（Yuille &amp; Cutshall 没被带偏，Odinot 84% 准确）。谁对？大概率都对，区别在场景：实验室看视频不紧张、不投入，真实罪案里证人亲眼在场、记得牢。<strong>真实研究生态效度更高，实验室控制更好</strong>。这组拉扯是评价题的命门。
+    实验室说「事后信息会污染记忆」（<strong>Gabbert</strong> 71% 被带偏）；真实案件说「未必」（<strong>Yuille &amp; Cutshall</strong> 没被带偏，<strong>Odinot</strong> 84% 准确）。谁对？大概率都对，区别在场景：实验室看视频不紧张、不投入，真实罪案里证人亲眼在场、记得牢。<strong>真实研究生态效度更高，实验室控制更好</strong>。这组拉扯是评价题的命门。
   </div>
 
   <div class="xp-block">
@@ -560,6 +727,35 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
 
   <p>That middle-peak shape is the <strong>Yerkes–Dodson Law</strong>. A witness who is too relaxed is not paying attention; a witness who is too stressed is overloaded. In a very stressful event, arousal shoots past the optimum — and the witness's recall of the incident can suffer.</p>
 
+  <div class="sim-box" id="sim-yd">
+    <h4>🧪 Concept slider: put a witness on the Yerkes–Dodson curve</h4>
+    <p class="sim-sub">Slide the witness's arousal from sleepy to terrified. The dot moves along the curve of the Yerkes–Dodson Law (1908): performance rises with arousal to an optimum, then falls as arousal keeps climbing. A lab film keeps the witness on the left; a real crime pushes them to the right.</p>
+    <div class="sim-row">
+      <label for="ydArousal">Arousal level (0–100)</label>
+      <input type="range" id="ydArousal" min="0" max="100" step="1" value="55">
+      <span class="sim-val" id="ydVal">55</span>
+    </div>
+    <div class="sim-out">
+      <svg id="ydSvg" viewBox="0 0 600 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inverted-U curve of the Yerkes-Dodson Law: performance rises with arousal to an optimum, then falls; a movable dot shows the current arousal level">
+        <line x1="60" y1="210" x2="570" y2="210" stroke="#94a3b8" stroke-width="1.5"/>
+        <line x1="60" y1="30" x2="60" y2="210" stroke="#94a3b8" stroke-width="1.5"/>
+        <rect x="270" y="40" width="80" height="170" fill="#dcfce7"/>
+        <text x="310" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">optimum</text>
+        <text x="68" y="30" font-size="10.5" fill="#64748b">performance</text>
+        <path d="M 60.0 210.0 L 70.0 198.2 L 80.0 187.0 L 90.0 176.2 L 100.0 165.8 L 110.0 156.0 L 120.0 146.6 L 130.0 137.8 L 140.0 129.4 L 150.0 121.4 L 160.0 114.0 L 170.0 107.0 L 180.0 100.6 L 190.0 94.6 L 200.0 89.0 L 210.0 84.0 L 220.0 79.4 L 230.0 75.4 L 240.0 71.8 L 250.0 68.6 L 260.0 66.0 L 270.0 63.8 L 280.0 62.2 L 290.0 61.0 L 300.0 60.2 L 310.0 60.0 L 320.0 60.2 L 330.0 61.0 L 340.0 62.2 L 350.0 63.8 L 360.0 66.0 L 370.0 68.6 L 380.0 71.8 L 390.0 75.4 L 400.0 79.4 L 410.0 84.0 L 420.0 89.0 L 430.0 94.6 L 440.0 100.6 L 450.0 107.0 L 460.0 114.0 L 470.0 121.4 L 480.0 129.4 L 490.0 137.8 L 500.0 146.6 L 510.0 156.0 L 520.0 165.8 L 530.0 176.2 L 540.0 187.0 L 550.0 198.2 L 560.0 210.0" fill="none" stroke="#ea580c" stroke-width="3"/>
+        <line id="ydDrop" x1="335" y1="61.5" x2="335" y2="210" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle id="ydDot" cx="335" cy="61.5" r="7" fill="#c2410c" stroke="#ffffff" stroke-width="2"/>
+        <text x="68" y="60" font-size="10.5" fill="#64748b">too relaxed</text>
+        <text x="556" y="60" text-anchor="end" font-size="10.5" fill="#64748b">too stressed</text>
+        <text x="60" y="226" text-anchor="middle" font-size="10" fill="#94a3b8">0</text>
+        <text x="560" y="226" text-anchor="middle" font-size="10" fill="#94a3b8">100</text>
+        <text x="310" y="243" text-anchor="middle" font-size="10.5" fill="#64748b">arousal (sleepy → terrified)</text>
+      </svg>
+      <p class="sim-verdict" id="ydVerdict"></p>
+      <p class="sim-note">Easterbrook (1959) explains the right-hand slope: under high emotional arousal attention narrows, so peripheral details are never encoded. Lab participants watching a film know it is not real, so they stay under-aroused; a real crime pushes arousal far to the right.</p>
+      <button class="sim-reset" type="button" id="ydReset">↺ Back to the optimum</button>
+    </div>
+  </div>
   <h3>Three mechanisms</h3>
   <div class="three-grid">
     <div class="compare-card">
@@ -568,7 +764,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     </div>
     <div class="compare-card">
       <h4>② Source monitoring problems</h4>
-      <p class="small">Traumatic events get rehearsed — police statements, media, conversations. People can <strong>confuse what they heard later with what they actually saw</strong>, because they fail to tell the source apart（来源监控失灵：分不清「后来听说的」和「亲眼看到的」）. Traumatic memories are therefore more prone to distortion.</p>
+      <p class="small">Traumatic events get rehearsed — police statements, media, conversations. People can <strong>confuse what they heard later with what they actually saw</strong>, because they fail to tell the source apart（来源监控失灵：分不清「后来听说的」和「亲眼看到的」）. Traumatic memories are therefore more prone to distortion. <strong>Crombag et al. (1996)</strong> showed how far this can go: 60 per cent of participants came to believe they had watched television footage of the El Al Boeing 747 crashing into apartment blocks in Amsterdam — footage that never existed.</p>
     </div>
     <div class="compare-card">
       <h4>③ The vividness trap</h4>
@@ -599,7 +795,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
 
   <p>The studies split into two camps, and the split is the story.</p>
 
-  <p><strong>Stress impairs recall.</strong> Morgan <strong>III et al. (2004)</strong> put <strong>509 people</strong> through a survival-training exercise with either a low-stress or high-stress interrogation, then asked them to identify their interrogator. A large number in the high-stress condition could not make a correct identification. A follow-up (Morgan <strong>III et al.</strong>, 2007) found <strong>1 in 3</strong> personnel incorrectly identified their interrogator <strong>48 hours</strong> later. <strong>Valentine and Mesout (2009)</strong> caught genuine arousal in the London Dungeon — visitors did not know they would be tested — and identification was impaired. <strong>Deffenbacher et al.'s (2004)</strong> <strong>meta-analysis</strong> settled the big picture: across the whole body of research, stress has <strong>more negative than positive</strong> impact on both identification and recall of details.</p>
+  <p><strong>Stress impairs recall.</strong> <strong>Morgan III et al. (2004)</strong> put <strong>509 people</strong> through a survival-training exercise with either a low-stress or high-stress interrogation, then asked them to identify their interrogator. A large number in the high-stress condition could not make a correct identification. A follow-up on 53 personnel (<strong>Morgan III et al., 2007</strong>) found that 1 in 3 incorrectly identified their interrogator 48 hours later. <strong>Valentine and Mesout (2009)</strong> caught genuine arousal in the London Dungeon — visitors did not know they would be tested — and identification was impaired. <strong>Deffenbacher et al.'s (2004)</strong> <strong>meta-analysis</strong> settled the big picture: across the whole body of research, stress has <strong>more negative than positive</strong> impact on both identification and recall of details.</p>
 
   <p><strong>Real survivors sometimes remember well.</strong> <strong>Thompson et al. (1997)</strong> checked survivors of the <em>Marchioness</em> ferry sinking and found <strong>74 of 86</strong> statements held up as accurate. <strong>Riniolo et al. (2003)</strong> found <strong>15 of 20</strong> <em>Titanic</em> survivors reported the ship breaking apart on the surface, matching forensic evidence. And Yuille and Cutshall's witnesses who reported <strong>high stress</strong> actually recalled <strong>more accurately</strong> — though the most stressed were also the <strong>closest</strong> to the incident, which may explain their edge.</p>
 
@@ -609,21 +805,34 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
       <h4>Strengths</h4>
       <ul class="tight small">
         <li><strong>A meta-analysis settles it.</strong> <strong>Deffenbacher et al. (2004)</strong> shows the weight of evidence points one way: stress impairs recall.</li>
-        <li><strong>Real stress, not imitation.</strong> Valentine and Mesout caught genuine arousal (participants did not know they would be tested), and Morgan's interrogations were genuinely stressful.</li>
+        <li><strong>Real stress, not imitation.</strong> <strong>Valentine and Mesout</strong> caught genuine arousal (participants did not know they would be tested), and <strong>Morgan</strong>'s interrogations were genuinely stressful.</li>
       </ul>
     </div>
     <div class="compare-card red">
       <h4>Weaknesses</h4>
       <ul class="tight small">
         <li><strong>Lab arousal is not eyewitness arousal.</strong> Lab participants know the event is not real, so they sit in the <em>under-aroused</em> part of the curve. "Arousal" can mean fear (real witness) or just alertness (lab) — which makes studies hard to compare.</li>
-        <li><strong>Real-life studies clash.</strong> Thompson, Riniolo and Yuille and Cutshall contradict Morgan and Deffenbacher, and Yuille and Cutshall's stress was tangled up with viewing distance.</li>
+        <li><strong>Real-life studies clash.</strong> <strong>Thompson</strong>, <strong>Riniolo</strong> and <strong>Yuille and Cutshall</strong> contradict <strong>Morgan</strong> and <strong>Deffenbacher</strong>, and <strong>Yuille and Cutshall</strong>'s stress was tangled up with viewing distance.</li>
       </ul>
     </div>
   </div>
 
+  <h3 id="s7-ev">📌 Evidence at a glance — stress and trauma</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Rows 1 to 7 are studies; row 8 is an evaluation direction.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Morgan III et al. (2004)</strong> — 509 people, survival training</td><td>Participants faced a low-stress or high-stress interrogation lasting over 30 minutes, then tried to identify their interrogator from a line-up or photo set. Many in the high-stress condition could not make a correct identification.</td><td>High stress impairs face identification (the stress route to weapon focus also runs through here)</td><td>Field-style training exercise, not a real crime; arousal is real but the stakes differ</td></tr>
+<tr><td><strong>Morgan III et al. (2007)</strong> — 53 personnel, mock captivity</td><td>48 hours after an acute stress interrogation, 1 in 3 participants incorrectly identified their interrogator.</td><td>The effect persists after the stress is over</td><td>Small sample; identification after a delay may also reflect memory decay</td></tr>
+<tr><td><strong>Valentine and Mesout (2009)</strong> — London Dungeon</td><td>Real visitors did not know they would be tested; those with higher arousal identified their 'attacker' less accurately.</td><td>Genuine arousal in a real-life setting impairs identification</td><td>A tourist attraction, not a crime; arousal is real but mild compared with a violent offence</td></tr>
+<tr><td><strong>Deffenbacher et al. (2004)</strong> — meta-analysis</td><td>Across the whole body of research, stress has more negative than positive impact on both eyewitness identification and recall of details.</td><td>The overall weight of evidence points one way</td><td>Pools lab and field studies whose 'arousal' means different things</td></tr>
+<tr><td><strong>Yuille and Cutshall (1986)</strong> — real shooting witnesses</td><td>Witnesses reporting high stress recalled more accurately than those reporting less stress; but the most stressed were also the closest to the incident.</td><td>Real-life stress did not simply impair recall</td><td>Stress is confounded with viewing distance, so the advantage may come from being closer</td></tr>
+<tr><td><strong>Thompson et al. (1997)</strong> — Marchioness ferry sinking</td><td>Of 86 statements given by survivors of the sinking, 74 were confirmed as accurate.</td><td>Survivors of a traumatic real event can give accurate accounts</td><td>Survivor sample, not a standard crime; accuracy confirmed against records, not full transcripts</td></tr>
+<tr><td><strong>Riniolo et al. (2003)</strong> — Titanic survivors</td><td>15 of 20 survivors reported the ship breaking apart at the surface, matching forensic evidence for the sinking.</td><td>Traumatic memories can be accurate over decades</td><td>Retrospective accounts; only aspects that match the forensic record can be checked</td></tr>
+<tr><td><strong>Evaluation direction</strong> — lab vs real life</td><td>Lab participants are under-aroused because they know the event is not real; 'arousal' can mean fear (a real witness) or simple alertness (a lab participant), which makes studies hard to compare.</td><td>The Yerkes–Dodson curve: performance depends on where arousal sits</td><td>Without a shared measure of arousal, the contradiction between studies cannot be settled</td></tr>
+</table>
   <div class="cn-note">
     <strong>中文理解：一正一反一裁决</strong><br>
-    实验室一边倒说压力有害（Morgan 认不出审讯者、Deffenbacher 元分析总体负面），真实幸存者却记得很准（Marchioness 74/86、Titanic 15/20）。为什么打架？方法学上有个关键批评：有的研究里的唤醒来自<strong>焦虑恐惧</strong>（像真目击者），有的只来自<strong>警觉注意</strong>（实验室）。「arousal」这个词在不同研究里含义不同，所以结果很难互相比较。
+    实验室一边倒说压力有害（<strong>Morgan</strong> 认不出审讯者、<strong>Deffenbacher</strong> 元分析总体负面），真实幸存者却记得很准（Marchioness 74/86、Titanic 15/20）。为什么打架？方法学上有个关键批评：有的研究里的唤醒来自<strong>焦虑恐惧</strong>（像真目击者），有的只来自<strong>警觉注意</strong>（实验室）。「arousal」这个词在不同研究里含义不同，所以结果很难互相比较。
   </div>
 
   <div class="xp-block">
@@ -696,7 +905,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
 
   <div class="cn-note">
     <strong>中文理解：两条路线一个终点</strong><br>
-    路线 1 说「记忆差是因为<strong>吓</strong>」（stress，接 Yerkes–Dodson）；路线 2 说「记忆差是因为<strong>只顾看</strong>」（attention，不需要害怕也会发生）。哪条对？下一节 Pickel 的生鸡肉实验给答案：高威胁但平常的东西（剪刀）不伤记忆，低威胁但奇怪的东西（生鸡肉）伤记忆，所以<strong>unusualness（奇怪程度）比 threat（威胁程度）更像元凶</strong>。
+    路线 1 说「记忆差是因为<strong>吓</strong>」（stress，接 Yerkes–Dodson）；路线 2 说「记忆差是因为<strong>只顾看</strong>」（attention，不需要害怕也会发生）。哪条对？下一节 <strong>Pickel</strong> 的生鸡肉实验给答案：高威胁但平常的东西（剪刀）不伤记忆，低威胁但奇怪的东西（生鸡肉）伤记忆，所以<strong>unusualness（奇怪程度）比 threat（威胁程度）更像元凶</strong>。
   </div>
 
   <div class="xp-block">
@@ -721,29 +930,42 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
 
   <p><strong>Pickel (1998)</strong> settled <em>why</em>. In a hairdresser's salon video, a man held one of five items: nothing, scissors (high threat, expected), a weapon (high threat, unexpected), a wallet (low threat, expected), or a <strong>raw chicken</strong> (low threat, unexpected). The weapon <em>and</em> the raw chicken left people with the <strong>poorest memory</strong> of the man. The wallet and scissors, by contrast, barely mattered. Since scissors are threatening but expected in a salon, threat alone cannot explain the effect. Pickel argued it is <strong>unusualness</strong>, not threat, that grabs attention.</p>
 
-  <p><strong>Pickel et al. (2006)</strong> then showed the effect can be <strong>overcome</strong>: participants given a lecture about weapon focus (attend to the face, not the weapon) showed no weapon effect, while a control lecture left the effect intact. <strong>Wagstaff et al. (2003)</strong>, coding real police interviews of robberies and assaults, found <strong>no evidence</strong> of weapon presence hurting feature accuracy. And <strong>Fawcett et al.'s (2013)</strong> meta-analysis concluded that a weapon present at a crime <strong>reliably hurts</strong> both feature accuracy and identification — in the lab and in real life.</p>
+  <p><strong>Pickel et al. (2006)</strong> then showed the effect can be <strong>overcome</strong>: participants given a lecture about weapon focus (attend to the face, not the weapon) showed no weapon effect, while a control lecture left the effect intact. <strong>Wagstaff et al. (2003)</strong>, coding real police interviews of robberies and assaults, found <strong>no evidence</strong> of weapon presence hurting feature accuracy. And <strong>Fawcett et al.'s (2013)</strong> meta-analysis concluded that a weapon present at a crime <strong>reliably hurts</strong> both feature accuracy and identification — in the lab and in real life, though real-world studies are complicated by factors such as how long the witness was exposed to the weapon.</p>
 
   <h3>Evaluation</h3>
   <div class="compare-grid">
     <div class="compare-card green">
       <h4>Strengths</h4>
       <ul class="tight small">
-        <li><strong>Replicated in the field.</strong> Maass and Köhnken (syringe) and Fawcett's meta-analysis support the effect outside the lab.</li>
-        <li><strong>It is understood, not just observed.</strong> Pickel isolated <em>unusualness</em> as the mechanism, and <strong>Pickel et al.</strong> showed the effect can be reduced with training.</li>
+        <li><strong>Replicated in the field.</strong> <strong>Maass and Köhnken</strong> (syringe) and <strong>Fawcett</strong>'s meta-analysis support the effect outside the lab.</li>
+        <li><strong>It is understood, not just observed.</strong> <strong>Pickel</strong> isolated <em>unusualness</em> as the mechanism, and <strong>Pickel et al.</strong> showed the effect can be reduced with training.</li>
       </ul>
     </div>
     <div class="compare-card red">
       <h4>Weaknesses</h4>
       <ul class="tight small">
-        <li><strong>Real-world contradictions.</strong> <strong>Wagstaff et al.</strong> found no weapon effect in real police interviews, and Yuille and Cutshall's real shooting witnesses were not affected.</li>
+        <li><strong>Real-world contradictions.</strong> <strong>Wagstaff et al.</strong> found no weapon effect in real police interviews, and <strong>Yuille and Cutshall</strong>'s real shooting witnesses were not affected.</li>
         <li><strong>Lab artificiality.</strong> Watching a slide of a weapon is not the same as facing one in a restaurant, so the lab may overstate the effect.</li>
       </ul>
     </div>
   </div>
 
+  <h3 id="s9-ev">📌 Evidence at a glance — weapon focus</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Rows 1 to 7 are studies; row 8 is an evaluation direction.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Loftus et al. (1987)</strong> — 36 participants, slides</td><td>Participants watched a customer in a restaurant holding a weapon or a chequebook while their eye movements were recorded. The weapon group gazed at the weapon and identified the customer far less often (11% vs 39%).</td><td>A weapon draws attention away from the face (the attention route)</td><td>Slides, not a real restaurant; seeing a weapon on a screen may differ from facing one</td></tr>
+<tr><td><strong>Maass and Köhnken (1989)</strong> — 86 students, field study</td><td>A woman approached holding a pen or a syringe. Two-thirds of the syringe group made an incorrect identification in the line-up.</td><td>The effect appears in a real-life situation</td><td>Staged encounter; a syringe is unusual but not the same as a real weapon</td></tr>
+<tr><td><strong>Pickel (1998)</strong> — hairdresser's salon video</td><td>A man held nothing, scissors (high threat, expected), a weapon (high threat, unexpected), a wallet (low threat, expected) or a raw chicken (low threat, unexpected). The weapon and the raw chicken produced the poorest recall of the man.</td><td>Unusualness, not threat, is what draws attention and hurts recall</td><td>Video and questionnaire; the unexpectedness of the item is inferred rather than measured</td></tr>
+<tr><td><strong>Pickel et al. (2006)</strong> — lecture intervention</td><td>Participants given a lecture about weapon focus (attend to the face) showed no weapon effect; a control lecture on witness confidence left the effect intact.</td><td>The effect can be reduced by instruction</td><td>A brief lab lecture; unknown how well this transfers to officers in real incidents</td></tr>
+<tr><td><strong>Wagstaff et al. (2003)</strong> — real police interviews</td><td>Interviews of witnesses and victims of robberies and assaults from two British police forces were compared with the police description of the suspect. No effect of weapon presence on feature accuracy was found.</td><td>No evidence for weapon focus in real interview data</td><td>Based on police records rather than controlled observation; features coded may miss the effect</td></tr>
+<tr><td><strong>Yuille and Cutshall (1986)</strong> — real shooting</td><td>The presence of a weapon did not affect accuracy of recall, even for witnesses closest to the incident.</td><td>Weapon focus did not appear in this real case</td><td>Small field sample; a single case cannot establish the absence of an effect</td></tr>
+<tr><td><strong>Fawcett et al. (2013)</strong> — meta-analysis</td><td>A weapon present consistently had a negative effect on both feature and identification accuracy, in controlled studies and in real-life settings.</td><td>The effect is robust overall</td><td>Real-world research is complicated by how long the witness was exposed to the weapon</td></tr>
+<tr><td><strong>Evaluation direction</strong> — the lab vs the street</td><td>Watching a slide of a weapon is not the same as being in a restaurant and seeing one; the lab may overstate or distort the effect.</td><td>Ecological validity of the weapon studies</td><td>Field studies such as Wagstaff cannot control what the witness saw, so both methods carry limits</td></tr>
+</table>
   <div class="cn-note">
     <strong>中文理解：从「有没有」到「为什么」</strong><br>
-    Loftus 眼动实验证明武器确实吸走视线（11% vs 39% 识别），Maass 用针管在真实情境复现，Pickel 用「剪刀对生鸡肉」把元凶锁定为<strong>奇怪程度而非威胁</strong>，Pickel 2006 又证明<strong>预先教育能抵消</strong>。但 Wagstaff 的真实警察访谈没发现武器效应，Fawcett 元分析又总体支持。记住这条弧线：现象 → 机制 → 可克服 → 现实争议。
+    <strong>Loftus</strong> 眼动实验证明武器确实吸走视线（11% vs 39% 识别），<strong>Maass</strong> 用针管在真实情境复现，<strong>Pickel</strong> 用「剪刀对生鸡肉」把元凶锁定为<strong>奇怪程度而非威胁</strong>，<strong>Pickel</strong> 2006 又证明<strong>预先教育能抵消</strong>。但 <strong>Wagstaff</strong> 的真实警察访谈没发现武器效应，<strong>Fawcett</strong> 元分析又总体支持。记住这条弧线：现象 → 机制 → 可克服 → 现实争议。
   </div>
 
   <div class="xp-block">
@@ -770,7 +992,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
 
   <div class="warmup">
     <div class="wu-tag">Think about this</div>
-    <p class="wu-scene">In 1984 a woman, Jennifer Thompson, was assaulted. She tried hard to memorise her attacker's face — and later confidently picked Ronald Cotton from a line-up. Cotton was convicted and spent over ten years in prison before DNA evidence proved he was innocent. The real attacker looked nothing like him.</p>
+    <p class="wu-scene">In 1984 a woman, Jennifer Thompson, was assaulted. She tried hard to memorise her attacker's face — and later confidently picked Ronald Cotton from a line-up. Cotton was convicted and spent more than ten years in prison before later DNA evidence exonerated him.</p>
     <p class="wu-question">Jennifer was sure, and she was wrong. What about the two faces could have caused that mistake?</p>
   </div>
 
@@ -785,7 +1007,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <div class="xp-result" id="res-s10-predict"></div>
   </div>
 
-  <p>Jennifer Thompson was white; her attacker was Black. Her confident misidentification is the most famous real case of the <strong>other-race effect</strong>. Scheck, Neufeld and Dwyer (2000) looked at <strong>77 mistaken identifications</strong> and found <strong>35 per cent</strong> were white victims misidentifying Black suspects — a pattern too strong to be chance.</p>
+  <p>Jennifer Thompson was white; her attacker was Black. Her confident misidentification is the most famous real case of the <strong>other-race effect</strong>. <strong>Scheck, Neufeld and Dwyer (2000)</strong> looked at <strong>77 mistaken identifications</strong> and found <strong>35 per cent</strong> were white victims misidentifying Black suspects — a pattern too strong to be chance.</p>
 
   <p>Why does it happen? Two families of theory:</p>
   <ul class="tight">
@@ -793,9 +1015,33 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <li><strong>Social-cognitive grouping.</strong> We quickly sort people into an <strong>in-group</strong>（内群体：我属于的群体） and an <strong>out-group</strong>（外群体：我不属于的群体）. In-group faces are processed as individuals; out-group faces are only processed enough to label them "out-group".</li>
   </ul>
 
+  <div class="figure">
+    <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Arial, sans-serif" role="img" aria-label="Two explanations of the other-race effect — experience-based encoding and in-group out-group categorisation — both leading to other-race faces being encoded with less detail">
+      <defs><marker id="arR" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#ea580c"/></marker></defs>
+      <rect x="20" y="12" width="300" height="104" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="170" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">1 · Experience-based encoding</text>
+      <text x="170" y="53" text-anchor="middle" font-size="10.5" fill="#64748b">Valentine (1991)</text>
+      <text x="170" y="74" text-anchor="middle" font-size="10.5" fill="#334155">We practise the features that tell our</text>
+      <text x="170" y="89" text-anchor="middle" font-size="10.5" fill="#334155">own race apart; other-race faces</text>
+      <text x="170" y="104" text-anchor="middle" font-size="10.5" fill="#334155">get far less practice.</text>
+      <rect x="360" y="12" width="300" height="104" rx="10" fill="#eff6ff" stroke="#1e3a5f" stroke-width="2"/>
+      <text x="510" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a5f">2 · In-group / out-group</text>
+      <text x="510" y="53" text-anchor="middle" font-size="10.5" fill="#64748b">social-cognitive grouping</text>
+      <text x="510" y="74" text-anchor="middle" font-size="10.5" fill="#334155">In-group faces are processed as</text>
+      <text x="510" y="89" text-anchor="middle" font-size="10.5" fill="#334155">individuals; out-group faces are only</text>
+      <text x="510" y="104" text-anchor="middle" font-size="10.5" fill="#334155">tagged as "not one of us".</text>
+      <line x1="170" y1="116" x2="290" y2="166" stroke="#ea580c" stroke-width="2" marker-end="url(#arR)"/>
+      <line x1="510" y1="116" x2="390" y2="166" stroke="#ea580c" stroke-width="2" marker-end="url(#arR)"/>
+      <rect x="90" y="172" width="500" height="70" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+      <text x="340" y="196" text-anchor="middle" font-size="12.5" font-weight="700" fill="#6d28d9">Other-race faces are encoded with less detail</text>
+      <text x="340" y="214" text-anchor="middle" font-size="10.5" fill="#475569">Result: worse recognition in a line-up — own-race faces are</text>
+      <text x="340" y="229" text-anchor="middle" font-size="10.5" fill="#475569">1.40 times more likely to be correctly identified (Meissner and Brigham, 2001)</text>
+    </svg>
+    <div class="figure-caption">Two routes to the same outcome: experience-based encoding and in-group / out-group categorisation. A finding cutting against the experience account: the effect can still appear in people with high exposure to other-race faces.</div>
+  </div>
   <div class="cn-note">
     <strong>中文理解：为什么认外族脸更难</strong><br>
-    两条解释记牢：<strong>经验编码</strong>（我们只会用自己种族的特征来区分脸，对其他种族的脸缺少练习）和<strong>内群体/外群体分组</strong>（自己人的脸当个体细看，外人的脸只够贴个「外人」标签）。Ronald Cotton 案是血泪教训：DNA 普及后才发现，大量错判来自目击者的跨种族误认。
+    两条解释记牢：<strong>经验编码</strong>（我们只会用自己种族的特征来区分脸，对其他种族的脸缺少练习）和<strong>内群体/外群体分组</strong>（自己人的脸当个体细看，外人的脸只够贴个「外人」标签）。Ronald Cotton 案是课本给的那一例：DNA 检测出现后，人们才发现不少人因目击者的错误指认而被定罪；Cotton 服刑十多年才靠 DNA 洗清。
   </div>
 
   <div class="xp-block">
@@ -825,8 +1071,8 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <div class="compare-card green">
       <h4>Strengths</h4>
       <ul class="tight small">
-        <li><strong>Huge, consistent evidence base.</strong> Meissner and Brigham's meta-analysis (39 studies) and real miscarriages of justice both point the same way.</li>
-        <li><strong>It can be reduced.</strong> Brigham, Hourihan, Hancock and Sangrigoli all show that experience and contact improve other-race recognition — a practical, hopeful finding.</li>
+        <li><strong>Huge, consistent evidence base.</strong> <strong>Meissner and Brigham</strong>'s meta-analysis (39 studies) and real miscarriages of justice both point the same way.</li>
+        <li><strong>It can be reduced.</strong> <strong>Brigham, Hourihan, Hancock and Sangrigoli</strong> all show that experience and contact improve other-race recognition — a practical, hopeful finding.</li>
       </ul>
     </div>
     <div class="compare-card red">
@@ -838,9 +1084,23 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     </div>
   </div>
 
+  <h3 id="s11-ev">📌 Evidence at a glance — the other-race effect</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Rows 1 to 7 are studies; rows 8 and 9 are evaluation directions.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Scheck, Neufeld and Dwyer (2000)</strong> — 77 mistaken identifications</td><td>35 per cent of the mistaken identifications were white victims misidentifying Black suspects.</td><td>The effect appears in real miscarriages of justice</td><td>A sample of known wrongful convictions; does not describe all cross-race errors</td></tr>
+<tr><td><strong>Brigham et al. (1982)</strong> — 64 white and 9 Black cashiers</td><td>Cashiers tried to identify a customer from two hours earlier. There was only a small own-race effect for white cashiers, and their recognition of the Black customer was related to self-reported cross-racial experience.</td><td>Experience with other races is linked to better other-race recognition</td><td>Very few Black participants; one store context, identification from a photo line-up</td></tr>
+<tr><td><strong>Platz and Hosch (1988)</strong> — replication</td><td>A replication of the cashier field study found the other-race effect extended to the identification of Hispanic customers.</td><td>The effect extends beyond the Black–white comparison</td><td>Photo line-up and field setting again; one way of measuring accuracy</td></tr>
+<tr><td><strong>Hourihan et al. (2012)</strong> — 102 white (50) and East Asian (52) participants</td><td>Each group recognised its own-race faces better, and East Asian participants recognised other-race faces better than white participants did; the researchers suggested media exposure.</td><td>Own-race advantage, and a role for exposure</td><td>Lab photographs and a rating task; pre-ratings showed participants expected the pattern</td></tr>
+<tr><td><strong>Hancock and Rhodes (2008)</strong> — contact</td><td>Higher levels of contact with other-race groups, such as living in an other-race country, was associated with better other-race facial recognition.</td><td>Exposure can reduce the other-race effect</td><td>Correlational: contact may itself depend on existing openness and circumstances</td></tr>
+<tr><td><strong>Sangrigoli et al. (2005)</strong> — Korean adoptees</td><td>Korean adults adopted by white European families at a young age recognised white faces better than Koreans who stayed in Korea; those who remained were better at East Asian faces.</td><td>Early childhood exposure can reduce own-race bias</td><td>Adoption groups differ in many ways besides face exposure</td></tr>
+<tr><td><strong>Meissner and Brigham (2001)</strong> — meta-analysis, 39 articles</td><td>Across three decades of research, own-race faces were 1.40 times more likely to be correctly identified and 1.56 times less likely to be falsely identified than other-race faces.</td><td>A large, consistent own-race advantage</td><td>Pools studies with different designs, some with isolated photos</td></tr>
+<tr><td><strong>Evaluation direction</strong> — ecological validity</td><td>Much of the research uses isolated photographs of faces in the lab rather than real witnesses to real crimes.</td><td>Tells us little about how the effect operates in real line-ups</td><td>Real line-ups involve moving people, weapons, stress and post-event information</td></tr>
+<tr><td><strong>Evaluation direction</strong> — the experience theory gap</td><td>Experience-based encoding cannot explain why the effect still appears in people with high exposure to other-race faces.</td><td>A limit on Valentine's (1991) explanation</td><td>Leaves the social-cognitive account carrying more of the weight</td></tr>
+</table>
   <div class="cn-note">
     <strong>中文理解：确认效应 + 找到解药</strong><br>
-    一条线确认效应真实存在（Meissner 元分析：本族脸被正确识别概率是外族脸的 1.40 倍）；另一条线找到解药（接触越多、媒体曝光越对称，认外族脸越准）。但记得软肋：实验室孤立照片生态效度低，经验理论也解释不了「高曝光仍出错」的例外。评价时把「效应存在」和「效应可减」分开答。
+    一条线确认效应真实存在（<strong>Meissner</strong> 元分析：本族脸被正确识别概率是外族脸的 1.40 倍）；另一条线找到解药（接触越多、媒体曝光越对称，认外族脸越准）。但记得软肋：实验室孤立照片生态效度低，经验理论也解释不了「高曝光仍出错」的例外。评价时把「效应存在」和「效应可减」分开答。
   </div>
 
   <div class="xp-block">
@@ -853,6 +1113,105 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     </div>
     <div class="xp-result" id="res-s11"></div>
   </div>
+  <h3 id="s11-recap">One-page recap — the four factors in one grid</h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 512" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Arial, sans-serif" role="img" aria-label="Recap grid of the four factors influencing eyewitness memory: post-event information, stress and trauma, weapon focus, and the other-race effect — when each acts, what it does, key evidence and main doubt">
+      <rect x="16" y="8" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">POST-EVENT INFORMATION</text>
+      <text x="176" y="46" text-anchor="middle" font-size="9.5" fill="#64748b">Factor 1 · acts AFTER the event</text>
+      <text x="32" y="66" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="32" y="80" font-size="10" fill="#334155">New details reach the witness and</text>
+      <text x="32" y="93" font-size="10" fill="#334155">are folded into the memory, or</text>
+      <text x="32" y="106" font-size="10" fill="#334155">alter details that were already there.</text>
+      <text x="32" y="122" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="32" y="136" font-size="10" fill="#334155">Gabbert et al. (2003): 71% who</text>
+      <text x="32" y="149" font-size="10" fill="#334155">discussed recalled items not in</text>
+      <text x="32" y="162" font-size="10" fill="#334155">their video; Poole and Lindsay 95%.</text>
+      <text x="32" y="179" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="32" y="193" font-size="10" fill="#334155">Yuille and Cutshall (1986) and</text>
+      <text x="32" y="206" font-size="10" fill="#334155">Odinot (2008): real witnesses held up.</text>
+      <text x="32" y="222" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="32" y="237" font-size="10" font-style="italic" fill="#475569">the chat and the TV news</text>
+      <rect x="344" y="8" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="504" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">STRESS AND TRAUMA</text>
+      <text x="504" y="46" text-anchor="middle" font-size="9.5" fill="#64748b">Factor 2 · acts DURING the event</text>
+      <text x="360" y="66" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="360" y="80" font-size="10" fill="#334155">High arousal past the optimum</text>
+      <text x="360" y="93" font-size="10" fill="#334155">narrows attention: peripheral</text>
+      <text x="360" y="106" font-size="10" fill="#334155">details are never encoded.</text>
+      <text x="360" y="122" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="360" y="136" font-size="10" fill="#334155">Morgan III et al. (2004): 509 people,</text>
+      <text x="360" y="149" font-size="10" fill="#334155">high-stress interrogation impaired</text>
+      <text x="360" y="162" font-size="10" fill="#334155">identification. Deffenbacher: negative.</text>
+      <text x="360" y="179" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="360" y="193" font-size="10" fill="#334155">Real survivors held up: Marchioness</text>
+      <text x="360" y="206" font-size="10" fill="#334155">74 of 86; Titanic 15 of 20; Yuille.</text>
+      <text x="360" y="222" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="360" y="237" font-size="10" font-style="italic" fill="#475569">the panic during the raid</text>
+      <rect x="16" y="262" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">WEAPON FOCUS</text>
+      <text x="176" y="300" text-anchor="middle" font-size="9.5" fill="#64748b">Factor 3 · acts DURING the event</text>
+      <text x="32" y="320" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="32" y="334" font-size="10" fill="#334155">Attention locks onto the weapon;</text>
+      <text x="32" y="347" font-size="10" fill="#334155">the face and other details are not</text>
+      <text x="32" y="360" font-size="10" fill="#334155">encoded.</text>
+      <text x="32" y="376" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="32" y="390" font-size="10" fill="#334155">Loftus et al. (1987): 11% vs 39%</text>
+      <text x="32" y="403" font-size="10" fill="#334155">identified. Pickel (1998): unusual</text>
+      <text x="32" y="416" font-size="10" fill="#334155">items hurt recall, not threat alone.</text>
+      <text x="32" y="433" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="32" y="447" font-size="10" fill="#334155">Wagstaff et al. (2003): no effect in</text>
+      <text x="32" y="460" font-size="10" fill="#334155">real police interviews.</text>
+      <text x="32" y="476" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="32" y="491" font-size="10" font-style="italic" fill="#475569">the knife he stared at</text>
+      <rect x="344" y="262" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="504" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">OTHER-RACE EFFECT</text>
+      <text x="504" y="300" text-anchor="middle" font-size="9.5" fill="#64748b">Factor 4 · acts DURING the event</text>
+      <text x="360" y="320" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="360" y="334" font-size="10" fill="#334155">Own-race faces are recognised</text>
+      <text x="360" y="347" font-size="10" fill="#334155">more accurately than faces from</text>
+      <text x="360" y="360" font-size="10" fill="#334155">another racial group.</text>
+      <text x="360" y="376" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="360" y="390" font-size="10" fill="#334155">Meissner and Brigham (2001): 1.40</text>
+      <text x="360" y="403" font-size="10" fill="#334155">times more likely correct. Scheck:</text>
+      <text x="360" y="416" font-size="10" fill="#334155">35% of 77 mistaken IDs cross-race.</text>
+      <text x="360" y="433" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="360" y="447" font-size="10" fill="#334155">Lab photos lack ecological validity;</text>
+      <text x="360" y="460" font-size="10" fill="#334155">experience theory has a gap.</text>
+      <text x="360" y="476" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="360" y="491" font-size="10" font-style="italic" fill="#475569">faces of another racial group</text>
+    </svg>
+    <div class="figure-caption">Recap: the four factors in one grid — when each acts, what it does, the number that anchors it, and the doubt that answers back. Use this as the one-page check before the exam.</div>
+  </div>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the courtroom</h4>
+    <p class="small">The defence lawyer's four attacks map onto the four factors. The panic, the knife and the cross-race face all struck <strong>during</strong> the robbery, while the memory was being encoded; the news bulletin and the chat with the other witness arrived <strong>after</strong> it and could rewrite what was stored. Each factor has evidence in both directions: <strong>Gabbert et al. (2003)</strong> found 71 per cent picked up details from discussion, yet <strong>Yuille and Cutshall (1986)</strong> and <strong>Odinot (2008)</strong> found real witnesses hard to mislead; <strong>Morgan III et al. (2004)</strong> found high-stress interrogation impaired identification, yet <strong>Thompson et al. (1997)</strong> found 74 of 86 Marchioness statements accurate; <strong>Loftus et al. (1987)</strong> found 11 per cent versus 39 per cent identification, yet <strong>Wagstaff et al. (2003)</strong> found no weapon effect in real interviews; <strong>Meissner and Brigham (2001)</strong> found 1.40 times better own-race identification, yet contact and exposure can shrink the gap. That is what a balanced evaluation needs: a when, a number, and a counterweight.</p>
+    <p class="small"><strong>Reflect:</strong> if you were the defence lawyer, which of the four attacks would you put before the jury first — and which single study would the prosecution use to answer it?</p>
+  </div>
+
+<div class="drag-quiz">
+  <p class="dq-head">🗂 Sort it: which factor is at work?</p>
+  <p class="dq-sub">Each card describes something that happened to a witness. Drop it into the factor it belongs to. The reason appears once a card lands in the right zone.</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="post" data-why="Post-event information: the scar was never seen, but a detail heard afterwards can be folded into memory.">After the robbery, a bystander tells the witness the thief had a scar.</div>
+    <div class="dq-card" data-answer="post" data-why="Post-event information: media coverage can introduce or alter details after the event.">Two weeks later, the witness watches a TV reconstruction of the incident.</div>
+    <div class="dq-card" data-answer="stress" data-why="Stress and trauma: Morgan III et al. (2007) found acute interrogation stress impaired identification 48 hours later.">During a mock captivity exercise, 1 in 3 personnel later misidentified their interrogator.</div>
+    <div class="dq-card" data-answer="stress" data-why="Stress and trauma: high arousal narrows attention and encoding, and source monitoring can fail afterwards.">A terrified hostage recalls almost nothing of the hour after the gunshot.</div>
+    <div class="dq-card" data-answer="weapon" data-why="Weapon focus: attention locks onto the weapon and the face is never properly encoded.">The witness remembers only the knife in the robber's hand, not his face.</div>
+    <div class="dq-card" data-answer="weapon" data-why="Weapon focus: Pickel (1998) argued unusualness draws attention, not threat alone.">In a salon video, a man holding a raw chicken is recalled worse than one holding a wallet.</div>
+    <div class="dq-card" data-answer="race" data-why="The other-race effect: own-race faces are recognised more accurately than other-race faces.">A white witness cannot tell two Black faces apart as easily as two white faces.</div>
+    <div class="dq-card" data-answer="race" data-why="The other-race effect: early exposure can reduce own-race bias (Sangrigoli et al., 2005).">Koreans adopted by white families as children recognise white faces better than those who stayed in Korea.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="post"><h5>Post-event information</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="stress"><h5>Stress and trauma</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="weapon"><h5>Weapon focus</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="race"><h5>Other-race effect</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
 </section>
 
 <!-- ============ 12 ============ -->
@@ -978,7 +1337,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
       <button class="xp-btn" onclick="revealAns('m6')">Show a model answer</button>
     </div>
     <div class="xp-result" id="m6">
-      <p>Eyewitness testimony is often the most common — and most trusted — form of evidence, but four factors can make it unreliable. <strong>Post-event information</strong> can rewrite a memory after the event: Gabbert et al. (2003) found 71% of witnesses who discussed recalled details that were not in their own video, and Poole and Lindsay (1995) found 95% of children answered a leading question incorrectly. <strong>Stress and trauma</strong> can impair encoding: Morgan III et al. (2004) found high-stress interrogation impaired identification, and Deffenbacher et al.'s (2004) meta-analysis shows stress has an overall negative impact. <strong>Weapon focus</strong> draws attention onto the weapon: Loftus et al. (1987) found only 11% of the weapon group identified the customer, versus 39% for the chequebook group. <strong>The other-race effect</strong> makes same-race faces easier to recognise: Meissner and Brigham (2001) found own-race faces were 1.40 times more likely to be correctly identified. However, the evidence is not one-sided — real-life studies (Yuille and Cutshall, 1986; Odinot, 2008; Wagstaff et al., 2003) often find memories hold up, suggesting laboratory studies may overstate how fragile memory is because they remove real stress and stakes. So eyewitness testimony is useful, but it must be treated with caution, and never as a recording of the truth.</p>
+      <p>Eyewitness testimony is often the most common — and most trusted — form of evidence, but four factors can make it unreliable. <strong>Post-event information</strong> can rewrite a memory after the event: <strong>Gabbert et al. (2003)</strong> found 71% of witnesses who discussed recalled details that were not in their own video, and <strong>Poole and Lindsay (1995)</strong> found 95% of children answered a leading question incorrectly. <strong>Stress and trauma</strong> can impair encoding: <strong>Morgan III et al. (2004)</strong> found high-stress interrogation impaired identification, and <strong>Deffenbacher et al.'s (2004)</strong> meta-analysis shows stress has an overall negative impact. <strong>Weapon focus</strong> draws attention onto the weapon: <strong>Loftus et al. (1987)</strong> found only 11% of the weapon group identified the customer, versus 39% for the chequebook group. <strong>The other-race effect</strong> makes same-race faces easier to recognise: <strong>Meissner and Brigham (2001)</strong> found own-race faces were 1.40 times more likely to be correctly identified. However, the evidence is not one-sided — real-life studies (<strong>Yuille and Cutshall, 1986</strong>; <strong>Odinot, 2008</strong>; <strong>Wagstaff et al., 2003</strong>) often find memories hold up, suggesting laboratory studies may overstate how fragile memory is because they remove real stress and stakes. So eyewitness testimony is useful, but it must be treated with caution, and never as a recording of the truth.</p>
     </div>
   </div>
 </section>
@@ -1057,6 +1416,11 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
 
   /* ---------- multiple choice: one why per option ---------- */
   var secWhy = {
+    s0: [
+      ['这一句说的是武器聚焦：它发生在案发当下，注意力被刀吸走，脸和其他细节没有编码。',
+       '这一句说的是事后信息：新闻和别人说的话在案发之后到达，可能被写进或改写原有记忆。它是唯一在事件结束后动手的因素。',
+       '这一句说的是异族效应：它同样发生在看的那一刻，其他族裔的脸被编码得更粗。']
+    ],
     s1: [
       ['Darkness and flickering lights act while you watch — they stop a clear memory forming, but they happen during, not after, the event.',
        'Discussion happens after the fight, and it is exactly the kind of post-event information that can rewrite the stored memory.',
@@ -1104,7 +1468,10 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     s8: [
       ['Danger feels like it should help, but the weapon draws attention away from the face.',
        'Your eyes lock onto the gun, so the face is never properly encoded — the chequebook customer is easier to identify.',
-       'They are not equal; the weapon reliably hurts identification.']
+       'They are not equal; the weapon reliably hurts identification.'],
+      ['Unusualness is Pickel\'s mechanism for why the item grabs attention, not one of the two routes.',
+       'The two routes are stress (high arousal narrowing attention) and attention itself locking onto the weapon.',
+       'Schema activation and rehearsal belong to the post-event explanation, not to weapon focus.']
     ],
     s9: [
       ['That order is reversed — the weapon group identified the customer far less often.',
@@ -1114,7 +1481,10 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     s10: [
       ['Jennifer was trying hard to be accurate; the error came from the cross-race effect, not deceit.',
        'Jennifer was white and her attacker was Black; the other-race effect made her worse at telling those faces apart, so she confidently picked the wrong man.',
-       'The line-up was not rigged; the misidentification came from the difficulty of recognising other-race faces.']
+       'The line-up was not rigged; the misidentification came from the difficulty of recognising other-race faces.'],
+      ['In-group faces are the ones studied feature by feature; an out-group face gets the opposite treatment.',
+       'An out-group face is processed only far enough to sort it into the category, so the individual features are not encoded.',
+       'It is not ignored: it is categorised as a member of a group, and that is exactly why the individual is poorly remembered.']
     ],
     s11: [
       ['1.56 is the "less likely to be falsely identified" figure, not the correct-identification figure.',
@@ -1173,6 +1543,152 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     }
   };
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+
+/* ===== TF-KIT: progressive reveal for the Socratic 追问 layer ===== */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+
+
+/* ===== TF-KIT: Yerkes-Dodson arousal slider (1908; Easterbrook 1959) ===== */
+(function () {
+  var r = document.getElementById('ydArousal');
+  if (!r) return;
+  var vv = document.getElementById('ydVal'), dot = document.getElementById('ydDot');
+  var drop = document.getElementById('ydDrop'), out = document.getElementById('ydVerdict');
+  var reset = document.getElementById('ydReset');
+  function perf(a) { var d = (a - 50) / 50; var p = 1 - d * d; return p < 0 ? 0 : p; }
+  function upd() {
+    var a = +r.value, p = perf(a);
+    var x = 60 + a * 5, y = 210 - p * 150;
+    vv.textContent = a;
+    dot.setAttribute('cx', x.toFixed(1)); dot.setAttribute('cy', y.toFixed(1));
+    drop.setAttribute('x1', x.toFixed(1)); drop.setAttribute('x2', x.toFixed(1));
+    drop.setAttribute('y1', y.toFixed(1));
+    var t;
+    if (a < 25) t = 'Too relaxed: at low arousal the witness is not paying enough attention, so little gets encoded. Performance is poor at this end too.';
+    else if (a < 43) t = 'Below the optimum: alertness is rising and recall is improving.';
+    else if (a <= 57) t = 'At the optimum: awake and focused, without overloading the system. This is where encoding is strongest.';
+    else if (a <= 78) t = 'Past the optimum: arousal keeps climbing and performance falls away. Stress has begun to narrow attention.';
+    else t = 'Overloaded: high arousal narrows attention (the Easterbrook hypothesis), peripheral details are never encoded, and after the event source monitoring can fail. A real crime sits out here; a lab film does not.';
+    out.textContent = t;
+    out.style.color = document.body.classList.contains('dark') ? '#fdba74' : '#9a3412';
+  }
+  r.addEventListener('input', upd);
+  if (reset) reset.addEventListener('click', function () { r.value = 55; upd(); });
+  upd();
+})();
+
 </script>
 </body>
 </html>
