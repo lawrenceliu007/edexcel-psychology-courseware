@@ -251,6 +251,141 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     body.dark .sb-item.has-child > a .sb-t::after { color: #475569; }
     body.dark .sb-item.has-child.open > a .sb-t::after { color: #f97316; }
     .section[id], .section h3[id], .section h4[id], .section div[id], .section table[id] { scroll-margin-top: 76px; }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
+/* ev-table 抵掉全站斑马纹 */
+.ev-table tr:nth-child(even) { background: transparent; }
+body.dark .ev-table tr:nth-child(even) { background: transparent; }
+
+/* ===== TF-KIT: s0 Start Here 夹层式 + Socratic 追问 ===== */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+/* SVG 概念图固定用浅底：深色模式下保持可读 */
+.figure svg { background: #fff; border-radius: 10px; }
+body.dark .figure svg { background: #f8fafc; }
+body.dark .green-box h4 { color: #86efac; }
+body.dark .figure-caption { color: #94a3b8; }
+
+
+/* ===== TD-KIT: s0 predict options ===== */
+.sc-opts { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 4px; }
+.sc-opt { text-align: left; background: #fff; border: 1.5px solid #93c5fd; border-radius: 9px; padding: 9px 13px; font-size: .92em; color: #1e293b; cursor: pointer; line-height: 1.5; }
+.sc-opt:hover { border-color: #2563eb; background: #eff6ff; }
+.sc-opt.sc-ok { border-color: #16a34a; background: #f0fdf4; font-weight: 600; }
+.sc-opt.sc-bad { border-color: #dc2626; background: #fef2f2; }
+.sc-opt:disabled { cursor: default; }
+.sc-fb { display: none; margin-top: 10px; border-top: 1px dashed #bfdbfe; padding-top: 8px; font-size: .9em; line-height: 1.7; }
+.sc-fb.show { display: block; }
+.sc-fb p { margin: 0 0 6px; }
+.sc-fb .fb-verdict { font-weight: 700; }
+body.dark .sc-opt { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-opt:hover { border-color: #60a5fa; background: rgba(59,130,246,.12); }
+body.dark .sc-opt.sc-ok { border-color: #4ade80; background: rgba(22,163,74,.16); }
+body.dark .sc-opt.sc-bad { border-color: #f87171; background: rgba(220,38,38,.16); }
+body.dark .sc-fb { border-top-color: #334155; color: #cbd5e1; }
+.section td[id] { scroll-margin-top: 76px; }
+
 </style></head>
 <body>
 <div class="container">
@@ -282,15 +417,18 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
       <div class="sb-legend">数字 = 9 套真题（2022.01–2026.01）里考过该考点的套数</div>
       <ul class="sb-list">
         <li class="sb-item"><a href="#s1"><span class="sb-t">1 Getting Started</span></a></li>
+        <li class="sb-item"><a href="#s0"><span class="sb-t">🔎 Start Here 开场情景</span></a></li>
         <li class="sb-group"><span class="sb-t">Part 1 · The Therapy 认识系统脱敏</span><span class="sb-freq f-mid">3/9</span></li>
         <li class="sb-item has-child" data-sec="s2"><a href="#s2"><span class="sb-t">2 Two Kinds of Therapy</span><span class="sb-freq f-base">0/9</span></a></li>
         <li class="sb-item sb-child" data-parent="s2"><a href="#s2-psy" class="sb-sub"><span class="sb-t">Psychological 心理治疗</span></a></li>
         <li class="sb-item sb-child" data-parent="s2"><a href="#s2-bio" class="sb-sub"><span class="sb-t">Biological 生物治疗</span></a></li>
         <li class="sb-item has-child" data-sec="s3"><a href="#s3"><span class="sb-t">3 What SD Is 定义</span><span class="sb-freq f-mid">2/9</span></a></li>
         <li class="sb-item sb-child" data-parent="s3"><a href="#s3-logic" class="sb-sub"><span class="sb-t">The logic in one sentence</span></a></li>
-        <li class="sb-item"><a href="#s4"><span class="sb-t">4 The One Rule 一条铁律</span><span class="sb-freq f-low">1/9</span></a></li>
+        <li class="sb-item has-child" data-sec="s4"><a href="#s4"><span class="sb-t">4 The One Rule 一条铁律</span><span class="sb-freq f-low">1/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s4"><a href="#s4-sim" class="sb-sub"><span class="sb-t">Try the dial 试试滑杆</span></a></li>
         <li class="sb-item has-child" data-sec="s5"><a href="#s5"><span class="sb-t">5 The Five Steps 五步</span><span class="sb-freq f-mid">2/9</span></a></li>
         <li class="sb-item sb-child" data-parent="s5"><a href="#s5-step" class="sb-sub"><span class="sb-t">Step by step 逐步</span></a></li>
+        <li class="sb-item sb-child" data-parent="s5"><a href="#s5-order" class="sb-sub"><span class="sb-t">Order the steps 步骤排序</span></a></li>
         <li class="sb-item has-child" data-sec="s6"><a href="#s6"><span class="sb-t">6 Building the Hierarchy 焦虑层级</span><span class="sb-freq f-mid">2/9</span></a></li>
         <li class="sb-item sb-child" data-parent="s6"><a href="#s6-rungs" class="sb-sub"><span class="sb-t">Client writes the rungs</span></a></li>
         <li class="sb-item sb-child" data-parent="s6"><a href="#s6-speed" class="sb-sub"><span class="sb-t">Client sets the speed</span></a></li>
@@ -301,7 +439,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
         <li class="sb-item sb-child" data-parent="s8"><a href="#s8-pmr" class="sb-sub"><span class="sb-t">Muscle relaxation 肌肉放松</span></a></li>
         <li class="sb-item sb-child" data-parent="s8"><a href="#s8-vis" class="sb-sub"><span class="sb-t">Visualisation 想象</span></a></li>
         <li class="sb-item sb-child" data-parent="s8"><a href="#s8-why" class="sb-sub"><span class="sb-t">Why practise 为何要练</span></a></li>
-        <li class="sb-item has-child" data-sec="s9"><a href="#s9"><span class="sb-t">9 Evidence: Capafons et al. (1998)</span><span class="sb-freq f-mid">2/9</span></a></li>
+        <li class="sb-item has-child" data-sec="s9"><a href="#s9"><span class="sb-t">9 Evidence: Capafóns et al. (1998)</span><span class="sb-freq f-mid">2/9</span></a></li>
         <li class="sb-item sb-child" data-parent="s9"><a href="#s9-sup" class="sb-sub"><span class="sb-t">What it supports 支持什么</span></a></li>
         <li class="sb-item sb-child" data-parent="s9"><a href="#s9-not" class="sb-sub"><span class="sb-t">What it does not prove 不能证明</span></a></li>
         <li class="sb-item has-child" data-sec="s10"><a href="#s10"><span class="sb-t">10 Why It Works 为何有效</span><span class="sb-freq f-low">1/9</span></a></li>
@@ -311,6 +449,8 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
         <li class="sb-item sb-child" data-parent="s11"><a href="#s11-str" class="sb-sub"><span class="sb-t">Strengths 优点</span></a></li>
         <li class="sb-item sb-child" data-parent="s11"><a href="#s11-lim" class="sb-sub"><span class="sb-t">Limitations 局限</span></a></li>
         <li class="sb-item sb-child" data-parent="s11"><a href="#s11-check" class="sb-sub"><span class="sb-t">Quick check 小测</span></a></li>
+        <li class="sb-item sb-child" data-parent="s11"><a href="#s11-ev" class="sb-sub"><span class="sb-t">Evidence card 证据速查</span></a></li>
+        <li class="sb-item sb-child" data-parent="s11"><a href="#s11-sort" class="sb-sub"><span class="sb-t">Sort strengths &amp; limits 归类</span></a></li>
         <li class="sb-item has-child" data-sec="s12"><a href="#s12"><span class="sb-t">12 Therapy in an App 手机治疗</span><span class="sb-freq f-base">0/9</span></a></li>
         <li class="sb-item sb-child" data-parent="s12"><a href="#s12-judge" class="sb-sub"><span class="sb-t">The judgement to reach</span></a></li>
         <li class="sb-item has-child" data-sec="s13"><a href="#s13"><span class="sb-t">13 Exam Focus 应试</span><span class="sb-freq f-mid">2/9</span></a></li>
@@ -319,6 +459,9 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
         <li class="sb-item sb-child" data-parent="s14"><a href="#s14-q" class="sb-sub"><span class="sb-t">Eight quick questions</span></a></li>
         <li class="sb-item has-child" data-sec="s15"><a href="#s15"><span class="sb-t">15 Exam Lab</span></a></li>
         <li class="sb-item sb-child" data-parent="s15"><a href="#s15-q" class="sb-sub"><span class="sb-t">Judith and the cat (8 marks)</span></a></li>
+        <li class="sb-item sb-child" data-parent="s15"><a href="#s15-pat" class="sb-sub"><span class="sb-t">Patricia and the beard (4 + 2)</span></a></li>
+        <li class="sb-item sb-child" data-parent="s15"><a href="#s15-earl" class="sb-sub"><span class="sb-t">Earl and the needles (8 marks)</span></a></li>
+        <li class="sb-item sb-child" data-parent="s15"><a href="#s15-sw" class="sb-sub"><span class="sb-t">Describe and evaluate (4 + 4)</span></a></li>
         <li class="sb-item"><a href="#s16"><span class="sb-t">16 Key Terms</span></a></li>
       </ul>
     </div>
@@ -332,6 +475,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <span class="badge">Topic D · Learning theories and development</span>
     <span class="badge">Therapy: behavioural</span>
     <span class="badge">Spec 4.1.5</span>
+    <span class="badge">📝 Checkpoint 8 Qs + Exam 4 Qs (incl. 8-mark)</span>
   </div>
   <div class="subtitle" style="margin-top:10px">A phobia is a learned fear. If it was learned, it can be unlearned — and this therapy does it by pairing the feared object with the one state that makes fear impossible: relaxation.</div>
 </div>
@@ -342,9 +486,47 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <li><strong>A phobia is a learned response</strong>, not a character flaw — which is why telling someone to calm down never works.</li>
     <li><strong>You cannot be anxious and relaxed at the same time</strong> (reciprocal inhibition). That single fact is the engine of the whole therapy.</li>
     <li><strong>The client climbs a ladder of fears</strong>, rung by rung, relaxing at each rung until the fear fades — that is counterconditioning.</li>
-    <li><strong>The evidence is good but narrow:</strong> Capafons et al. (1998) found 18 of 20 flying-phobia clients improved, yet the therapy only works when the feared object is clearly identifiable.</li>
+    <li><strong>The evidence is good but narrow:</strong> Capafóns et al. (1998) found 18 of 20 flying-phobia clients improved, yet the therapy only works when the feared object is clearly identifiable.</li>
   </ol>
 </div>
+
+<!-- ============ SECTION 0: START HERE ============ -->
+<section class="section" id="s0">
+  <h2>🔎 Start Here — Amira and the wasp（开场情景：阿米拉和马蜂）</h2>
+
+  <div class="sc-item"><span class="sc-tag">背景 Background</span> Amira is nineteen. When she was nine, a wasp crawled into her drink and stung her mouth. She has been terrified of wasps ever since. Now she cannot sit in a garden in summer, and she keeps every window shut. Her family say she is fine as long as she stays inside.</div>
+  <div class="sc-item"><span class="sc-tag">角色 Role</span> You are the assistant at a therapy clinic. Your supervisor asks you to explain how the clinic would treat Amira's fear of wasps.</div>
+  <div class="sc-item"><span class="sc-tag">任务 Task</span> Name the therapy and put its steps in the right order. Say what the therapist does at each step, then judge how well the therapy would work for Amira and when it would not be suitable.</div>
+  <div class="sc-item"><span class="sc-tag">目标 Goal</span> By the end of this chapter you should be able to describe the five processes of systematic desensitisation in order, explain why relaxation stops fear, and evaluate the therapy with named evidence.</div>
+
+  <div class="sc-predict">
+    <h4>🤔 Guess first — 先猜，再看正文</h4>
+    <p>Amira 来诊所第一次见治疗师。按系统脱敏法，这一次会谈最主要做什么？</p>
+    <div class="sc-opts">
+      <button class="sc-opt" type="button" data-why="把人直接放进最害怕的情境是 flooding（满灌疗法），跟系统脱敏法正好相反。系统脱敏法从最轻的一级开始，而且第一次会谈还不会碰到真正的马蜂。">A · 带她站在开着窗的房间里，一直待到不再害怕</button>
+      <button class="sc-opt" type="button" data-ok="1" data-why="这一步叫 functional analysis（功能分析）：先问清楚她到底怕什么、什么时候最严重、哪些情景会触发。治疗目标和恐惧等级表都从这里来。">B · 先谈一轮：她到底怕什么，什么情景最容易触发</button>
+      <button class="sc-opt" type="button" data-why="放松训练确实要教，但它排在功能分析和恐惧等级表之后；第一次会谈不会让她靠近真实的马蜂。">C · 教她深呼吸，然后让她当场靠近一只马蜂</button>
+    </div>
+    <div class="sc-fb" id="sc0-fb"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4>🧠 Think it through — 两级追问</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">1 · 假设治疗师自己排好等级表、自己定进度，一路把 Amira 往上推，可能会出什么问题？</p>
+      <button class="ask-toggle" type="button" data-target="sc0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="sc0-h1"><p class="hint-label">提示</p><p>等级表和速度都要由来访者参与决定。治疗师觉得「看图片」很轻，可对 Amira 可能已经很难；被推着跳级，恐惧不会被压下去，反而会被加强。</p></div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">2 · 每一级，治疗师都让她一边面对跟马蜂有关的画面，一边做深呼吸。为什么必须「同时」做这两件事？</p>
+      <button class="ask-toggle" type="button" data-target="sc0-h2">想好了？看提示 →</button>
+      <div class="ask-hint" id="sc0-h2"><p class="hint-label">提示</p><p>这叫 reciprocal inhibition（交互抑制）：紧张和放松不能同时存在。放松在场，恐惧就进不来；同样的配对重复多次，马蜂这个信号最后连到的是放松，不再是害怕。</p></div>
+    </div>
+    <p class="ask-land">这一章只有一条主线：一个能分级的具体恐惧（等级表），加一种跟恐惧互斥的放松（交互抑制），一级一级配对下去，旧的恐惧反应被新的反应顶掉。判断任何题目，先问两件事：这个恐惧能不能排出等级，这位来访者能不能学会放松。</p>
+  </div>
+
+  <div class="cn-note"><strong>中文理解：</strong>开场情景把整章串起来：Amira 怕马蜂，对象明确，也能排出轻重（看图片、隔着玻璃看、看见活的马蜂），所以适合系统脱敏法。第一步是 functional analysis（功能分析），先谈清楚怕什么、什么情景会触发，还没到暴露。先猜的答案是 B：治疗先谈话，接触排在后头。两个追问对应本章两条硬规则：等级表和速度由来访者决定；放松必须在接触恐惧对象之前练熟，因为交互抑制不允许两种状态同时存在。</div>
+</section>
 
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
@@ -374,9 +556,58 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   <div class="cn-note">
     <strong>中文理解：为什么「别怕」没有用？</strong><br>
-    恐惧症（phobia）不是观点，是<strong>条件反射</strong>。就像你闻到坏掉的食物会皱眉，不需要先想「这有毒」——身体比思考快一步。<br>
+    恐惧症（phobia）不是观点，是<strong>条件反射</strong>。就像你闻到坏掉的食物会皱眉，不需要先想「这有毒」，身体已经先有反应了。<br>
     所以治疗也不能靠讲道理，而要<strong>重新训练这个反射</strong>：让「蜘蛛」这个信号，慢慢和「放松」而不是「恐惧」连在一起。
   </div>
+  <div class="tc-map">
+    <svg viewBox="0 0 680 366" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spec 4.1.5 on one page: why it works, the five processes, and the evidence">
+      <rect x="0" y="0" width="680" height="366" fill="#ffffff" rx="12"/>
+      <text x="340" y="25" font-size="13.5" fill="#1e293b" font-weight="700" text-anchor="middle">Spec 4.1.5 on one page — unlearn a phobia, step by step（一页看懂 4.1.5）</text>
+      <text x="340" y="43" font-size="10.5" fill="#64748b" text-anchor="middle">A: why it works · B: the five processes · C: evidence and limits</text>
+      <text x="16" y="66" font-size="11" fill="#c2410c" font-weight="700">A · WHY IT WORKS</text>
+      <rect x="16" y="74" width="200" height="92" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+      <text x="26" y="93" font-size="10.5" fill="#9a3412" font-weight="700">1 A phobia is learned</text>
+      <text x="26" y="111" font-size="9.5" fill="#7c2d12">A neutral thing (a wasp) is</text>
+      <text x="26" y="126" font-size="9.5" fill="#7c2d12">paired with a painful sting,</text>
+      <text x="26" y="141" font-size="9.5" fill="#7c2d12">so it now sets off fear.</text>
+      <text x="26" y="158" font-size="8.6" fill="#9a3412">Wolpe, 1950s: classical conditioning.</text>
+      <rect x="240" y="74" width="200" height="92" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+      <text x="250" y="93" font-size="10.5" fill="#1d4ed8" font-weight="700">2 Two states cannot coexist</text>
+      <text x="250" y="111" font-size="9.5" fill="#1e3a8a">You cannot be anxious and</text>
+      <text x="250" y="126" font-size="9.5" fill="#1e3a8a">relaxed at the same time.</text>
+      <text x="250" y="141" font-size="9.5" fill="#1e3a8a" font-weight="700">Relaxation blocks the fear.</text>
+      <text x="250" y="158" font-size="8.6" fill="#1d4ed8">This is reciprocal inhibition.</text>
+      <rect x="464" y="74" width="200" height="92" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+      <text x="474" y="93" font-size="10.5" fill="#166534" font-weight="700">3 Counterconditioning</text>
+      <text x="474" y="111" font-size="9.2" fill="#14532d">The feared thing plus relaxation,</text>
+      <text x="474" y="126" font-size="9.2" fill="#14532d">repeated at each rung, so calm</text>
+      <text x="474" y="141" font-size="9.2" fill="#14532d">takes the place of fear.</text>
+      <text x="474" y="158" font-size="8.6" fill="#166534">in vivo = real · in vitro = imagined.</text>
+      <line x1="218" y1="120" x2="236" y2="120" stroke="#94a3b8" stroke-width="2" marker-end="url(#map415ar)"/>
+      <line x1="442" y1="120" x2="460" y2="120" stroke="#94a3b8" stroke-width="2" marker-end="url(#map415ar)"/>
+      <defs><marker id="map415ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#94a3b8"/></marker></defs>
+      <rect x="16" y="180" width="392" height="126" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="28" y="198" font-size="10.5" fill="#c2410c" font-weight="700">B · THE FIVE PROCESSES — in the order the exam wants</text>
+      <text x="28" y="218" font-size="9.6" fill="#334155">1  Functional analysis: what is feared, what triggers it</text>
+      <text x="28" y="235" font-size="9.6" fill="#334155">2  Hierarchy of fears: least to most frightening, client-led</text>
+      <text x="28" y="252" font-size="9.6" fill="#334155">3  Relaxation training: breathing, visualisation</text>
+      <text x="28" y="269" font-size="9.6" fill="#334155">4  Gradual exposure: one rung, at the agreed speed</text>
+      <text x="28" y="286" font-size="9.6" fill="#334155">5  Counterconditioning: the result of the other four</text>
+      <rect x="420" y="180" width="244" height="126" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+      <text x="432" y="198" font-size="10.5" fill="#c2410c" font-weight="700">C · EVIDENCE AND LIMITS</text>
+      <text x="432" y="218" font-size="9.6" fill="#166534" font-weight="700">Support: Capafóns et al. (1998)</text>
+      <text x="432" y="233" font-size="9.4" fill="#334155">18 of 20 treated said less fear;</text>
+      <text x="432" y="248" font-size="9.4" fill="#334155">21 waited as the control group.</text>
+      <text x="432" y="265" font-size="9.4" fill="#991b1b">Limits: GAD has no single object;</text>
+      <text x="432" y="280" font-size="9.4" fill="#991b1b">evolutionary fears resist (dark,</text>
+      <text x="432" y="295" font-size="9.4" fill="#991b1b">heights); symptom, not cause.</text>
+      <rect x="16" y="316" width="648" height="40" rx="9" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2"/>
+      <text x="340" y="333" font-size="9.6" fill="#7c2d12" font-weight="600" text-anchor="middle">The client, not the therapist, writes the ladder and sets the speed. Relaxation is trained BEFORE the first rung.</text>
+      <text x="340" y="349" font-size="9.6" fill="#7c2d12" text-anchor="middle">Exam answer = the five processes in order (AO1) + Capafóns et al. (1998) and one limitation (AO3).</text>
+    </svg>
+    <div class="figure-caption">Figure 4.1.5.0 — The whole of spec 4.1.5 on one page: why relaxation blocks fear, the five processes in order, and what counts as evidence and as a limit.</div>
+  </div>
+
 </section>
 
 <!-- ============ 2 ============ -->
@@ -409,7 +640,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
   <p>Systematic desensitisation sits in the <strong>psychological, directive, behavioural</strong> corner: the therapist gives instructions, and those instructions are about behaviour, not about insight.</p>
 
   <div class="cn-note">
-    <strong>中文理解：指导性 vs 非指导性</strong><br>
+    <strong>中文理解：指导性与非指导性</strong><br>
     <strong>Directive（指导性）</strong>＝教练型：教练告诉你下一步做什么，「先深呼吸，然后看这张图」。系统脱敏法就是这样。<br>
     <strong>Non-directive（非指导性）</strong>＝陪聊型：治疗师不指挥你，而是让你自由说，他负责理解与解释。下一节 4.1.6 的精神分析就是这种。<br>
     考试常考「这个疗法是指导性还是非指导性」，记住这条线就不会混。
@@ -496,6 +727,33 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   <p>That is why the order of the therapy matters so much. If the client meets the spider first and learns to relax afterwards, there is nothing to inhibit the fear. Relaxation has to be <strong>already available</strong>, like a fire extinguisher before the fire.</p>
 
+  <div class="sim-box" id="s4-sim">
+    <h4>🎚️ Concept dial: turn relaxation up and watch anxiety fall（亲手调一次）</h4>
+    <p class="sim-sub">Drag the dial to set how relaxed the client is. The two bars move in opposite directions, because the two states cannot both be high. This is an illustrative model, not data from a study.</p>
+    <div class="sim-row">
+      <label for="relDial">How relaxed? (0 to 10)</label>
+      <input type="range" id="relDial" min="0" max="10" step="1" value="2">
+      <span class="sim-val" id="relVal">2</span>
+    </div>
+    <div class="sim-out">
+      <svg viewBox="0 0 680 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bars: as relaxation rises, anxiety falls by the same amount">
+        <rect x="0" y="0" width="680" height="156" fill="#f8fafc" rx="12"/>
+        <text x="20" y="26" font-size="11.5" fill="#1e293b" font-weight="700">One dial, two states（一个滑块，两种状态）</text>
+        <text x="20" y="66" font-size="10.5" fill="#991b1b" font-weight="700">ANXIETY</text>
+        <rect x="118" y="46" width="440" height="28" rx="14" fill="#e2e8f0"/>
+        <rect id="anxBar" x="118" y="46" width="352" height="28" rx="14" fill="#dc2626"/>
+        <text id="anxTxt" x="574" y="65" font-size="10.5" fill="#334155" font-weight="700">8 / 10</text>
+        <text x="20" y="112" font-size="10.5" fill="#166534" font-weight="700">RELAXATION</text>
+        <rect x="118" y="94" width="440" height="28" rx="14" fill="#e2e8f0"/>
+        <rect id="relBar" x="118" y="94" width="88" height="28" rx="14" fill="#16a34a"/>
+        <text id="relTxt" x="574" y="113" font-size="10.5" fill="#334155" font-weight="700">2 / 10</text>
+        <text x="20" y="144" font-size="9.4" fill="#64748b">The anxiety bar is 10 minus the relaxation bar: the two states inhibit each other.</text>
+      </svg>
+      <p class="sim-verdict" id="relVerdict">Relaxation is still weak, so anxiety runs the body. Stay on this rung: the client is not ready to move up.</p>
+      <p class="sim-note">Illustrative model: the bars show the rule from §4, not measurements from a study. The real session still belongs to the client: the climb happens only when relaxation is reliable.</p>
+    </div>
+  </div>
+
   <div class="cn-note">
     <strong>中文理解：为什么「同时」这么关键？</strong><br>
     交感神经（紧张）和副交感神经（放松）不能同时全开。所以只要你能真正放松下来，恐惧反应就「进不来」。<br>
@@ -571,8 +829,30 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   <p><strong>5. Counterconditioning.</strong> Through <strong>repeated pairings</strong> of the feared stimulus with relaxation, the client learns to associate the previously feared stimulus with relaxation rather than anxiety.</p>
 
+  <h3 id="s5-order">Put the five processes in order（五步排序）</h3>
+<div class="drag-quiz">
+  <p class="dq-head">🧩 Order the five processes · 五步排序</p>
+  <p class="dq-sub">Drag each card into the step it belongs to. 放对才出 why，放错只抖动。</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="1" data-why="第 1 步 functional analysis（功能分析）：先问清楚恐惧的性质和触发点，后面的等级表才有依据。">Therapist and client talk: what exactly is feared, and what sets it off.</div>
+    <div class="dq-card" data-answer="2" data-why="第 2 步 hierarchy of fears（恐惧等级表）：从最轻排到最重，来访者必须参与决定顺序。">Together they list situations from the least to the most frightening.</div>
+    <div class="dq-card" data-answer="3" data-why="第 3 步 relaxation training（放松训练）：必须在接触恐惧对象之前练熟，否则没有东西可以压住恐惧。">The client learns deep breathing or visualisation until it works on demand.</div>
+    <div class="dq-card" data-answer="4" data-why="第 4 步 gradual exposure（逐级暴露）：一次只上一级，速度由来访者定。">The client works up the list one step at a time, at the speed they agreed.</div>
+    <div class="dq-card" data-answer="5" data-why="第 5 步 counterconditioning（反向条件化）：这是前四步的结果，不是另一项技巧。">After many pairings, the feared object starts to produce calm instead of fear.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="1"><h5>Step 1</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="2"><h5>Step 2</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="3"><h5>Step 3</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="4"><h5>Step 4</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="5"><h5>Step 5</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
+
   <div class="cn-note">
-    <strong>中文理解：五步其实是「问清楚 → 排队 → 学放松 → 一级级上 → 换掉旧反应」</strong><br>
+    <strong>中文理解：五步走的是同一条路：问清楚 → 排队 → 学放松 → 一级级上 → 换掉旧反应</strong><br>
     ① functional analysis＝问诊，搞清楚到底怕什么；② hierarchy＝把害怕的情境排成 1–10 级；③ relaxation training＝先学会放松；④ gradual exposure＝按等级表一级一级接触；⑤ counterconditioning＝反复「怕的东西 + 放松」配对，最后旧的条件反射被新的取代。<br>
     考试写「如何实施」时，用 <em>firstly / secondly / thirdly</em> 把这五步串起来，就是满分结构。
   </div>
@@ -678,7 +958,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
   <div class="cn-note">
     <strong>中文理解：in vivo / in vitro 别记反</strong><br>
     <em>in vivo</em>＝在活体里＝<strong>真实情境</strong>（真的蜘蛛）；<em>in vitro</em>＝在玻璃器皿里＝<strong>想象或影像</strong>。<br>
-    记忆法：<strong>vivo 有「活」的意思</strong>——活的、真的。
+    记忆法：<strong>vivo 有「活」的意思</strong>，指活的、真的。
   </div>
 </section>
 
@@ -713,7 +993,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
 <!-- ============ 9 ============ -->
 <section class="section" id="s9">
-  <h2>9. Evidence: Capafons et al. (1998)</h2>
+  <h2>9. Evidence: Capafóns et al. (1998)</h2>
 
   <p>Does the therapy actually work? The textbook's key evidence is a Spanish study of fear of flying.</p>
 
@@ -749,7 +1029,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   <div class="cn-note">
     <strong>中文理解：这组数据怎么用？</strong><br>
-    41 人、20 人接受治疗、21 人排队等待、18 人报告恐惧下降——这是<strong>支持「有效」的证据</strong>（AO3 里的 strength）。<br>
+    41 人参加，20 人接受治疗，21 人排队等待，治疗后 18 人报告恐惧下降。这组数字是<strong>支持「有效」的证据</strong>（AO3 里的 strength）。<br>
     但同时要会挑毛病：等待对照组≠安慰剂组；结果是<strong>自评</strong>不是真的去坐飞机；样本只有 41 人；没有长期追踪。这样一段「先支持再限制」的写法，才是 8 分题的高分结构。
   </div>
 </section>
@@ -793,7 +1073,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <strong>中文理解：用条件反射的语言重讲一遍</strong><br>
     原本：蜘蛛（CS）→ 害怕（CR）。<br>
     现在：每次出现「蜘蛛」，同时让你处于放松状态，重复多次后，蜘蛛（CS）→ 放松（新的 CR）。<br>
-    这叫 <strong>counterconditioning（反向条件化）</strong>：不是把旧反应「擦掉」，而是让一个<strong>更强、互斥</strong>的新反应占住位置。
+    这叫 <strong>counterconditioning（反向条件化）</strong>：旧反应没有被「擦掉」，只是被一个<strong>更强、互斥</strong>的新反应占了位置。
   </div>
 </section>
 <!-- ============ 11 ============ -->
@@ -806,7 +1086,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <div class="compare-card green">
       <h4 id="s11-str">Strengths</h4>
       <ul class="tight">
-        <li><strong>Proven effectiveness.</strong> Most studies report that people receiving systematic desensitisation improve <strong>more than a non-treatment group</strong>. <strong>Capafons et al. (1998)</strong> is the textbook example: 18 of 20 treated flying-phobia clients reported lower fear, against a waiting control group who received nothing. Unlike some talking therapies, the outcome is behavioural and measurable — you can see whether the client now approaches the spider.</li>
+        <li><strong>Proven effectiveness.</strong> Most studies report that people receiving systematic desensitisation improve <strong>more than a non-treatment group</strong>. <strong>Capafóns et al. (1998)</strong> is the textbook example: 18 of 20 treated flying-phobia clients reported lower fear, against a waiting control group who received nothing. Progress is also visible on the ladder itself: the client either manages the next rung or does not, which makes improvement easy to see.</li>
         <li><strong>Brief and structured.</strong> Compared with psychoanalysis, which can run for years, it is <strong>brief and structured</strong>: the hierarchy gives both therapist and client a clear plan, progress is visible session by session, and that makes it cheaper for health services.</li>
         <li><strong>Can, in principle, be done alone.</strong> Because the method is a set of explicit steps, it can be delivered through <strong>computer simulations, apps and virtual reality software</strong>, widening access for people who cannot travel, cannot afford a therapist, or feel too ashamed to seek one.</li>
         <li><strong>Few ethical problems.</strong> A graded hierarchy and relaxation mean the client is <strong>not exposed to any high-anxiety situation</strong>: no deception, no distressing procedure, and the client controls the pace — the exact opposite of flooding, which deliberately puts the client in the most frightening situation at once.</li>
@@ -815,7 +1095,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <div class="compare-card red">
       <h4 id="s11-lim">Limitations</h4>
       <ul class="tight">
-        <li><strong>Only treats some anxiety disorders.</strong> The object or situation has to be <strong>clearly identifiable</strong> for a hierarchy to be built. That makes it inappropriate for someone with <strong>generalised anxiety disorder</strong> — a long-term, free-floating anxiety with no single object. You cannot build a ladder for "everything".</li>
+        <li><strong>Only treats some anxiety disorders.</strong> The object or situation has to be <strong>clearly identifiable</strong> for a hierarchy to be built. That makes it inappropriate for someone with <strong>generalised anxiety disorder</strong> — a long-term anxiety that spreads across many situations, with no single object. You cannot build a ladder for "everything".</li>
         <li><strong>Some phobias resist it.</strong> It is less effective for phobias with an <strong>underlying survival component</strong> — fear of the dark, of dangerous animals, of heights. One explanation is evolutionary: these fears may have kept our ancestors alive, so they are deep-rooted and very difficult to remove. A fear of heights is a poor candidate for a hierarchy of photographs.</li>
         <li><strong>Treats the symptom, not the cause.</strong> It changes the <strong>response</strong> and says nothing about why the fear arose. If the phobia is a surface expression of an unresolved conflict or a traumatic memory, removing the surface behaviour may leave the underlying problem untouched — and the anxiety may reappear in another form. This is exactly the criticism psychoanalysis makes of behavioural therapy.</li>
         <li><strong>Depends on skills the client may not have.</strong> The client must be able to relax on cue and to work with an imagined or real hierarchy. Clients who cannot achieve relaxation, or who cannot tolerate any exposure, progress poorly — and self-help apps remove the therapist's judgement about when to stop.</li>
@@ -824,6 +1104,39 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
   </div>
 
   <p class="small">A fair verdict: brief, measurable and ethically gentle — but only as good as the identifiable fear and the client's ability to relax, and it repairs the surface behaviour rather than the cause beneath it.</p>
+
+  <h3 id="s11-ev">Evidence card — 评价时可以拿出来说的证据与理论</h3>
+<table class="ev-table">
+<tr><th style="width:20%">Source（来源）</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Capafóns et al. (1998)</strong></td><td>41 Spanish adults with a fear of flying: 20 were treated and 21 waited as controls. 18 of the 20 treated reported lower fear and were less anxious.</td><td>Supports “proven effectiveness”: treated clients improved where the waiting group had nothing.</td><td>A waiting control is not a placebo; the outcome is self-reported; no long-term follow-up is reported.</td></tr>
+<tr><td><strong>The wider evidence on treatment studies</strong></td><td>Most studies report that people receiving the therapy improve more than a non-treatment group.</td><td>Backs effectiveness as a general claim, with Capafóns as the named example.</td><td>The summary gives no names or numbers, so use it only as a lead-in to the named study.</td></tr>
+<tr><td><strong>Psychoanalysis</strong> (as a rival theory)</td><td>A phobia is a symptom of an unconscious conflict. Removing the symptom leaves the cause, so the anxiety is said to come back.</td><td>Backs the limitation “treats the symptom, not the cause”.</td><td>Theory against theory: it is an argument, not a study, so it needs the “the fear may return” logic to carry weight.</td></tr>
+<tr><td><strong>Evolutionary account of phobias</strong></td><td>Fears of the dark, of dangerous animals and of heights may have kept our ancestors alive, so they are deep-rooted and hard to remove.</td><td>Backs the limitation “some phobias resist it”.</td><td>An explanation, not a controlled test: the textbook offers no study numbers for it.</td></tr>
+<tr><td><strong>Generalised anxiety disorder (GAD)</strong></td><td>Anxiety across many situations, with no single object and no clear triggers.</td><td>Backs the limitation “only some anxiety disorders”.</td><td>A definition plus a logical step: with no single object, no rung can be written.</td></tr>
+<tr><td><strong>Flooding</strong> (the comparison therapy)</td><td>The client is put straight into the most frightening situation, instead of climbing a ladder.</td><td>Backs the strength “few ethical problems”: the ladder keeps the client out of high-anxiety situations.</td><td>Use it as a contrast for AO3, not as evidence that the therapy works.</td></tr>
+</table>
+
+  <h3 id="s11-sort">Sort: strength or limitation?（判断哪句是优点、哪句是局限）</h3>
+<div class="drag-quiz">
+  <p class="dq-head">🧩 Strength or limitation? · 评价归类</p>
+  <p class="dq-sub">Drag each statement to the side it supports. 放对才出 why，放错只抖动。</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="s" data-why="优点「疗效有证据」：Capafóns et al. (1998) 里 18 / 20 报告恐惧下降，对照组没有治疗。">Most studies show treated clients improving more than a non-treatment group.</div>
+    <div class="dq-card" data-answer="s" data-why="优点「简短、有结构」：等级表给了明确计划，进度每次看得见，时间和耗费都比精神分析少得多。">A clear plan with visible progress, and far less time than psychoanalysis.</div>
+    <div class="dq-card" data-answer="s" data-why="优点「可自助」：方法是一套明确步骤，所以能做成手机应用和 VR 软件。">It can be delivered through an app or virtual reality, without visiting a clinic.</div>
+    <div class="dq-card" data-answer="s" data-why="优点「伦理问题少」：有等级表和放松训练，来访者不会被放进高焦虑的情境。">The ladder keeps the client out of any high-anxiety situation.</div>
+    <div class="dq-card" data-answer="l" data-why="限制「只适合部分焦虑障碍」：GAD 的焦虑散在很多情境上，挑不出一个对象来排等级。">A client who worries about everything, with no single object, cannot make a hierarchy.</div>
+    <div class="dq-card" data-answer="l" data-why="限制「部分恐惧不配合」：带生存成分的恐惧更深，等级表也压不住。">Fears of the dark, of dangerous animals or of heights respond less well.</div>
+    <div class="dq-card" data-answer="l" data-why="限制「只治表面」：它改的是反应，没处理恐惧从哪里来；精神分析正是这样批评行为疗法。">It changes the response and leaves the cause untouched.</div>
+    <div class="dq-card" data-answer="l" data-why="限制「依赖来访者的能力」：放松练不出来的人，往上爬不动。">A client who cannot relax on cue makes little progress.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="s"><h5>✅ Strength 优点</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="l"><h5>❌ Limitation 局限</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
 
   <div class="xp-block">
     <h4 id="s11-check">🎯 Quick check <span class="xp-badge">No notes</span></h4>
@@ -845,6 +1158,12 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     记住这条主线，三条限制就不需要死背。<br>
     <strong>为什么「伦理风险低」是加分点：</strong>同属行为疗法的 flooding（满灌疗法）直接把人放进最害怕的情境，效果快但可能造成创伤；等级表相当于<strong>安全绳</strong>，每一级都在来访者能承受的范围内。AO3 里写「ethical」时要说清<strong>为什么</strong>（等级表 + 放松训练保证不进入高焦虑），否则只是空话。
   </div>
+  <div class="green-box">
+    <h4>✅ Close the loop — back to Amira</h4>
+    <p>Amira's fear has a clear object and can be ranked, so a <strong>hierarchy of fears</strong> can be built with her: a picture of a wasp, a wasp behind glass, a wasp in the room, a wasp close to her hand. The <strong>functional analysis</strong> comes first and names the trigger: a wasp near her mouth. She is taught <strong>relaxation training</strong> before any contact. At each rung she stays relaxed while the wasp is present, and <strong>reciprocal inhibition</strong> stops the fear running at the same time; after enough pairings the wasp itself produces calm, which is <strong>counterconditioning</strong>.</p>
+    <p><strong>Reflect：</strong>Which evidence in §11 would you use to argue the treatment is worth trying, and which limitation would you set against it? Support with <strong>Capafóns et al. (1998)</strong>; against it, the “symptom, not cause” criticism and the demand that the client can actually relax.</p>
+  </div>
+
 </section>
 
 <!-- ============ 13 ============ -->
@@ -909,8 +1228,30 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
   <h3 id="s13-8">The 8-mark paragraph that usually scores</h3>
   <div class="note-box">
     <p><strong>AO1 (about 4 marks).</strong> Systematic desensitisation is a directive behavioural therapy developed by Wolpe, based on classical conditioning. The client is first given a functional analysis, then builds a hierarchy of fears from least to most anxiety-provoking. They are taught relaxation techniques, then work through the hierarchy while relaxing, so that the feared stimulus becomes paired with calm through counterconditioning — possible because of reciprocal inhibition.</p>
-    <p><strong>AO3 (about 4 marks).</strong> It is supported by Capafons et al. (1998), where 18 of 20 flying-phobia clients reported lower fear. It is brief, ethical and can be delivered by app. However, it cannot treat generalised anxiety disorder because no single hierarchy can be built, and it is less effective for evolutionary fears such as heights. It also treats the response rather than any underlying cause.</p>
+    <p><strong>AO3 (about 4 marks).</strong> It is supported by Capafóns et al. (1998), where 18 of 20 flying-phobia clients reported lower fear. It is brief, ethical and can be delivered by app. However, it cannot treat generalised anxiety disorder because no single hierarchy can be built, and it is less effective for evolutionary fears such as heights. It also treats the response rather than any underlying cause.</p>
   </div>
+  <h3>If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · What it is</h4>
+      <p><strong>For whom：</strong>anxiety disorders with a clearly identifiable object, especially phobias.</p>
+      <p><strong>Key terms：</strong>directive · behavioural · classical conditioning · Wolpe（1950s）· reciprocal inhibition.</p>
+      <p><strong>Exam shape：</strong>describe the therapy（4）· one strength and one weakness（4）. Credited in 8-mark “discuss” answers with a client in the stem.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · The five processes</h4>
+      <p><strong>Order：</strong>1 functional analysis → 2 hierarchy of fears → 3 relaxation training → 4 gradual exposure → 5 counterconditioning.</p>
+      <p><strong>Rule：</strong>the client writes the rungs and sets the speed; relaxation is trained before the first rung.</p>
+      <p><strong>Exam shape：</strong>“explain how” answers are marked for order, so signal it with firstly / secondly / thirdly.</p>
+    </div>
+    <div class="compare-card">
+      <h4>C · Evaluation</h4>
+      <p><strong>Support：</strong><strong>Capafóns et al. (1998)</strong> — 18 of 20 treated clients reported less fear, against a waiting group. Brief and structured · can be done by app or VR · few ethical problems.</p>
+      <p><strong>Limits：</strong>GAD has no single object · evolutionary fears（dark, heights, dangerous animals）resist · treats the symptom, not the cause · depends on the client being able to relax.</p>
+    </div>
+  </div>
+
+
 </section>
 
 <!-- ============ 14 ============ -->
@@ -956,7 +1297,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     </div>
 
     <div class="q-row">
-      <div class="q-stem">Q6. In Capafons et al. (1998), how many participants actually received the treatment?</div>
+      <div class="q-stem">Q6. In Capafóns et al. (1998), how many participants actually received the treatment?</div>
       <label class="q-opt"><input type="radio" name="q6" value="a"> 18</label>
       <label class="q-opt"><input type="radio" name="q6" value="b"> 20</label>
       <label class="q-opt"><input type="radio" name="q6" value="c"> 21</label>
@@ -996,7 +1337,46 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <div id="m1" class="xp-result">
       <p><span class="xp-verdict">Model answer</span></p>
       <p><strong>AO1.</strong> Systematic desensitisation is a directive behavioural therapy developed by Wolpe, based on classical conditioning. Judith's fear of cats is a learned response to a stimulus — the cat that bit her — so it can be unlearned by pairing cats with relaxation. The therapist would begin with a <strong>functional analysis</strong>, identifying that the trigger is a cat moving suddenly towards her. They would then build a <strong>hierarchy of fears</strong> together, from least to most frightening: seeing a photo of a cat, watching a video, being in the same room as a cat in a carrier, being near a cat that is free, and finally stroking a cat. Judith would be taught <strong>relaxation techniques</strong> such as deep breathing or visualisation, and would then work up the hierarchy at her own pace, staying relaxed at each rung. Through repeated pairing of cats with relaxation, <strong>counterconditioning</strong> occurs: because she cannot be anxious and relaxed at once (reciprocal inhibition), the fear response is replaced by calm.</p>
-      <p><strong>AO3.</strong> One strength is that the therapy is well supported: Capafons et al. (1998) found 18 of 20 flying-phobia clients reported lower fear after treatment, suggesting Judith is likely to improve. The graded hierarchy also keeps her out of any high-anxiety situation, so it raises few ethical issues. However, the therapy only reduces the response and does not address why the phobia developed. If Judith's fear is linked to a broader anxiety problem, the fear may return or appear elsewhere — and if her fear were not tied to a clearly identifiable object, a hierarchy could not be built at all, which is why the therapy would not suit generalised anxiety disorder.</p>
+      <p><strong>AO3.</strong> One strength is that the therapy is well supported: Capafóns et al. (1998) found 18 of 20 flying-phobia clients reported lower fear after treatment, suggesting Judith is likely to improve. The graded hierarchy also keeps her out of any high-anxiety situation, so it raises few ethical issues. However, the therapy only reduces the response and does not address why the phobia developed. If Judith's fear is linked to a broader anxiety problem, the fear may return or appear elsewhere — and if her fear were not tied to a clearly identifiable object, a hierarchy could not be built at all, which is why the therapy would not suit generalised anxiety disorder.</p>
+    </div>
+
+    <h3 id="s15-pat">Question · Patricia and the beard (4 + 2 marks)</h3>
+    <p>Patricia is scared of beards. Her new boss has a beard and it is affecting her ability to do her job. She has decided to try systematic desensitisation to reduce her fear of beards, and goes to a local therapist.</p>
+    <p><strong>(a) Describe how systematic desensitisation could be used with Patricia to reduce her fear of beards. (4 marks)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('m2')">Show a model answer</button></div>
+    <div id="m2" class="xp-result">
+      <p><span class="xp-verdict">Model answer (a)</span></p>
+      <p>The therapist starts with a <strong>functional analysis</strong>: a conversation about what Patricia fears and which situations trigger it, such as sitting near her new boss（1）. They then build a <strong>hierarchy of fears</strong> together, from the least to the most frightening, for example a photo of a beard, then a bearded colleague across the room, then her boss（1）. Patricia is taught <strong>relaxation techniques</strong> such as deep breathing before she meets anything on the list（1）. She works up the hierarchy one rung at a time and stays relaxed at each one, so repeated pairing of beards with relaxation leads to <strong>counterconditioning</strong>, because she cannot be anxious and relaxed at the same time（1）. <strong>(4)</strong></p>
+    </div>
+    <p><strong>(b) Explain one weakness of using systematic desensitisation to treat Patricia's fear of beards. (2 marks)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('m3')">Show a model answer</button></div>
+    <div id="m3" class="xp-result">
+      <p><span class="xp-verdict">Model answer (b)</span></p>
+      <p>It only removes the <strong>symptom</strong> and does not treat the cause: if Patricia's fear began with an earlier frightening experience with a bearded adult, the anxiety could return later（1）. This matters to Patricia because she will have to work near bearded people for years, so a therapy that leaves the cause untouched may not last（1）. <strong>(2)</strong></p>
+    </div>
+
+    <h3 id="s15-earl">Question · Earl and the needles (8 marks)</h3>
+    <p>Earl has a phobia of needles. It began after a painful dental injection. If he sees a needle on television he has to look away, and he once fainted at the surgery when his daughter had an injection. He now needs injections for work travel. Discuss systematic desensitisation as a treatment for Earl's phobia of needles. You must make reference to the context in your answer. <strong>(8 marks)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('m4')">Show a model answer</button></div>
+    <div id="m4" class="xp-result">
+      <p><span class="xp-verdict">Model answer</span></p>
+      <p><strong>AO1.</strong> Systematic desensitisation is a directive behavioural therapy developed by Wolpe, based on classical conditioning. Earl's fear of needles is a learned response, so it can be unlearned. A functional analysis comes first: the therapist finds out that seeing a needle, even on television, sets off his fear. With Earl they then build a hierarchy of fears, from imagining a needle to holding a syringe. He is taught relaxation techniques such as deep breathing before any contact, and then works up the list at his own pace, staying relaxed at each rung. Because of reciprocal inhibition he cannot be anxious and relaxed at once, so repeated pairing of needles with relaxation produces counterconditioning: calm comes to replace fear.</p>
+      <p><strong>AO3.</strong> <strong>Capafóns et al. (1998)</strong> found that 18 of 20 flying-phobia clients reported less fear after the treatment while a waiting control group had none, which suggests the same method could lower Earl's fear enough for his injections. The ladder also protects Earl, since he is never placed in a high-anxiety situation, so it is more ethical than flooding. However, the treatment changes his response and says nothing about why the fear began after the dental injection, so the fear could return. It also relies on Earl being able to relax: a client who faints at the sight of a needle may struggle to stay relaxed, and if his fear involved an evolutionary component it would be harder to remove.</p>
+    </div>
+
+    <h3 id="s15-sw">Question · Describe and evaluate (4 + 4 marks)</h3>
+    <p><strong>(a) Describe systematic desensitisation as a therapy/treatment. (4 marks)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('m5')">Show a model answer</button></div>
+    <div id="m5" class="xp-result">
+      <p><span class="xp-verdict">Model answer (a)</span></p>
+      <p>The therapist begins with a functional analysis to identify the anxiety and its triggers（1）. Client and therapist then build a hierarchy of fears from the least to the most anxiety-provoking situation（1）. The client is taught relaxation techniques before facing the phobic object（1）. They then work up the hierarchy at their own pace, staying relaxed at each stage, so that the phobic object becomes associated with relaxation rather than fear（1）. <strong>(4)</strong></p>
+    </div>
+    <p><strong>(b) Explain one strength and one weakness of systematic desensitisation as a therapy/treatment. (4 marks)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('m6')">Show a model answer</button></div>
+    <div id="m6" class="xp-result">
+      <p><span class="xp-verdict">Model answer (b)</span></p>
+      <p><strong>Strength：</strong>the therapy is more ethical than flooding, because the client climbs the hierarchy at their own pace and only moves up once they are relaxed（1）; this protects the client from harm, whereas flooding exposes them to their most feared object at once（1）.</p>
+      <p><strong>Weakness：</strong>psychoanalysis would argue that the therapy only removes the symptoms of the phobia and does not deal with the underlying reasons for it（1）; the client is therefore not cured and the phobia could return, because the original reason is still in the unconscious（1）.</p>
     </div>
   </div>
 </section>
@@ -1018,13 +1398,15 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <div class="glossary-item"><div class="term">in vitro <span class="zh">想象暴露</span></div><div class="def">Exposure through imagination or images rather than the real object.</div></div>
     <div class="glossary-item"><div class="term">directive therapy <span class="zh">指导性治疗</span></div><div class="def">The therapist instructs the client what to do or how to think; systematic desensitisation is directive.</div></div>
     <div class="glossary-item"><div class="term">generalised anxiety disorder <span class="zh">广泛性焦虑障碍</span></div><div class="def">A long-term condition of anxiety across many situations rather than one specific object — unsuitable for a hierarchy.</div></div>
-    <div class="glossary-item"><div class="term">waiting control group <span class="zh">等待对照组</span></div><div class="def">Participants waiting for treatment who receive none during the study, used by Capafons et al. as a comparison.</div></div>
+    <div class="glossary-item"><div class="term">waiting control group <span class="zh">等待对照组</span></div><div class="def">Participants waiting for treatment who receive none during the study, used by Capafóns et al. as a comparison.</div></div>
+    <div class="glossary-item"><div class="term">flooding <span class="zh">满灌疗法</span></div><div class="def">A behavioural therapy that puts the client straight into the most frightening situation. The direct contrast to the step-by-step ladder of systematic desensitisation.</div></div>
   </div>
 </section>
 
 <div class="footer-note">4.1.5 Systematic desensitisation · Learning theories and development (Topic D) · previous: <a href="../d21-unconscious-personality/">← 4.1.4 The unconscious and personality</a> · next: <a href="../4.1.6-psychoanalysis-and-object-relations/">4.1.6 Psychoanalysis and the object relations school →</a></div>
 
   </main>
+</div>
 </div>
 
 <button id="btt" class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -1061,8 +1443,8 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     var ok = (c === 'b');
     btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
     var msg = ok
-      ? 'Exactly. The therapy does not argue with the fear — it makes relaxation physically incompatible with it, using reciprocal inhibition.'
-      : 'Not quite. Explaining the danger targets thoughts, and avoidance makes fear worse. The therapy pairs the feared object with a state that cannot coexist with fear: relaxation.';
+      ? 'The therapy does not argue with the fear — it makes relaxation physically incompatible with it, using reciprocal inhibition.'
+      : 'Explaining the danger targets thoughts, and avoidance makes fear worse. The therapy pairs the feared object with a state that cannot coexist with fear: relaxation.';
     show('res-guess', verdict(ok, msg));
   };
 
@@ -1072,7 +1454,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     var ok = (c === 'b');
     btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
     var msg = ok
-      ? 'Correct. The hierarchy runs from least to most anxiety-provoking, and the client starts at the bottom rung — with a photo, not a spider.'
+      ? 'The hierarchy runs from least to most anxiety-provoking, and the client starts at the bottom rung — with a photo, not a spider.'
       : 'Look at the direction of the hierarchy: it runs from least to most frightening, so the climb starts at the least frightening item.';
     show('res-rung', verdict(ok, msg));
   };
@@ -1083,7 +1465,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     var ok = (c === 'c');
     btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
     var msg = ok
-      ? 'Correct. Generalised anxiety has no single identifiable object, so no hierarchy can be built — that is the therapy\'s first limitation.'
+      ? 'Generalised anxiety has no single identifiable object, so no hierarchy can be built — that is the therapy\'s first limitation.'
       : 'Both of those are specific, identifiable phobias with a clear object, which is exactly what a hierarchy needs. The unsuitable client is the one whose anxiety is spread across many vague situations.';
     show('res-lim', verdict(ok, msg));
   };
@@ -1175,6 +1557,166 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     if (window.scrollY > 400) { btt.classList.add('show'); } else { btt.classList.remove('show'); }
   });
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+
+/* ===== TF-KIT: progressive reveal for the Socratic 追问 layer ===== */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+
+
+/* ===== TD-KIT: s0 predict options ===== */
+(function () {
+  var opts = Array.prototype.slice.call(document.querySelectorAll('.sc-opt'));
+  if (!opts.length) return;
+  var fb = document.getElementById('sc0-fb');
+  opts.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.disabled) return;
+      var ok = b.getAttribute('data-ok') === '1';
+      opts.forEach(function (o) {
+        o.disabled = true;
+        if (o.getAttribute('data-ok') === '1') o.classList.add('sc-ok');
+      });
+      if (!ok) b.classList.add('sc-bad');
+      fb.innerHTML = '<p class="fb-verdict">' + (ok ? '✅ 答对了：functional analysis（功能分析）' : '🤔 正确答案是 B：先做 functional analysis（功能分析）') + '</p><p>' + b.getAttribute('data-why') + '</p>';
+      fb.classList.add('show');
+    });
+  });
+})();
+
+/* ===== TD-KIT: reciprocal inhibition dial (§4) ===== */
+(function () {
+  var r = document.getElementById('relDial');
+  if (!r) return;
+  var MAXW = 440;
+  var verdict = document.getElementById('relVerdict');
+  function draw() {
+    var v = parseInt(r.value, 10), a = 10 - v;
+    document.getElementById('relVal').textContent = v;
+    document.getElementById('relBar').setAttribute('width', (v / 10 * MAXW).toFixed(1));
+    document.getElementById('anxBar').setAttribute('width', (a / 10 * MAXW).toFixed(1));
+    document.getElementById('relTxt').textContent = v + ' / 10';
+    document.getElementById('anxTxt').textContent = a + ' / 10';
+    var msg;
+    if (v <= 3) { msg = 'Relaxation is still weak, so anxiety runs the body. Stay on this rung: the client is not ready to move up.'; }
+    else if (v <= 6) { msg = 'Some relaxation, some anxiety. Keep practising on this rung before climbing to the next one.'; }
+    else { msg = 'Relaxation is strong, so there is little room left for anxiety. This is the state to reach before the next rung.'; }
+    verdict.textContent = msg;
+  }
+  r.addEventListener('input', draw);
+  draw();
+})();
+
 </script>
 </body>
 </html>
