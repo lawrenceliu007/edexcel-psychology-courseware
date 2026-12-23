@@ -214,6 +214,141 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     body.dark .sb-item.has-child > a .sb-t::after { color: #475569; }
     body.dark .sb-item.has-child.open > a .sb-t::after { color: #f97316; }
     .section[id], .section h3[id], .section h4[id], .section div[id], .section table[id] { scroll-margin-top: 76px; }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
+/* ev-table 抵掉全站斑马纹 */
+.ev-table tr:nth-child(even) { background: transparent; }
+body.dark .ev-table tr:nth-child(even) { background: transparent; }
+
+/* ===== TF-KIT: s0 Start Here 夹层式 + Socratic 追问 ===== */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+/* SVG 概念图固定用浅底：深色模式下保持可读 */
+.figure svg { background: #fff; border-radius: 10px; }
+body.dark .figure svg { background: #f8fafc; }
+body.dark .green-box h4 { color: #86efac; }
+body.dark .figure-caption { color: #94a3b8; }
+
+
+/* ===== TD-KIT: s0 predict options ===== */
+.sc-opts { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 4px; }
+.sc-opt { text-align: left; background: #fff; border: 1.5px solid #93c5fd; border-radius: 9px; padding: 9px 13px; font-size: .92em; color: #1e293b; cursor: pointer; line-height: 1.5; }
+.sc-opt:hover { border-color: #2563eb; background: #eff6ff; }
+.sc-opt.sc-ok { border-color: #16a34a; background: #f0fdf4; font-weight: 600; }
+.sc-opt.sc-bad { border-color: #dc2626; background: #fef2f2; }
+.sc-opt:disabled { cursor: default; }
+.sc-fb { display: none; margin-top: 10px; border-top: 1px dashed #bfdbfe; padding-top: 8px; font-size: .9em; line-height: 1.7; }
+.sc-fb.show { display: block; }
+.sc-fb p { margin: 0 0 6px; }
+.sc-fb .fb-verdict { font-weight: 700; }
+body.dark .sc-opt { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-opt:hover { border-color: #60a5fa; background: rgba(59,130,246,.12); }
+body.dark .sc-opt.sc-ok { border-color: #4ade80; background: rgba(22,163,74,.16); }
+body.dark .sc-opt.sc-bad { border-color: #f87171; background: rgba(220,38,38,.16); }
+body.dark .sc-fb { border-top-color: #334155; color: #cbd5e1; }
+.section td[id] { scroll-margin-top: 76px; }
+
 </style>
 </head>
 <body>
@@ -245,6 +380,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
   <div class="sb-legend">数字 = 9 套真题（2022.01–2026.01）里考过该考点的套数</div>
   <ul class="sb-list">
         <li class="sb-item"><a href="#s1"><span class="sb-t">1 Getting Started — Plan an Observation</span></a></li>
+        <li class="sb-item"><a href="#s0"><span class="sb-t">🔎 Start Here 开场情景</span></a></li>
         <li class="sb-group"><span class="sb-t">Part 1 · Methods 方法</span><span class="sb-freq f-hot">7/9</span></li>
         <li class="sb-item"><a href="#s2"><span class="sb-t">2 Method Map — 8 Spec Points</span><span class="sb-freq f-base">0/9</span></a></li>
         <li class="sb-item has-child" data-sec="s3"><a href="#s3"><span class="sb-t">3 Qualitative &amp; Quantitative Data</span><span class="sb-freq f-mid">3/9</span></a></li>
@@ -256,7 +392,9 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
         <li class="sb-item sb-child" data-parent="s4"><a href="#s4-p2" class="sb-sub"><span class="sb-t">Participant vs non-participant</span></a></li>
         <li class="sb-item sb-child" data-parent="s4"><a href="#s4-p3" class="sb-sub"><span class="sb-t">Overt vs covert</span></a></li>
         <li class="sb-item sb-child" data-parent="s4"><a href="#s4-combo" class="sb-sub"><span class="sb-t">Any combination 任意组合</span></a></li>
-        <li class="sb-item"><a href="#s5"><span class="sb-t">5 Six Types Compared 六型对比</span><span class="sb-freq f-mid">2/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s4"><a href="#s4-drag" class="sb-sub"><span class="sb-t">Trade-off sort 利弊归类</span></a></li>
+        <li class="sb-item has-child" data-sec="s5"><a href="#s5"><span class="sb-t">5 Six Types Compared 六型对比</span><span class="sb-freq f-mid">2/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s5"><a href="#s5-ev" class="sb-sub"><span class="sb-t">Evidence card 证据速查</span></a></li>
         <li class="sb-item has-child" data-sec="s6"><a href="#s6"><span class="sb-t">6 Content Analysis 内容分析</span><span class="sb-freq f-base">0/9</span></a></li>
         <li class="sb-item sb-child" data-parent="s6"><a href="#s6-how" class="sb-sub"><span class="sb-t">How to conduct one 怎么做</span></a></li>
         <li class="sb-item sb-child" data-parent="s6"><a href="#s6-eval" class="sb-sub"><span class="sb-t">Evaluation 评价</span></a></li>
@@ -267,6 +405,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
         <li class="sb-item sb-child" data-parent="s8"><a href="#s8-cond" class="sb-sub"><span class="sb-t">Three conditions 三个条件</span></a></li>
         <li class="sb-item sb-child" data-parent="s8"><a href="#s8-work" class="sb-sub"><span class="sb-t">Worked example 例题</span></a></li>
         <li class="sb-item sb-child" data-parent="s8"><a href="#s8-steps" class="sb-sub"><span class="sb-t">Nine steps 九步</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-sim" class="sb-sub"><span class="sb-t">Threshold dial 临界值滑杆</span></a></li>
         <li class="sb-group"><span class="sb-t">Part 2 · Animal Research 动物研究</span><span class="sb-freq f-mid">3/9</span></li>
         <li class="sb-item"><a href="#s9"><span class="sb-t">9 Arguments in Favour 支持</span><span class="sb-freq f-mid">3/9</span></a></li>
         <li class="sb-item"><a href="#s10"><span class="sb-t">10 Arguments Against 反对</span><span class="sb-freq f-mid">3/9</span></a></li>
@@ -274,6 +413,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
         <li class="sb-item sb-child" data-parent="s11"><a href="#s11-law" class="sb-sub"><span class="sb-t">The legislation 法规</span></a></li>
         <li class="sb-item sb-child" data-parent="s11"><a href="#s11-bps" class="sb-sub"><span class="sb-t">BPS &amp; three Rs</span></a></li>
         <li class="sb-item sb-child" data-parent="s11"><a href="#s11-lic" class="sb-sub"><span class="sb-t">The three licences 三种执照</span></a></li>
+        <li class="sb-item sb-child" data-parent="s11"><a href="#s11-ev" class="sb-sub"><span class="sb-t">Evidence card 证据速查</span></a></li>
         <li class="sb-group">Part 3 · Exam 应试</li>
         <li class="sb-item has-child" data-sec="s12"><a href="#s12"><span class="sb-t">12 Checkpoint</span></a></li>
         <li class="sb-item sb-child" data-parent="s12"><a href="#s12-q" class="sb-sub"><span class="sb-t">Checkpoint questions</span></a></li>
@@ -283,6 +423,9 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
         <li class="sb-item sb-child" data-parent="s13"><a href="#s13-q2" class="sb-sub"><span class="sb-t">Angelo's nursery observation</span></a></li>
         <li class="sb-item sb-child" data-parent="s13"><a href="#s13-q3" class="sb-sub"><span class="sb-t">Time sampling</span></a></li>
         <li class="sb-item sb-child" data-parent="s13"><a href="#s13-q4" class="sb-sub"><span class="sb-t">The 8-mark evaluation</span></a></li>
+        <li class="sb-item sb-child" data-parent="s13"><a href="#s13-q5" class="sb-sub"><span class="sb-t">Navya’s football observation (8)</span></a></li>
+        <li class="sb-item sb-child" data-parent="s13"><a href="#s13-q6" class="sb-sub"><span class="sb-t">Floella’s sniffer dogs (2)</span></a></li>
+        <li class="sb-item sb-child" data-parent="s13"><a href="#s13-q7" class="sb-sub"><span class="sb-t">Diego and event sampling (2)</span></a></li>
         <li class="sb-item"><a href="#s14"><span class="sb-t">14 Key Terms</span></a></li>
       </ul>
 </div>
@@ -296,6 +439,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <span class="badge">Methods</span>
     <span class="badge">Spec 4.2.1–4.2.8</span>
     <span class="badge">📖 Textbook Book 1 · Ch.23–25 · pp.257–298</span>
+    <span class="badge">📝 Checkpoint 6 Qs + Exam 7 Qs (incl. 8-mark)</span>
   </div>
 </div>
 
@@ -322,6 +466,44 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
   </ul>
 </div>
 
+<!-- ============ SECTION 0: START HERE ============ -->
+<section class="section" id="s0">
+  <h2>🔎 Start Here — Lena and the corridor（开场情景：Lena 和走廊）</h2>
+
+  <div class="sc-item"><span class="sc-tag">背景 Background</span> Lena is a psychology student who wants to know whether students look at their phones more when they walk down the school corridor alone or with friends. She has three weeks and no budget. She will sit on a bench at the end of the corridor with a clipboard. She will not change anything about the corridor, and she will not tell students that she is watching.</div>
+  <div class="sc-item"><span class="sc-tag">角色 Role</span> You are her partner. She has written down her plan and asks you to check three things: what the method is called, which type words describe it, and how the numbers should be tested.</div>
+  <div class="sc-item"><span class="sc-tag">任务 Task</span> Name the method and say why it is not an experiment. Give the three type words that describe Lena's plan and one trade-off of each. Say how she should record the behaviour, and name the statistical test for the frequencies she collects.</div>
+  <div class="sc-item"><span class="sc-tag">目标 Goal</span> By the end of this chapter you should be able to describe, justify and evaluate an observation, content analysis and a case study, and apply the three conditions for chi-squared.</div>
+
+  <div class="sc-predict">
+    <h4>🤔 Guess first — 先猜，再看正文</h4>
+    <p>Lena 只坐在旁边看和记，不改变任何条件。按本章的界定，她用的是哪种方法？</p>
+    <div class="sc-opts">
+      <button class="sc-opt" type="button" data-why="实验要操纵自变量（IV），再看它对因变量的影响。Lena 没有改变走廊里的任何条件，所以不是实验。">A · 实验，因为她要比较「独行」和「结伴」两种情况</button>
+      <button class="sc-opt" type="button" data-ok="1" data-why="观察法的标志是：观察是收集数据的主要方式，没有要操纵的自变量（IV），数据全部来自看和记。">B · 观察，因为没有操纵任何自变量</button>
+      <button class="sc-opt" type="button" data-why="内容分析分析的是别人做出来的材料（书、广告、影片）。Lena 记的是走廊里正在发生的行为，所以是直接观察。">C · 内容分析，因为她在统计频次</button>
+    </div>
+    <div class="sc-fb" id="sc0-fb"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4>🧠 Think it through — 两级追问</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">1 · Lena 只记录「看手机」这一个目标行为，每次出现就画一笔。这是时间抽样还是事件抽样？</p>
+      <button class="ask-toggle" type="button" data-target="sc0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="sc0-h1"><p class="hint-label">提示</p><p>event sampling（事件抽样）：先定好目标行为，每次出现就记一次。时间抽样是每隔固定时间（比如每 30 秒）把那一刻看到的东西全记下来。Lena 记的是「看手机」每次发生，所以是事件抽样。</p></div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">2 · 三周后 Lena 手上是四格频数：独行看手机 / 独行没看 / 结伴看手机 / 结伴没看。该用哪个统计检验？</p>
+      <button class="ask-toggle" type="button" data-target="sc0-h2">想好了？看提示 →</button>
+      <div class="ask-hint" id="sc0-h2"><p class="hint-label">提示</p><p>chi-squared（卡方）：三个条件都对上了。它检验差异或关联，数据是称名数据（只有类别和频次），设计是独立测量（独行和结伴是两批不同的人）。</p></div>
+    </div>
+    <p class="ask-land">这一章走四条线。观察法讲三对类型词，它没有 IV；内容分析讲怎么分析别人做出来的材料；弗洛伊德用个案研究拿到一个人的详细资料；卡方和动物研究伦理讲频次怎么检验、动物怎么被规范使用。</p>
+  </div>
+
+  <div class="cn-note"><strong>中文理解：</strong>Lena 的方案一次考了四个点。她没有操纵任何条件，所以是观察，不是实验；她坐在长椅上不表明身份，所以是 naturalistic（自然情境）、non-participant（不参与）、covert（隐蔽）；她只记「看手机」每次出现，所以是事件抽样；最后拿到的是四格频数，只有类别没有分数，所以用卡方检验。先猜的答案是 B：观察法的定义就是没有要操纵的自变量。</div>
+</section>
+
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
   <h2>1. Getting Started — Plan an Observation</h2>
@@ -341,7 +523,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
 
   <div class="cn-note">
     <strong>中文理解：观察和实验的分界线</strong><br>
-    这一章所有方法共用一个前提：<strong>观察法不操纵 IV</strong>。实验里研究者动手改变什么条件再测结果；观察里研究者只站在旁边看和记。考试里问「为什么用观察而不用实验」，第一句就写这一点：研究的问题不适合操纵变量（比如想知道办公室里真实的沟通方式），所以只能记录自然发生的行为。设计任何观察都从这几个问题开始：看什么行为、观察谁、在哪里看；然后决定全记还是只点数；最后再想怎么分析。
+    这一章所有方法共用一个前提：<strong>观察法不操纵 IV</strong>。实验里研究者动手改变什么条件再测结果；观察里研究者只站在旁边看和记。所以问到「为什么用观察而不用实验」时，第一句就是这一点：研究的问题不适合操纵变量（比如想知道办公室里真实的沟通方式），只能记录自然发生的行为。设计任何观察都从这几个问题开始：看什么行为、观察谁、在哪里看；然后决定全记还是只点数；最后再想怎么分析。
   </div>
 
   <div class="xp-block">
@@ -372,7 +554,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <tr><td>4.2.8 Animal research</td><td>Use of animals in lab experiments and animal ethics, including the Scientific Procedures Act (1986) and Home Office Regulations</td><td>§9–§11</td></tr>
   </table>
 
-  <div class="figure">
+  <div class="tc-map">
   <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
     <defs>
       <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -401,7 +583,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <line x1="340" y1="158" x2="340" y2="194" stroke="#cbd5e1" stroke-width="1.2"/>
     <line x1="560" y1="158" x2="480" y2="194" stroke="#cbd5e1" stroke-width="1.2"/>
   </svg>
-  <div class="figure-caption">One method family, three members, two analysis routes</div>
+  <div class="figure-caption">Figure 4.2.0 — One method family, three members, two analysis routes.</div>
   </div>
 </section>
 
@@ -447,9 +629,50 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <tr><td>Event sampling（事件抽样）</td><td>Record a <strong>predetermined behaviour every time it happens</strong>; the behaviours are decided before the observation starts, then tallied each time</td><td>If <strong>too many instances happen at once</strong>, the researcher may not record them all</td></tr>
   </table>
 
+  <div class="figure">
+  <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One minute of the same lesson recorded two ways: time sampling records only the moment at each fixed interval, event sampling tallies every instance">
+    <rect x="0" y="0" width="680" height="270" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="12.5" fill="#1e293b" font-weight="700" text-anchor="middle">One minute of the same lesson, recorded two ways（同一分钟，两种记法）</text>
+    <rect x="16" y="34" width="648" height="112" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+    <text x="30" y="54" font-size="10.2" fill="#9a3412" font-weight="700">A · TIME SAMPLING — record what is happening at each fixed moment (every 30 s)</text>
+    <line x1="48" y1="100" x2="632" y2="100" stroke="#94a3b8" stroke-width="1.6"/>
+    <line x1="48" y1="78" x2="48" y2="114" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="340" y1="78" x2="340" y2="114" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="632" y1="78" x2="632" y2="114" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="48" y="128" font-size="9" fill="#64748b" text-anchor="middle">0 s</text>
+    <text x="340" y="128" font-size="9" fill="#64748b" text-anchor="middle">30 s</text>
+    <text x="632" y="128" font-size="9" fill="#64748b" text-anchor="middle">60 s</text>
+    <circle cx="126" cy="100" r="4" fill="#cbd5e1"/>
+    <circle cx="184" cy="100" r="4" fill="#cbd5e1"/>
+    <circle cx="476" cy="100" r="4" fill="#cbd5e1"/>
+    <circle cx="544" cy="100" r="4" fill="#cbd5e1"/>
+    <circle cx="612" cy="100" r="4" fill="#cbd5e1"/>
+    <circle cx="340" cy="100" r="6.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="340" y="72" font-size="8.5" fill="#166534" font-weight="700" text-anchor="middle">✓ recorded</text>
+    <text x="30" y="142" font-size="9.2" fill="#7c2d12">Only the moment at 30 s is recorded: the events at 8 s, 14 s, 44 s, 51 s and 58 s fell between samples and were missed.</text>
+    <rect x="16" y="156" width="648" height="104" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
+    <text x="30" y="176" font-size="10.2" fill="#166534" font-weight="700">B · EVENT SAMPLING — tally every instance of the target behaviour, whenever it happens</text>
+    <line x1="48" y1="218" x2="632" y2="218" stroke="#94a3b8" stroke-width="1.6"/>
+    <circle cx="126" cy="218" r="5" fill="#16a34a"/>
+    <text x="126" y="234" font-size="8" fill="#166534" text-anchor="middle">8 s</text>
+    <circle cx="184" cy="218" r="5" fill="#16a34a"/>
+    <text x="184" y="234" font-size="8" fill="#166534" text-anchor="middle">14 s</text>
+    <circle cx="340" cy="218" r="5" fill="#16a34a"/>
+    <text x="340" y="234" font-size="8" fill="#166534" text-anchor="middle">30 s</text>
+    <circle cx="476" cy="218" r="5" fill="#16a34a"/>
+    <text x="476" y="234" font-size="8" fill="#166534" text-anchor="middle">44 s</text>
+    <circle cx="544" cy="218" r="5" fill="#16a34a"/>
+    <text x="544" y="234" font-size="8" fill="#166534" text-anchor="middle">51 s</text>
+    <circle cx="612" cy="218" r="5" fill="#16a34a"/>
+    <text x="612" y="234" font-size="8" fill="#166534" text-anchor="middle">58 s</text>
+    <text x="30" y="252" font-size="9.2" fill="#166534">All six instances are tallied: total = 6. Nothing that happened was missed, but bursts of behaviour can be too fast to tally.</text>
+  </svg>
+  <div class="figure-caption">Figure 4.2.1 — The same minute recorded two ways: time sampling looks only at the moment of each interval, event sampling tallies every instance.</div>
+  </div>
+
   <div class="cn-note">
     <strong>中文理解：两种抽样各漏什么</strong><br>
-    时间抽样按表看钟，<strong>漏掉间隔里发生的行为</strong>；事件抽样盯住目标行为，<strong>行为扎堆时来不及记全</strong>。考试问「该用哪种抽样」，先想清楚研究的行为是持续发生还是偶发：偶发行为用事件抽样（每次出现都记），持续行为用时间抽样（每 30 秒扫一眼）。
+    时间抽样按表看钟，<strong>漏掉间隔里发生的行为</strong>；事件抽样盯住目标行为，<strong>行为扎堆时来不及记全</strong>。该用哪一种，先看研究的行为是持续发生还是偶发：偶发行为用事件抽样（每次出现都记），持续行为用时间抽样（每 30 秒扫一眼）。
   </div>
 
   <div class="xp-block">
@@ -530,7 +753,7 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <text x="542" y="234" text-anchor="middle" fill="#78716c" font-size="10">gain: behaviour unchanged</text>
     <text x="340" y="274" text-anchor="middle" fill="#64748b" font-size="10.5">Every combination is a valid observation: each choice is a trade, never a free upgrade</text>
   </svg>
-  <div class="figure-caption">The three choices behind all six type words</div>
+  <div class="figure-caption">Figure 4.2.2 — The three choices behind all six type words.</div>
 </div>
 
 <h3 id="s4-combo">Any observation is a combination</h3>
@@ -550,6 +773,36 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     </div>
     <div class="xp-result" id="res-s4"></div>
   </div>
+  <h3 id="s4-drag">Name the trade-off（把利弊归到对应的类型）</h3>
+<div class="drag-quiz">
+  <p class="dq-head">🧩 Which type does this trade-off belong to? · 利弊归类</p>
+  <p class="dq-sub">Drag each card to the type it describes. 放对才出 why，放错只抖动。</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="nat" data-why="自然观察：情境没有被研究者改造，看到的是真实行为，所以生态效度高。">Higher ecological validity, because the setting has not been created by the researcher.</div>
+    <div class="dq-card" data-answer="nat" data-why="自然观察的代价：管不住额外变量，也很难一模一样地重复。">Limited control over extraneous variables, and the observation is hard to repeat exactly.</div>
+    <div class="dq-card" data-answer="str" data-why="结构观察：研究者安排情境，让想看的行一定出现（比如 Ainsworth 的陌生情境）。">Variables are manipulated to make sure the behaviour is displayed.</div>
+    <div class="dq-card" data-answer="str" data-why="结构观察通常在研究者控制的环境里进行，有时隔着一面单向镜。">Staged in an environment the researcher controls, sometimes through a one-way screen.</div>
+    <div class="dq-card" data-answer="par" data-why="参与观察：研究者成为群体的一员，陌生人的效应消失。">The researcher joins the group, so there is no stranger effect on behaviour.</div>
+    <div class="dq-card" data-answer="par" data-why="参与观察的代价：一边参与一边记很难，而且容易失去客观。">Hard to record notes while taking part, and the researcher may lose objectivity.</div>
+    <div class="dq-card" data-answer="npa" data-why="非参与观察：与群体保持距离，能专心记录。">The observer stays detached and can concentrate on recording the behaviour.</div>
+    <div class="dq-card" data-answer="npa" data-why="非参与观察的代价：只看得到表面，容易把自己的理解当成事实（观察者偏差）。">Observer bias: a detached observer may misread why a behaviour happened.</div>
+    <div class="dq-card" data-answer="ove" data-why="公开观察：参与者知道被观察，可以给知情同意，也能行使退出权。">Informed consent can be obtained and the right to withdraw respected.</div>
+    <div class="dq-card" data-answer="ove" data-why="公开观察的代价：知道被看，行为可能变（需求特征）。">Participants may change their behaviour because they know they are watched.</div>
+    <div class="dq-card" data-answer="cov" data-why="隐蔽观察：参与者不知道，所以行为更接近本来样子，效度更高。">Participants are unaware, so they are unlikely to change their behaviour.</div>
+    <div class="dq-card" data-answer="cov" data-why="隐蔽观察的代价：参与者没有同意，伦理上有问题。">Ethically problematic, because participants have not agreed to take part.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="nat"><h5>Naturalistic<br>自然观察</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="str"><h5>Structured<br>结构观察</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="par"><h5>Participant<br>参与观察</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="npa"><h5>Non-participant<br>非参与观察</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="ove"><h5>Overt<br>公开观察</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="cov"><h5>Covert<br>隐蔽观察</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
+
 </section>
 
 <!-- ============ 5 ============ -->
@@ -572,6 +825,15 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <strong>中文理解：每对选择都在换东西</strong><br>
     三对选择对应三次交换：<strong>自然换真实（生态效度），结构换控制（因果和重复）；参与换洞察（看到别人看不到的），非参与换客观（专心记录）；公开换伦理（知情同意），隐蔽换真实（行为不变）</strong>。每一条优点都对应一条缺点，三次交换记住了，六种类型就全齐了。
   </div>
+  <h3 id="s5-ev">Evidence card — the types in named studies（名字 + 年份 → 结果 → 对应概念 → 限制）</h3>
+<table class="ev-table">
+<tr><th style="width:20%">Source（来源）</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Ainsworth et al. (1978)</strong></td><td>Staged the separations, the stranger and the reunion in a controlled environment so parent–child attachment could be observed.</td><td>Backs the gain of a structured observation: control over the situation.</td><td>The setting is artificial, so behaviour may differ from home (low ecological validity).</td></tr>
+<tr><td><strong>Freud's case studies</strong></td><td>Collected data directly from the individual in a natural setting, which the evaluation counts as high ecological validity.</td><td>Backs the gain of watching behaviour where it normally happens.</td><td>One client, so it cannot be generalised; the same analyst also interprets the behaviour (observer bias).</td></tr>
+<tr><td><strong>Pavlov (1927) and Skinner</strong></td><td>Observed and recorded behaviour in laboratory conditions, with variables isolated (the Skinner box).</td><td>Backs the gain of structured observation: firm conclusions about cause and effect.</td><td>Laboratory behaviour is not natural behaviour; results may not generalise to humans.</td></tr>
+<tr><td><strong>Two independent observers</strong></td><td>Both record the same behaviour, and the rate of agreement between them is calculated and published with the data (inter-observer reliability).</td><td>Answers the limitation of observer bias and subjectivity.</td><td>Two observers agreeing does not prove the categories measure what they claim.</td></tr>
+</table>
+
 </section>
 
 <!-- ============ 6 ============ -->
@@ -760,8 +1022,45 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <line x1="164" y1="116" x2="154" y2="116" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arc)"/>
     <text x="340" y="162" text-anchor="middle" fill="#64748b" font-size="10.5">Green boxes are the two understanding points: df counts the cells free to vary; significance means chance is ruled out</text>
   </svg>
-  <div class="figure-caption">Chi-squared: one production line, two checkpoints to understand</div>
+  <div class="figure-caption">Figure 4.2.3 — Chi-squared: one production line, two checkpoints to understand.</div>
 </div>
+
+  <div class="sim-box" id="s8-sim">
+    <h4>🎚️ Threshold dial: is this χ² significant?（临界值滑杆）</h4>
+    <p class="sim-sub">Drag the observed value along the line. With df = 1 the critical value is 2.71 at p ≤ 0.05 for a one-tailed test and 3.84 for a two-tailed test, so where the value lands decides the answer.</p>
+    <div class="sim-row">
+      <label for="chiDial">Observed χ² (df = 1)</label>
+      <input type="range" id="chiDial" min="0" max="12" step="0.1" value="8.6">
+      <span class="sim-val" id="chiVal">8.6</span>
+    </div>
+    <div class="sim-out">
+      <svg viewBox="0 0 680 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A chi-squared line for df = 1: 2.71 is the one-tailed threshold at p = 0.05, 3.84 the two-tailed threshold, 5.02 and 6.64 the thresholds at p = 0.01">
+        <rect x="0" y="0" width="680" height="160" fill="#f8fafc" rx="12"/>
+        <text x="20" y="24" font-size="11" fill="#1e293b" font-weight="700">χ² line for df = 1 — where does the observed value land?（临界值线）</text>
+        <rect x="60" y="74" width="131" height="22" rx="3" fill="#e2e8f0"/>
+        <rect x="191" y="74" width="54.6" height="22" rx="3" fill="#fde68a"/>
+        <rect x="245.6" y="74" width="394.4" height="22" rx="3" fill="#bbf7d0"/>
+        <line x1="60" y1="96" x2="640" y2="96" stroke="#64748b" stroke-width="1.4"/>
+        <line x1="191" y1="64" x2="191" y2="120" stroke="#b45309" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <line x1="245.6" y1="64" x2="245.6" y2="120" stroke="#b45309" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <line x1="302.6" y1="74" x2="302.6" y2="120" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="2 3"/>
+        <line x1="380.9" y1="74" x2="380.9" y2="120" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="2 3"/>
+        <text x="191" y="60" font-size="9" fill="#b45309" font-weight="700" text-anchor="middle">2.71</text>
+        <text x="245.6" y="60" font-size="9" fill="#b45309" font-weight="700" text-anchor="middle">3.84</text>
+        <text x="125.5" y="90" font-size="9" fill="#475569" font-weight="600" text-anchor="middle">not significant</text>
+        <text x="218.3" y="90" font-size="8" fill="#92400e" font-weight="600" text-anchor="middle">1-tail</text>
+        <text x="442.8" y="90" font-size="9" fill="#166534" font-weight="600" text-anchor="middle">significant (two-tailed)</text>
+        <text x="60" y="112" font-size="8.5" fill="#64748b" text-anchor="middle">0</text>
+        <text x="640" y="112" font-size="8.5" fill="#64748b" text-anchor="middle">12</text>
+        <text x="302.6" y="134" font-size="8.5" fill="#166534" text-anchor="middle">5.02</text>
+        <text x="380.9" y="134" font-size="8.5" fill="#166534" text-anchor="middle">6.64</text>
+        <line id="chiLine" x1="475.7" y1="56" x2="475.7" y2="74" stroke="#1e293b" stroke-width="1.8"/>
+        <circle id="chiMark" cx="475.7" cy="96" r="6" fill="#1e293b" stroke="#ffffff" stroke-width="1.5"/>
+      </svg>
+      <p class="sim-verdict" id="chiVerdict">χ² = 8.6 is above 6.64, so it is significant at p ≤ 0.01 for a one-tailed and a two-tailed test: the result is very unlikely to be due to chance.</p>
+      <p class="sim-note">Critical values for df = 1: p ≤ 0.05 is 2.71 (one-tailed) and 3.84 (two-tailed); p ≤ 0.01 is 5.02 (one-tailed) and 6.64 (two-tailed).</p>
+    </div>
+  </div>
 
 <div class="cn-note">
     <strong>中文理解：把九步连成一条链</strong><br>
@@ -861,6 +1160,22 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     <strong>中文理解：三 R 管怎么对待，三证管谁批准</strong><br>
     <strong>Replace、Reduce、Refine</strong> 加 <strong>Project、Personal、Place</strong> 三张许可。分工记住一句话就够：三 R 管的是<strong>怎么对待动物</strong>（换掉、减量、减痛），三证管的是<strong>谁批准、谁来做、在哪做</strong>（项目、个人、场所）。立法背景记一个锚点：<strong>1986 年法案，八爪鱼是唯一受保护的无脊椎动物</strong>。
   </div>
+  <h3 id="s11-ev">Evidence card — animal research（支持与反对两边）</h3>
+<table class="ev-table">
+<tr><th style="width:20%">Source（来源）</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Pavlov (1927) and Skinner</strong></td><td>Used animals in laboratory experiments; Skinner gave electric shocks to animals in his Skinner box.</td><td>Backs “high control” and “pain is permitted, unlike with human participants”.</td><td>Laboratory behaviour is not natural behaviour; results may not generalise to humans.</td></tr>
+<tr><td><strong>Gray (1991)</strong></td><td>Argues that animal research is justified if it furthers the utilitarian cause: the suffering of a few animals is outweighed by benefit to many people.</td><td>Backs the utilitarian argument for animal research.</td><td>The benefits are not known until after the study, so an animal may suffer for little gain.</td></tr>
+<tr><td><strong>Singer (1975)</strong></td><td>Called giving human suffering priority over animal suffering speciesism, a form of discrimination.</td><td>Backs the argument against: animals have the same rights as humans.</td><td>A moral position rather than data; it does not weigh the medical benefits research has produced.</td></tr>
+<tr><td><strong>Russell and Burch (1959)</strong></td><td>Set out the three Rs: replace animals with non-sentient alternatives, reduce the number used, refine procedures.</td><td>Backs “research is heavily regulated to minimise suffering”.</td><td>Pain and distress are still permitted, and replacement is not always possible.</td></tr>
+<tr><td><strong>Animals (Scientific Procedures) Act (1986)</strong></td><td>Covers any procedure that may cause pain, suffering, distress or lasting harm to a protected animal: all non-human vertebrates and the octopus.</td><td>Backs “legislation controls housing and treatment”.</td><td>Only one invertebrate is protected, and inspections cannot remove all suffering.</td></tr>
+</table>
+
+  <div class="green-box">
+    <h4>✅ Close the loop — back to Lena</h4>
+    <p>Lena's plan is a <strong>naturalistic, non-participant, covert observation</strong>. Nothing is manipulated, so it is not an experiment; the corridor is her setting; she stays out of the group; and students do not know they are watched. Covert keeps behaviour natural but raises consent and privacy issues, and staying out of the group lets her concentrate on recording but risks <strong>observer bias</strong>. <strong>Event sampling</strong> fits because she tallies every look at a phone. Her four cells of frequencies go into a <strong>chi-squared</strong> test: nominal data, independent groups, a predicted difference. With df = 1 an observed value of 2.71 or more is significant at p ≤ 0.05 for a one-tailed test, and 3.84 for a two-tailed test.</p>
+    <p><strong>Reflect：</strong>Which single change would make Lena's study more ethical, and what would it cost her in validity? Support your answer with the trade-off you can name from §4–§5.</p>
+  </div>
+
 </section>
 
 <!-- ============ 12 ============ -->
@@ -1024,6 +1339,69 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
       两强两弱各两分，结构照抄 §6 的绿红卡：<strong>不打扰 + 可复制，主观 + 只描述不解释</strong>。每条都按「名词 + 为什么 + 限制在哪」展开两句。最后一句总结不是分数点，但能让答案收口：方法适合替代没法做的研究，结论要跨编码者和跨文化核对再用。
     </div>
   </div>
+
+  <div class="exam-practice">
+    <h3 id="s13-q5">Question 5 — Navya's football observation (8 marks)</h3>
+    <p>Navya has conducted an observation at a football match to see if male or female supporters behave differently during the match. She gained permission from the football club to carry out the observation, but the supporters did not know they were part of an observation. Navya was in the crowd watching the match and wearing the colours of the local team. Her participants were the football supporters who sat in the three rows in front of her. Navya noted down every time males insulted the referee or a member of the opposing team, and every time females did the same.</p>
+    <p><strong>Discuss Navya's use of the observational research method to see if male or female supporters behaved differently at the football match. You must make reference to the context in your answer. (8 marks)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('am6')">Show a model answer</button></div>
+    <div class="xp-result" id="am6">
+      <p><span class="xp-verdict">Model answer</span></p>
+      <p><strong>AO1 · what the method is.</strong> A naturalistic observation watches participants in their own environment, which the researcher has not manipulated. An observation is covert when participants do not know they are being watched, and overt when they do. When the observer is part of the group being observed it is a participant observation; when they are not part of the group it is a non-participant observation. Event sampling means noting down every time a defined behaviour is seen.</p>
+      <p><strong>AO2 · what Navya is doing.</strong> Navya is watching supporters at a football match, so she is conducting a naturalistic observation. The supporters do not know they are part of her study, so it is covert. Navya is in the crowd and wearing the colours of the local team, so it is a participant observation. Every time a male or female supporter insults the referee or a member of the opposing team, she tallies it, so she is using event sampling.</p>
+      <p><strong>Weighing it up.</strong> Because the behaviour is recorded where it normally happens and the supporters are unaware, her data has good ecological validity and is unlikely to be changed by demand characteristics. Against that, covert observation raises ethical issues: the supporters gave no consent, so she had to rely on the club's permission and must keep the data confidential. She records only insults, so other differences between male and female supporters are missed, and three rows in front of her is a small sample that may not represent all supporters. <strong>(8)</strong></p>
+    </div>
+  </div>
+
+  <div class="exam-practice">
+    <h3 id="s13-q6">Question 6 — Floella's sniffer dogs (2 marks)</h3>
+    <p>Floella used dogs in an investigation to see whether giving a treat as a positive reinforcement made the dogs find drugs in a bag more quickly.</p>
+    <p><strong>Explain one reason why Floella used animals in her investigation. (2 marks)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('am7')">Show a model answer</button></div>
+    <div class="xp-result" id="am7">
+      <p><span class="xp-verdict">Model answer</span></p>
+      <p>Dogs and humans have a similar brain, so results about treats as positive reinforcement can be generalised to humans（1）: if the dogs learn to find the drugs because they were given a treat, we can expect humans to learn behaviours in the same way when they are given rewards（1）. <strong>(2)</strong></p>
+    </div>
+    <div class="cn-note">
+      <strong>中文方法框：动物研究「为什么用动物」的两分答法</strong><br>
+      两分题的骨架是<strong>理由 + 挂回研究</strong>。最稳的理由是演化连续性：狗的脑和人相似，所以关于「零食作为正强化」的结果可以推广到人，因为人也会为了奖励学会行为。§9 里的其他理由同样可以给分：动物能被关起来所以控制更强、允许施加痛苦而人类不允许、繁殖快样本大。
+    </div>
+  </div>
+
+  <div class="exam-practice">
+    <h3 id="s13-q7">Question 7 — Diego and event sampling (2 marks)</h3>
+    <p>Diego conducted an overt observation to see whether eight-year-old girls and boys would help each other when completing some mathematical puzzles. Diego had a group of six girls at one table and a group of six boys at another table. Each child was given the same set of mathematical puzzles. The children were told that they had to try to complete the puzzles on their own but they could help each other if they wanted to.</p>
+    <p><strong>Describe how Diego could have used event sampling to gather his data. (2 marks)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('am8')">Show a model answer</button></div>
+    <div class="xp-result" id="am8">
+      <p><span class="xp-verdict">Model answer</span></p>
+      <p>Diego could have made a tally chart listing what he counted as helping behaviour while the children completed the mathematical puzzles（1）, and then noted on the chart every time a child helped another child with the puzzles（1）. <strong>(2)</strong></p>
+    </div>
+  </div>
+
+  <h3>If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · Observation</h4>
+      <p><strong>What makes it:</strong> observing is the main way of getting data and <strong>no IV is manipulated</strong>.</p>
+      <p><strong>Three pairs:</strong> naturalistic or structured · participant or non-participant · overt or covert. Every observation is one word from each pair.</p>
+      <p><strong>Key terms:</strong> tallying · time sampling · event sampling · observer bias · inter-observer reliability.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · Content analysis and case study</h4>
+      <p><strong>Content analysis:</strong> indirect observation of words, images or concepts in books, adverts and films; categories agreed in advance, then tallied.</p>
+      <p><strong>Case study:</strong> one individual or a small group; Freud used free association, dream analysis and observation of the client.</p>
+      <p><strong>Trade-off:</strong> deep, rich and often the only ethical route, but unrepresentative, subjective and hard to verify.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>C · Chi-squared and animal ethics</h4>
+      <p><strong>Three conditions:</strong> test of difference or association · nominal data · independent measures.</p>
+      <p><strong>Decision rule:</strong> observed ≥ critical → significant, reject the null hypothesis (df = 1: 2.71 one-tailed, 3.84 two-tailed at p ≤ 0.05).</p>
+      <p><strong>Animal research:</strong> the 1986 Act · three Rs (Russell and Burch, 1959) · three licences (project, personal, place).</p>
+    </div>
+  </div>
+
+
 </section>
 
 <!-- ============ 14 ============ -->
@@ -1140,48 +1518,48 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
   /* ---------- multiple choice: one why per option ---------- */
   var secWhy = {
     s1: [
-      'Correct. Nothing is manipulated in an observation; all data comes from watching and recording behaviour as it happens.',
+      'Nothing is manipulated in an observation; all data comes from watching and recording behaviour as it happens.',
       'Observations can gather quantitative data too: tally charts and frequencies are the standard example.',
       'Consent depends on the type: covert observations happen precisely because participants are unaware.'
     ],
     s3: [
-      'Correct. The behaviour is predetermined and recorded every time it happens: that is event sampling.',
+      'The behaviour is predetermined and recorded every time it happens: that is event sampling.',
       'Time sampling records everything at fixed intervals, for example every 30 seconds, not one target behaviour each time it occurs.',
       'Random sampling is a way of recruiting participants, not a way of recording behaviour during an observation.'
     ],
     s4: [
-      'Correct. Ainsworth manipulated the situation in a controlled environment so the sequence (mother leaves, stranger enters, reunion) could be observed: a structured observation.',
+      'Ainsworth manipulated the situation in a controlled environment so the sequence (mother leaves, stranger enters, reunion) could be observed: a structured observation.',
       'Naturalistic observation watches behaviour where it normally occurs; the Strange Situation sequence would rarely happen naturally.',
       'The researcher did not join the mother-child pair; the observer recorded from outside the interaction.'
     ],
     s6: [
-      'Correct. It observes the incidence of words, images or concepts in existing material such as books and adverts, rather than live behaviour.',
+      'It observes the incidence of words, images or concepts in existing material such as books and adverts, rather than live behaviour.',
       'Secrecy describes covert observation of people, not the analysis of material people produced.',
       'Nothing is manipulated in content analysis; categories are agreed in advance and then counted.'
     ],
     s7: [
-      'Correct. A Freudian slip is when a client says something they did not mean, and Freud took it as the unconscious revealing itself.',
+      'A Freudian slip is when a client says something they did not mean, and Freud took it as the unconscious revealing itself.',
       'Transference is when the client redirects feelings onto the analyst during therapy, not a slip of the tongue.',
       'Free association is the technique of saying whatever comes to mind; a slip is a specific unintended utterance within it.'
     ],
     s12: [
-      ['Correct. Replace animals with non-sentient alternatives, reduce the number used, refine procedures to minimise suffering.',
+      ['Replace animals with non-sentient alternatives, reduce the number used, refine procedures to minimise suffering.',
        'Those are good research practices but not the three Rs of animal ethics.',
        'Release is not one of the three Rs; the third is refine, meaning refining procedures to minimise suffering.'],
-      ['Not quite: the three licences are all about who does what and where.',
-       'Correct. Project licence for each study, personal licence for each trained researcher, place licence for the housing conditions.',
+      ['the three licences are all about who does what and where.',
+       'Project licence for each study, personal licence for each trained researcher, place licence for the housing conditions.',
        'Public and private are not licence types; the third licence is the place licence regulating housing conditions.'],
       ['Interval data belongs to tests like the t-test; chi-squared works on frequencies in categories.',
-       'Correct. Chi-squared is a test of difference or association on nominal data.',
+       'Chi-squared is a test of difference or association on nominal data.',
        'Repeated measures is a related design; chi-squared requires independent measures.'],
-      ['Correct. A detached observer who interprets a rushed exit as rudeness is showing observer bias, the name for subjective misinterpretation from a distance.',
+      ['A detached observer who interprets a rushed exit as rudeness is showing observer bias, the name for subjective misinterpretation from a distance.',
        'Losing objectivity by taking part applies to participant observation; this observer never joined the group.',
        'Demand characteristics are participants changing behaviour because they guess the aim; shoppers here are unaware.'],
-      ['Correct. The separation, stranger and reunion sequence would rarely occur naturally, so Ainsworth staged it in a controlled environment.',
+      ['The separation, stranger and reunion sequence would rarely occur naturally, so Ainsworth staged it in a controlled environment.',
        'Consent was not the design reason; children could not consent in either type of observation.',
        'Naturalistic observations can gather quantitative data through tallying; the reason was control of the event sequence.'],
       ['The Act does not cover all living animals; invertebrates are excluded except one species.',
-       'Correct. Protected animals are all non-human vertebrates plus a single invertebrate species, the octopus.',
+       'Protected animals are all non-human vertebrates plus a single invertebrate species, the octopus.',
        'The Act covers vertebrates generally, not just mammals; it also covers the octopus.']
     ]
   };
@@ -1210,6 +1588,175 @@ body.dark .xp-result, body.dark .xp-case { background: #16213e; border-color: #3
     }
   };
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+
+/* ===== TF-KIT: progressive reveal for the Socratic 追问 layer ===== */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+
+
+/* ===== TD-KIT: s0 predict options ===== */
+(function () {
+  var opts = Array.prototype.slice.call(document.querySelectorAll('.sc-opt'));
+  if (!opts.length) return;
+  var fb = document.getElementById('sc0-fb');
+  opts.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.disabled) return;
+      var ok = b.getAttribute('data-ok') === '1';
+      opts.forEach(function (o) {
+        o.disabled = true;
+        if (o.getAttribute('data-ok') === '1') o.classList.add('sc-ok');
+      });
+      if (!ok) b.classList.add('sc-bad');
+      fb.innerHTML = '<p class="fb-verdict">' + (ok ? '✅ 答对了：观察法没有操纵自变量，数据全部来自看和记' : '🤔 正确答案是 B：观察，因为没有操纵任何自变量') + '</p><p>' + b.getAttribute('data-why') + '</p>';
+      fb.classList.add('show');
+    });
+  });
+})();
+
+/* ===== TD-KIT: chi-squared threshold dial (§8) ===== */
+(function () {
+  var r = document.getElementById('chiDial');
+  if (!r) return;
+  var X0 = 60, PX = (640 - 60) / 12;
+  var mark = document.getElementById('chiMark'), line = document.getElementById('chiLine');
+  var verdict = document.getElementById('chiVerdict'), val = document.getElementById('chiVal');
+  function draw() {
+    var v = parseFloat(r.value);
+    var x = X0 + v * PX;
+    val.textContent = v.toFixed(1);
+    mark.setAttribute('cx', x);
+    line.setAttribute('x1', x);
+    line.setAttribute('x2', x);
+    var msg;
+    if (v < 2.71) {
+      msg = 'χ² = ' + v.toFixed(1) + ' is below 2.71. At p ≤ 0.05 it is not significant for a one-tailed or a two-tailed test, so the null hypothesis cannot be rejected: the difference could be due to chance.';
+    } else if (v < 3.84) {
+      msg = 'χ² = ' + v.toFixed(1) + ' is past 2.71 but below 3.84. With a directional (one-tailed) hypothesis it is significant at p ≤ 0.05; with a non-directional (two-tailed) hypothesis it is not.';
+    } else if (v < 5.02) {
+      msg = 'χ² = ' + v.toFixed(1) + ' is above 3.84, so it is significant at p ≤ 0.05 for both a one-tailed and a two-tailed test, and the null hypothesis is rejected.';
+    } else if (v < 6.64) {
+      msg = 'χ² = ' + v.toFixed(1) + ' is above 5.02, so it is significant at p ≤ 0.01 for a one-tailed test. A two-tailed test at p ≤ 0.01 needs 6.64, so it does not reach that level yet.';
+    } else {
+      msg = 'χ² = ' + v.toFixed(1) + ' is above 6.64, so it is significant at p ≤ 0.01 for a one-tailed and a two-tailed test: the result is very unlikely to be due to chance.';
+    }
+    verdict.textContent = msg;
+  }
+  r.addEventListener('input', draw);
+  draw();
+})();
+
 </script>
 </body>
 </html>
