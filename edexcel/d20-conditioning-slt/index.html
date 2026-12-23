@@ -316,6 +316,140 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     body.dark .sb-item.has-child > a .sb-t::after { color: #475569; }
     body.dark .sb-item.has-child.open > a .sb-t::after { color: #f97316; }
     .section[id], .section h3[id], .section h4[id], .section div[id], .section table[id] { scroll-margin-top: 76px; }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
+/* ev-table 抵掉全站斑马纹 */
+.ev-table tr:nth-child(even) { background: transparent; }
+body.dark .ev-table tr:nth-child(even) { background: transparent; }
+
+/* ===== TF-KIT: s0 Start Here 夹层式 + Socratic 追问 ===== */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+/* SVG 概念图固定用浅底：深色模式下保持可读 */
+.figure svg { background: #fff; border-radius: 10px; }
+body.dark .figure svg { background: #f8fafc; }
+body.dark .green-box h4 { color: #86efac; }
+body.dark .figure-caption { color: #94a3b8; }
+
+
+/* ===== TD-KIT: s0 predict options ===== */
+.sc-opts { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 4px; }
+.sc-opt { text-align: left; background: #fff; border: 1.5px solid #93c5fd; border-radius: 9px; padding: 9px 13px; font-size: .92em; color: #1e293b; cursor: pointer; line-height: 1.5; }
+.sc-opt:hover { border-color: #2563eb; background: #eff6ff; }
+.sc-opt.sc-ok { border-color: #16a34a; background: #f0fdf4; font-weight: 600; }
+.sc-opt.sc-bad { border-color: #dc2626; background: #fef2f2; }
+.sc-opt:disabled { cursor: default; }
+.sc-fb { display: none; margin-top: 10px; border-top: 1px dashed #bfdbfe; padding-top: 8px; font-size: .9em; line-height: 1.7; }
+.sc-fb.show { display: block; }
+.sc-fb p { margin: 0 0 6px; }
+.sc-fb .fb-verdict { font-weight: 700; }
+body.dark .sc-opt { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-opt:hover { border-color: #60a5fa; background: rgba(59,130,246,.12); }
+body.dark .sc-opt.sc-ok { border-color: #4ade80; background: rgba(22,163,74,.16); }
+body.dark .sc-opt.sc-bad { border-color: #f87171; background: rgba(220,38,38,.16); }
+body.dark .sc-fb { border-top-color: #334155; color: #cbd5e1; }
+
 </style>
 </head>
 <body>
@@ -347,6 +481,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
       <div class="sb-legend">数字 = 9 套真题（2022.01–2026.01）里考过该考点的套数</div>
       <ul class="sb-list">
         <li class="sb-item"><a href="#s1"><span class="sb-t">1 Objectives</span></a></li>
+        <li class="sb-item"><a href="#s0"><span class="sb-t">🔎 Start Here 开场情景</span></a></li>
         <li class="sb-item"><a href="#s2"><span class="sb-t">2 Getting Started — Fears</span></a></li>
         <li class="sb-group"><span class="sb-t">Part 1 · Classical Conditioning</span><span class="sb-freq f-hot">5/9</span></li>
         <li class="sb-item has-child" data-sec="s3"><a href="#s3"><span class="sb-t">3 Key Terms &amp; 3 Stages</span><span class="sb-freq f-mid">2/9</span></a></li>
@@ -415,7 +550,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
   <h2>1. Learning Objectives（学习目标）</h2>
   <div class="quick-summary">
     <h4>⚡ Quick Summary — 本节要学什么</h4>
-    <p>How do we <strong>learn</strong>? Three answers in this chapter: by <strong>association</strong>（联结——bell means food is coming）, by <strong>consequence</strong>（后果——press lever, get food）, and by <strong>watching others</strong>（观察——copy what works for someone else）. These are the three great learning theories: <strong>classical conditioning</strong>, <strong>operant conditioning</strong>, and <strong>social learning theory</strong>.</p>
+    <p>How do we <strong>learn</strong>? Three answers in this chapter: by <strong>association</strong>（联结：bell means food is coming）, by <strong>consequence</strong>（后果：press lever, get food）, and by <strong>watching others</strong>（观察：copy what works for someone else）. These are the three great learning theories: <strong>classical conditioning</strong>, <strong>operant conditioning</strong>, and <strong>social learning theory</strong>.</p>
   </div>
 
   <div class="note-box blue-box">
@@ -427,7 +562,97 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     </ul>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>Topic D 的主线是「<strong>行为从哪儿来</strong>」。三大理论就是三个答案：<strong>经典条件反射</strong>——两件事反复一起出现，大脑把它们「绑定」（铃声→食物→流口水）；<strong>操作条件反射</strong>——行为的后果决定行为会不会再来（按杠杆有吃的→继续按）；<strong>社会学习理论</strong>——不用自己试错，看别人（role model）的下场就学会了。考试规律：describe 题（写出机制的各个部分）+ evaluate 题（8 分大题最喜欢考「评价经典/操作条件反射作为人类行为的解释」）。本章还是 <strong>Watson &amp; Rayner (1920) Little Albert</strong>（classic study）和 <strong>Capafóns et al. (1998)</strong>（contemporary study）的理论地基——后面专门章节会展开。</div>
+  <div class="tc-map">
+    <svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three theories of learning at a glance">
+      <rect x="0" y="0" width="680" height="320" fill="#ffffff" rx="12"/>
+      <text x="340" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Three theories of learning — one question, three answers（三种学习理论总览）</text>
+      <text x="340" y="45" text-anchor="middle" font-size="10.5" fill="#64748b">Question: what makes a behaviour change?</text>
+
+      <rect x="16" y="58" width="204" height="212" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+      <rect x="16" y="58" width="204" height="30" rx="12" fill="#3b82f6"/>
+      <rect x="16" y="76" width="204" height="12" fill="#3b82f6"/>
+      <text x="118" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">1 · Classical conditioning</text>
+      <text x="28" y="108" font-size="10.5" font-weight="700" fill="#1e40af">Learning by association</text>
+      <text x="28" y="128" font-size="10" fill="#334155">What pairs: stimulus + stimulus</text>
+      <text x="28" y="148" font-size="10" fill="#334155">UCS → UCR（born with it）</text>
+      <text x="28" y="168" font-size="10" fill="#334155">NS + UCS → CS → CR</text>
+      <text x="28" y="188" font-size="10" fill="#334155">Pavlov's dogs</text>
+      <text x="28" y="208" font-size="10" fill="#334155">Watson and Rayner (1920)</text>
+      <text x="28" y="232" font-size="10" font-weight="700" fill="#1e40af">Exam weight: 5/9 papers</text>
+      <text x="28" y="252" font-size="10" fill="#64748b">mostly 2-mark terms</text>
+
+      <rect x="238" y="58" width="204" height="212" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+      <rect x="238" y="58" width="204" height="30" rx="12" fill="#16a34a"/>
+      <rect x="238" y="76" width="204" height="12" fill="#16a34a"/>
+      <text x="340" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">2 · Operant conditioning</text>
+      <text x="250" y="108" font-size="10.5" font-weight="700" fill="#166534">Learning by consequence</text>
+      <text x="250" y="128" font-size="10" fill="#334155">What pairs: behaviour + consequence</text>
+      <text x="250" y="148" font-size="10" fill="#334155">ABC model</text>
+      <text x="250" y="168" font-size="10" fill="#334155">R+ · R− · P+ · P−</text>
+      <text x="250" y="188" font-size="10" fill="#334155">Skinner (1948) pigeons</text>
+      <text x="250" y="208" font-size="10" fill="#334155">Paul and Lentz (1977)</text>
+      <text x="250" y="232" font-size="10" font-weight="700" fill="#166534">Exam weight: 6/9 papers</text>
+      <text x="250" y="252" font-size="10" fill="#64748b">terms + scenario 8-markers</text>
+
+      <rect x="460" y="58" width="204" height="212" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+      <rect x="460" y="58" width="204" height="30" rx="12" fill="#7c3aed"/>
+      <rect x="460" y="76" width="204" height="12" fill="#7c3aed"/>
+      <text x="562" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">3 · Social learning theory</text>
+      <text x="472" y="108" font-size="10.5" font-weight="700" fill="#5b21b6">Learning by watching</text>
+      <text x="472" y="128" font-size="10" fill="#334155">What pairs: model + observer</text>
+      <text x="472" y="148" font-size="10" fill="#334155">modelling · role models</text>
+      <text x="472" y="168" font-size="10" fill="#334155">vicarious reinforcement</text>
+      <text x="472" y="188" font-size="10" fill="#334155">attention → retention →</text>
+      <text x="472" y="206" font-size="10" fill="#334155">reproduction → motivation</text>
+      <text x="472" y="226" font-size="10" fill="#334155">Bandura, Ross and Ross (1961)</text>
+      <text x="472" y="244" font-size="10" font-weight="700" fill="#5b21b6">Exam weight: 3/9 papers</text>
+      <text x="472" y="262" font-size="10" fill="#64748b">terms + an 8-mark assess</text>
+
+      <rect x="16" y="282" width="648" height="26" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+      <text x="340" y="299" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9a3412">All three theories agree on one thing: behaviour is learned（nurture side）</text>
+    </svg>
+    <div class="figure-caption">Figure 20.0 — The whole chapter on one page: three theories, what each one pairs, the studies that support them, and how often each is examined in 9 papers.</div>
+  </div>
+
+  <div class="cn-note"><strong>中文理解：</strong>Topic D 的主线是「<strong>行为从哪儿来</strong>」。三大理论就是三个答案：<strong>经典条件反射</strong>：两件事反复一起出现，大脑把它们「绑定」（铃声→食物→流口水）；<strong>操作条件反射</strong>：行为的后果决定行为会不会再来（按杠杆有吃的→继续按）；<strong>社会学习理论</strong>：不用自己试错，看别人（role model）的下场就学会了。考试规律：describe 题（写出机制的各个部分）+ evaluate 题（8 分大题最喜欢考「评价经典/操作条件反射作为人类行为的解释」）。本章还是 <strong>Watson &amp; Rayner (1920) Little Albert</strong>（classic study）和 <strong>Capafóns et al. (1998)</strong>（contemporary study）的理论地基，后面专门章节会展开。</div>
+</section>
+
+<!-- ============ SECTION 0: START HERE ============ -->
+<section class="section" id="s0">
+  <h2>🔎 Start Here — One Family, Three Kinds of Learning（开场情景：一个家庭，三种学习）</h2>
+
+  <div class="sc-item"><span class="sc-tag">背景 Background</span> Nia is 10, and her family has just adopted a puppy called Biscuit. Nia is scared of dogs. Last year a big dog jumped up at her in the park and she screamed. Now she is scared of Biscuit too, even though Biscuit is small and has never jumped at her.</div>
+  <div class="sc-item"><span class="sc-tag">角色 Role</span> You are Nia's tutor. You have to explain three separate events in this family: Nia's fear, her dad's training of Biscuit, and how Nia's cousin got Nia to stroke a dog.</div>
+  <div class="sc-item"><span class="sc-tag">任务 Task</span> Explain each event with its own theory of learning, name the terms for each step, and say which evidence supports that theory.</div>
+  <div class="sc-item"><span class="sc-tag">目标 Goal</span> By the end of this chapter you should be able to answer a 2-mark term question and build an 8-mark evaluation using named studies.</div>
+
+  <div class="sc-predict">
+    <h4>🤔 Guess first — 先猜，再看正文</h4>
+    <p>Nia 的爸爸每天在 Biscuit 坐下时给一小块鸡肉。一周后，Biscuit 一听到「sit」就坐下。这属于哪一种学习？</p>
+    <div class="sc-opts">
+      <button class="sc-opt" type="button" data-why="经典条件反射的核心是「刺激与刺激的配对」，比如节拍器和食物一起出现。这里没有新的刺激被配对，只有「坐下」这个行为带来了后果。">A · 经典条件反射：两个刺激被反复配对</button>
+      <button class="sc-opt" type="button" data-ok="1" data-why="坐下之后马上出现鸡肉（正强化），坐下的次数变多。这就是「行为 → 后果 → 行为频率改变」的操作条件反射。">B · 操作条件反射：行为的后果改变了行为频率</button>
+      <button class="sc-opt" type="button" data-why="社会学习理论需要观察并模仿一个榜样。Biscuit 是自己试出来的，没有看别的狗怎么做。">C · 社会学习理论：观察并模仿榜样</button>
+    </div>
+    <div class="sc-fb" id="sc0-fb"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4>🧠 Think it through — 两级追问</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">1 · Nia 在公园被大狗扑过来吓到，现在连小狗 Biscuit 也怕。这里哪两个东西被配对了？</p>
+      <button class="ask-toggle" type="button" data-target="sc0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="sc0-h1"><p class="hint-label">提示</p><p>狗（原本对 Nia 是中性的，NS）和「被吓到」（天生的反应，UCR）同时出现。配对几次之后，狗变成了 CS，害怕变成了 CR。她连没扑过她的小狗也怕，这就是 stimulus generalisation。</p></div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">2 · 如果 Nia 以后再也不见到狗，她的恐惧会自己消失吗？</p>
+      <button class="ask-toggle" type="button" data-target="sc0-h2">想好了？看提示 →</button>
+      <div class="ask-hint" id="sc0-h2"><p class="hint-label">提示</p><p>不会自动消失。按课本，extinction 要求 CS 反复单独出现、不再配 UCS，反应才会慢慢消退；spontaneous recovery 则说明消退不等于删除：休息之后或再配对一次，恐惧很快就回来。</p></div>
+    </div>
+    <p class="ask-land">三种理论的分界线只有一条：问「是什么让行为改变」。刺激和刺激配对 → classical conditioning；行为和后果 → operant conditioning；看别人 → social learning theory。本章每一节都回到这条线。</p>
+  </div>
+
+  <div class="cn-note"><strong>中文理解：</strong>开场情景里的三件事对应本章三个理论：Nia 的恐惧是经典条件反射（狗与惊吓配对），Biscuit 的训练是操作条件反射（坐下之后有鸡肉），Nia 学表姐摸狗是社会学习理论（观察榜样）。先猜的答案是 B：只要后果在改变行为频率，就是操作条件反射。追问的两个答案贯穿全章：恐惧靠配对学会，也靠不再配对而消退，但消退不等于忘记。</div>
 </section>
 
 <!-- ============ SECTION 2: GETTING STARTED ============ -->
@@ -450,7 +675,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     <p style="margin-bottom:0;">Keep your stories in mind — by the end of §3 you will be able to label every step of how each fear was learned, using the proper psychological terms.</p>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>先别翻书，试着给每个动物编一个「被吓到」的小故事。例如蜘蛛：小时候伸手摸柜子，摸出一只蜘蛛，吓得大叫——从此看到蜘蛛（甚至看到类似的虫子）就心跳加速。<strong>注意这个故事的三个时间点</strong>：吓到之前（蜘蛛只是个东西）、吓的那一刻（蜘蛛和恐惧绑在一起）、吓到之后（蜘蛛=恐惧的信号）。这三个时间点正好对应经典条件反射的三个阶段——下一节你会给它们正式命名。</div>
+  <div class="cn-note"><strong>中文理解：</strong>先别翻书，试着给每个动物编一个「被吓到」的小故事。例如蜘蛛：小时候伸手摸柜子，摸出一只蜘蛛，吓得大叫；从此看到蜘蛛（甚至看到类似的虫子）就心跳加速。<strong>注意这个故事的三个时间点</strong>：吓到之前（蜘蛛只是个东西）、吓的那一刻（蜘蛛和恐惧绑在一起）、吓到之后（蜘蛛=恐惧的信号）。这三个时间点正好对应经典条件反射的三个阶段，下一节你会给它们正式命名。</div>
 </section>
 
 <!-- ============ SECTION 3: KEY TERMS & THREE STAGES ============ -->
@@ -459,7 +684,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
   <p class="section-subtitle">Classical conditioning is learning by association. When we pair a new stimulus with an existing stimulus–response link or reflex, we learn to associate the two stimuli and respond in a similar manner to both.</p>
 
   <div class="keyterm-box">
-    <p><strong>Before you watch the process, meet the five terms（先认识五个术语，再看过程）</strong>. The textbook lists these five definitions in its <strong>KEY TERMS panel</strong> (page 228) before explaining anything — that is the right learning order. Learn what each one <em>is</em> first, and the three-stage process below will read itself. Only two things to hold in mind: <strong>UCS → UCR is the inborn reflex line</strong>（天生就有的反射线——学习之前世界上只存在这一条线）, and the <strong>NS starts out with no power at all</strong>（中性刺激本来什么都引不出）.</p>
+    <p><strong>Before you watch the process, meet the five terms（先认识五个术语，再看过程）</strong>. The textbook lists these five definitions in its <strong>KEY TERMS panel</strong> (page 228) before explaining anything — that is the right learning order. Learn what each one <em>is</em> first, and the three-stage process below will read itself. Only two things to hold in mind: <strong>UCS → UCR is the inborn reflex line</strong>（天生就有的反射线：学习之前世界上只存在这一条线）, and the <strong>NS starts out with no power at all</strong>（中性刺激本来什么都引不出）.</p>
   </div>
 
   <p>Before reading five separate definitions, <strong>see the structure</strong>（先看结构，再看细节）. Four of the five terms are generated by just two questions: <strong>stimulus or response?</strong> and — the more important one — <strong>born with it, or learned it?</strong></p>
@@ -512,14 +737,14 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     <div class="compare-card">
       <h4>CS — Conditioned stimulus（条件刺激）</h4>
       <p><em>Textbook:</em> "a stimulus that has been associated with an unconditioned stimulus so that it now produces the same response."<br>
-      <strong>In plain words:</strong> 原来的 NS 和 UCS 反复配对后「继承」了它的威力——它就是升级版的 NS。<br>
+      <strong>In plain words:</strong> 原来的 NS 和 UCS 反复配对后「继承」了它的威力，它就是升级版的 NS。<br>
       <strong>Pavlov:</strong> the metronome <em>after</em> pairing（配对后的节拍器声）。<br>
       <strong>Everyday:</strong> the restaurant itself — now seeing it makes you feel sick.</p>
     </div>
     <div class="compare-card">
       <h4>CR — Conditioned response（条件反应）</h4>
       <p><em>Textbook:</em> "a behaviour that is shown in response to a learned stimulus."<br>
-      <strong>In plain words:</strong> 由 CS 引起的反应——和 UCR 是<em>同一个行为</em>，只是触发者从 UCS 换成了 CS。<br>
+      <strong>In plain words:</strong> 由 CS 引起的反应，和 UCR 是<em>同一个行为</em>，只是触发者从 UCS 换成了 CS。<br>
       <strong>Pavlov:</strong> drooling at the sound alone（只听节拍器声就流口水）。<br>
       <strong>Everyday:</strong> feeling sick just walking past the restaurant.</p>
     </div>
@@ -604,7 +829,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
 
   <div class="exam-tip"><strong>Exam tip（课本 EXAM TIP 原文）</strong>: When answering an examination question about classical conditioning, remember that <strong>the neutral stimulus becomes the conditioned stimulus, and the unconditioned response becomes the conditioned response</strong>. This will help you check your answer.</div>
 
-  <div class="cn-note"><strong>中文理解：</strong>五个术语的卡片你已经看过了，这一节真正要带走的是<strong>「改名规则」</strong>：before 阶段只有天生线 UCS→UCR，NS 是旁观者；during 阶段 NS 和 UCS 绑在一起；after 阶段 NS 拿到新名字 <strong>CS</strong>，反应也改叫 <strong>CR</strong>——<em>NS becomes the CS; the UCR becomes the CR</em>。最容易错的判断题：把 after 阶段的反应写成 UCR（错——那时 UCS 根本不在场）。现在回到 §2 你自己编的恐惧故事：蜘蛛（NS）和惊吓（UCS）绑在一起 → 之后蜘蛛单独出现（CS）就引发害怕（CR）——试着把你的故事也逐个贴上标签。</div>
+  <div class="cn-note"><strong>中文理解：</strong>五个术语的卡片你已经看过了，这一节真正要带走的是<strong>「改名规则」</strong>：before 阶段只有天生线 UCS→UCR，NS 是旁观者；during 阶段 NS 和 UCS 绑在一起；after 阶段 NS 拿到新名字 <strong>CS</strong>，反应也改叫 <strong>CR</strong>：<em>NS becomes the CS; the UCR becomes the CR</em>。最容易错的判断题：把「after 阶段」的反应写成 UCR（错，那时 UCS 根本不在场）。现在回到 §2 你自己编的恐惧故事：蜘蛛（NS）和惊吓（UCS）绑在一起 → 之后蜘蛛单独出现（CS）就引发害怕（CR）。试着把你的故事也逐个贴上标签。</div>
 </section>
 <!-- ============ SECTION 4: PAVLOV'S DOGS ============ -->
 <section class="section" id="s4">
@@ -630,7 +855,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     <p>Being scared of going to the dentist is a common fear. <strong>How would you explain this fear using the principles of classical conditioning? How would you go about removing a fear of the dentist?</strong> (Hint for the second half: hold that thought — §6 introduces the therapies built on exactly this answer.)</p>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>Pavlov 本来是研究消化的（1904 诺贝尔奖），意外发现狗「见到白大褂就流口水」——因为白大褂总是和送饭一起出现。正式实验的三个细节值得背：<strong>①隔音实验室</strong>（排除人和狗的直接接触干扰）；<strong>②中性刺激用节拍器</strong>（本身不引起任何反应）；<strong>③节拍器先响、食物紧随</strong>（时间顺序是配对的关键）。<strong>Higher-order conditioning</strong> 是加分项：已经条件化的 CS1（节拍器声）可以再和新的 NS（形状/颜色）配对，造出 CS2——条件反射可以「套娃」。还有个量化的优雅发现：<strong>新声音和 CS 越相似，口水越多</strong>——这就是下一节 generalisation 的雏形。</div>
+  <div class="cn-note"><strong>中文理解：</strong>Pavlov 本来是研究消化的（1904 诺贝尔奖），意外发现狗「见到白大褂就流口水」，因为白大褂总是和送饭一起出现。正式实验的三个细节值得背：<strong>①隔音实验室</strong>（排除人和狗的直接接触干扰）；<strong>②中性刺激用节拍器</strong>（本身不引起任何反应）；<strong>③节拍器先响、食物紧随</strong>（时间顺序是配对的关键）。<strong>Higher-order conditioning</strong> 是加分项：已经条件化的 CS1（节拍器声）可以再和新的 NS（形状/颜色）配对，造出 CS2，条件反射可以「套娃」。还有个量化的优雅发现：<strong>新声音和 CS 越相似，口水越多</strong>，这就是下一节generalisation的雏形。</div>
 </section>
 
 <!-- ============ SECTION 5: BEYOND THE PAIRING ============ -->
@@ -654,6 +879,31 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     <div class="compare-card green">
       <h4>Spontaneous recovery（自发恢复）</h4>
       <p>If the metronome is <strong>once again paired with food following extinction</strong>, the dog will <strong>quickly</strong> learn to associate the food with the metronome and will salivate at the metronome alone once more. This <strong>accelerated form of learning</strong> means that extinction is <strong>not the same thing as unlearning</strong>. While the response may disappear, <strong>it has certainly not been eradicated</strong>.</p>
+    </div>
+  </div>
+
+  <div class="sim-box" id="sim-ext">
+    <h4>🎚️ 概念操纵：消退与自发恢复（Extinction &amp; spontaneous recovery）</h4>
+    <p class="sim-sub">Drag the slider to count how many times the metronome (CS) has sounded <strong>without food</strong>. Watch the strength of the salivation response (CR).</p>
+    <div class="sim-row">
+      <label for="extTrials">Times the CS sounded alone</label>
+      <input type="range" id="extTrials" min="0" max="10" step="1" value="0">
+      <span class="sim-val" id="extVal">0</span>
+    </div>
+    <div class="sim-out">
+      <svg viewBox="0 0 680 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Strength of the conditioned response">
+        <rect x="0" y="0" width="680" height="150" fill="#f8fafc" rx="12"/>
+        <text x="20" y="30" font-size="12" font-weight="700" fill="#1e293b">Strength of the CR（流口水的强度，示意）</text>
+        <rect x="20" y="48" width="640" height="34" rx="8" fill="#e2e8f0"/>
+        <rect id="extBar" x="20" y="48" width="640" height="34" rx="8" fill="#ea580c"/>
+        <text id="extPct" x="650" y="70" text-anchor="end" font-size="12" font-weight="700" fill="#ffffff">100%</text>
+        <text x="20" y="108" font-size="10.5" fill="#64748b">0 = the metronome is still paired with food</text>
+        <text x="20" y="126" font-size="10.5" fill="#64748b">10 = the metronome has sounded ten times with no food</text>
+      </svg>
+      <p class="sim-verdict" id="extVerdict">Still strong：节拍器还在和食物配对，CR 稳定。</p>
+      <p class="sim-note">示意模型：课本只给方向（CS 反复单独出现 → 反应消退；休息后或再配对一次 → 反应快速回来），不给具体数值，滑块上的百分比只是把方向画出来。</p>
+      <button class="sim-reset" type="button" id="extRest">让狗休息一会儿，再把节拍器和食物配对一次 →</button>
+      <button class="sim-reset" type="button" id="extReset">↺ Reset</button>
     </div>
   </div>
 
@@ -709,7 +959,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     <div id="phen-result" class="xp-result"></div>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>四现象的判定口诀：<strong>「像不像」→ generalisation</strong>（类似的东西也引发反应）；<strong>「分得清」→ discrimination</strong>（只对特定的 CS 有反应，像的也不行）；<strong>「断供了」→ extinction</strong>（CS 反复单独出现、不再配 UCS，反应消失）；<strong>「复活了」→ spontaneous recovery</strong>（消退后重新配对一次，反应迅速回来）。最深的洞见是最后一句：<strong>extinction ≠ unlearning</strong>——消退只是把联结「按住」了，没有删除。这解释了为什么戒掉的恐惧、戒掉的瘾容易复发。另一个易错点：d 场景要读全——「小时候生病→讨厌鱼」是初始条件化，「成年后能吃」是消退，「点了鱼又恶心→再也不吃」是自发恢复（快速重新学会）。</div>
+  <div class="cn-note"><strong>中文理解：</strong>四现象的判定口诀：<strong>「像不像」→ generalisation</strong>（类似的东西也引发反应）；<strong>「分得清」→ discrimination</strong>（只对特定的 CS 有反应，像的也不行）；<strong>「断供了」→ extinction</strong>（CS 反复单独出现、不再配 UCS，反应消失）；<strong>「复活了」→ spontaneous recovery</strong>（消退后重新配对一次，反应迅速回来）。最深的洞见是最后一句：<strong>extinction ≠ unlearning</strong>：消退只是把联结「按住」了，没有删除。这解释了为什么戒掉的恐惧、戒掉的瘾容易复发。另一个易错点：d 场景要读全：「小时候生病→讨厌鱼」是初始条件化，「成年后能吃」是消退，「点了鱼又恶心→再也不吃」是自发恢复（快速重新学会）。</div>
 </section>
 
 <!-- ============ SECTION 6: EVALUATING CC ============ -->
@@ -723,7 +973,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
       <tbody>
         <tr>
           <td><strong>Strength: strong experimental support</strong></td>
-          <td>Pavlov's experiments with dogs are <strong>evidence for classical conditioning as an explanation of how animals acquire behaviour</strong>. While we should be cautious when using animal research to explain human behaviour, a similar outcome was achieved with a human child: <strong>John Watson and Rosalie Rayner (1920)</strong> conditioned a small boy, <strong>Little Albert</strong>, to be scared of a white rat using the principles of classical conditioning. This offers <strong>experimental support</strong> for classical conditioning as an explanation for how we acquire behaviour.</td>
+          <td><strong>Pavlov's</strong> experiments with dogs are <strong>evidence for classical conditioning as an explanation of how animals acquire behaviour</strong>. While we should be cautious when using animal research to explain human behaviour, a similar outcome was achieved with a human child: <strong>John Watson and Rosalie Rayner (1920)</strong> conditioned a small boy, <strong>Little Albert</strong>, to be scared of a white rat using the principles of classical conditioning. This offers <strong>experimental support</strong> for classical conditioning as an explanation for how we acquire behaviour.</td>
           <td>Lab-controlled cause-and-effect evidence in animals <em>and</em> a human replication — the pairing mechanism is real.</td>
         </tr>
         <tr>
@@ -733,7 +983,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
         </tr>
         <tr>
           <td><strong>Strength: explains phobias &amp; powers therapies</strong></td>
-          <td>Classical conditioning can explain a range of behaviours, <strong>notably phobias</strong>. A phobia is an <strong>irrational fear</strong> of an object or situation which can develop because we have <strong>associated the object with feeling scared</strong>. This knowledge has led to the development of treatments such as <strong>flooding</strong> and <strong>systematic desensitisation</strong>（系统脱敏——gradually facing up to the phobic object via a hierarchy of exposure, from least to most fearful, using relaxation techniques）. Juan <strong>Capafóns et al. (1998)</strong> found that <strong>systematic desensitisation did reduce a fear of flying</strong>, showing that classical conditioning can explain some human behaviours.</td>
+          <td>Classical conditioning can explain a range of behaviours, <strong>notably phobias</strong>. A phobia is an <strong>irrational fear</strong> of an object or situation which can develop because we have <strong>associated the object with feeling scared</strong>. This knowledge has led to the development of treatments such as <strong>flooding</strong> and <strong>systematic desensitisation</strong>（系统脱敏：gradually facing up to the phobic object via a hierarchy of exposure, from least to most fearful, using relaxation techniques）. Juan <strong>Capafóns et al. (1998)</strong> found that <strong>systematic desensitisation did reduce a fear of flying</strong>, showing that classical conditioning can explain some human behaviours.</td>
           <td>A theory that generates a working treatment which is proven effective has real explanatory power — the therapy's success loops back to support the theory.</td>
         </tr>
         <tr>
@@ -760,7 +1010,16 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     </table>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>评价 CC 记住「<strong>2 强 1 弱 2 辩论</strong>」：<strong>强①</strong> 实验证据（Pavlov 动物 + Watson &amp; Rayner 人类 Little Albert——但注意 Albert 情感反应特别低，代表性打折扣）；<strong>强②</strong> 应用价值（恐惧症解释 → systematic desensitisation / flooding 治疗有效，Capafóns 1998 怕飞症；成瘾 → aversion therapy 厌恶疗法）；<strong>弱</strong> 只能解释「反射性/不自主」的行为，解释不了<strong>主动的新行为</strong>，也忽略认知过程和生物因素（基因/神经递质）；<strong>辩论①</strong> nurture 极端化——「一切行为都靠学」忽略了天性；<strong>辩论②</strong> aversion therapy 的黑历史——曾被用来「矫正」当时被认为不合适的 behavior，是社会控制 + 痛苦刺激，伦理双重扣分。8 分大题的结构就是：1 个 strength + evidence、1 个 weakness + evidence、结尾 balanced conclusion。</div>
+  <h4>Evidence card — 四个必须记住的研究（名字 + 年份 → 结果 → 对应概念 → 限制）</h4>
+<table class="ev-table">
+<tr><th style="width:20%">Source（来源）</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Pavlov's dogs</strong></td><td>Dogs learned to salivate to a metronome that had been paired with food — learning by association, shown in controlled laboratory conditions.</td><td>CC mechanism: NS becomes CS, UCR becomes CR.</td><td>Animal evidence; a human case was still needed.</td></tr>
+<tr><td><strong>Watson and Rayner (1920)</strong></td><td>Conditioned Little Albert to fear a white rat by pairing the rat with a loud noise; his fear spread to similar furry objects.</td><td>CC explains phobias in humans.</td><td>Albert described as a particularly unemotional child; one child only.</td></tr>
+<tr><td><strong>Capafóns et al. (1998)</strong></td><td>Systematic desensitisation reduced a fear of flying.</td><td>CC-based therapy works, so the theory has applied support.</td><td>Small sample; therapy success is applied support, not proof of scope.</td></tr>
+<tr><td><strong>Aversion therapy</strong>（课本例子）</td><td>Addictive behaviour paired with an electric shock or a drug that makes you feel nauseous.</td><td>CC explains how addictions can be treated.</td><td>Ethics: the stimulus is unpleasant or harmful; used as social control.</td></tr>
+</table>
+
+  <div class="cn-note"><strong>中文理解：</strong>评价 CC 记住「<strong>2 强 1 弱 2 辩论</strong>」：<strong>强①</strong> 实验证据（Pavlov 动物 + Watson &amp; Rayner 人类 Little Albert，但注意 Albert 情感反应特别低，代表性打折扣）；<strong>强②</strong> 应用价值（恐惧症解释 → systematic desensitisation / flooding 治疗有效，Capafóns 1998 怕飞症；成瘾 → aversion therapy 厌恶疗法）；<strong>弱</strong> 只能解释「反射性/不自主」的行为，解释不了<strong>主动的新行为</strong>，也忽略认知过程和生物因素（基因/神经递质）；<strong>辩论①</strong> nurture 极端化，「一切行为都靠学」忽略了天性；<strong>辩论②</strong> aversion therapy 的黑历史：曾被用来「矫正」当时被认为不合适的 behavior，是社会控制 + 痛苦刺激，伦理双重扣分。8 分大题的结构就是：1 个 strength + evidence、1 个 weakness + evidence、结尾 balanced conclusion。</div>
 </section>
 <!-- ============ SECTION 7: THORNDIKE TO SKINNER ============ -->
 <section class="section" id="s7">
@@ -794,7 +1053,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     <div class="figure-caption">Figure 20.5 — A Skinner box (textbook Figure 20.5): loudspeaker and lights as antecedent stimuli, a response lever, a food dispenser, and an electrified grid.</div>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>这一节是一条「传承线」：<strong>Thorndike 的猫在迷箱里乱爬 → 偶然碰到开门闩 → 出去有吃的 → 下次更快开门</strong>——这叫 <strong>instrumental learning（工具性学习）</strong>，核心是 <strong>trial and error（试误）</strong>而不是「顿悟」。Thorndike 总结出 <strong>law of effect（效果律）</strong>：好后果→重复；坏后果→消失。<strong>Skinner</strong> 给它改名叫 <strong>operant conditioning</strong>——因为动物是在「操作（operate）」环境。Skinner 的立场也要会考：他只研究<strong>可直接观察的行为</strong>，拒绝研究「心智」——这是行为主义的科学化立场。斯金纳箱 = 一台自动投食+通电的「后果发生器」，让精确控制后果成为可能。</div>
+  <div class="cn-note"><strong>中文理解：</strong>这一节是一条「传承线」：<strong>Thorndike 的猫在迷箱里乱爬 → 偶然碰到开门闩 → 出去有吃的 → 下次更快开门</strong>，这叫 <strong>instrumental learning（工具性学习）</strong>，核心是 <strong>trial and error（试误）</strong>而不是「顿悟」。Thorndike 总结出 <strong>law of effect（效果律）</strong>：好后果→重复；坏后果→消失。<strong>Skinner</strong> 给它改名叫 <strong>operant conditioning</strong>：因为动物是在「操作（operate）」环境。Skinner 的立场也要会考：他只研究<strong>可直接观察的行为</strong>，拒绝研究「心智」，这是行为主义的科学化立场。斯金纳箱 = 一台自动投食+通电的「后果发生器」，让精确控制后果成为可能。</div>
 </section>
 
 <!-- ============ SECTION 8: ABC & FOUR CONSEQUENCES ============ -->
@@ -841,7 +1100,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
 
   <div class="xp-block">
     <h4>🎛️ Consequence classifier · 后果四分仪 <span class="xp-badge">亲身体验</span></h4>
-    <p class="xp-intro">课本 Activity 2 + Checkpoint Q2 的 11 个场景。两步判定法：<strong>①行为会重复吗？会 → reinforcement，不会 → punishment；②拿到了什么还是失去了什么？拿到 → positive，失去 → negative。</strong>小心 R− 和 P− 的陷阱——它们都涉及「不好的东西」，区别在于 R− 是<strong>移走坏东西来鼓励行为</strong>，P− 是<strong>拿走好东西来打击行为</strong>。</p>
+    <p class="xp-intro">课本 Activity 2 + Checkpoint Q2 的 11 个场景。两步判定法：<strong>①行为会重复吗？会 → reinforcement，不会 → punishment；②拿到了什么还是失去了什么？拿到 → positive，失去 → negative。</strong>小心 R− 和 P− 的陷阱：它们都涉及「不好的东西」，区别在于 R− 是<strong>移走坏东西来鼓励行为</strong>，P− 是<strong>拿走好东西来打击行为</strong>。</p>
     <div id="cc-quiz"></div>
     <div class="xp-controls"><button class="xp-btn" id="cc-final-btn" onclick="ccFinal()" style="display:none;">看总评</button></div>
     <div id="cc-result" class="xp-result"></div>
@@ -857,7 +1116,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     <p>Dog training is often based on the principles of operant conditioning. Using the different types of reinforcement and punishment, <strong>consider how you might go about training a dog for police search and rescue</strong>.</p>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>ABC 就是行为主义的「因果三段论」：<strong>前因（灯亮）→ 行为（按杠杆）→ 后果（食物/电击）</strong>。四种后果是本章<strong>最高频考点</strong>，判定口诀两步走：先看<strong>行为趋势</strong>（重复=reinforcement / 减少=punishment），再看<strong>刺激加减</strong>（获得=positive / 移除=negative）。特别注意：<strong>negative 不是「不好」</strong>，是数学意义上的「减去」——R−（移走电击→更爱按杠杆）和 P−（拿走玩具→捣乱减少）都涉及好/坏东西，但方向完全相反。punishment 的三连击也要会写：<strong>只是暂时压制、只教「不该做什么」没教「该做什么」、还会带来羞辱和焦虑恐惧</strong>——这是 evaluate 题的免费素材。</div>
+  <div class="cn-note"><strong>中文理解：</strong>ABC 就是行为主义的「因果三段论」：<strong>前因（灯亮）→ 行为（按杠杆）→ 后果（食物/电击）</strong>。四种后果是本章<strong>最高频考点</strong>，判定口诀两步走：先看<strong>行为趋势</strong>（重复=reinforcement / 减少=punishment），再看<strong>刺激加减</strong>（获得=positive / 移除=negative）。特别注意：<strong>negative 不是「不好」</strong>，是数学意义上的「减去」：R−（移走电击→更爱按杠杆）和 P−（拿走玩具→捣乱减少）都涉及好/坏东西，但方向完全相反。punishment 的三连击也要会写：<strong>只是暂时压制、只教「不该做什么」没教「该做什么」、还会带来羞辱和焦虑恐惧</strong>，这是evaluate题的免费素材。</div>
 </section>
 <!-- ============ SECTION 9: REINFORCERS & TOKEN ECONOMY ============ -->
 <section class="section" id="s9">
@@ -891,7 +1150,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     <p style="margin-bottom:0;">In pairs, discuss the key question: <strong>should we use token economies to promote desirable behaviour?</strong> Use concepts, theories and/or research studied in your psychology course.</p>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>两类强化物的区别一句话：<strong>primary 天生有效</strong>（食物/水/住所，满足基本需求）；<strong>secondary 靠「兑换」生效</strong>（钱本身没用，能换东西才有用）。<strong>Token economy = 行为主义的「积分商城」</strong>：代币是 secondary reinforcer，攒够了换 primary reinforcer；只在出现目标行为时发放——这就是 <strong>selective reinforcement（选择性强化）</strong>。star chart 就是最小的代币制。Paul &amp; Lentz (1977) 记住三个数字：<strong>84 名精神分裂症患者、11% vs 100% 需要药物治疗</strong>——证明代币制对行为症状有效（奇怪动作减少、自理与人际改善），但<strong>认知症状（妄想幻觉）无效</strong>——这是「适用边界」的完美素材。</div>
+  <div class="cn-note"><strong>中文理解：</strong>两类强化物的区别一句话：<strong>primary 天生有效</strong>（食物/水/住所，满足基本需求）；<strong>secondary 靠「兑换」生效</strong>（钱本身没用，能换东西才有用）。<strong>Token economy = 行为主义的「积分商城」</strong>：代币是 secondary reinforcer，攒够了换 primary reinforcer；只在出现目标行为时发放，这就是 <strong>selective reinforcement（选择性强化）</strong>。star chart 就是最小的代币制。Paul &amp; Lentz (1977) 记住三个数字：<strong>84 名精神分裂症患者、11% vs 100% 需要药物治疗</strong>，证明代币制对行为症状有效（奇怪动作减少、自理与人际改善），但<strong>认知症状（妄想幻觉）无效</strong>，这是「适用边界」的完美素材。</div>
 </section>
 
 <!-- ============ SECTION 10: SCHEDULES OF REINFORCEMENT ============ -->
@@ -957,7 +1216,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     <p style="margin-bottom:0;">Schedules of reinforcement are all around us: getting a treat each week we do household chores, being paid monthly by an employer, receiving a free drink if we collect a certain number of points at a café. <strong>In pairs, think of other ways in which our behaviour is reinforced using continuous and partial schedules of reinforcement.</strong></p>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>先记一个总原则：<strong>partial（部分）强化虽学得慢，但更抗消退</strong>——因为「不是每次都有」反而让动物更难判断强化已经停止。四象限记忆法：横轴看「按什么给」（时间= interval / 次数= ratio），竖轴看「固不固定」（fixed 固定 / variable 变化）。<strong>Fixed interval</strong>=期末冲刺型（时间快到才猛干）；<strong>Variable interval</strong>=随时待命型（不知何时被查，只能一直保持）；<strong>Fixed ratio</strong>=集章型（差一点就集满时最卖力）；<strong>Variable ratio</strong>=赌场型（永远不知道下一次会不会中）——<strong>最抗消退</strong>，所以老虎机和抽卡游戏让人停不下来。考题若问 <em>which schedule is most resistant to extinction and why</em>，答 variable ratio + 「行为仍会导致奖励但无法预测何时」。</div>
+  <div class="cn-note"><strong>中文理解：</strong>先记一个总原则：<strong>partial（部分）强化虽学得慢，但更抗消退</strong>：因为「不是每次都有」反而让动物更难判断强化已经停止。四象限记忆法：横轴看「按什么给」（时间= interval / 次数= ratio），竖轴看「固不固定」（fixed 固定 / variable 变化）。<strong>Fixed interval</strong>=期末冲刺型（时间快到才猛干）；<strong>Variable interval</strong>=随时待命型（不知何时被查，只能一直保持）；<strong>Fixed ratio</strong>=集章型（差一点就集满时最卖力）；<strong>Variable ratio</strong>=赌场型（永远不知道下一次会不会中），<strong>最抗消退</strong>，所以老虎机和抽卡游戏让人停不下来。考题若问 <em>which schedule is most resistant to extinction and why</em>，答 variable ratio + 「行为仍会导致奖励但无法预测何时」。</div>
 </section>
 
 <!-- ============ SECTION 11: EVALUATING OC ============ -->
@@ -971,7 +1230,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
       <tbody>
         <tr>
           <td><strong>Strength: scientific, controlled evidence</strong></td>
-          <td>Operant conditioning as an explanation of how we acquire behaviour is <strong>supported by highly controlled animal experiments</strong>. The rats and pigeons Skinner tested were observed in <strong>isolated boxes and cages to eliminate any other variables</strong> that could affect their behaviour other than the stimulus (food) being tested. This ensured that a <strong>cause-and-effect relationship could be made</strong> between the reinforcement and punishment given and the resulting behaviour. <strong>Photographs and videos were taken</strong> of the animals and their behaviours were <strong>precisely recorded by other observers</strong>. As only observable behaviour is measured, it can be argued that this is an <strong>objective measure</strong>. Moreover, such experiments can be <strong>replicated, allowing for reliability to be assessed</strong>.</td>
+          <td>Operant conditioning as an explanation of how we acquire behaviour is <strong>supported by highly controlled animal experiments</strong>. The rats and pigeons <strong>Skinner</strong> tested were observed in <strong>isolated boxes and cages to eliminate any other variables</strong> that could affect their behaviour other than the stimulus (food) being tested. This ensured that a <strong>cause-and-effect relationship could be made</strong> between the reinforcement and punishment given and the resulting behaviour. <strong>Photographs and videos were taken</strong> of the animals and their behaviours were <strong>precisely recorded by other observers</strong>. As only observable behaviour is measured, it can be argued that this is an <strong>objective measure</strong>. Moreover, such experiments can be <strong>replicated, allowing for reliability to be assessed</strong>.</td>
           <td>Objective, replicable, cause-and-effect — the full scientific package. Lead your essay with this strength.</td>
         </tr>
         <tr>
@@ -986,29 +1245,39 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
         </tr>
         <tr>
           <td><strong>Strength: explains a wide assortment of behaviours</strong></td>
-          <td>A major strength of operant conditioning is that it <strong>can explain a wide assortment of behaviours, from addiction to language acquisition</strong>. Skinner would argue that a child's correct utterances are positively reinforced: a child says <strong>'juice'</strong> and the parent <strong>smiles and gives the child some juice</strong> as a result. The child will find the outcome of saying this word <strong>rewarding</strong>, and this in turn will <strong>aid the child's language development</strong>.</td>
+          <td>A major strength of operant conditioning is that it <strong>can explain a wide assortment of behaviours, from addiction to language acquisition</strong>. <strong>Skinner</strong> would argue that a child's correct utterances are positively reinforced: a child says <strong>'juice'</strong> and the parent <strong>smiles and gives the child some juice</strong> as a result. The child will find the outcome of saying this word <strong>rewarding</strong>, and this in turn will <strong>aid the child's language development</strong>.</td>
           <td>Scope advantage over classical conditioning: OC handles voluntary, goal-directed behaviour — not just reflexes.</td>
         </tr>
         <tr>
           <td><strong>Wider issue: social control</strong></td>
-          <td>Operant conditioning <strong>can be used to modify undesirable behaviour</strong>. Behaviour modification aims to extinguish undesirable behaviour (by removing the reinforcer) and replace the original behaviour with a desirable behaviour and reinforce it. Behaviour modification has been used in a variety of contexts — in <strong>parenting</strong>, for example, a parent might praise a child for tidying their room or sharing their toys, or might reduce television time for fighting with siblings. Using knowledge of operant conditioning can be viewed as <strong>helping support skill-building and improve well-being</strong>; however it could also be viewed as a <strong>form of social control used to manipulate desired behaviour</strong>. However, rewards and sanctions are a part of everyday life, and many would argue they are <strong>necessary for society to function</strong>. Skinner described a <strong>utopian society where citizens' behaviour was managed by operant conditioning in his fictional publication <em>Walden Two</em></strong>. However, behavioural engineering may be used to <strong>restrict individual autonomy and freedom of choice, which could violate civil liberty</strong>.</td>
+          <td>Operant conditioning <strong>can be used to modify undesirable behaviour</strong>. Behaviour modification aims to extinguish undesirable behaviour (by removing the reinforcer) and replace the original behaviour with a desirable behaviour and reinforce it. Behaviour modification has been used in a variety of contexts — in <strong>parenting</strong>, for example, a parent might praise a child for tidying their room or sharing their toys, or might reduce television time for fighting with siblings. Using knowledge of operant conditioning can be viewed as <strong>helping support skill-building and improve well-being</strong>; however it could also be viewed as a <strong>form of social control used to manipulate desired behaviour</strong>. However, rewards and sanctions are a part of everyday life, and many would argue they are <strong>necessary for society to function</strong>. <strong>Skinner</strong> described a <strong>utopian society where citizens' behaviour was managed by operant conditioning in his fictional publication <em>Walden Two</em></strong>. However, behavioural engineering may be used to <strong>restrict individual autonomy and freedom of choice, which could violate civil liberty</strong>.</td>
           <td>Same double edge as CC's aversion therapy: who decides which behaviour to reinforce? <em>Walden Two</em> is the named example to quote.</td>
         </tr>
         <tr>
           <td><strong>Wider issue: reductionism</strong></td>
-          <td>Learning theorists such as Skinner are happy to <strong>explain all behaviour as an outcome of previous learning</strong>. We, like other learning theorists, would argue that we are organisms that behave the way we do due to <strong>the sum of our experiences</strong>. This is known as <strong>reductionism（还原论）</strong>. However, this approach <strong>ignores other influences on our behaviour, such as innate/biological factors, including genetic differences and instincts</strong>. It could be said that Skinner's observations <strong>only account for observable behaviours and do not account for any unobservable behaviours</strong> — for example <strong>mental and emotional states such as anger or happiness — making his explanations limited and oversimplified</strong>.</td>
+          <td>Learning theorists such as <strong>Skinner</strong> are happy to <strong>explain all behaviour as an outcome of previous learning</strong>. We, like other learning theorists, would argue that we are organisms that behave the way we do due to <strong>the sum of our experiences</strong>. This is known as <strong>reductionism（还原论）</strong>. However, this approach <strong>ignores other influences on our behaviour, such as innate/biological factors, including genetic differences and instincts</strong>. It could be said that <strong>Skinner's</strong> observations <strong>only account for observable behaviours and do not account for any unobservable behaviours</strong> — for example <strong>mental and emotional states such as anger or happiness — making his explanations limited and oversimplified</strong>.</td>
           <td>The classic Issues &amp; Debates paragraph: reducing rich behaviour to stimulus–response bonds throws away cognition, emotion and biology.</td>
         </tr>
         <tr>
           <td><strong>Weakness: ethics of animal research</strong></td>
-          <td>The use of laboratory experiments with animals in classical and operant conditioning <strong>raises a number of ethical issues</strong>. It could be argued that Skinner's research, for instance, <strong>caused unnecessary suffering</strong> to the rats and pigeons in his experiments because they needed to be <strong>starved to around 75 per cent of their normal weight</strong> to be sufficiently motivated to perform. This needs to be <strong>weighed against the benefits of the research</strong> and whether or not the ends justify the means. Others may argue that the research was justified as it <strong>furthered our understanding of the behaviour</strong>.</td>
+          <td>The use of laboratory experiments with animals in classical and operant conditioning <strong>raises a number of ethical issues</strong>. It could be argued that <strong>Skinner's</strong> research, for instance, <strong>caused unnecessary suffering</strong> to the rats and pigeons in his experiments because they needed to be <strong>starved to around 75 per cent of their normal weight</strong> to be sufficiently motivated to perform. This needs to be <strong>weighed against the benefits of the research</strong> and whether or not the ends justify the means. Others may argue that the research was justified as it <strong>furthered our understanding of the behaviour</strong>.</td>
           <td>The starvation detail (75% body weight) is the specific evidence — pair it with a cost–benefit judgement for full marks.</td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>评价 OC 同样是「强打辩论」套餐：<strong>强①</strong> 科学方法（隔离箱控制变量→因果、录像+多观察员→客观、可重复→信度）；<strong>强②</strong> 应用广（token economy 用于精神医学/临床/教育；Ayllon &amp; Milan 1979 综述有效——但注意三连但书：<strong>效果短暂、不出机构、有侵犯人权之嫌</strong>）；<strong>强③</strong> 解释面宽（从成瘾到语言习得——「juice」例子：孩子说 juice 妈妈微笑递 juice，正确发音被正强化）；<strong>弱①</strong> 生态效度（箱子里不自然）+ 物种跳跃（老鼠试误 vs 人类解决问题）；<strong>弱②</strong> 动物伦理（饿到标准体重的 75% 才肯配合实验——写出这个数字）；<strong>辩论①</strong> social control（行为矫正 vs 操纵；Skinner 的乌托邦小说 <em>Walden Two</em> 是点名素材）；<strong>辩论②</strong> reductionism（一切归因于经历的总和，忽略基因/本能/愤怒快乐等内心状态——「limited and oversimplified」是课本原话）。</div>
+  <h4>Evidence card — 五个必须记住的研究（名字 + 年份 → 结果 → 对应概念 → 限制）</h4>
+<table class="ev-table">
+<tr><th style="width:20%">Source（来源）</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Skinner's animal experiments</strong></td><td>Rats and pigeons in isolated boxes; behaviour changed with reinforcement and punishment, recorded by other observers.</td><td>OC: consequences control voluntary behaviour.</td><td>Artificial setting; species jump (trial-and-error vs problem-solving).</td></tr>
+<tr><td><strong>Paul and Lentz (1977)</strong></td><td>84 patients with schizophrenia in a token economy; bizarre motor behaviours and self-care improved; 11% of the token economy group needed drug treatment vs 100% of the control group.</td><td>Token economy works for some symptoms (applied support).</td><td>No effect on delusions, hallucinations or hostile behaviour; benefits short-lived and do not generalise beyond the institution.</td></tr>
+<tr><td><strong>Ayllon and Milan (1979)</strong></td><td>Reviewed token economy programmes — successful at promoting behaviours such as keeping rules and controlling aggression.</td><td>OC applied in psychiatry, clinical psychology and education.</td><td>Short-lived benefits; human rights concerns.</td></tr>
+<tr><td><strong>Skinner (1948)</strong></td><td>Six of eight pigeons developed superstitious rituals when food arrived every 15 seconds whatever they did.</td><td>A consequence alone can shape behaviour.</td><td>Small number; pigeons are unlike humans.</td></tr>
+<tr><td><strong>Skinner's 'juice' example</strong>（语言习得）</td><td>A child says "juice" and is given juice; the word is positively reinforced and used more.</td><td>OC explains a wide assortment of behaviours.</td><td>Illustrative example, not a controlled study.</td></tr>
+</table>
+
+  <div class="cn-note"><strong>中文理解：</strong>评价 OC 同样是「强打辩论」套餐：<strong>强①</strong> 科学方法（隔离箱控制变量→因果、录像+多观察员→客观、可重复→信度）；<strong>强②</strong> 应用广（token economy 用于精神医学/临床/教育；Ayllon &amp; Milan 1979 综述有效，但注意三连但书：<strong>效果短暂、不出机构、有侵犯人权之嫌</strong>）；<strong>强③</strong> 解释面宽（从成瘾到语言习得：「juice」例子：孩子说「juice」，妈妈微笑递上 juice，正确发音被正强化）；<strong>弱①</strong> 生态效度（箱子里不自然）+ 物种跳跃（老鼠靠试误，人类靠解决问题）；<strong>弱②</strong> 动物伦理（饿到标准体重的 75% 才肯配合实验，写出这个数字）；<strong>辩论①</strong> social control（是行为矫正还是操纵；Skinner 的乌托邦小说 <em>Walden Two</em> 是点名素材）；<strong>辩论②</strong> reductionism（一切归因于经历的总和，忽略基因/本能/愤怒快乐等内心状态，「limited and oversimplified」是课本原话）。</div>
 </section>
 <!-- ============ SECTION 12: SKINNER 1948 ============ -->
 <section class="section" id="s12">
@@ -1060,7 +1329,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     </table>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>这个研究妙在「<strong>什么都不要求，迷信自己长出来</strong>」：食物按固定间隔自动掉落，和鸽子的行为毫无关系——但 8 只里有 6 只发展出了固定「仪式」（转圈、顶墙角、甩头、钟摆、刷地）。原理是 <strong>accidental reinforcement（偶然强化）</strong>：掉食物前一瞬间你碰巧在做什么，那个动作就被强化了。人mirror：比赛带的吉祥物、考好运穿的衣服——赢了那次你正巧带着它，它就被「强化」进你的仪式库。考试三件套：<strong>样本与泛化</strong>（8 只太少 + 鸽子不会像人类那样理性思考，不宜泛化）；<strong>控制与信度</strong>（标准化时间程序 5s/15s/2min + 两名观察员完美一致 = inter-rater reliability）；<strong>伦理</strong>（饿到健康体重 75%——但减到只用 8 只以最小化伤害）。这和 §11 的 OC 评价互相呼应，数位要记牢：<strong>6/8、15 秒、2 分钟、75%</strong>。</div>
+  <div class="cn-note"><strong>中文理解：</strong>这个研究妙在「<strong>什么都不要求，迷信自己长出来</strong>」：食物按固定间隔自动掉落，和鸽子的行为毫无关系，但 8 只里有 6 只发展出了固定「仪式」（转圈，顶墙角，甩头，钟摆，刷地）。原理是 <strong>accidental reinforcement（偶然强化）</strong>：掉食物前一瞬间你碰巧在做什么，那个动作就被强化了。人mirror：比赛带的吉祥物、考好运穿的衣服：赢了那次你正巧带着它，它就被「强化」进你的仪式库。考试三件套：<strong>样本与泛化</strong>（8 只太少 + 鸽子不会像人类那样理性思考，不宜泛化）；<strong>控制与信度</strong>（标准化时间程序 5s/15s/2min + 两名观察员完美一致 = inter-rater reliability）；<strong>伦理</strong>（饿到健康体重 75%，但减到只用 8 只以最小化伤害）。这和 §11 的 OC 评价互相呼应，数位要记牢：<strong>6/8 · 15 秒 · 2 分钟 · 75%</strong>。</div>
 </section>
 
 <!-- ============ SECTION 13: SOCIAL LEARNING THEORY ============ -->
@@ -1089,7 +1358,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     <p style="margin-bottom:0;"><strong>课本例子</strong>: If a younger sibling is watching their older sibling eat their lunch and they get <strong>praised for not making a mess</strong>, they are more likely to copy this behaviour. They are <strong>unlikely to copy</strong> a behaviour that has previously been punished — for example an older sibling eating their lunch <strong>with their mouth open</strong>.</p>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>SLT 的分水岭在于<strong>认知进来了</strong>：CC/OC 里的学习者是「被动接收」，SLT 的学习者会<strong>注意→记住→评估</strong>再决定抄不抄。两个 model 别混：<strong>model</strong> 是「被观察示范的人」（泛指），<strong>role model</strong> 是「你认同并愿意模仿的重要他人」（父母/老师/偶像）。模仿的三种加分条件：<strong>同性别、有地位/权力、被 admire</strong>。<strong>Vicarious reinforcement 替代强化</strong>是高频考点——注意严格定义：<strong>奖励没有直接给你</strong>，你只是看到 role model 因某行为被奖励（哥哥吃饭干净被夸→弟弟也学）；看到被罚就不抄（哥哥张嘴嚼被骂→弟弟不学）。一句话：<strong>learn from the successes or mistakes of others</strong>。</div>
+  <div class="cn-note"><strong>中文理解：</strong>SLT 的分水岭在于<strong>认知进来了</strong>：CC/OC 里的学习者是「被动接收」，SLT 的学习者会<strong>注意→记住→评估</strong>再决定抄不抄。两个model别混：<strong>model</strong> 是「被观察示范的人」（泛指），<strong>role model</strong> 是「你认同并愿意模仿的重要他人」（父母/老师/偶像）。模仿的三种加分条件：<strong>同性别、有地位/权力、被 admire</strong>。<strong>Vicarious reinforcement 替代强化</strong>是高频考点，注意严格定义：<strong>奖励没有直接给你</strong>，你只是看到榜样（role model）因某行为被奖励（哥哥吃饭干净被夸→弟弟也学）；看到被罚就不抄（哥哥张嘴嚼被骂→弟弟不学）。一句话：<strong>learn from the successes or mistakes of others</strong>。</div>
 </section>
 
 <!-- ============ SECTION 14: FOUR STAGES ============ -->
@@ -1154,7 +1423,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     </div>
     <div class="compare-card">
       <h4>Reproduction（再现）</h4>
-      <p>Reproduction involves <strong>imitation</strong>（模仿——copying a behaviour that has been observed and remembered）of the modelled behaviour. Here Bandura made it clear that factors such as the <strong>physical capabilities of the individual can affect whether the behaviour can be imitated</strong>. If the behaviour is <strong>beyond our capabilities, then it cannot be reproduced</strong>.</p>
+      <p>Reproduction involves <strong>imitation</strong>（模仿：copying a behaviour that has been observed and remembered）of the modelled behaviour. Here Bandura made it clear that factors such as the <strong>physical capabilities of the individual can affect whether the behaviour can be imitated</strong>. If the behaviour is <strong>beyond our capabilities, then it cannot be reproduced</strong>.</p>
     </div>
     <div class="compare-card green">
       <h4>Motivation（动机）</h4>
@@ -1162,7 +1431,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     </div>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>四阶段口诀 <strong>ARRM</strong>（Attention 注意 → Retention 保持 → Reproduction 再现 → Motivation 动机），前两关是「输入」（看见了吗？记住了吗？），后两关是「输出」（做得到吗？想不想做？）。<strong>任何一关掉链子，学习就不会发生</strong>——这是 describe 题的四个采分点。三种动机要分清：<strong>intrinsic</strong> = 活动本身爽（学爸爸的样子感觉「更像个大人」）；<strong>extrinsic</strong> = 有形奖品（奖杯奖牌）；<strong>vicarious</strong> = 看别人拿奖励（自己没拿，但心想「我那样做也能拿到」）。易错提醒：<strong>vicarious reinforcement 出现在 motivation 阶段</strong>——它是一种动机来源，不是一个独立阶段。</div>
+  <div class="cn-note"><strong>中文理解：</strong>四阶段口诀 <strong>ARRM</strong>（Attention 注意 → Retention 保持 → Reproduction 再现 → Motivation 动机），前两关是「输入」（看见了吗？记住了吗？），后两关是「输出」（做得到吗？想不想做？）。<strong>任何一关掉链子，学习就不会发生</strong>，这是describe题的四个采分点。三种动机要分清：<strong>intrinsic</strong> = 活动本身爽（学爸爸的样子感觉「更像个大人」）；<strong>extrinsic</strong> = 有形奖品（奖杯奖牌）；<strong>vicarious</strong> = 看别人拿奖励（自己没拿，但心想「我那样做也能拿到」）。易错提醒：<strong>vicarious reinforcement 出现</strong>：它是一种动机来源，不是一个独立阶段。</div>
 </section>
 
 <!-- ============ SECTION 15: EVALUATING SLT ============ -->
@@ -1181,7 +1450,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
         </tr>
         <tr>
           <td><strong>Strength: recognises cognition &amp; individual differences</strong></td>
-          <td><strong>Unlike classical and operant conditioning, social learning theory does allow for individual differences and acknowledges that cognitive and motivational factors can influence behaviour</strong>, as reflected in the four processes suggested by Bandura — through attention, retention, reproduction and motivation.</td>
+          <td><strong>Unlike classical and operant conditioning, social learning theory does allow for individual differences and acknowledges that cognitive and motivational factors can influence behaviour</strong>, as reflected in the four processes suggested by <strong>Bandura</strong> — through attention, retention, reproduction and motivation.</td>
           <td>SLT's structural advantage over CC/OC in this topic: the learner is a thinker, not a reflex machine.</td>
         </tr>
         <tr>
@@ -1196,12 +1465,12 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
         </tr>
         <tr>
           <td><strong>Strength: real-life application (media regulation)</strong></td>
-          <td>Social learning theory has <strong>real-life application</strong>. During the 1960s, television was becoming commonplace in households and there was concern that children would be exposed to violent and age-inappropriate content. Social learning theory and Bandura's research informs us that <strong>children may learn from watching behaviour on television, so they should be protected with censorship regulations, such as age certification and pin-protected viewing</strong>.</td>
+          <td>Social learning theory has <strong>real-life application</strong>. During the 1960s, television was becoming commonplace in households and there was concern that children would be exposed to violent and age-inappropriate content. Social learning theory and <strong>Bandura's</strong> research informs us that <strong>children may learn from watching behaviour on television, so they should be protected with censorship regulations, such as age certification and pin-protected viewing</strong>.</td>
           <td>The theory shaped broadcasting policy — age ratings and parental controls rest partly on SLT logic.</td>
         </tr>
         <tr>
           <td><strong>Biological support: Olsson and Phelps (2007)</strong></td>
-          <td>There is also <strong>biological evidence for observational learning</strong>. Andreas Olsson and Elizabeth <strong>Phelps (2007)</strong> showed <strong>11 participants</strong> a short film clip of someone receiving a <strong>mild electric shock when a coloured square appeared</strong>. Using an <strong>fMRI brain scan</strong>, they showed that the <strong>amygdala was more active when witnessing the film and when they were shown the same coloured square and expecting to receive the same shock</strong>. This gives biological evidence that participants had <strong>learned to fear the shock that they had witnessed</strong>.</td>
+          <td>There is also <strong>biological evidence for observational learning</strong>. Andreas <strong>Olsson</strong> and Elizabeth <strong>Phelps (2007)</strong> showed <strong>11 participants</strong> a short film clip of someone receiving a <strong>mild electric shock when a coloured square appeared</strong>. Using an <strong>fMRI brain scan</strong>, they showed that the <strong>amygdala was more active when witnessing the film and when they were shown the same coloured square and expecting to receive the same shock</strong>. This gives biological evidence that participants had <strong>learned to fear the shock that they had witnessed</strong>.</td>
           <td>Watched fear becomes real, measurable fear — the amygdala data shows observational learning has a physical trace. Numbers: 11 participants, fMRI, amygdala.</td>
         </tr>
         <tr>
@@ -1211,18 +1480,83 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
         </tr>
         <tr>
           <td><strong>Supporting correlation: Prot et al. (2014) — and the challenge: Charlton (2000)</strong></td>
-          <td>In a <strong>large-scale study of media use across seven different countries</strong>, Sara <strong>Prot et al. (2014)</strong> found a <strong>positive correlation between prosocial media（亲社会媒体——media that encourages helpful or appropriate behaviour）use and prosocial behaviour</strong>. It could be suggested that people who engage with prosocial media are more likely to imitate prosocial behaviour. However, <strong>Tony Charlton (2000)</strong> conducted a <strong>natural experiment to observe the behaviour of children on the remote island of Saint Helena before and after the introduction of television</strong>. He found that there was <strong>no change in the children's behaviour, which questions the credibility of social learning theory</strong> because the children did not imitate role models on television.</td>
+          <td>In a <strong>large-scale study of media use across seven different countries</strong>, Sara <strong>Prot et al. (2014)</strong> found a <strong>positive correlation between prosocial media（亲社会媒体：media that encourages helpful or appropriate behaviour）use and prosocial behaviour</strong>. It could be suggested that people who engage with prosocial media are more likely to imitate prosocial behaviour. However, <strong>Tony Charlton (2000)</strong> conducted a <strong>natural experiment to observe the behaviour of children on the remote island of Saint Helena before and after the introduction of television</strong>. He found that there was <strong>no change in the children's behaviour, which questions the credibility of social learning theory</strong> because the children did not imitate role models on television.</td>
           <td>The supporting–challenging pair: Prot's correlation fits SLT; Charlton's island result breaks it. Hold both for a balanced evaluation. (<strong>Prot et al.</strong> 2014 is discussed further as a contemporary study.)</td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>SLT 的评价弹药分三层。<strong>方法层</strong>：实验室科学（信度+因果）vs 人工场景（生态效度低）——一体两面一张卡写完；<strong>独有优势</strong>：只有 SLT 承认认知和个体差异（四阶段就是证据）。<strong>证据层</strong>（背年份数组 <strong>1961/1963/1965</strong>）：同性别真人榜样→攻击模仿；电影甚至卡通版也会被模仿（1963）；榜样被罚就不抄、但给奖励就抄（1965）。加分证据：<strong>Olsson &amp; Phelps (2007)</strong>——11 名被试看别人被电击，fMRI 显示<strong>杏仁核激活</strong>（观察习得的恐惧有生理痕迹）；动物证据：<strong>Mineka &amp; Cook (1988)</strong> 笼养猴看野猴怕蛇后也怕蛇、<strong>Nicol &amp; Pope (1999)</strong> 鸡更愿意模仿<strong>优势个体</strong>啄键（支持 role model 地位效应）。<strong>挑战证据</strong>：<strong>Charlton (2000)</strong> 圣赫勒拿岛装电视前后儿童行为无变化——直接质疑 SLT；与之相对 <strong>Prot et al. (2014)</strong> 七国大样本发现亲社会媒体与亲社会行为正相关。<strong>考试策略：把 Prot 和 Charlton 配对写</strong>，一正一反，balance 满分。</div>
+  <h4>Evidence card — 八个必须记住的研究（名字 + 年份 → 结果 → 对应概念 → 限制）</h4>
+<table class="ev-table">
+<tr><th style="width:20%">Source（来源）</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Bandura, Ross and Ross (1961)</strong></td><td>Children imitated the aggressive behaviour of a same-sex adult model.</td><td>Modelling and imitation (ARRM).</td><td>Nursery laboratory setting; aggression only.</td></tr>
+<tr><td><strong>Bandura, Ross and Ross (1963)</strong></td><td>Children copied aggression modelled on film and even in a cartoon version.</td><td>Vicarious learning through media.</td><td>Same laboratory setting.</td></tr>
+<tr><td><strong>Bandura (1965)</strong></td><td>Children were less likely to copy a model who was punished, but copied again when a reward was offered.</td><td>Vicarious punishment and reinforcement; motivation.</td><td>Laboratory setting.</td></tr>
+<tr><td><strong>Olsson and Phelps (2007)</strong></td><td>11 participants; fMRI showed the amygdala was more active when watching someone shocked for a coloured square, and when later seeing that square.</td><td>Observational fear learning leaves a biological trace.</td><td>Very small sample; laboratory.</td></tr>
+<tr><td><strong>Mineka and Cook (1988)</strong></td><td>Captive rhesus monkeys with no fear of snakes learned fear after watching wild monkeys react with alarm.</td><td>Observational learning in animals.</td><td>Animal evidence; species difference.</td></tr>
+<tr><td><strong>Nicol and Pope (1999)</strong></td><td>Chickens copied key-pecking more from a dominant flock member than from a subordinate one.</td><td>The status of the role model matters.</td><td>Animal evidence; simple task.</td></tr>
+<tr><td><strong>Prot et al. (2014)</strong></td><td>Seven countries: positive correlation between prosocial media use and prosocial behaviour.</td><td>SLT applied to media.</td><td>Correlation, so cause cannot be shown.</td></tr>
+<tr><td><strong>Charlton (2000)</strong></td><td>Saint Helena: no change in children's behaviour after television was introduced.</td><td>Challenges SLT: children did not imitate TV role models.</td><td>Natural experiment; one island.</td></tr>
+</table>
+
+  <div class="cn-note"><strong>中文理解：</strong>SLT 的评价弹药分三层。<strong>方法层</strong>：实验室科学（信度+因果）vs 人工场景（生态效度低），一体两面一张卡写完；<strong>独有优势</strong>：只有 SLT 承认认知和个体差异（四阶段就是证据）。<strong>证据层</strong>（背年份数组 <strong>1961/1963/1965</strong>）：同性别真人榜样→攻击模仿；电影甚至卡通版也会被模仿（1963）；榜样被罚就不抄、但给奖励就抄（1965）。加分证据：<strong>Olsson &amp; Phelps (2007)</strong>：11 名被试看别人被电击，fMRI 显示<strong>杏仁核激活</strong>（观察习得的恐惧有生理痕迹）；动物证据：<strong>Mineka &amp; Cook (1988)</strong> 笼养猴看野猴怕蛇后也怕蛇、<strong>Nicol &amp; Pope (1999)</strong> 鸡更愿意模仿<strong>优势个体</strong>啄键（支持榜样的地位效应）。<strong>挑战证据</strong>：<strong>Charlton (2000)</strong> 圣赫勒拿岛装电视前后儿童行为无变化，直接质疑 SLT；与之相对 <strong>Prot et al. (2014)</strong> 七国大样本发现亲社会媒体与亲社会行为正相关。<strong>考试策略：把 Prot 和 Charlton 配对写</strong>，一正一反，balance 满分。</div>
+
+<div class="drag-quiz">
+  <p class="dq-head">🧩 Which theory explains it? · 三大理论归位</p>
+  <p class="dq-sub">Read each scenario, then drag it to the theory that explains it. 放对才出 why，放错只抖动。</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="cc" data-why="经典条件反射：开罐器的声音（原本中性）和食物反复配对后成为 CS，猫跑过来是 CR。这里没有后果在塑造行为，起作用的是两个刺激的配对。">A cat runs to the kitchen when it hears the can opener.</div>
+    <div class="dq-card" data-answer="oc" data-why="操作条件反射：拿走休息时间（移除愉快刺激）让行为减少，这是 negative punishment。行为的变化来自它自己的后果。">A child stops shouting in class after losing break time each time they shout.</div>
+    <div class="dq-card" data-answer="slt" data-why="社会学习理论：观察榜样并模仿，不需要自己先被强化。榜样是同性的家人，模仿更容易发生。">A boy copies the way his older brother holds a cricket bat.</div>
+    <div class="dq-card" data-answer="cc" data-why="经典条件反射：医院的气味原本中性，和不适反复配对后成为 CS，恶心是 CR。">A girl feels sick at the smell of a hospital after a bad treatment there.</div>
+    <div class="dq-card" data-answer="oc" data-why="操作条件反射：坐下之后出现零食，坐下的频率上升，这是 positive reinforcement。">A dog sits more often because it gets a treat each time it sits.</div>
+    <div class="dq-card" data-answer="slt" data-why="社会学习理论：表姐被表扬，观察者看到榜样的后果，这是 vicarious reinforcement。">A teenager starts volunteering after seeing her aunt praised for volunteering.</div>
+    <div class="dq-card" data-answer="cc" data-why="经典条件反射：餐厅（NS）和生病（UCR）配对后成为 CS，回避是 CR。">A man avoids a restaurant where he once got food poisoning.</div>
+    <div class="dq-card" data-answer="oc" data-why="操作条件反射：移除了不愉快刺激，啄键行为增加，这是 negative reinforcement。">A pigeon pecks a key because pecking has turned off an electric shock.</div>
+    <div class="dq-card" data-answer="oc" data-why="操作条件反射：掌声和关注是正强化，直接加在「说 please」这个行为之后。它和 SLT 的区别在于：这里是自己的行为立刻得到后果，不是看别人。">A toddler says "please" more often because everyone claps when she does.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="cc"><h5>Classical conditioning</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="oc"><h5>Operant conditioning</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="slt"><h5>Social learning theory</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
+  <div class="green-box">
+    <h4>✅ Close the loop — back to Nia and Biscuit</h4>
+    <p>Look back at the s0 scenario. Three events, three theories, three pieces of evidence. Nia's fear is <strong>classical conditioning</strong>（狗和惊吓配对，<strong>Watson and Rayner (1920)</strong> 的 Little Albert 是同一个机制）；Biscuit 坐下等鸡肉是 <strong>operant conditioning</strong>（正强化，<strong>Paul and Lentz (1977)</strong> 的token economy用的是同一条逻辑）；Nia 学表姐摸狗是 <strong>social learning theory</strong>（观察榜样，<strong>Bandura, Ross and Ross (1961)</strong> 的结果）。</p>
+    <p><strong>Reflect：</strong>If you had to treat Nia's fear, which therapy would you choose, and which evidence would you cite? 回到 §6 和 §11 的evidence card找答案：systematic desensitisation，<strong>Capafóns et al. (1998)</strong> 显示它降低了飞行恐惧。</p>
+  </div>
 </section>
 <!-- ============ SECTION 16: CHECKPOINT & EXAM PRACTICE ============ -->
 <section class="section" id="s16">
   <h2>16. Checkpoint &amp; Exam Practice（自测与考试练习）</h2>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>Classical conditioning</h4>
+      <p><strong>What changes behaviour：</strong>two stimuli are paired.</p>
+      <p><strong>Key terms：</strong>UCS · UCR · NS · CS · CR · generalisation · discrimination · extinction · spontaneous recovery.</p>
+      <p><strong>Evidence：</strong>Pavlov's dogs · Watson and Rayner (1920) · Capafóns et al. (1998).</p>
+      <p><strong>Exam shape：</strong>2-mark term questions; evaluation comes inside 8-mark questions.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>Operant conditioning</h4>
+      <p><strong>What changes behaviour：</strong>the consequence that follows it.</p>
+      <p><strong>Key terms：</strong>ABC model · R+ · R− · P+ · P− · primary and secondary reinforcers · token economy · four schedules.</p>
+      <p><strong>Evidence：</strong>Skinner's boxes · Paul and Lentz (1977) · Ayllon and Milan (1979) · Skinner (1948) pigeons.</p>
+      <p><strong>Exam shape：</strong>2-mark terms and scenario 8-mark questions.</p>
+    </div>
+    <div class="compare-card">
+      <h4>Social learning theory</h4>
+      <p><strong>What changes behaviour：</strong>watching a model and copying.</p>
+      <p><strong>Key terms：</strong>modelling · role models · vicarious reinforcement and punishment · ARRM (attention, retention, reproduction, motivation).</p>
+      <p><strong>Evidence：</strong>Bandura, Ross and Ross (1961, 1963) · Bandura (1965) · Olsson and Phelps (2007) · Charlton (2000).</p>
+      <p><strong>Exam shape：</strong>2-mark terms and an 8-mark assess question.</p>
+    </div>
+  </div>
 
   <h3>Checkpoint — the textbook quick-fire（课本 Checkpoint）</h3>
   <div class="checkpoint">
@@ -1245,7 +1579,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
   <h3>Exam practice — the real thing（真题演练）</h3>
 
   <div class="exam-practice">
-    <h4>Question 1 — Rhea and the star chart（操作条件反射 apply 题）</h4>
+    <h4>Question 1 — Rhea and the star chart（操作条件反射apply题）</h4>
     <p style="font-style:italic;">Rhea has recently started to pinch her brother. Her mother uses operant conditioning to teach Rhea not to pinch her brother. Every day that Rhea does not pinch her brother their mother gives her a star on a star chart. Once Rhea has ten stars on the star chart she can have a biscuit.</p>
     <p><strong>(a)</strong> Identify the <strong>primary reinforcer</strong> that Rhea's mother uses with Rhea. <span class="syl-tag ao1">AO1</span> (1 mark)</p>
     <p><strong>(b)</strong> Rhea no longer pinches her brother, but she recently started to pinch the family pet cat. Rhea's mother took away her favourite toy for a day as a punishment. <strong>State the type of punishment</strong> that Rhea's mother used. <span class="syl-tag ao1">AO1</span> (1 mark)</p>
@@ -1265,7 +1599,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
   </div>
 
   <div class="exam-practice">
-    <h4 style="margin-top:0;">Question 2 — Aanya and the bread（社会学习理论 describe 题）</h4>
+    <h4 style="margin-top:0;">Question 2 — Aanya and the bread（社会学习理论describe题）</h4>
     <p style="font-style:italic;">Aanya has seen her father make bread several times. Her mother always thanks Aanya's father by cooking his favourite meal after he has baked the bread. Aanya has made bread for the first time. She feels a sense of achievement and has decided to make bread for the family every week. <strong>Describe, using social learning theory, why Aanya makes her family bread.</strong> (4 marks)</p>
   </div>
   <div class="summary-card-header" onclick="toggleSummary(this)">
@@ -1303,7 +1637,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     </ol>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>三道真题对应三种题型。<strong>Q1a</strong> 认准 primary reinforcer = <strong>饼干</strong>（star 是 secondary，能换饼干才有效）；<strong>Q1b</strong> 拿走玩具 = <strong>negative punishment</strong>；<strong>Q1c</strong> 用课本原文三连：<strong>只教不该做什么、只是暂时压制、带来羞辱焦虑</strong>。<strong>Q2</strong> 是标准 ARRM describe：每点 1 分，<strong>必须把场景细节焊在术语上</strong>（看了几次=attention+retention；第一次成功做出=reproduction；妈妈的感谢饭=vicarious reinforcement，成就感=intrinsic motivation）。<strong>Q3</strong> 8 分题直接用 §6 的表格骨架：<strong>强（实验支持）→ 转折（Albert 特殊性）→ 强（治疗应用）→ 弱（范围窄+忽略认知与生物）→ nurture 辩论 → 伦理 → balanced conclusion</strong>。评分核心是 AO3：每个点都要 <strong>point + evidence + 为什么这个 evidence 支持/削弱</strong>。</div>
+  <div class="cn-note"><strong>中文理解：</strong>三道真题对应三种题型。<strong>Q1a</strong> 认准 primary reinforcer = <strong>饼干</strong>（star 是 secondary，能换饼干才有效）；<strong>Q1b</strong> 拿走玩具 = <strong>negative punishment</strong>；<strong>Q1c</strong> 用课本原文三连：<strong>只教不该做什么、只是暂时压制、带来羞辱焦虑</strong>。<strong>Q2</strong> 是标准 ARRM describe：每点 1 分，<strong>必须把场景细节焊在术语上</strong>（看了几次=attention+retention；第一次成功做出=reproduction；妈妈的感谢饭=vicarious reinforcement，成就感=intrinsic motivation）。<strong>Q3</strong> 8 分题直接用 §6 的表格骨架：<strong>强（实验支持）→ 转折（Albert 特殊性）→ 强（治疗应用）→ 弱（范围窄+忽略认知与生物）→ nurture 辩论 → 伦理 → balanced conclusion</strong>。评分核心是 AO3：每个点都要 <strong>point + evidence + 为什么这个evidence支持/削弱</strong>。</div>
 </section>
 
 <!-- ============ SECTION 17: KEY TERMS ============ -->
@@ -1343,7 +1677,7 @@ body.dark .q-option.chosen-bad { border-color: #ef5350; background: rgba(220,38,
     <div class="glossary-item"><div class="term">Reductionism <span class="zh">还原论</span></div><div class="def">Explaining behaviour only as the sum of previous learning (Skinner) — ignores innate factors, cognition and emotional states.</div></div>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>30 个术语分三族记：<strong>CC 族</strong>（NS/UCS/CR + 四现象 + higher-order）——核心是「联结」；<strong>OC 族</strong>（law of effect、ABC、4 后果、强化物、4 程序、迷信）——核心是「后果」；<strong>SLT 族</strong>（modelling、role model、vicarious reinforcement、ARRM、两种动机）——核心是「观察」。最高频的混三点：① <strong>NS→CS / UCR→CR</strong>（改名规则）；② <strong>R− vs P−</strong>（都是拿走东西，看行为变多变少）；③ <strong>vicarious reinforcement 位置</strong>（SLT 的动机来源，不是独立阶段）。define 题直接按英文 def 作答。</div>
+  <div class="cn-note"><strong>中文理解：</strong>30 个术语分三族记：<strong>CC 族</strong>（NS/UCS/CR + 四现象 + higher-order），核心是「联结」；<strong>OC 族</strong>（law of effect · ABC · 4 后果 · 强化物 · 4 程序 · 迷信），核心是「后果」；<strong>SLT 族</strong>（modelling · role model · vicarious reinforcement · ARRM · 两种动机），核心是「观察」。最高频的混三点：① <strong>NS→CS / UCR→CR</strong>（改名规则）；② <strong>R− vs P−</strong>（都是拿走东西，看行为变多变少）；③ <strong>vicarious reinforcement 位置</strong>（SLT 的动机来源，不是独立阶段）。define 题直接按英文定义作答。</div>
 </section>
 
 
@@ -1433,10 +1767,10 @@ function adjustFontSize(delta) {
 
 /* ============ Phenomenon quiz (§5) ============ */
 var PH_DATA = {
-  a: { correct: 'ext', label: 'Extinction（消退）', why: ' cupboard door (CS) 反复单独出现、不再伴随食物 (UCS)——CR（跑过来）逐渐消失。这正是 extinction 的定义：CS 持续单独呈现导致联结解离。' },
-  b: { correct: 'gen', label: 'Stimulus generalisation（刺激泛化）', why: ' 被「大红气球」吓到后，连「粉色、紫色气球」也怕——类似刺激引发同一恐惧反应，与 CS 越相似反应越强。' },
-  c: { correct: 'dis', label: 'Stimulus discrimination（刺激辨别）', why: ' 只对「蚯蚓」害怕，外形相似的毛毛虫、蛞蝓都不怕——CR 只针对特定 CS，其他刺激「分得清」。' },
-  d: { correct: 'rec', label: 'Spontaneous recovery（自发恢复）', why: ' 小时候的恐惧曾经消退（成年后能吃鱼），一次配对（吃鱼又吐）后恐惧迅速复活——消退后的加速重学，extinction ≠ unlearning。' }
+  a: { correct: 'ext', label: 'Extinction（消退）', why: ' cupboard door (CS) 反复单独出现、不再伴随食物 (UCS)，CR（跑过来）逐渐消失。这正是extinction的定义：CS 持续单独呈现导致联结解离。' },
+  b: { correct: 'gen', label: 'Stimulus generalisation（刺激泛化）', why: ' 被「大红气球」吓到后，连「粉色、紫色气球」也怕，类似刺激引发同一恐惧反应，与 CS 越相似反应越强。' },
+  c: { correct: 'dis', label: 'Stimulus discrimination（刺激辨别）', why: ' 只对「蚯蚓」害怕，外形相似的毛毛虫、蛞蝓都不怕，CR 只针对特定 CS，其他刺激「分得清」。' },
+  d: { correct: 'rec', label: 'Spontaneous recovery（自发恢复）', why: ' 小时候的恐惧曾经消退（成年后能吃鱼），一次配对（吃鱼又吐）后恐惧迅速复活，消退后的加速重学，extinction ≠ unlearning。' }
 };
 var phenChoices = {};
 function toggleReveal(id) {
@@ -1467,7 +1801,7 @@ function phenFinal() {
   var score = Object.keys(phenChoices).filter(function(k){ return phenChoices[k]; }).length;
   var box = document.getElementById('phen-result');
   box.className = 'xp-result show ' + (score >= 3 ? 'ok' : 'warn');
-  box.innerHTML = '<p class="xp-verdict">' + (score === 4 ? '🏆 4/4 全对！四现象已经内化。' : (score >= 3 ? '👍 ' + score + '/4——错的那条再读一遍判定口诀。' : score + '/4——回到上面的判定口诀重读一遍：「像不像 / 分得清 / 断供了 / 复活了」。')) + '</p>';
+  box.innerHTML = '<p class="xp-verdict">' + (score === 4 ? '🏆 4/4 全对！四现象已经内化。' : (score >= 3 ? '👍 ' + score + '/4：错的那条再读一遍判定口诀。' : score + '/4：回到上面的判定口诀重读一遍：「像不像 / 分得清 / 断供了 / 复活了」。')) + '</p>';
 }
 
 /* ============ Consequence classifier (§8) ============ */
@@ -1515,11 +1849,183 @@ function ccFinal() {
   var box = document.getElementById('cc-result');
   var pct = Math.round(ccScore / CC_ITEMS.length * 100);
   box.className = 'xp-result show ' + (pct >= 80 ? 'ok' : 'warn');
-  box.innerHTML = '<p class="xp-verdict">' + (pct === 100 ? '🏆 ' + ccScore + '/' + CC_ITEMS.length + ' 满分！四种后果已经完全分清， exam 里 R−/P− 骗不到你了。' : (pct >= 80 ? '👍 ' + ccScore + '/' + CC_ITEMS.length + '（' + pct + '%）——错的那几条回看两步判定法：先定行为增减，再定刺激加减。' : ccScore + '/' + CC_ITEMS.length + '（' + pct + '%）——回到上面重读课本 EXAM TIP 的两步判定法，重点区分 R−（移坏 encouraging）和 P−（拿好 suppressing）。')) + '</p>';
+  box.innerHTML = '<p class="xp-verdict">' + (pct === 100 ? '🏆 ' + ccScore + '/' + CC_ITEMS.length + ' 满分！四种后果已经完全分清， exam 里 R−/P− 骗不到你了。' : (pct >= 80 ? '👍 ' + ccScore + '/' + CC_ITEMS.length + '（' + pct + '%）：错的那几条回看两步判定法：先定行为增减，再定刺激加减。' : ccScore + '/' + CC_ITEMS.length + '（' + pct + '%）：回到上面重读课本 EXAM TIP 的两步判定法，重点区分 R−（移坏 encouraging）和 P−（拿好 suppressing）。')) + '</p>';
 }
 ccBuild();
 </script>
 
 
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+
+/* ===== TF-KIT: progressive reveal for the Socratic 追问 layer ===== */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+
+
+/* ===== TD-KIT: s0 predict options ===== */
+(function () {
+  var opts = Array.prototype.slice.call(document.querySelectorAll('.sc-opt'));
+  if (!opts.length) return;
+  var fb = document.getElementById('sc0-fb');
+  opts.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.disabled) return;
+      var ok = b.getAttribute('data-ok') === '1';
+      opts.forEach(function (o) {
+        o.disabled = true;
+        if (o.getAttribute('data-ok') === '1') o.classList.add('sc-ok');
+      });
+      if (!ok) b.classList.add('sc-bad');
+      fb.innerHTML = '<p class="fb-verdict">' + (ok ? '✅ 答对了：操作条件反射（operant conditioning）' : '🤔 正确答案是 B：操作条件反射（operant conditioning）') + '</p><p>' + b.getAttribute('data-why') + '</p>';
+      fb.classList.add('show');
+    });
+  });
+})();
+
+/* ===== TD-KIT: extinction / spontaneous recovery slider (§5) ===== */
+(function () {
+  var r = document.getElementById('extTrials');
+  if (!r) return;
+  var bar = document.getElementById('extBar'), pct = document.getElementById('extPct'),
+      val = document.getElementById('extVal'), verdict = document.getElementById('extVerdict'),
+      rest = document.getElementById('extRest'), reset = document.getElementById('extReset');
+  var recovered = false;
+  function draw() {
+    var t = parseInt(r.value, 10);
+    var s = recovered ? 90 : Math.max(0, 100 - t * 10);
+    var w = Math.round(640 * s / 100);
+    bar.setAttribute('width', w);
+    pct.textContent = s + '%';
+    if (s > 8) {
+      pct.setAttribute('fill', '#ffffff');
+      pct.setAttribute('x', 20 + w - 10);
+      pct.setAttribute('text-anchor', 'end');
+    } else {
+      pct.setAttribute('fill', '#64748b');
+      pct.setAttribute('x', 28);
+      pct.setAttribute('text-anchor', 'start');
+    }
+    val.textContent = t;
+    if (recovered) verdict.textContent = 'Back again：休息后（或再配对一次）反应迅速恢复，这就是 spontaneous recovery。消退没有删除联结。';
+    else if (t <= 2) verdict.textContent = 'Still strong：节拍器还在和食物配对，CR 稳定。';
+    else if (t <= 5) verdict.textContent = 'Weakening：节拍器一次次单独出现、不再有食物，CR 开始变弱。';
+    else verdict.textContent = 'Gone：这是 extinction。CS 反复单独出现、不再配 UCS，CR 消失。';
+  }
+  r.addEventListener('input', function () { recovered = false; draw(); });
+  rest.addEventListener('click', function () { recovered = true; draw(); });
+  reset.addEventListener('click', function () { recovered = false; r.value = 0; draw(); });
+  draw();
+})();
+
+</script>
 </body>
 </html>
