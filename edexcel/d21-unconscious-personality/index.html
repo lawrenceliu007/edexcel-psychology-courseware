@@ -293,6 +293,142 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
     body.dark .sb-item.has-child > a .sb-t::after { color: #475569; }
     body.dark .sb-item.has-child.open > a .sb-t::after { color: #f97316; }
     .section[id], .section h3[id], .section h4[id], .section div[id], .section table[id] { scroll-margin-top: 76px; }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
+/* ev-table 抵掉全站斑马纹 */
+.ev-table tr:nth-child(even) { background: transparent; }
+body.dark .ev-table tr:nth-child(even) { background: transparent; }
+
+/* ===== TF-KIT: s0 Start Here 夹层式 + Socratic 追问 ===== */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+/* SVG 概念图固定用浅底：深色模式下保持可读 */
+.figure svg { background: #fff; border-radius: 10px; }
+body.dark .figure svg { background: #f8fafc; }
+body.dark .green-box h4 { color: #86efac; }
+body.dark .figure-caption { color: #94a3b8; }
+
+
+/* ===== TD-KIT: s0 predict options ===== */
+.sc-opts { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 4px; }
+.sc-opt { text-align: left; background: #fff; border: 1.5px solid #93c5fd; border-radius: 9px; padding: 9px 13px; font-size: .92em; color: #1e293b; cursor: pointer; line-height: 1.5; }
+.sc-opt:hover { border-color: #2563eb; background: #eff6ff; }
+.sc-opt.sc-ok { border-color: #16a34a; background: #f0fdf4; font-weight: 600; }
+.sc-opt.sc-bad { border-color: #dc2626; background: #fef2f2; }
+.sc-opt:disabled { cursor: default; }
+.sc-fb { display: none; margin-top: 10px; border-top: 1px dashed #bfdbfe; padding-top: 8px; font-size: .9em; line-height: 1.7; }
+.sc-fb.show { display: block; }
+.sc-fb p { margin: 0 0 6px; }
+.sc-fb .fb-verdict { font-weight: 700; }
+body.dark .sc-opt { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-opt:hover { border-color: #60a5fa; background: rgba(59,130,246,.12); }
+body.dark .sc-opt.sc-ok { border-color: #4ade80; background: rgba(22,163,74,.16); }
+body.dark .sc-opt.sc-bad { border-color: #f87171; background: rgba(220,38,38,.16); }
+body.dark .sc-fb { border-top-color: #334155; color: #cbd5e1; }
+.section td[id] { scroll-margin-top: 76px; }
+@media(max-width:600px){ .figure img { max-width: 100% !important; height: auto; } .figure svg { width: 100% !important; height: auto; } }
+
 </style>
 </head>
 <body>
@@ -324,6 +460,7 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
       <div class="sb-legend">数字 = 9 套真题（2022.01–2026.01）里考过该考点的套数</div>
       <ul class="sb-list">
         <li class="sb-item"><a href="#s1"><span class="sb-t">1 Objectives</span></a></li>
+        <li class="sb-item"><a href="#s0"><span class="sb-t">🔎 Start Here 开场情景</span></a></li>
         <li class="sb-item"><a href="#s2"><span class="sb-t">2 Getting Started — Unexplained Behaviour</span></a></li>
         <li class="sb-group"><span class="sb-t">Part 1 · The Unconscious</span><span class="sb-freq f-mid">3/9</span></li>
         <li class="sb-item has-child" data-sec="s3"><a href="#s3"><span class="sb-t">3 Freud: Neurology → Psychology</span></a></li>
@@ -341,30 +478,39 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
         <li class="sb-item sb-child" data-parent="s6"><a href="#s6-rep" class="sb-sub"><span class="sb-t">Repression 压抑</span></a></li>
         <li class="sb-item sb-child" data-parent="s6"><a href="#s6-leak" class="sb-sub"><span class="sb-t">How it leaks 泄漏方式</span></a></li>
         <li class="sb-item sb-child" data-parent="s6"><a href="#s6-flow" class="sb-sub"><span class="sb-t">Leak path 泄漏路径图</span></a></li>
-        <li class="sb-group"><span class="sb-t">Part 2 · Personality &amp; Defence</span><span class="sb-freq f-mid">2/9</span></li>
+        <li class="sb-group"><span class="sb-t">Part 2 · Personality &amp; Stages</span><span class="sb-freq f-hot">5/9</span></li>
         <li class="sb-item has-child" data-sec="s7"><a href="#s7"><span class="sb-t">7 Id, Ego &amp; Superego 人格三我</span><span class="sb-freq f-mid">2/9</span></a></li>
         <li class="sb-item sb-child" data-parent="s7"><a href="#s7-id" class="sb-sub"><span class="sb-t">Id 本我</span></a></li>
         <li class="sb-item sb-child" data-parent="s7"><a href="#s7-ego" class="sb-sub"><span class="sb-t">Ego 自我</span></a></li>
         <li class="sb-item sb-child" data-parent="s7"><a href="#s7-super" class="sb-sub"><span class="sb-t">Superego 超我</span></a></li>
         <li class="sb-item sb-child" data-parent="s7"><a href="#s7-bal" class="sb-sub"><span class="sb-t">Dynamic balance 动态平衡</span></a></li>
-        <li class="sb-item has-child" data-sec="s8"><a href="#s8"><span class="sb-t">8 Conflict &amp; Role Play 冲突与角色扮演</span><span class="sb-freq f-base">0/9</span></a></li>
-        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-act" class="sb-sub"><span class="sb-t">Activity 1 课本活动</span></a></li>
-        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-from" class="sb-sub"><span class="sb-t">From tension to defences</span></a></li>
-        <li class="sb-item has-child" data-sec="s9"><a href="#s9"><span class="sb-t">9 Defence Mechanisms 防御机制</span><span class="sb-freq f-mid">2/9</span></a></li>
-        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-disp" class="sb-sub"><span class="sb-t">Displacement 转移</span></a></li>
-        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-denial" class="sb-sub"><span class="sb-t">Denial 否认</span></a></li>
-        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-sort" class="sb-sub"><span class="sb-t">Scenario sorter 分类练习</span></a></li>
+        <li class="sb-item has-child" data-sec="s8"><a href="#s8"><span class="sb-t">8 Psychosexual Stages 性心理阶段</span><span class="sb-freq f-hot">5/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-oral" class="sb-sub"><span class="sb-t">Oral stage 口唇期</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-anal" class="sb-sub"><span class="sb-t">Anal stage 肛门期</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-phallic" class="sb-sub"><span class="sb-t">Phallic stage 性器期</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-latent" class="sb-sub"><span class="sb-t">Latent &amp; genital 潜伏期与生殖期</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-oe" class="sb-sub"><span class="sb-t">Oedipus &amp; Electra 情结</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-fix" class="sb-sub"><span class="sb-t">Fixation 固着</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-sort" class="sb-sub"><span class="sb-t">Stage sorter 阶段归类</span></a></li>
+        <li class="sb-item has-child" data-sec="s9"><a href="#s9"><span class="sb-t">9 Conflict &amp; Role Play 冲突与角色扮演</span><span class="sb-freq f-base">0/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-act" class="sb-sub"><span class="sb-t">Activity 1 课本活动</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-from" class="sb-sub"><span class="sb-t">From tension to defences</span></a></li>
+        <li class="sb-item has-child" data-sec="s10"><a href="#s10"><span class="sb-t">10 Defence Mechanisms 防御机制</span><span class="sb-freq f-mid">2/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-disp" class="sb-sub"><span class="sb-t">Displacement 转移</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-denial" class="sb-sub"><span class="sb-t">Denial 否认</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-sort" class="sb-sub"><span class="sb-t">Scenario sorter 分类练习</span></a></li>
         <li class="sb-group"><span class="sb-t">Part 3 · Evaluation &amp; Exam</span><span class="sb-freq f-mid">3/9</span></li>
-        <li class="sb-item has-child" data-sec="s10"><a href="#s10"><span class="sb-t">10 Evaluating Freud 评价</span><span class="sb-freq f-mid">3/9</span></a></li>
-        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-subj" class="sb-sub"><span class="sb-t">Subjective 主观证据</span></a></li>
-        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-unfals" class="sb-sub"><span class="sb-t">Unfalsifiable 不可证伪</span></a></li>
-        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-gener" class="sb-sub"><span class="sb-t">Generalisability 代表性</span></a></li>
-        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-however" class="sb-sub"><span class="sb-t">However 开创贡献</span></a></li>
-        <li class="sb-item"><a href="#s11"><span class="sb-t">11 Thinking Like a Psychologist</span></a></li>
-        <li class="sb-item has-child" data-sec="s12"><a href="#s12"><span class="sb-t">12 Checkpoint &amp; Exam Practice</span></a></li>
-        <li class="sb-item sb-child" data-parent="s12"><a href="#s12-cp" class="sb-sub"><span class="sb-t">Checkpoint 自测</span></a></li>
-        <li class="sb-item sb-child" data-parent="s12"><a href="#s12-exam" class="sb-sub"><span class="sb-t">Exam practice 真题</span></a></li>
-        <li class="sb-item"><a href="#s13"><span class="sb-t">13 Key Terms</span></a></li>
+        <li class="sb-item has-child" data-sec="s11"><a href="#s11"><span class="sb-t">11 Evaluating Freud 评价</span><span class="sb-freq f-mid">3/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s11"><a href="#s11-subj" class="sb-sub"><span class="sb-t">Subjective 主观证据</span></a></li>
+        <li class="sb-item sb-child" data-parent="s11"><a href="#s11-unfals" class="sb-sub"><span class="sb-t">Unfalsifiable 不可证伪</span></a></li>
+        <li class="sb-item sb-child" data-parent="s11"><a href="#s11-gener" class="sb-sub"><span class="sb-t">Generalisability 代表性</span></a></li>
+        <li class="sb-item sb-child" data-parent="s11"><a href="#s11-however" class="sb-sub"><span class="sb-t">However 开创贡献</span></a></li>
+        <li class="sb-item sb-child" data-parent="s11"><a href="#s11-psy" class="sb-sub"><span class="sb-t">Psychosexual stages 阶段评价</span></a></li>
+        <li class="sb-item"><a href="#s12"><span class="sb-t">12 Thinking Like a Psychologist</span></a></li>
+        <li class="sb-item has-child" data-sec="s13"><a href="#s13"><span class="sb-t">13 Checkpoint &amp; Exam Practice</span></a></li>
+        <li class="sb-item sb-child" data-parent="s13"><a href="#s13-cp" class="sb-sub"><span class="sb-t">Checkpoint 自测</span></a></li>
+        <li class="sb-item sb-child" data-parent="s13"><a href="#s13-exam" class="sb-sub"><span class="sb-t">Exam practice 真题</span></a></li>
+        <li class="sb-item"><a href="#s14"><span class="sb-t">14 Key Terms</span></a></li>
       </ul>
     </div>
   </aside>
@@ -380,7 +526,7 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
     <span class="badge">🧩 Spec 4.1.4 · The Unconscious &amp; Personality</span>
     <span class="badge">🔍 Method: Clinical Case Study</span>
     <span class="badge">🧠 Core Concept: The Unconscious（潜意识）</span>
-    <span class="badge">📝 Checkpoint 2 Qs + Exam 5 Qs (incl. 8-mark)</span>
+    <span class="badge">📝 Checkpoint 2 Qs + Exam 9 Qs (two 8-mark plans)</span>
   </div>
 </div>
 
@@ -396,6 +542,7 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
     <h4>🎯 By the end of this chapter, you should be able to describe and evaluate:</h4>
     <ul>
       <li><strong>The role of the unconscious in personality development</strong>（潜意识在人格发展中的作用）— the three levels of mind (conscious, preconscious, unconscious), the primal instincts (Eros &amp; Thanatos), repression, and the three parts of personality (id, ego, superego).</li>
+      <li><strong>Freud's psychosexual stages</strong>（性心理发展阶段）— oral, anal, phallic, latent and genital; the Oedipus and Electra complex; fixation and adult personality.</li>
       <li><strong>Defence mechanisms</strong>（防御机制）— how the ego manages conflict, with displacement and denial as examples.</li>
       <li><strong>The evaluation</strong>（评价）— Little Hans, subjective evidence and unfalsifiability, generalisability, and Freud's pioneering contribution.</li>
     </ul>
@@ -403,10 +550,107 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
 
   <div class="note-box">
     <h4>🗺️ Where this fits in spec 4.1.4</h4>
-    <p>Spec 4.1.4 has two halves: <strong>Freud's psychosexual stages</strong>（性心理发展阶段 — oral, anal, phallic, latent, genital）and <strong>the role of the unconscious in personality development</strong>. This chapter covers the <strong>unconscious &amp; personality</strong> half, exactly as the textbook does. The psychosexual stages belong to the next chapter（下一章再讲，配合课本对应章节的截图）.</p>
+    <p>Spec 4.1.4 has two halves: <strong>Freud's psychosexual stages</strong>（性心理发展阶段：口唇期 · 肛门期 · 性器期 · 潜伏期 · 生殖期）and <strong>the role of the unconscious in personality development</strong>. Sections 3 to 7 cover the <strong>unconscious and personality</strong> half, exactly as the textbook does. Section 8 covers the <strong>five stages</strong> half, the Oedipus and Electra complex, and fixation. Both halves are examined: the stages appear in <strong>5 of the 9</strong> recent papers.</p>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>前面章节用「学习」解释行为——联结、后果、观察。但有些行为看起来跟学习无关：明知没用还是怕、莫名其妙对某个人发火。Freud 说：原因不在外面，而在<strong>意识水面之下</strong>——你自己都不知道的地方（潜意识）。本章任务：① 把「心」分成三层（冰山图）；② 解释潜意识里装了什么（本能冲动）；③ 说明人格怎么被它塑造（id / ego / superego 的拉锯）；④ 最后学会评价这个理论——它出了名地「难以检验」，这本身就是重要考点。</div>
+  <div class="tc-map">
+    <svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spec 4.1.4 on one page: the unconscious and the five psychosexual stages">
+      <rect x="0" y="0" width="680" height="330" fill="#ffffff" rx="12"/>
+      <text x="340" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Spec 4.1.4 on one page — one theory, two halves（一页看懂 4.1.4）</text>
+      <text x="340" y="42" text-anchor="middle" font-size="10.5" fill="#64748b">A: what is hidden in the mind · B: how the mind grows through five stages</text>
+
+      <rect x="14" y="54" width="318" height="226" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+      <rect x="14" y="54" width="318" height="28" rx="12" fill="#3b82f6"/>
+      <rect x="14" y="70" width="318" height="12" fill="#3b82f6"/>
+      <text x="173" y="73" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">A · The unconscious &amp; personality</text>
+
+      <rect x="26" y="92" width="294" height="34" rx="7" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="36" y="107" font-size="10" font-weight="700" fill="#1e40af">Three levels of mind</text>
+      <text x="36" y="120" font-size="9.5" fill="#475569">conscious · preconscious · unconscious（1/9）</text>
+
+      <rect x="26" y="132" width="294" height="34" rx="7" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="36" y="147" font-size="10" font-weight="700" fill="#1e40af">Two primal instincts</text>
+      <text x="36" y="160" font-size="9.5" fill="#475569">Eros（life）· Thanatos（death）（0/9）</text>
+
+      <rect x="26" y="172" width="294" height="34" rx="7" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="36" y="187" font-size="10" font-weight="700" fill="#1e40af">Repression, then the leaks</text>
+      <text x="36" y="200" font-size="9.5" fill="#475569">behaviour and dreams give the clues（1/9）</text>
+
+      <rect x="26" y="212" width="294" height="34" rx="7" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="36" y="227" font-size="10" font-weight="700" fill="#1e40af">Id · Ego · Superego + defences</text>
+      <text x="36" y="240" font-size="9.5" fill="#475569">displacement · denial（2/9）</text>
+
+      <text x="26" y="266" font-size="10" font-weight="700" fill="#1d4ed8">Exam weight: 3/9 papers</text>
+
+      <rect x="348" y="54" width="318" height="226" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+      <rect x="348" y="54" width="318" height="28" rx="12" fill="#16a34a"/>
+      <rect x="348" y="70" width="318" height="12" fill="#16a34a"/>
+      <text x="507" y="73" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">B · Five psychosexual stages</text>
+
+      <rect x="358" y="92" width="54" height="34" rx="8" fill="#bae6fd" stroke="#0284c7"/>
+      <text x="385" y="113" text-anchor="middle" font-size="9" font-weight="700" fill="#075985">1 Oral</text>
+      <rect x="418" y="92" width="54" height="34" rx="8" fill="#fde68a" stroke="#d97706"/>
+      <text x="445" y="113" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">2 Anal</text>
+      <rect x="478" y="92" width="54" height="34" rx="8" fill="#fecaca" stroke="#dc2626"/>
+      <text x="505" y="113" text-anchor="middle" font-size="9" font-weight="700" fill="#991b1b">3 Phallic</text>
+      <rect x="538" y="92" width="54" height="34" rx="8" fill="#e2e8f0" stroke="#64748b"/>
+      <text x="565" y="113" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">4 Latent</text>
+      <rect x="598" y="92" width="56" height="34" rx="8" fill="#bbf7d0" stroke="#16a34a"/>
+      <text x="626" y="113" text-anchor="middle" font-size="9" font-weight="700" fill="#166534">5 Genital</text>
+
+      <text x="358" y="146" font-size="9.8" fill="#334155">Phallic = 3 to 6 years: Oedipus / Electra complex</text>
+      <text x="358" y="164" font-size="9.8" fill="#334155">Identify with the same-sex parent → superego</text>
+      <text x="358" y="182" font-size="9.8" fill="#334155">Fixation → adult personality: envious / pessimistic /</text>
+      <text x="358" y="198" font-size="9.8" fill="#334155">sarcastic · untidy · overly aggressive</text>
+      <text x="358" y="222" font-size="10" font-weight="700" fill="#166534">Exam weight: 5/9 papers</text>
+      <text x="358" y="242" font-size="9.5" fill="#64748b">2-mark naming, 4-mark apply, 8-mark evaluate</text>
+      <text x="358" y="262" font-size="9.5" fill="#64748b">and credited inside 16-mark aggression answers</text>
+
+      <rect x="14" y="292" width="652" height="26" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+      <text x="340" y="309" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">Evaluation: Little Hans (1909) · unfalsifiable · narrow sample · stages stop at adolescence</text>
+    </svg>
+    <div class="figure-caption">Figure 21.0 — The whole chapter on one page: the unconscious half (A), the five stages half (B), and the evaluation that goes with both.</div>
+  </div>
+
+  <div class="cn-note"><strong>中文理解：</strong>前面章节用「学习」解释行为：联结、后果、观察。但有些行为看起来跟学习无关：明知没用还是怕、莫名其妙对某个人发火。Freud 说：原因不在外面，而在<strong>意识水面之下</strong>，你自己都不知道的地方（潜意识）。本章任务：① 把「心」分成三层（冰山图）；② 解释潜意识里装了什么（本能冲动）；③ 说明人格怎么被它塑造（id / ego / superego 的拉锯）；④ 最后学会评价这个理论：它出了名地「难以检验」，这本身就是重要考点。</div>
+</section>
+
+<!-- ============ SECTION 0: START HERE ============ -->
+<section class="section" id="s0">
+  <h2>🔎 Start Here — One Boy, One Uncle（开场情景：一个男孩，一个舅舅）</h2>
+
+  <div class="sc-item"><span class="sc-tag">背景 Background</span> Sami is six. He follows his mother everywhere and tells her he is going to marry her. When his father comes home, Sami shouts that he wants Dad to go away. His uncle Ravi is 40. Ravi is sarcastic about everyone, expects the worst from every plan, and his sister says he has been like this since she can remember.</div>
+  <div class="sc-item"><span class="sc-tag">角色 Role</span> You are the family's tutor. You have to explain Sami's behaviour and Ravi's personality with one theory, and say how that theory could be tested.</div>
+  <div class="sc-item"><span class="sc-tag">任务 Task</span> Name the stage Sami is in and the complex he is going through. Then say what Freud would call Ravi's adult personality, and which evidence and criticism you would use in an 8-mark answer.</div>
+  <div class="sc-item"><span class="sc-tag">目标 Goal</span> By the end of this chapter you should be able to name the five psychosexual stages, explain fixation, and evaluate Freud's theory with named evidence.</div>
+
+  <div class="sc-predict">
+    <h4>🤔 Guess first — 先猜，再看正文</h4>
+    <p>Sami 六岁，说长大要娶妈妈，还叫爸爸走开。按 Freud 的说法，他正在经历什么？</p>
+    <div class="sc-opts">
+      <button class="sc-opt" type="button" data-why="superego 是内化的对错标准，它让人内疚、守规矩。Sami 做的正好相反：他在表达一个强烈的愿望，还在跟父亲争。">A · Superego 在起作用：他正在把父母的对错标准内化</button>
+      <button class="sc-opt" type="button" data-ok="1" data-why="六岁正处在 phallic stage（3 到 6 岁）。男孩把母亲当作爱的对象、把父亲当作对手，这就是 Oedipus complex；这场冲突的出口是认同父亲。">B · Oedipus complex：他对母亲有欲望，把父亲当对手</button>
+      <button class="sc-opt" type="button" data-why="id 讲的是立刻满足、不管现实。Sami 要的不是随便什么东西，他的行为有明确的对象：亲近母亲、排斥父亲，这是性器期特有的模式。">C · Id 的快乐原则：他只是想要什么就立刻要什么</button>
+    </div>
+    <div class="sc-fb" id="sc0-fb"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4>🧠 Think it through — 两级追问</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">1 · Sami 对父亲的那种害怕和敌意，最后怎么处理？</p>
+      <button class="ask-toggle" type="button" data-target="sc0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="sc0-h1"><p class="hint-label">提示</p><p>他斗不过父亲，于是换了一种办法：变得像父亲。Freud 说男孩通过 identify with the same-sex parent 结束这场冲突，把父亲的规则接进自己心里，superego 就是这样形成的。</p></div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">2 · Ravi 四十岁了，又爱讽刺又悲观。Freud 会把他解释成什么？</p>
+      <button class="ask-toggle" type="button" data-target="sc0-h2">想好了？看提示 →</button>
+      <div class="ask-hint" id="sc0-h2"><p class="hint-label">提示</p><p>这是 fixation（固着）：某个阶段没顺利通过，一部分能量就留在那里。评分标准说的是：oral stage 里没被满足（underindulged）的孩子，长大后会 envious / pessimistic / sarcastic。</p></div>
+    </div>
+    <p class="ask-land">这一章只有一条主线：看不见的冲突（潜意识）落在某个阶段（五个阶段与固着），再变成成年后的人格（id / ego / superego 与防御机制）。判断任何题目，先问两件事：这个孩子几岁，这个大人的行为像哪个阶段留下的痕迹。</p>
+  </div>
+
+  <div class="cn-note"><strong>中文理解：</strong>开场情景把 spec 4.1.4 的两半连在一起：Sami 六岁，正处在 phallic stage，他亲近母亲、排斥父亲，是 Oedipus complex；这场冲突的出口是认同父亲，superego 由此建立。舅舅 Ravi 的讽刺和悲观，按评分标准，这是oral stage没被满足（underindulged）留下的固着。先猜的答案是 B：判阶段先看年龄，再看行为指向谁。两个追问分别对应本章后半的两个词：identification（认同同性父母）和 fixation（固着）。</div>
 </section>
 
 <!-- ============ SECTION 2: GETTING STARTED ============ -->
@@ -443,7 +687,7 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
     <div id="gs4" class="xp-result" hidden><p class="xp-verdict">A possible unconscious clue:</p><p>Perhaps seeing the siblings stirs up <strong>old rivalry or painful memories</strong> that were pushed down long ago. Avoiding them keeps those buried feelings buried. Notice this connects to behaviour 1 — "forgetting" and "avoiding" can both be unconscious strategies.</p></div>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>这四个例子的共同点：表面理由都说不通，或者理由和行为的强度对不上（一个朋友而已，至于那么讨厌吗？）。Freud 的假设是：真正的动机被压在意识够不着的地方，行为只是动机的「出口」。所以本章的方法论从一开始就定了：<strong>潜意识不能直接观察，只能通过行为线索倒推</strong>——记住这句话，§10 评价它的时候会回来算账。</div>
+  <div class="cn-note"><strong>中文理解：</strong>这四个例子的共同点：表面理由都说不通，或者理由和行为的强度对不上（一个朋友而已，至于那么讨厌吗？）。Freud 的假设是：真正的动机被压在意识够不着的地方，行为只是动机的「出口」。所以本章的方法论从一开始就定了：<strong>潜意识不能直接观察，只能通过行为线索倒推</strong>。记住这句话，§10 评价它的时候会回来算账。</div>
 </section>
 
 <!-- ============ SECTION 3: FREUD BIO ============ -->
@@ -452,7 +696,7 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
   <p class="section-subtitle">The theory of the unconscious did not appear out of nowhere — it grew out of Freud's frustration as a doctor. Patients had symptoms with no physical cause, so he had to look somewhere no microscope could reach: the mind.</p>
 
   <div class="keyterm-box">
-    <p><span class="key-term">hysteria</span>（歇斯底里/癔症）— <strong>an outdated term today</strong>, but used by Freud to describe <strong>physical symptoms without a clear medical explanation</strong>.（身体上真实出现了症状——瘫痪、失明、抽搐——但查不出任何生理原因。）</p>
+    <p><span class="key-term">hysteria</span>（歇斯底里/癔症）— <strong>an outdated term today</strong>, but used by Freud to describe <strong>physical symptoms without a clear medical explanation</strong>.（身体上真实出现了症状，比如瘫痪、失明、抽搐，但查不出任何生理原因。）</p>
   </div>
 
   <div class="compare-grid">
@@ -470,11 +714,11 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
     </div>
     <div class="compare-card green">
       <h4 id="s3-so">🧩 So what?（这一段在讲什么逻辑）</h4>
-      <p>Body is fine → hypnosis (a <em>mental</em> technique) helps → talking helps → therefore the cause must be <strong>mental, and hidden</strong>. These early influences led Freud to develop his <strong>theories of mind and personality development</strong> — everything in §4–§9 grows from this clinical starting point.</p>
+      <p>Body is fine → hypnosis (a <em>mental</em> technique) helps → talking helps → therefore the cause must be <strong>mental, and hidden</strong>. These early influences led Freud to develop his <strong>theories of mind and personality development</strong> — everything in §4–§10 grows from this clinical starting point.</p>
     </div>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>把这一节当成一个「侦探故事」读：Freud 原本是看神经病的医生，但他的病人身体查不出毛病（hysteria）。巴黎的 Charcot 用<strong>催眠</strong>就能减轻症状——催眠没碰身体，只动了「心」，说明病因在心。Breuer 的病人 Anna O 把症状<strong>说出来</strong>就好一点——说明那些情绪一直被「憋」（压抑）在某个说不出的地方。三条线索指向同一个结论：<strong>心里有一块我们自己都不知道的区域在作怪</strong>——这就是「潜意识」概念的出生证明。另外记住 Anna O 这个「说出来就好了」的思路，它就是后来 psychoanalysis（精神分析，spec 4.1.6）的种子。</div>
+  <div class="cn-note"><strong>中文理解：</strong>把这一节当成一个「侦探故事」读：Freud 原本是看神经病的医生，但他的病人身体查不出毛病（hysteria）。巴黎的 Charcot 用<strong>催眠</strong>就能减轻症状：催眠没碰身体，只动了「心」，说明病因在心。Breuer 的病人 Anna O 把症状<strong>说出来</strong>就好一点，说明那些情绪一直被「憋」（压抑）在某个说不出的地方。三条线索指向同一个结论：<strong>心里有一块我们自己都不知道的区域在作怪</strong>：这就是「潜意识」概念的出生证明。另外记住 Anna O 这个「说出来就好了」的思路，它就是后来 psychoanalysis（精神分析，spec 4.1.6）的种子。</div>
 </section>
 
 <!-- ============ SECTION 4: THREE LEVELS OF MIND ============ -->
@@ -523,7 +767,7 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
     <p>The <strong>tip above the water</strong> = the conscious mind: tiny, just what you are aware of now. The <strong>layer just below the waterline</strong> = the preconscious: memory stored knowledge, reachable if you dive a little. The <strong>huge mass at the bottom</strong> = the unconscious: instincts, fears, selfish motives — the <strong>largest part</strong>, and completely invisible. The picture's message is about <strong>size</strong>: what you are aware of is only a small fraction of what is going on in your mind.</p>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>冰山图回答「心有多大是我们看不见的」——答案是：绝大部分。意识是你此刻正在读的这些字；前意识是你家地址——不在脑子里「挂着」，但一问就能答（像手机里没打开的 app）；潜意识是水面下那一大块——本能、恐惧、自私的欲望，平时完全调不出来，但你做的很多事都是它在推。考试写 describe 时注意课本措辞：unconscious 是<strong>最大的部分</strong>（the largest part），装的是 <strong>thoughts, conflicts, and desires that are not accessible to the conscious mind</strong>。还有一个高频易错点：preconscious 的关键词是「<strong>with effort 可以进入意识</strong>」——它不是「半潜意识状态」那种模糊概念，而是「存着、能取、但要努力」的记忆库。</div>
+  <div class="cn-note"><strong>中文理解：</strong>冰山图回答「心有多大是我们看不见的」这个问题，答案是：绝大部分。意识是你此刻正在读的这些字；前意识是你家地址：不在脑子里「挂着」，但一问就能答（像手机里没打开的 app）；潜意识是水面下那一大块：本能、恐惧、自私的欲望，平时完全调不出来，但你做的很多事都是它在推。考试写describe题时注意课本措辞：unconscious 是<strong>最大的部分</strong>（the largest part），装的是 <strong>thoughts, conflicts, and desires that are not accessible to the conscious mind</strong>。还有一个高频易错点：preconscious 的关键词是「<strong>with effort 可以进入意识</strong>」，它跟「半潜意识状态」那种模糊说法不同：它是「存着、能取、但要努力」的记忆库。</div>
 </section>
 
 <!-- ============ SECTION 5: EROS & THANATOS ============ -->
@@ -551,7 +795,7 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
     <p>Each primal instinct <strong>motivates us</strong> — every person carries both. Your behaviour at any moment can be read as the outcome of these two forces pulling from inside the unconscious. Hold this idea: it explains why the unconscious is not just a <em>storage room</em> but an <strong>engine</strong>（不是仓库，是发动机）.</p>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>上一节的冰山图说「潜意识最大」，这一节回答「这一大块里面装的动力是什么」：两股原始本能。<strong>Thanatos（死本能）</strong>名字唬人，其实就是攻击和破坏的冲动——想摔门、想骂人、想撕卷子；<strong>Eros（生本能）</strong>是创造和维持生命的冲动——做饭、交友、搞创作。名字不用死记，记配对：<strong>死本能→攻击/破坏，生本能→创造/维生</strong>，单词首字母 T=threat，E=energy，也勉强能当记忆钩子。考试如果问「according to Freud, what influences behaviour from within the unconscious」，答案就是这两个本能 + 各自驱动什么。</div>
+  <div class="cn-note"><strong>中文理解：</strong>上一节的冰山图说「潜意识最大」，这一节回答「这一大块里面装的动力是什么」：两股原始本能。<strong>Thanatos（死本能）</strong>名字唬人，说的就是攻击和破坏的冲动：想摔门、想骂人、想撕卷子；<strong>Eros（生本能）</strong>是创造和维持生命的冲动：做饭、交友、搞创作。名字不用死记，记配对：<strong>死本能→攻击/破坏，生本能→创造/维生</strong>，单词首字母 T=threat，E=energy，也勉强能当记忆钩子。考试如果问「according to Freud, what influences behaviour from within the unconscious」，答案就是这两个本能 + 各自驱动什么。</div>
 </section>
 
 <!-- ============ SECTION 6: REPRESSION ============ -->
@@ -600,7 +844,7 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
     </svg>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>「压抑」就像把一封不该看的信塞进抽屉最底层——信还在，而且你还得一直花力气<strong>按住抽屉</strong>（课本原话：we expand energy trying to hold them）。所以 Freud 说潜意识有两个出口：一是<strong>日常行为</strong>（说不清的火气、莫名其妙的小动作），二是<strong>梦</strong>（被压下去的愿望用象征的方式演出来）。这一节是全章的「传动轴」：§2 说「我们只能看行为线索」，§4-5 说「潜意识里有什么」，这一节把两头接上——<strong>正因为压抑，我们才看不到；正因为会泄漏，行为和梦才有得解读</strong>。§9 的防御机制就是压抑的「扩展版」，§10 评价时质疑的正是这套「解读」太主观。</div>
+  <div class="cn-note"><strong>中文理解：</strong>「压抑」就像把一封不该看的信塞进抽屉最底层：信还在，而且你还得一直花力气<strong>按住抽屉</strong>（课本原话：we expand energy trying to hold them）。所以 Freud 说潜意识有两个出口：一是<strong>日常行为</strong>（说不清的火气、莫名其妙的小动作），二是<strong>梦</strong>（被压下去的愿望用象征的方式演出来）。这一节是全章的「传动轴」：§2 说「我们只能看行为线索」，§4-5 说「潜意识里有什么」，这一节把两头接上：<strong>正因为压抑，我们才看不到；正因为会泄漏，行为和梦才有得解读</strong>。§10 的防御机制就是压抑的「扩展版」，§11 评价时质疑的正是这套「解读」太主观。</div>
 </section>
 
 <!-- ============ SECTION 7: ID EGO SUPEREGO ============ -->
@@ -663,16 +907,238 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
     </div>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>课本那张图特别适合记忆：脑子里住着三个人。<strong>id 是任性小孩</strong>——"我现在就要吃蛋糕！"，完全待在潜意识里，讲快乐原则，要立刻满足；<strong>ego 是精明管家</strong>——"等 dinner 之后再吃，或者只吃一小块"，讲现实原则，注意 ego 不是消灭 id 的欲望，而是<strong>替它想办法在现实里实现（防止/修改/推迟）</strong>；<strong>superego 是道德警察</strong>——"不能拿，这不合适"，它是把社会的对错标准「内化」进了心里。三者的关系是<strong>动态</strong>的：谁占上风都可能，ego 负责居中调度，ego 太弱的人就管不住冲动。考试最爱的考法是给一个场景问「哪一部分在起作用」（§12 Checkpoint 的 Kaia/Willern/Rhys 就是原题）——判定口诀：看行为服从的是<strong>哪个原则</strong>：立刻爽=Id，划算/权衡=Ego，对错/内疚=Superego。</div>
+  <div class="cn-note"><strong>中文理解：</strong>课本那张图特别适合记忆：脑子里住着三个人。<strong>id 是任性小孩</strong>：「我现在就要吃蛋糕！」，完全待在潜意识里，讲快乐原则，要立刻满足；<strong>ego 是精明管家</strong>：「等dinner之后再吃，或者只吃一小块」。它讲现实原则：ego不消灭id的欲望，只替它想办法在现实里实现（防止/修改/推迟）；<strong>superego 是道德警察</strong>：「不能拿，这不合适」，它是把社会的对错标准「内化」进了心里。三者的关系是<strong>动态</strong>的：谁占上风都可能，ego 负责居中调度，ego 太弱的人就管不住冲动。考试最爱的考法是给一个场景问「哪一部分在起作用」（§13 Checkpoint 的 Kaia/Willern/Rhys 就是原题）。判定口诀：看行为服从的是<strong>哪个原则</strong>：立刻爽=Id，划算/权衡=Ego，对错/内疚=Superego。</div>
+</section>
+
+<!-- ============ SECTION 8: PSYCHOSEXUAL STAGES ============ -->
+<section class="section" id="s8">
+  <h2>8. Freud's Psychosexual Stages（性心理发展阶段）</h2>
+  <p class="section-subtitle">Freud said personality is not finished at birth. A child passes through five stages, and in each stage pleasure is focused on a different part of the body. How the child passes each stage is said to shape the adult they become.</p>
+
+  <div class="note-box blue-box">
+    <h4>📌 The other half of spec 4.1.4（这一节从哪来）</h4>
+    <p>Spec 4.1.4 asks for two things: <strong>Freud's psychosexual stages</strong>（oral, anal, phallic, latent and genital）and <strong>the role of the unconscious in personality development</strong>. Sections 3 to 7 covered the unconscious half. This section covers the stages half: the five stages, the Oedipus and Electra complex, and fixation.</p>
+  </div>
+
+  <div class="keyterm-box">
+    <p><span class="key-term">psychosexual stages</span>（性心理发展阶段）— five stages of childhood. In each stage, <strong>sexual energy is focused on a different part of the body</strong>. Freud said that if a child does not pass through a stage successfully, the child becomes <strong>fixated</strong> and keeps adult characteristics linked to that stage.</p>
+  </div>
+
+  <table style="max-width:880px;">
+    <tr>
+      <th style="width:18%;">Stage</th>
+      <th style="width:15%;">When（时间）</th>
+      <th style="width:33%;">What happens（发生什么）</th>
+      <th style="width:34%;">If it goes wrong（没顺利通过）</th>
+    </tr>
+    <tr>
+      <td id="s8-oral"><strong>1 Oral</strong>（口唇期）</td>
+      <td>First stage, in infancy</td>
+      <td>Pleasure comes from the <strong>mouth</strong>: feeding, sucking and biting.</td>
+      <td>An adult who was <strong>underindulged</strong>（没被满足）in the oral stage is said to become <strong>envious, pessimistic or sarcastic</strong>.</td>
+    </tr>
+    <tr>
+      <td id="s8-anal"><strong>2 Anal</strong>（肛门期）</td>
+      <td>Second stage, the toddler years</td>
+      <td>Pleasure is gained through <strong>retaining or expelling faeces</strong>（憋住或排出粪便）. The <strong>ego develops</strong> in this stage.</td>
+      <td>Fixation gives an <strong>anally expulsive</strong> personality: an adult who is untidy and leaves belongings lying around.</td>
+    </tr>
+    <tr>
+      <td id="s8-phallic"><strong>3 Phallic</strong>（性器期）</td>
+      <td><strong>3 to 6 years</strong></td>
+      <td>The child goes through the <strong>Oedipus or Electra complex</strong> and then <strong>identifies with the same-sex parent</strong>.</td>
+      <td>If the Oedipus or Electra complex is not resolved, the adult may have problems, which may include <strong>being overly aggressive</strong>.</td>
+    </tr>
+    <tr>
+      <td id="s8-latent"><strong>4 Latent</strong>（潜伏期）</td>
+      <td>After the phallic stage, up to puberty</td>
+      <td>Sexual urges are quiet. Energy goes into school, friendships and interests.</td>
+      <td>No fixation is described for this stage.</td>
+    </tr>
+    <tr>
+      <td id="s8-genital"><strong>5 Genital</strong>（生殖期）</td>
+      <td>From puberty onwards</td>
+      <td>Sexual urges return and are directed towards other people. Freud's stages <strong>stop at adolescence</strong>.</td>
+      <td>No fixation is described for this stage.</td>
+    </tr>
+  </table>
+
+  <div class="figure" id="s8-fig">
+    <svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The five psychosexual stages in order, with what fixation looks like" style="width:100%;height:auto;">
+      <rect x="0" y="0" width="680" height="300" fill="#ffffff" rx="12"/>
+      <text x="340" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Five stages, one road（五个阶段：时间轴 · 关键词 · 固着的后果）</text>
+      <text x="18" y="42" font-size="9.5" fill="#94a3b8">birth</text>
+      <text x="662" y="42" font-size="9.5" fill="#94a3b8" text-anchor="end">adolescence</text>
+      <line x1="18" y1="50" x2="662" y2="50" stroke="#cbd5e1" stroke-width="2" marker-end="url(#psArrow)"/>
+      <defs>
+        <marker id="psArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#cbd5e1"/></marker>
+      </defs>
+
+      <rect x="14" y="58" width="118" height="98" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+      <text x="22" y="76" font-size="10.5" font-weight="700" fill="#075985">1 · Oral</text>
+      <text x="22" y="90" font-size="9.5" fill="#0369a1">（口唇期）</text>
+      <text x="22" y="105" font-size="9" fill="#64748b">Infancy</text>
+      <text x="22" y="120" font-size="8.8" fill="#334155">Pleasure from</text>
+      <text x="22" y="132" font-size="8.8" fill="#334155">the mouth:</text>
+      <text x="22" y="144" font-size="8.8" fill="#334155">feeding, sucking</text>
+
+      <rect x="140" y="58" width="128" height="98" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+      <text x="148" y="76" font-size="10.5" font-weight="700" fill="#92400e">2 · Anal</text>
+      <text x="148" y="90" font-size="9.5" fill="#b45309">（肛门期）</text>
+      <text x="148" y="105" font-size="9" fill="#64748b">Toddler years</text>
+      <text x="148" y="120" font-size="8.8" fill="#334155">Retaining or</text>
+      <text x="148" y="132" font-size="8.8" fill="#334155">expelling faeces;</text>
+      <text x="148" y="144" font-size="8.8" fill="#334155">ego develops</text>
+
+      <rect x="276" y="58" width="128" height="98" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+      <text x="284" y="76" font-size="10.5" font-weight="700" fill="#991b1b">3 · Phallic</text>
+      <text x="284" y="90" font-size="9.5" fill="#b91c1c">（性器期）</text>
+      <text x="284" y="105" font-size="9" fill="#64748b">3 to 6 years</text>
+      <text x="284" y="120" font-size="8.8" fill="#334155">Oedipus / Electra</text>
+      <text x="284" y="132" font-size="8.8" fill="#334155">complex; identify</text>
+      <text x="284" y="144" font-size="8.8" fill="#334155">with same-sex parent</text>
+
+      <rect x="412" y="58" width="128" height="98" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+      <text x="420" y="76" font-size="10.5" font-weight="700" fill="#334155">4 · Latent</text>
+      <text x="420" y="90" font-size="9.5" fill="#475569">（潜伏期）</text>
+      <text x="420" y="105" font-size="9" fill="#64748b">After phallic stage</text>
+      <text x="420" y="120" font-size="8.8" fill="#334155">Up to puberty;</text>
+      <text x="420" y="132" font-size="8.8" fill="#334155">urges quiet down,</text>
+      <text x="420" y="144" font-size="8.8" fill="#334155">energy into school</text>
+
+      <rect x="548" y="58" width="116" height="98" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="556" y="76" font-size="10.5" font-weight="700" fill="#166534">5 · Genital</text>
+      <text x="556" y="90" font-size="9.5" fill="#15803d">（生殖期）</text>
+      <text x="556" y="105" font-size="9" fill="#64748b">From puberty</text>
+      <text x="556" y="120" font-size="8.8" fill="#334155">Urges return and</text>
+      <text x="556" y="132" font-size="8.8" fill="#334155">point to other</text>
+      <text x="556" y="144" font-size="8.8" fill="#334155">people</text>
+
+      <line x1="73" y1="158" x2="73" y2="176" stroke="#0284c7" stroke-width="1.6" marker-end="url(#psA1)"/>
+      <line x1="204" y1="158" x2="204" y2="176" stroke="#d97706" stroke-width="1.6" marker-end="url(#psA2)"/>
+      <line x1="340" y1="158" x2="340" y2="176" stroke="#dc2626" stroke-width="1.6" marker-end="url(#psA3)"/>
+      <defs>
+        <marker id="psA1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#0284c7"/></marker>
+        <marker id="psA2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#d97706"/></marker>
+        <marker id="psA3" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#dc2626"/></marker>
+      </defs>
+
+      <rect x="14" y="180" width="118" height="76" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4 3"/>
+      <text x="22" y="196" font-size="8.8" font-weight="700" fill="#475569">Fixation:</text>
+      <text x="22" y="210" font-size="8.6" fill="#334155">underindulged</text>
+      <text x="22" y="224" font-size="8.6" fill="#334155">→ envious,</text>
+      <text x="22" y="238" font-size="8.6" fill="#334155">pessimistic,</text>
+      <text x="22" y="252" font-size="8.6" fill="#334155">sarcastic</text>
+
+      <rect x="140" y="180" width="128" height="76" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4 3"/>
+      <text x="148" y="196" font-size="8.8" font-weight="700" fill="#475569">Fixation: anally</text>
+      <text x="148" y="210" font-size="8.6" fill="#334155">expulsive</text>
+      <text x="148" y="224" font-size="8.6" fill="#334155">→ untidy, leaves</text>
+      <text x="148" y="238" font-size="8.6" fill="#334155">belongings</text>
+      <text x="148" y="252" font-size="8.6" fill="#334155">lying around</text>
+
+      <rect x="276" y="180" width="128" height="76" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4 3"/>
+      <text x="284" y="196" font-size="8.8" font-weight="700" fill="#475569">Fixation: unresolved</text>
+      <text x="284" y="210" font-size="8.6" fill="#334155">complex</text>
+      <text x="284" y="224" font-size="8.6" fill="#334155">→ problems as an</text>
+      <text x="284" y="238" font-size="8.6" fill="#334155">adult; may be</text>
+      <text x="284" y="252" font-size="8.6" fill="#334155">overly aggressive</text>
+
+      <text x="476" y="214" text-anchor="middle" font-size="9" fill="#94a3b8">No fixation</text>
+      <text x="476" y="228" text-anchor="middle" font-size="9" fill="#94a3b8">described</text>
+      <text x="606" y="214" text-anchor="middle" font-size="9" fill="#94a3b8">No fixation</text>
+      <text x="606" y="228" text-anchor="middle" font-size="9" fill="#94a3b8">described</text>
+
+      <text x="340" y="276" text-anchor="middle" font-size="9.5" fill="#475569">Lower row = what fixation is said to look like in the adult（固着在成年后的样子）</text>
+      <text x="340" y="292" text-anchor="middle" font-size="9.5" fill="#475569">Phallic stage = 3 to 6 years (stated in the mark schemes) · Freud's stages stop at adolescence</text>
+    </svg>
+    <div class="figure-caption">Figure 21.3 — The five psychosexual stages in order: when each stage happens, its keywords, and what fixation is said to look like in the adult. The age band for the phallic stage (3 to 6 years) is the one the mark schemes state.</div>
+  </div>
+
+  <h3 id="s8-oe">The Oedipus and Electra complex — the heart of the phallic stage（性器期的核心）</h3>
+  <div class="compare-grid">
+    <div class="compare-card red">
+      <h4>👦 Oedipus complex（男孩）</h4>
+      <p>A boy in the phallic stage wants his <strong>mother</strong> all to himself. He sees his <strong>father</strong> as a rival and fears him. The fear is too strong to hold, so the boy does what Freud called <strong>identifying with the father</strong>（认同父亲）: he starts to act like him and takes on his rules. That is how the <strong>superego</strong> is formed.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>👧 Electra complex（女孩）</h4>
+      <p>A girl in the phallic stage turns her love towards her <strong>father</strong> and blames her <strong>mother</strong> for not having a penis（penis envy 阴茎羡嫉）. She cannot win this struggle either, so she <strong>identifies with her mother</strong> and takes on her values.</p>
+    </div>
+    <div class="compare-card">
+      <h4 id="s8-fix">🔒 Fixation（固着）</h4>
+      <p>If a stage is not passed successfully, part of the child's energy stays <strong>stuck</strong> there. Freud called this <strong>fixation</strong>, and he said it shows up in adult personality. A child fixated in the anal stage, for example, can grow into an <strong>anally expulsive</strong> adult who is untidy and leaves belongings lying around.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>🪜 How a 4-mark question works（四题怎么答）</h4>
+      <p>A 4-mark question gives you a child in a scene. First name the <strong>stage</strong> from the age (five years old → phallic). Then name the <strong>complex</strong> (Electra or Oedipus). Then match each behaviour to one idea: clinging to the father = unconscious desire for the father; wanting the father's job = wanting to be like the father; shouting at the mother = blaming her.</p>
+    </div>
+  </div>
+
+  <div class="sim-box" id="s8-sim">
+    <h4>🎚️ 概念操纵：把年龄滑过去，看落在哪个阶段（Which stage is active?）</h4>
+    <p class="sim-sub">Drag the age slider. The stage that is active at that age lights up, and the line under it says what happens in that stage.</p>
+    <div class="sim-row">
+      <label for="psAge">Child's age (years)</label>
+      <input type="range" id="psAge" min="0" max="16" step="1" value="0">
+      <span class="sim-val" id="psAgeVal">0</span>
+    </div>
+    <div class="sim-out">
+      <svg viewBox="0 0 680 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The psychosexual stage that is active at a given age">
+        <rect x="0" y="0" width="680" height="96" fill="#f8fafc" rx="12"/>
+        <text x="20" y="20" font-size="11" font-weight="700" fill="#1e293b">Which stage is active at this age?（当前年龄落在哪个阶段）</text>
+        <rect id="psB0" x="14" y="32" width="118" height="48" rx="9" fill="#bae6fd"/>
+        <text x="73" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">1 Oral</text>
+        <text x="73" y="70" text-anchor="middle" font-size="9" fill="#475569">口唇期</text>
+        <rect id="psB1" x="140" y="32" width="128" height="48" rx="9" fill="#e2e8f0"/>
+        <text x="204" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">2 Anal</text>
+        <text x="204" y="70" text-anchor="middle" font-size="9" fill="#475569">肛门期</text>
+        <rect id="psB2" x="276" y="32" width="128" height="48" rx="9" fill="#e2e8f0"/>
+        <text x="340" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">3 Phallic</text>
+        <text x="340" y="70" text-anchor="middle" font-size="9" fill="#475569">性器期</text>
+        <rect id="psB3" x="412" y="32" width="128" height="48" rx="9" fill="#e2e8f0"/>
+        <text x="476" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">4 Latent</text>
+        <text x="476" y="70" text-anchor="middle" font-size="9" fill="#475569">潜伏期</text>
+        <rect id="psB4" x="548" y="32" width="116" height="48" rx="9" fill="#e2e8f0"/>
+        <text x="606" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">5 Genital</text>
+        <text x="606" y="70" text-anchor="middle" font-size="9" fill="#475569">生殖期</text>
+      </svg>
+      <p class="sim-verdict" id="psVerdict">Oral（口唇期）：快感来自嘴巴，吃、吸、咬。</p>
+      <p class="sim-note">示意模型：滑块按评分标准给出的阶段顺序排列（phallic 明确写为 3 到 6 岁），其他阶段的年龄只是把顺序画出来。考试作答以阶段名称、关键词和固着后果为主。</p>
+    </div>
+  </div>
+
+  <h3 id="s8-sort">Check yourself — which stage is each card?（动手归类）</h3>
+<div class="drag-quiz">
+  <p class="dq-head">🧩 Which psychosexual stage is it? · 阶段归类</p>
+  <p class="dq-sub">Read each card, then drag it to the stage it belongs to. 放对才出 why，放错只抖动。</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="oral" data-why="口唇期：快感集中在嘴巴，吃、吸、咬。这是最早的一个阶段。">A baby puts everything in her mouth: fingers, toys, her own toes.</div>
+    <div class="dq-card" data-answer="anal" data-why="肛门期：快感来自憋住或排出粪便；评分标准写明：ego 在这一阶段发展。">A two-year-old will not sit on the potty and holds everything in.</div>
+    <div class="dq-card" data-answer="phallic" data-why="性器期（3 到 6 岁）：Oedipus complex，男孩把父亲当对手，想要母亲。">A five-year-old boy tells his father to go away so that he can sit with his mother.</div>
+    <div class="dq-card" data-answer="oral" data-why="口唇期固着：评分标准写underindulged的孩子，长大后会 envious / pessimistic / sarcastic。">A man in his forties is sarcastic and pessimistic; Freud traced this to a babyhood that was underindulged.</div>
+    <div class="dq-card" data-answer="anal" data-why="肛门期固着：anally expulsive，成年后不整洁、东西乱放。">An adult leaves clothes and papers all over the house; Freud called this anally expulsive.</div>
+    <div class="dq-card" data-answer="phallic" data-why="性器期：Electra complex，女孩把欲望转向父亲，并责怪母亲。">A five-year-old girl clings to her father and shouts no at her mother.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="oral"><h5>Oral 口唇期</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="anal"><h5>Anal 肛门期</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="phallic"><h5>Phallic 性器期</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
+
+  <div class="cn-note"><strong>中文理解：</strong>这一节是 spec 4.1.4 的另一半。先记顺序：口唇期 → 肛门期 → 性器期 → 潜伏期 → 生殖期，五个阶段依次通过，中间卡住就叫 fixation（固着）。每个阶段记三个点：时间（性器期是 3 到 6 岁）、快感落在哪里（嘴 / 肛门 / 生殖器）、没通过的后果（口唇期没被满足会变得讽刺悲观；肛门期固着会不整洁；性器期冲突没解决，成年后可能攻击性强）。性器期的核心是 Oedipus complex（男孩）和 Electra complex（女孩）：孩子先把爱指向异性父母，再把同性父母当对手，最后用认同同性父母结束冲突，superego 就是在这一步形成的。考试里最常见的 4 分题是给一个五岁孩子，让你判阶段、判情结，再把行为一条条对上概念。</div>
 </section>
 
 <!-- ============ SECTION 8: DYNAMIC + ROLE PLAY ============ -->
-<section class="section" id="s8">
-  <h2>8. Conflict &amp; the Ego's Job — Role Play（冲突与自我的工作：角色扮演）</h2>
+<section class="section" id="s9">
+  <h2>9. Conflict &amp; the Ego's Job — Role Play（冲突与自我的工作：角色扮演）</h2>
   <p class="section-subtitle">Sometimes dynamics between the three parts of personality can lead to conflict which can cause internal tension. When conflict arises, the ego can use defence mechanisms to manage the tension.</p>
 
   <div class="activity-box">
-    <h4 id="s8-act">🍫 课本 ACTIVITY 1 — Teamwork, Collaboration, Creativity</h4>
+    <h4 id="s9-act">🍫 课本 ACTIVITY 1 — Teamwork, Collaboration, Creativity</h4>
     <p>In a small group of three, consider the following scenario: <strong>You are at a party and you want to eat a big piece of chocolate cake before the other guests.</strong> Role play what the id, ego and superego would do in this situation:</p>
     <ul>
       <li>What would the id do?</li>
@@ -695,33 +1161,33 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
   </div>
 
   <div class="note-box">
-    <h4 id="s8-from">➡️ From tension to defence mechanisms（从紧张到防御机制）</h4>
+    <h4 id="s9-from">➡️ From tension to defence mechanisms（从紧张到防御机制）</h4>
     <p>When the three parts clash, the result is <strong>internal tension</strong>（内在紧张）— anxiety. The ego cannot always solve this by planning alone, so it has a second toolkit: <strong>defence mechanisms</strong>, which we meet in §9.</p>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>Activity 1 就是把 §7 的表格「演」出来：同一个蛋糕，id 说现在就吃最大块，superego 说客人没吃你不能抢，ego 在中间找一条现实可行的路（等切好了拿正常的一块）。这个练习背后的考点是：<strong>冲突 → 紧张（焦虑）→ ego 出来收拾</strong>。注意递进关系：ego 平时用「计划」解决问题（推迟、修改欲望），当冲突太强、计划搞不定焦虑时，才动用第二套工具——<strong>防御机制</strong>。这一步是 §9 的入口。</div>
+  <div class="cn-note"><strong>中文理解：</strong>Activity 1 就是把 §7 的表格「演」出来：同一个蛋糕，id 说现在就吃最大块，superego 说客人没吃你不能抢，ego 在中间找一条现实可行的路（等切好了拿正常的一块）。这个练习背后的考点是：<strong>冲突 → 紧张（焦虑）→ ego 出来收拾</strong>。注意递进关系：ego 平时用「计划」解决问题（推迟、修改欲望），当冲突太强、计划搞不定焦虑时，才动用第二套工具：<strong>防御机制</strong>。这一步是 §10 的入口。</div>
 </section>
 
 <!-- ============ SECTION 9: DEFENCE MECHANISMS ============ -->
-<section class="section" id="s9">
-  <h2>9. Defence Mechanisms: Displacement &amp; Denial（防御机制：转移与否认）</h2>
-  <p class="section-subtitle">Defence mechanisms are unconscious psychological strategies to help resolve anxiety experienced when we have internal conflict.（防御机制本身是无意识的——你意识不到自己在防御。）</p>
+<section class="section" id="s10">
+  <h2>10. Defence Mechanisms: Displacement &amp; Denial（防御机制：转移与否认）</h2>
+  <p class="section-subtitle">Defence mechanisms are unconscious psychological strategies to help resolve anxiety experienced when we have internal conflict.（防御机制本身是无意识的：你意识不到自己在防御。）</p>
 
   <div class="compare-grid">
     <div class="compare-card">
-      <h4 id="s9-disp">↪️ Displacement（转移）</h4>
+      <h4 id="s10-disp">↪️ Displacement（转移）</h4>
       <p><em>Textbook:</em> one ego defence mechanism is displacement; this involves <strong>redirecting unacceptable impulses from one object to another which is less threatening</strong>.<br>
-      <strong>Textbook example:</strong> A student receives a <strong>low grade for an essay that they worked really hard on</strong>. The student feels angry and frustrated <strong>but cannot confront his teacher about it</strong>, so they instead <strong>get into an argument with their friend</strong>.（怒气从「不敢惹的老师」转移到「惹得起的朋友」——对象换了，冲动没变。）</p>
+      <strong>Textbook example:</strong> A student receives a <strong>low grade for an essay that they worked really hard on</strong>. The student feels angry and frustrated <strong>but cannot confront his teacher about it</strong>, so they instead <strong>get into an argument with their friend</strong>.（怒气从「不敢惹的老师」转移到「惹得起的朋友」：对象换了，冲动没变。）</p>
     </div>
     <div class="compare-card green">
-      <h4 id="s9-denial">🚫 Denial（否认）</h4>
+      <h4 id="s10-denial">🚫 Denial（否认）</h4>
       <p><em>Textbook:</em> denial involves <strong>blocking unacceptable thoughts from the conscious mind</strong>.<br>
-      <strong>Textbook example:</strong> A student <strong>forgetting to turn up for an exam and claiming they did not know about it</strong>.（「忘」了考试还说没人通知我——把无法接受的事实挡在意识之外。对照 §2 第 1 条：这「忘记」可能不是偶然。）</p>
+      <strong>Textbook example:</strong> A student <strong>forgetting to turn up for an exam and claiming they did not know about it</strong>.（「忘」了考试还说没人通知我：把无法接受的事实挡在意识之外。对照 §2 第 1 条：这「忘记」可能不是偶然。）</p>
     </div>
   </div>
 
   <div class="xp-block">
-    <h4 id="s9-sort"><span class="xp-badge">INTERACTIVE</span> 🧭 Scenario sorter — displacement or denial?</h4>
+    <h4 id="s10-sort"><span class="xp-badge">INTERACTIVE</span> 🧭 Scenario sorter — displacement or denial?</h4>
     <p class="xp-intro">Four scenarios. Decide which defence mechanism each one shows. Judging tip: displacement <strong>moves an impulse to a safer target</strong>; denial <strong>refuses to let the fact into consciousness at all</strong>.</p>
     <div id="dm-quiz"></div>
     <div class="xp-controls" style="margin-top:10px;">
@@ -730,12 +1196,12 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
     <div id="dm-result" class="xp-result"></div>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>两个机制一句话分清：<strong>displacement 是「换靶子」</strong>——冲动还在，但换个不构成威胁的对象发泄（不敢怼老师，回家怼朋友/弟弟/枕头）；<strong>denial 是「当没看见」</strong>——整个事实都被挡在意识外面（考试忘了=没通知我）。共同点也是考点：它们都是<strong>无意识的心理策略</strong>（unconscious psychological strategies），用来处理内在冲突引起的焦虑——也就是说，当事人自己并不知道在防御，旁边人反而看得见。§12 Exam Practice 的 Marta 场景题和这里直接挂钩。</div>
+  <div class="cn-note"><strong>中文理解：</strong>两个机制一句话分清：<strong>displacement 是「换靶子」</strong>：冲动还在，但换个不构成威胁的对象发泄（不敢怼老师，回家怼朋友/弟弟/枕头）；<strong>denial 是「当没看见」</strong>：整个事实都被挡在意识外面（考试忘了=没通知我）。共同点也是考点：它们都是<strong>无意识的心理策略</strong>（unconscious psychological strategies），用来处理内在冲突引起的焦虑。也就是说，当事人自己并不知道在防御，旁边人反而看得见。§13 Exam Practice 的 Marta 场景题和这里直接挂钩。</div>
 </section>
 
 <!-- ============ SECTION 10: EVALUATION ============ -->
-<section class="section" id="s10">
-  <h2>10. Evaluating Freud's Theories（评价 Freud 的理论）</h2>
+<section class="section" id="s11">
+  <h2>11. Evaluating Freud's Theories（评价 Freud 的理论）</h2>
   <p class="section-subtitle">Stay close to the textbook's four evaluation angles: the Little Hans evidence, the subjective nature of the evidence, generalisability, and the pioneering contribution.</p>
 
   <div class="study-card">
@@ -746,36 +1212,60 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
     </div>
     <div class="study-card-body">
       <p>Freud largely based his theories on <strong>clinical case studies of his own patients</strong>. One of these was a child named <strong>Little Hans</strong>. Little Hans had a <strong>phobia of horses</strong>, and was particularly scared of horses <strong>wearing blinkers around their eyes</strong>. He also <strong>feared being bitten</strong>, and became particularly scared when <strong>seeing a horse collapse in the street</strong>.</p>
-      <p>Freud interpreted Little Hans' fear of horses as the <strong>Oedipus complex</strong>（俄狄浦斯情结）: his fear was actually an <strong>unconscious fear of his father</strong>. His fearfulness at seeing the horse collapse was interpreted as <strong>unconsciously wishing his father dead</strong>.（眼罩像父亲的眼镜；马倒地=盼父死去——整套解读都发生在潜意识层面。）</p>
+      <p>Freud interpreted Little Hans' fear of horses as the <strong>Oedipus complex</strong>（俄狄浦斯情结）: his fear was actually an <strong>unconscious fear of his father</strong>. His fearfulness at seeing the horse collapse was interpreted as <strong>unconsciously wishing his father dead</strong>.（眼罩像父亲的眼镜；马倒地=盼父死去。整套解读都发生在潜意识层面。）</p>
       <p><span class="eval-tag">Textbook's caution: while this may offer some evidence for the unconscious mind, it would be unwise to validate an entire theory of mind based on one single case. Freud only met Little Hans on a few occasions — much of the psychoanalysis was conducted by Hans' father.</span></p>
     </div>
   </div>
 
   <div class="compare-grid">
     <div class="compare-card">
-      <h4 id="s10-subj">🔍 1 · Subjective evidence（证据是主观的）</h4>
+      <h4 id="s11-subj">🔍 1 · Subjective evidence（证据是主观的）</h4>
       <p>A main objection: his methods used <strong>data are considered unscientific</strong>. Freud <strong>interpreted his patients' and his own behaviours and dreams</strong> to develop his theories. These are <strong>subjective interpretations</strong> — not reliable, as he may have <strong>paid attention to data that fitted his theories and ignored data that did not</strong>（只留意支持自己理论的证据）.</p>
     </div>
     <div class="compare-card">
-      <h4 id="s10-unfals">🧪 2 · Unfalsifiable（不可证伪）</h4>
+      <h4 id="s11-unfals">🧪 2 · Unfalsifiable（不可证伪）</h4>
       <p>There is <strong>no empirical evidence</strong> for the unconscious mind, and by definition it is <strong>inaccessible to direct study</strong>. We cannot test id, ego and superego — they are <strong>psychological constructs</strong>. If we cannot measure the constructs, the theory is <strong>unscientific</strong>: it is <strong>unfalsifiable</strong> — it <strong>cannot be proven or disproven</strong>. Being able to refute (prove false) a theory is an important principle of science.</p>
     </div>
     <div class="compare-card">
-      <h4 id="s10-gener">👥 3 · Generalisability（代表性不足）</h4>
+      <h4 id="s11-gener">👥 3 · Generalisability（代表性不足）</h4>
       <p>Freud gathered data from <strong>middle-class Viennese women during the late 1800s and early 1900s</strong> who suffered with hysteria. We <strong>cannot generalise</strong> a theory of the human mind and personality development from such a limited sample.（一小群特定时代、特定文化、特定问题的病人 → 全人类的心理理论。）</p>
     </div>
     <div class="compare-card green">
-      <h4 id="s10-however">🌟 4 · However — the pioneering contribution（开创性贡献）</h4>
+      <h4 id="s11-however">🌟 4 · However — the pioneering contribution（开创性贡献）</h4>
       <p>His theories led to <strong>treating patients differently</strong> — gaining a deeper understanding of their <strong>unique experiences</strong> rather than focusing just on their symptoms. His research and therapy has also led to <strong>the development of modern psychotherapies</strong> used to treat mental illness.（从「只看症状」到「理解人」，心理治疗由此起步。）</p>
     </div>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>评价记「三批一赞」。<strong>批 1（证据主观）</strong>：Freud 的理论建立在对病人行为和梦的<strong>解读</strong>上，容易只挑支持自己的数据；<strong>批 2（不可证伪）</strong>：id/ego/superego 是心理建构，测不了，测不了的理论不算科学——「能被证明是错的」才是科学的资格线；<strong>批 3（样本窄）</strong>：证据来自 19 世纪末维也纳中产阶级癔症女病人，推不到全人类。<strong>一赞</strong>：尽管如此，Freud 是开山祖师——把治疗焦点从「症状」转到「独特经历」，现代心理治疗的源头。Little Hans 是必须会讲的例子：马匹恐惧 → Oedipus complex → 无意识层面怕父、盼父死；配套批评有两点——单一案例撑不起整个理论，而且分析大部分是<strong> Hans 的父亲做的</strong>（Freud 只见过孩子几次），连「数据采集者」都不中立。写 8 分大题时，each 批评后面接一句「为什么这削弱理论」才是 AO3。</div>
+  <h3 id="s11-psy">Evaluating the psychosexual stages（评价性心理阶段）</h3>
+  <div class="compare-grid">
+    <div class="compare-card green">
+      <h4>✅ Support — 支持这个理论</h4>
+      <p><strong>Little Hans (1909)</strong> was in the <strong>phallic stage</strong> when his fear of horses appeared. Freud read the fear as the <strong>Oedipus complex</strong>, and the fear eased once Hans <strong>identified with his father</strong>. That fits the theory: the conflict showed up at the age the theory predicts and went away when it was resolved.</p>
+      <p>The stages also point to a treatment. Freud said <strong>psychoanalysis</strong> can help an adult who did not get through a stage successfully, because the hidden conflict can be brought into awareness and worked through.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>❌ Criticism — 反对这个理论</h4>
+      <p><strong>It cannot be falsified</strong>. If an adult is sarcastic, the theory says the oral stage went wrong; if an adult is untidy, it says the anal stage went wrong. Any outcome can be explained after the event, so no evidence could ever prove the stages wrong.</p>
+      <p><strong>The evidence is narrow</strong>. Freud based the stages mainly on <strong>neurotic European women</strong>, so people from other cultures may not pass through the stages in the same way.</p>
+      <p><strong>It stops too early</strong>. The stages end at adolescence, unlike <strong>Erikson</strong>, whose stages continue to the end of adulthood. So the theory says little about development or behaviour in later adult life.</p>
+    </div>
+  </div>
+
+  <h4>Evidence card — 四个必须记住的研究与例子（名字 + 年份 → 结果 → 对应概念 → 限制）</h4>
+<table class="ev-table">
+<tr><th style="width:20%">Source（来源）</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Little Hans (1909)</strong></td><td>A five-year-old's fear of horses was interpreted as the Oedipus complex, and the fear eased once he identified with his father.</td><td>Supports the phallic stage and the Oedipus complex.</td><td>One case; Freud met Hans only a few times and Hans' father did most of the analysis.</td></tr>
+<tr><td><strong>Freud's clinical cases</strong>（Viennese women with hysteria, late 1800s to early 1900s）</td><td>Patients talked about symptoms and hidden conflicts; the unconscious and the stages were built from these cases.</td><td>Evidence for the unconscious and for fixation.</td><td>Subjective interpretation; mainly neurotic European women, so generalisability is limited.</td></tr>
+<tr><td><strong>Psychoanalysis</strong>（Freud's therapy）</td><td>An adult talks about hidden conflicts; the theory says this can resolve what a stage left unresolved.</td><td>Applied support: the theory can be used to help people.</td><td>Success in therapy supports the treatment, not the truth of the stages.</td></tr>
+<tr><td><strong>Erikson's stages of development</strong></td><td>Stages continue through to the end of adulthood.</td><td>Limits the theory: Freud's stages stop at adolescence.</td><td>Shows the theory cannot explain development in later adult life.</td></tr>
+</table>
+
+  <div class="cn-note"><strong>中文理解：</strong>评价记「三批一赞」。<strong>批 1（证据主观）</strong>：Freud 的理论建立在对病人行为和梦的<strong>解读</strong>上，容易只挑支持自己的数据；<strong>批 2（不可证伪）</strong>：id/ego/superego 是心理建构，测不了，测不了的理论不算科学：「能被证明是错的」才是科学的资格线；<strong>批 3（样本窄）</strong>：证据来自 19 世纪末维也纳中产阶级癔症女病人，推不到全人类。<strong>一赞</strong>：尽管如此，Freud 是开山祖师：把治疗焦点从「症状」转到「独特经历」，现代心理治疗的源头。Little Hans 是必须会讲的例子：马匹恐惧 → Oedipus complex → 无意识层面怕父、盼父死；配套批评有两点：单一案例撑不起整个理论，而且分析大部分是<strong> Hans 的父亲做的</strong>（Freud 只见过孩子几次），连「数据采集者」都不中立。性心理阶段的评价另起一组：支持用 <strong>Little Hans (1909)</strong> 与psychoanalysis的应用，反对用三句话：不可证伪（任何结果都能倒推回某个阶段）、证据只来自 neurotic European women、阶段到青春期就停（对比 Erikson）。写 8 分大题时，每一条批评后面接一句「为什么这削弱理论」才是 AO3。</div>
 </section>
 
 <!-- ============ SECTION 11: THINKING LIKE A PSYCHOLOGIST ============ -->
-<section class="section" id="s11">
-  <h2>11. Thinking Like a Psychologist（像心理学家一样思考）</h2>
+<section class="section" id="s12">
+  <h2>12. Thinking Like a Psychologist（像心理学家一样思考）</h2>
   <div class="activity-box">
     <h4>🔬 课本 THINKING LIKE A PSYCHOLOGIST</h4>
     <p>Psychology is a science which employs scientific methods when studying behaviour. <strong>In pairs, discuss whether the concept of the unconscious can be scientifically verified. List reasons for your justification.</strong></p>
@@ -792,15 +1282,44 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
     <div id="tlp2" class="xp-result" hidden><p class="xp-verdict">Still worth studying:</p><p>Science does deal with unobservables (gravity was invisible too) — the issue is testable <em>predictions</em>, not visibility. And clinically, the concept led to <strong>modern psychotherapies</strong> and to treating patients as people with unique experiences, not just symptom-carriers. The honest position: a rich, historically powerful theory that sits <strong>outside</strong> strict scientific verification.</p></div>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>这道课本讨论题就是 §10 批评 2 的「换装重现」：unconscious 按定义就<strong>没法直接研究</strong>（够不着、测不了），所以「科学验证」这关它天然过不去——这正好帮你把 unfalsifiable 这个词用熟。但反方也有话可说：科学里看不见的东西多了（引力最初也看不见），关键是能不能做出<strong>可检验的预测</strong>；而且临床上的功劳是真实的（现代心理治疗）。这个平衡结论本身就是 synoptic 素材——之后 issues &amp; debates 讲「psychology as a science」时直接复用。</div>
+  <div class="cn-note"><strong>中文理解：</strong>这道课本讨论题就是 §11 批评 2 的「换装重现」：unconscious 按定义就<strong>没法直接研究</strong>（够不着、测不了），所以「科学验证」这关它天然过不去，这正好帮你把unfalsifiable这个词用熟。但反方也有话可说：科学里看不见的东西多了（引力最初也看不见），关键是能不能做出<strong>可检验的预测</strong>；而且临床上的功劳是真实的（现代心理治疗）。这个平衡结论本身就是synoptic素材，之后 issues &amp; debates 讲「psychology as a science」时直接复用。</div>
+  <div class="green-box">
+    <h4>✅ Close the loop — back to Sami and Ravi</h4>
+    <p>Look back at the s0 scenario. Sami, six, is in the <strong>phallic stage</strong>: his wish to marry his mother and his anger at his father are the <strong>Oedipus complex</strong>. Freud said the conflict ends when the boy <strong>identifies with his father</strong>, and that identification is how the <strong>superego</strong> is built. Ravi's sarcasm and gloom fit what the mark schemes call an adult who was <strong>underindulged in the oral stage</strong>.</p>
+    <p><strong>Reflect：</strong>Which evidence would you cite to support this account, and which criticism would you put against it? Use §11: <strong>Little Hans (1909)</strong> on the supporting side, and unfalsifiability plus the narrow sample on the critical side.</p>
+  </div>
+
 </section>
 
 <!-- ============ SECTION 12: CHECKPOINT & EXAM PRACTICE ============ -->
-<section class="section" id="s12">
-  <h2>12. Checkpoint &amp; Exam Practice（关卡检查与真题演练）</h2>
+<section class="section" id="s13">
+  <h2>13. Checkpoint &amp; Exam Practice（关卡检查与真题演练）</h2>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · The unconscious &amp; personality</h4>
+      <p><strong>What it explains：</strong>behaviour whose cause we cannot see.</p>
+      <p><strong>Key terms：</strong>conscious · preconscious · unconscious · Eros · Thanatos · repression · id · ego · superego · displacement · denial.</p>
+      <p><strong>Evidence：</strong>Charcot and hypnosis · Breuer and Anna O · <strong>Little Hans (1909)</strong>.</p>
+      <p><strong>Exam shape：</strong>2-mark terms, and 8-mark evaluation of the unconscious.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · Five psychosexual stages</h4>
+      <p><strong>What it explains：</strong>how childhood shapes adult personality.</p>
+      <p><strong>Key terms：</strong>oral · anal · phallic（3 to 6 years）· latent · genital · Oedipus and Electra complex · penis envy · fixation · anally expulsive.</p>
+      <p><strong>Evidence：</strong><strong>Little Hans (1909)</strong> · Freud's clinical cases · psychoanalysis as treatment.</p>
+      <p><strong>Exam shape：</strong>name two stages（2）· apply to a child（4）· evaluate（8）. Credited in 16-mark aggression answers.</p>
+    </div>
+    <div class="compare-card">
+      <h4>Evaluation for both halves</h4>
+      <p><strong>Support：</strong><strong>Little Hans (1909)</strong>; psychoanalysis as a treatment; the theory changed how patients were understood.</p>
+      <p><strong>Criticism：</strong>subjective interpretation · unfalsifiable · mainly neurotic European women · stages stop at adolescence（unlike <strong>Erikson</strong>）· single case evidence.</p>
+      <p><strong>Rule：</strong>every criticism needs one sentence on why it weakens the theory.</p>
+    </div>
+  </div>
 
   <div class="checkpoint">
-    <h3 id="s12-cp">✅ CHECKPOINT — Skills: Interpretation, Adaptive Learning</h3>
+    <h3 id="s13-cp">✅ CHECKPOINT — Skills: Interpretation, Adaptive Learning</h3>
 
     <h4 style="margin-top:14px;">1 · Match the parts of mind and personality to the correct description（连一连）</h4>
     <p style="font-size:.9em;">Pick the matching letter for each item, then press Check.（每项选出对应描述的字母，最后点 Check。）</p>
@@ -839,7 +1358,7 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
   </div>
 
   <div class="exam-practice">
-    <h3 id="s12-exam">📝 EXAM PRACTICE — Skills: Critical Thinking, Reasoning</h3>
+    <h3 id="s13-exam">📝 EXAM PRACTICE — Skills: Critical Thinking, Reasoning</h3>
 
     <p><strong>1. Marta is preparing a birthday meal with lots of sweet treats. She lays out the sweet treats on a table. Her younger sister and brother, Noore and Suresh, see the sweet treats and want to eat them before the birthday meal. Marta forbids them from eating before the meal. Noore cannot resist, and eats a handful of sweet treats in front of Marta. Suresh goes off and plays outside because he knows it would be wrong to eat any sweet treats.</strong></p>
 
@@ -871,14 +1390,43 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
         <li><strong>Conclusion：</strong> the role of the unconscious is a rich, influential framework whose clinical legacy is real, but as a scientific account of personality development it fails the tests of objectivity, falsifiability and representativeness.</li>
       </ol>
     </div>
+
+    <p><strong>4. Freud's psychosexual stages.</strong></p>
+
+    <p><strong>a) Name two of Freud's psychosexual stages. (2 marks)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="toggleReveal('exe')">Show answer</button></div>
+    <div id="exe" class="xp-result" hidden><p><span class="syl-tag ao1">AO1</span> Any two of the five stages: the <strong>oral stage</strong>（1）and the <strong>anal stage</strong>（1）. The others are the phallic, latent and genital stages. <strong>(2)</strong></p></div>
+
+    <p><strong>b) Patti is five years old. She has become very clingy to her father and wants to be with him all the time. She follows him round the house and says she wants to be a nurse when she grows up as that is what her father does. Patti seems to be angry at her mother. She frequently shouts at her mother and tells her 'No' when asked to get ready for bed. Patti recently told her father that she wished her mother would go away. Describe Freud's psychosexual stages of development in relation to Patti's behaviour. (4 marks)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="toggleReveal('exf')">Show answer</button></div>
+    <div id="exf" class="xp-result" hidden><p><span class="syl-tag ao2">AO2</span> Patti is in the <strong>phallic stage</strong> and is going through the <strong>Electra complex</strong> as she is five years old（1）. Patti has <strong>unconscious desires for her father</strong>, which explains why she is clinging to him（1）. Her desire to be a nurse is her unconscious desire to be like her father due to <strong>penis envy</strong>（1）. Patti blames her mother for not having a penis, which is why she shouts and tells her mother 'no'（1）. <strong>(4)</strong></p></div>
+
+    <p><strong>c) Explain one weakness of Freud's psychosexual stages of development as an explanation of Patti's behaviour. (2 marks)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="toggleReveal('exg')">Show answer</button></div>
+    <div id="exg" class="xp-result" hidden><p><span class="syl-tag ao2">AO2</span> Freud's theory can be considered as lacking empirical evidence, which makes it unscientific, as assumptions are made about why Patti always shouts 'no' at her mother（1）. <span class="syl-tag ao3">AO3</span> Concepts such as the unconscious are not directly observable, so its effects must be inferred, such as interpreting the hidden meaning of why Patti shouts 'no'（1）. <strong>(2)</strong></p></div>
+
+    <p><strong>5. Evaluate Freud's theory of the psychosexual stages. (8 marks)</strong></p>
+    <div class="summary-card-header" onclick="toggleSummary(this)"><span class="arrow">▶</span> 八分题写作计划 — click to unfold<span class="ao-badge">AO1 × 4 · AO3 × 4</span></div>
+    <div class="summary-card-body hidden">
+      <ol>
+        <li><strong>AO1 — the five stages and fixation：</strong>Freud said that if a child does not pass successfully through the five psychosexual stages (oral, anal, phallic, latent, genital), this affects the individual's characteristics as an adult.</li>
+        <li><strong>AO1 — oral and anal：</strong>a child who was <strong>underindulged</strong> in the oral stage becomes <em>envious, pessimistic or sarcastic</em> as an adult. In the anal stage pleasure is gained through <em>retaining or expelling faeces</em>, and the <em>ego develops</em>.</li>
+        <li><strong>AO1 — phallic：</strong>the phallic stage occurs between <strong>three and six years</strong> old, when the child goes through the <strong>Oedipus or Electra complex</strong> and <strong>identifies with the same-sex parent</strong>.</li>
+        <li><strong>AO3 — unscientific：</strong>the theory cannot be falsified. If an adult has issues as a child they will develop abnormal adult characteristics; if an adult has those characteristics, it is explained by issues in the five stages. Any outcome fits, so the theory cannot be tested.</li>
+        <li><strong>AO3 — useful in application：</strong>the theory can be applied through <strong>psychoanalysis</strong> to help those who have not successfully got through a stage, so it is useful because it can help resolve people's issues.</li>
+        <li><strong>AO3 — narrow evidence：</strong>Freud mainly used <strong>neurotic European women</strong> as evidence, so people from other cultures may not go through the stages in the same way.</li>
+        <li><strong>AO3 — supporting case：</strong>in the case of <strong>Little Hans (1909)</strong>, the fear of horses was resolved when he had gone through the Oedipus conflict and identified with his father, which gives the theory credibility.</li>
+        <li><strong>Conclusion：</strong>the stages give a memorable account of how childhood could shape adult personality, but the evidence is drawn from a narrow clinical sample, the theory cannot be falsified, and it stops at adolescence. Its value lies in the treatment it inspired rather than in scientific support.</li>
+      </ol>
+    </div>
   </div>
 
-  <div class="cn-note"><strong>中文理解：</strong>先说 Checkpoint 连线题的记忆钩子：Conscious=「现在」、Preconscious=「过去存的」、Unconscious=「看不见的」；Id=快乐追求者、Ego=现实主义者、Superego=道德良心。Kaia 乱花钱买外套=Id（冲动没被拦）；Willern 两场派对都去但都待得短=Ego（现实的折中：两边都兼顾）；Rhys 留下复习=Superego（「应该做的事」赢了）。再看真题：Marta 场景三问是「三我判定」的标准考法——Noore 忍不住当面吃=Id，Suresh 知道不对去外面玩=Superego，Lucy <strong>想要但等到大人离开才拿</strong>=Ego（注意 Lucy 和 Noore 的欲望一样，差别只在处理方式——这正是「同一冲动、不同部分主导」的出题逻辑）。2 分题公式永远是：<strong>一句 AO1 定义 + 一句 AO2 场景对应</strong>。8 分题四批一赞照 §10 的计划写，每点都要有「为什么这削弱/支持理论」。</div>
+  <div class="cn-note"><strong>中文理解：</strong>先说 Checkpoint 连线题的记忆钩子：Conscious=「现在」、Preconscious=「过去存的」、Unconscious=「看不见的」；Id=快乐追求者、Ego=现实主义者、Superego=道德良心。Kaia 乱花钱买外套=Id（冲动没被拦）；Willern 两场派对都去但都待得短=Ego（现实的折中：两边都兼顾）；Rhys 留下复习=Superego（「应该做的事」赢了）。再看真题：Marta 场景三问是「三我判定」的标准考法：Noore 忍不住当面吃=Id，Suresh 知道不对去外面玩=Superego，Lucy <strong>想要但等到大人离开才拿</strong>=Ego（注意 Lucy 和 Noore 的欲望一样，差别只在处理方式，这正是「同一冲动、不同部分主导」的出题逻辑）。2 分题公式永远是：<strong>一句 AO1 定义 + 一句 AO2 场景对应</strong>。8 分题四批一赞照 §10 的计划写，每点都要有「为什么这削弱/支持理论」。</div>
 </section>
 
 <!-- ============ SECTION 13: KEY TERMS ============ -->
-<section class="section" id="s13">
-  <h2>13. Key Terms（核心术语表）</h2>
+<section class="section" id="s14">
+  <h2>14. Key Terms（核心术语表）</h2>
   <div class="glossary-grid">
     <div class="glossary-item"><span class="term">hysteria</span><span class="zh">癔症</span><div class="def">An outdated term today, but used by Freud to describe physical symptoms without a clear medical explanation.</div></div>
     <div class="glossary-item"><span class="term">conscious</span><span class="zh">意识</span><div class="def">The part of the mind containing the thoughts and perceptions that you are currently experiencing.</div></div>
@@ -893,7 +1441,16 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
     <div class="glossary-item"><span class="term">defence mechanism</span><span class="zh">防御机制</span><div class="def">An unconscious psychological strategy to help resolve anxiety experienced when we have internal conflict.</div></div>
     <div class="glossary-item"><span class="term">displacement</span><span class="zh">转移</span><div class="def">Redirecting unacceptable impulses from one object to another which is less threatening.</div></div>
     <div class="glossary-item"><span class="term">denial</span><span class="zh">否认</span><div class="def">Blocking unacceptable thoughts from the conscious mind.</div></div>
-    <div class="glossary-item"><span class="term">Oedipus complex</span><span class="zh">俄狄浦斯情结</span><div class="def">Freud's interpretation of Little Hans' horse phobia: an unconscious fear of his father, including unconsciously wishing his father dead.</div></div>
+    <div class="glossary-item"><span class="term">Oedipus complex</span><span class="zh">俄狄浦斯情结</span><div class="def">In the phallic stage, a boy's unconscious desire for his mother and fear of his father as a rival; Freud read Little Hans' horse phobia as this complex.</div></div>
+    <div class="glossary-item"><span class="term">psychosexual stages</span><span class="zh">性心理发展阶段</span><div class="def">Five stages of childhood (oral, anal, phallic, latent, genital) in which sexual energy is focused on a different part of the body; not passing a stage successfully is said to produce fixation.</div></div>
+    <div class="glossary-item"><span class="term">oral stage</span><span class="zh">口唇期</span><div class="def">The first stage, in infancy: pleasure comes from the mouth. A child who was underindulged is said to become envious, pessimistic or sarcastic as an adult.</div></div>
+    <div class="glossary-item"><span class="term">anal stage</span><span class="zh">肛门期</span><div class="def">The second stage: pleasure is gained through retaining or expelling faeces, and the ego develops. Fixation gives an anally expulsive personality that is untidy.</div></div>
+    <div class="glossary-item"><span class="term">phallic stage</span><span class="zh">性器期</span><div class="def">The stage between three and six years old, when the child goes through the Oedipus or Electra complex and identifies with the same-sex parent.</div></div>
+    <div class="glossary-item"><span class="term">latent stage</span><span class="zh">潜伏期</span><div class="def">The stage after the phallic stage, up to puberty: sexual urges are quiet and energy goes into school, friendships and interests.</div></div>
+    <div class="glossary-item"><span class="term">genital stage</span><span class="zh">生殖期</span><div class="def">The final stage, from puberty onwards: sexual urges return and are directed towards other people. Freud's stages stop at adolescence.</div></div>
+    <div class="glossary-item"><span class="term">fixation</span><span class="zh">固着</span><div class="def">When a child does not pass through a stage successfully, part of the energy stays stuck there and shows up as adult personality characteristics.</div></div>
+    <div class="glossary-item"><span class="term">Electra complex</span><span class="zh">厄勒克特拉情结</span><div class="def">In the phallic stage, a girl's unconscious desire for her father and blame of her mother; resolved by identifying with her mother.</div></div>
+    <div class="glossary-item"><span class="term">penis envy</span><span class="zh">阴茎羡嫉</span><div class="def">A girl's wish to be like her father, explained by Freud as envy of the penis; part of the Electra complex.</div></div>
     <div class="glossary-item"><span class="term">unfalsifiable</span><span class="zh">不可证伪</span><div class="def">A theory that cannot be proven or disproven; being able to refute a theory is an important principle of science.</div></div>
   </div>
 </section>
@@ -904,7 +1461,7 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
 
 <div class="footer-note">
   <p>📚 Edexcel IAL Psychology · Topic D: Learning Theories and Development · Chapter 21 — The Role of the Unconscious in Personality Development</p>
-  <p>Spec 4.1.4 The unconscious in personality development · Evidence: clinical case studies (Little Hans) · Evaluation: subjective evidence · unfalsifiability · generalisability · pioneering contribution</p>
+  <p>Spec 4.1.4 Psychosexual stages (oral · anal · phallic · latent · genital) and the unconscious in personality development · Evidence: Little Hans (1909) · Evaluation: subjective evidence · unfalsifiability · generalisability · stages stop at adolescence</p>
   <p>next: <a href="../4.1.5-systematic-desensitisation/">4.1.5 Systematic desensitisation →</a></p>
 </div>
 </div><!-- END CONTAINER -->
@@ -988,12 +1545,12 @@ function toggleReveal(id) {
   if (el) el.classList.toggle('show');
 }
 
-/* ============ Defence mechanism sorter (§9) ============ */
+/* ============ Defence mechanism sorter (§10) ============ */
 var DM_ITEMS = [
-  { t: 'After being told off by your manager at work, you shout at your little brother at home', a: 'dis', why: '怒气（冲动）原目标是经理，但经理有威胁性，于是转移到「不那么有威胁」的弟弟——redirecting unacceptable impulses from one object to another which is less threatening = displacement。' },
-  { t: 'Someone who drinks heavily every day insists "I do not have a problem with alcohol"', a: 'den', why: '把无法接受的事实挡在意识之外（blocking unacceptable thoughts from the conscious mind）——坚持「我没问题」= denial。' },
-  { t: 'A student who is bullied at school takes it out on younger children in the neighbourhood', a: 'dis', why: '冲动对象从「不敢反抗的欺凌者」换成「更弱小的孩子」——典型的 displacement：对象换了，攻击冲动没变。' },
-  { t: 'A person whose partner has left them keeps talking about them as if the relationship is fine', a: 'den', why: '拒绝让「关系已结束」这个事实进入意识——表现得好像一切如常 = denial。对照课本例子：忘考试/说没通知，都是把不可接受的现实挡在门外。' }
+  { t: 'After being told off by your manager at work, you shout at your little brother at home', a: 'dis', why: '怒气（冲动）原目标是经理，但经理有威胁性，于是转移到「不那么有威胁」的弟弟，即 redirecting unacceptable impulses from one object to another which is less threatening = displacement。' },
+  { t: 'Someone who drinks heavily every day insists "I do not have a problem with alcohol"', a: 'den', why: '把无法接受的事实挡在意识之外（blocking unacceptable thoughts from the conscious mind）。坚持「我没问题」= denial。' },
+  { t: 'A student who is bullied at school takes it out on younger children in the neighbourhood', a: 'dis', why: '冲动对象从「不敢反抗的欺凌者」换成「更弱小的孩子」，这是典型的 displacement：对象换了，攻击冲动没变。' },
+  { t: 'A person whose partner has left them keeps talking about them as if the relationship is fine', a: 'den', why: '拒绝让「关系已结束」这个事实进入意识，表现得好像一切如常 = denial。对照课本例子：忘考试/说没通知，都是把不可接受的现实挡在门外。' }
 ];
 var DM_LABELS = { dis: 'Displacement（转移）', den: 'Denial（否认）' };
 var dmIdx = 0, dmScore = 0;
@@ -1024,15 +1581,15 @@ function dmFinal() {
   var box = document.getElementById('dm-result');
   var pct = Math.round(dmScore / DM_ITEMS.length * 100);
   box.className = 'xp-result show ' + (pct >= 75 ? 'ok' : 'warn');
-  box.innerHTML = '<p class="xp-verdict">' + (pct === 100 ? '🏆 4/4 满分！判定口诀已内化：换靶子=displacement，当没看见=denial。' : (pct >= 75 ? '👍 ' + dmScore + '/4——再背一遍口诀：「换靶子 vs 当没看见」。' : dmScore + '/4——回到 §9 的两张卡重读定义：displacement 是冲动的对象换掉，denial 是事实本身进不来。')) + '</p>';
+  box.innerHTML = '<p class="xp-verdict">' + (pct === 100 ? '🏆 4/4 满分！判定口诀已内化：换靶子=displacement，当没看见=denial。' : (pct >= 75 ? '👍 ' + dmScore + '/4，再背一遍口诀：「换靶子vs当没看见」。' : dmScore + '/4，回到 §10 的两张卡重读定义：displacement 是冲动的对象换掉，denial 是事实本身进不来。')) + '</p>';
 }
 dmBuild();
 
-/* ============ Checkpoint Q2: personality part scenarios (§12) ============ */
+/* ============ Checkpoint Q2: personality part scenarios (§13) ============ */
 var CPX_DATA = {
-  a: { correct: 'id', label: 'Id（本我）', why: 'Kaia 压力大 → 没考虑钱就直接买下贵外套——追求立刻满足的冲动直接兑现，id 的快乐原则主导，ego 没来得及「防止/修改/推迟」。' },
-  b: { correct: 'ego', label: 'Ego（自我）', why: 'Willern 两场都想去（id 的欲望），但两边都只待一会儿（现实的折中）——在欲望和现实之间做理性权衡 = ego 的现实原则。' },
-  c: { correct: 'superego', label: 'Superego（超我）', why: 'Rhys 想去派对（id），但决定留下复习——「应该做的事」（内化的对错标准）赢了 = superego 的道德良心主导。' }
+  a: { correct: 'id', label: 'Id（本我）', why: 'Kaia 压力大 → 没考虑钱就直接买下贵外套，追求立刻满足的冲动直接兑现，id 的快乐原则主导，ego 没来得及「防止/修改/推迟」。' },
+  b: { correct: 'ego', label: 'Ego（自我）', why: 'Willern 两场都想去（id 的欲望），但两边都只待一会儿（现实的折中），在欲望和现实之间做理性权衡 = ego 的现实原则。' },
+  c: { correct: 'superego', label: 'Superego（超我）', why: 'Rhys 想去派对（id），但决定留下复习，「应该做的事」（内化的对错标准）赢了 = superego 的道德良心主导。' }
 };
 var cpxChoices = {};
 function cpxAnswer(q, key) {
@@ -1058,7 +1615,7 @@ function cpxFinal() {
   var score = Object.keys(cpxChoices).filter(function(k){ return cpxChoices[k]; }).length;
   var box = document.getElementById('cpx-result');
   box.className = 'xp-result show ' + (score >= 2 ? 'ok' : 'warn');
-  box.innerHTML = '<p class="xp-verdict">' + (score === 3 ? '🏆 3/3 全对！判定口诀：立刻爽=Id，划算/权衡=Ego，对错/内疚=Superego。' : (score >= 2 ? '👍 ' + score + '/3——口诀再背一遍：立刻爽=Id，划算=Ego，应该=Superego。' : score + '/3——回到 §7 的三问表格重读：住哪层？什么原则？要什么？')) + '</p>';
+  box.innerHTML = '<p class="xp-verdict">' + (score === 3 ? '🏆 3/3 全对！判定口诀：立刻爽=Id，划算/权衡=Ego，对错/内疚=Superego。' : (score >= 2 ? '👍 ' + score + '/3，口诀再背一遍：立刻爽=Id，划算=Ego，应该=Superego。' : score + '/3，回到 §7 的三问表格重读：住哪层？什么原则？要什么？')) + '</p>';
 }
 
 /* ============ Checkpoint matching check ============ */
@@ -1100,5 +1657,167 @@ function cpCheck() {
 })();
 </script>
 
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
+        card.setPointerCapture(e.pointerId);
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (!drag || drag.card !== card) return;
+        drag.moved = true;
+        card.classList.add('dq-drag');
+        card.style.width = drag.w + 'px';
+        card.style.left = (e.clientX - drag.dx) + 'px';
+        card.style.top = (e.clientY - drag.dy) + 'px';
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!drag || drag.card !== card) return;
+        var moved = drag.moved; drag = null;
+        zones.forEach(function (z) { z.classList.remove('dq-over'); });
+        card.classList.remove('dq-drag'); resetCard(card);
+        if (!moved) {
+          if (picked === card) { clearPick(); }
+          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+          return;
+        }
+        var el = document.elementFromPoint(e.clientX, e.clientY);
+        var zone = el && el.closest ? el.closest('.dq-zone') : null;
+        if (zone) place(card, zone);
+      });
+      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
+    });
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+
+/* ===== TF-KIT: progressive reveal for the Socratic 追问 layer ===== */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+
+
+/* ===== TD-KIT: s0 predict options ===== */
+(function () {
+  var opts = Array.prototype.slice.call(document.querySelectorAll('.sc-opt'));
+  if (!opts.length) return;
+  var fb = document.getElementById('sc0-fb');
+  opts.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.disabled) return;
+      var ok = b.getAttribute('data-ok') === '1';
+      opts.forEach(function (o) {
+        o.disabled = true;
+        if (o.getAttribute('data-ok') === '1') o.classList.add('sc-ok');
+      });
+      if (!ok) b.classList.add('sc-bad');
+      fb.innerHTML = '<p class="fb-verdict">' + (ok ? '✅ 答对了：Oedipus complex（俄狄浦斯情结）' : '🤔 正确答案是 B：Oedipus complex（俄狄浦斯情结）') + '</p><p>' + b.getAttribute('data-why') + '</p>';
+      fb.classList.add('show');
+    });
+  });
+})();
+
+/* ===== TD-KIT: psychosexual stage slider (§8) ===== */
+(function () {
+  var r = document.getElementById('psAge');
+  if (!r) return;
+  var val = document.getElementById('psAgeVal'), verdict = document.getElementById('psVerdict');
+  var boxes = [0, 1, 2, 3, 4].map(function (i) { return document.getElementById('psB' + i); });
+  var on = ['#bae6fd', '#fde68a', '#fecaca', '#cbd5e1', '#bbf7d0'];
+  var texts = [
+    'Oral（口唇期）：快感来自嘴巴，吃、吸、咬。评分标准写的是：这一阶段underindulged的孩子，长大后容易 envious / pessimistic / sarcastic。',
+    'Anal（肛门期）：快感来自憋住或排出粪便，ego 在这一阶段发展。固着会变成 anally expulsive，成年后不整洁、东西乱放。',
+    'Phallic（性器期，3 到 6 岁）：出现 Oedipus 或 Electra complex，孩子最后认同同性父母。冲突没解决，成年后可能攻击性强。',
+    'Latent（潜伏期）：性冲动安静下来，精力转到学校、朋友和兴趣。',
+    'Genital（生殖期）：青春期开始，性冲动重新出现并指向其他人。Freud 的阶段到青春期就结束。'
+  ];
+  function stageOf(a) { if (a <= 1) return 0; if (a <= 3) return 1; if (a <= 6) return 2; if (a <= 11) return 3; return 4; }
+  function draw() {
+    var a = parseInt(r.value, 10), k = stageOf(a);
+    val.textContent = a;
+    boxes.forEach(function (b, i) { if (b) b.setAttribute('fill', i === k ? on[i] : '#e2e8f0'); });
+    verdict.textContent = texts[k];
+  }
+  r.addEventListener('input', draw);
+  draw();
+})();
+
+</script>
 </body>
 </html>
