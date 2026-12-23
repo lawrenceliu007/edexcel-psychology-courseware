@@ -42,8 +42,8 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helv
 body.dark .nav-btn { border-color: #444; color: #aaa; }
 body.dark .nav-btn:hover { border-color: #f97316; color: #f97316; }
 
-.page-layout { display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 24px; align-items: start; }
-.sidebar { width: 190px; flex-shrink: 0; position: sticky; top: 60px; max-height: calc(100vh - 80px); overflow-y: auto; padding: 12px 0; z-index: 50; }
+.page-layout { display: grid; grid-template-columns: 212px minmax(0,1fr); gap: 24px; align-items: start; }
+.sidebar { width: 212px; flex-shrink: 0; position: sticky; top: 60px; max-height: calc(100vh - 80px); overflow-y: auto; padding: 12px 0; z-index: 50; }
 .sidebar::-webkit-scrollbar { width: 2px; }
 .sidebar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
 .sidebar-inner { background: #f8fafc; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
@@ -264,6 +264,35 @@ body.dark .xp-result { color: #cbd5e1; }
 body.dark .xp-case .xp-case-name { color: #fb923c; }
 body.dark .xp-case .xp-case-desc, body.dark .xp-checkbox label { color: #cbd5e1; }
 body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2e; border-color: #334155; color: #cbd5e1; }
+
+    /* ===== Topic D sidebar two-level (sb-group / sb-freq / sb-child) ===== */
+    .sb-legend { padding: 8px 14px 7px; font-size: .58em; line-height: 1.55; color: #94a3b8; background: #fff; border-bottom: 1px solid #e2e8f0; }
+    .sb-group { display: flex; align-items: center; gap: 5px; padding: 10px 14px 3px; font-size: .57em; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: #94a3b8; }
+    .sb-group .sb-t { flex: 1 1 auto; min-width: 0; }
+    .sb-item a { display: flex; align-items: flex-start; gap: 6px; }
+    .sb-t { flex: 1 1 auto; min-width: 0; }
+    .sb-freq { flex: 0 0 auto; font-size: .88em; font-weight: 700; padding: 1px 5px; border-radius: 5px; margin-top: 1px; letter-spacing: 0; }
+    .f-hot { background: #fee2e2; color: #b91c1c; }
+    .f-mid { background: #fef3c7; color: #b45309; }
+    .f-low { background: #f1f5f9; color: #64748b; }
+    .f-base { background: transparent; color: #cbd5e1; }
+    .sb-item a.sb-sub { padding-left: 24px; font-size: .7em; font-weight: 450; color: #64748b; position: relative; opacity: 1; }
+    .sb-item a.sb-sub::before { content: ""; position: absolute; left: 13px; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: #cbd5e1; }
+    .sb-item a.sb-sub:hover::before, .sb-item a.sb-sub.sb-active::before { background: var(--primary); }
+    .sb-item.sb-child { display: none; }
+    .sb-item.sb-child.show { display: block; }
+    .sb-item.has-child > a .sb-t::after { content: "\25B8"; font-size: .8em; color: #cbd5e1; margin-left: 5px; }
+    .sb-item.has-child.open > a .sb-t::after { content: "\25BE"; color: var(--primary); }
+    body.dark .sb-legend { background: #16213e; color: #64748b; border-bottom-color: #334155; }
+    body.dark .sb-group { color: #64748b; }
+    body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
+    body.dark .f-mid { background: #78350f; color: #fde68a; }
+    body.dark .f-low { background: #1e293b; color: #94a3b8; }
+    body.dark .f-base { background: transparent; color: #475569; }
+    body.dark .sb-item a.sb-sub { color: #94a3b8; }
+    body.dark .sb-item.has-child > a .sb-t::after { color: #475569; }
+    body.dark .sb-item.has-child.open > a .sb-t::after { color: #f97316; }
+    .section[id], .section h3[id], .section h4[id], .section div[id], .section table[id] { scroll-margin-top: 76px; }
 </style>
 </head>
 <body>
@@ -292,29 +321,50 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
         <div class="sb-header-title">Topic D · Ch 21 Contents</div>
         <div class="sb-header-sub">Learning Theories &amp; Development</div>
       </div>
+      <div class="sb-legend">数字 = 9 套真题（2022.01–2026.01）里考过该考点的套数</div>
       <ul class="sb-list">
-        <li class="sb-group-label">1 · Foundations</li>
-        <li class="sb-item"><a href="#s1">1. Learning Objectives</a></li>
-        <li class="sb-item"><a href="#s2">2. Getting Started — Unexplained Behaviour</a></li>
-        <li class="sb-divider"></li>
-        <li class="sb-group-label">2 · Freud &amp; the Unconscious</li>
-        <li class="sb-item"><a href="#s3">3. Freud: From Neurology to Psychology</a></li>
-        <li class="sb-item"><a href="#s4">4. The Three Levels of Mind</a></li>
-        <li class="sb-item"><a href="#s5">5. Eros &amp; Thanatos</a></li>
-        <li class="sb-item"><a href="#s6">6. Repression &amp; the Leaks</a></li>
-        <li class="sb-divider"></li>
-        <li class="sb-group-label">3 · Parts of Personality</li>
-        <li class="sb-item"><a href="#s7">7. Id, Ego &amp; Superego</a></li>
-        <li class="sb-item"><a href="#s8">8. The Dynamic Self + Role Play</a></li>
-        <li class="sb-item"><a href="#s9">9. Defence Mechanisms</a></li>
-        <li class="sb-divider"></li>
-        <li class="sb-group-label">4 · Evaluation</li>
-        <li class="sb-item"><a href="#s10">10. Evaluating Freud</a></li>
-        <li class="sb-item"><a href="#s11">11. Thinking Like a Psychologist</a></li>
-        <li class="sb-divider"></li>
-        <li class="sb-group-label">5 · Wrap-Up</li>
-        <li class="sb-item"><a href="#s12">📝 Checkpoint &amp; Exam Practice</a></li>
-        <li class="sb-item"><a href="#s13">📚 Key Terms</a></li>
+        <li class="sb-item"><a href="#s1"><span class="sb-t">1 Objectives</span></a></li>
+        <li class="sb-item"><a href="#s2"><span class="sb-t">2 Getting Started — Unexplained Behaviour</span></a></li>
+        <li class="sb-group"><span class="sb-t">Part 1 · The Unconscious</span><span class="sb-freq f-mid">3/9</span></li>
+        <li class="sb-item has-child" data-sec="s3"><a href="#s3"><span class="sb-t">3 Freud: Neurology → Psychology</span></a></li>
+        <li class="sb-item sb-child" data-parent="s3"><a href="#s3-paris" class="sb-sub"><span class="sb-t">Charcot &amp; hypnosis 催眠</span></a></li>
+        <li class="sb-item sb-child" data-parent="s3"><a href="#s3-breuer" class="sb-sub"><span class="sb-t">Breuer &amp; Anna O 谈话疗法</span></a></li>
+        <li class="sb-item sb-child" data-parent="s3"><a href="#s3-so" class="sb-sub"><span class="sb-t">So what? 逻辑衔接</span></a></li>
+        <li class="sb-item has-child" data-sec="s4"><a href="#s4"><span class="sb-t">4 Three Levels of Mind 三层次</span><span class="sb-freq f-low">1/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s4"><a href="#s4-ice" class="sb-sub"><span class="sb-t">Iceberg 冰山图</span></a></li>
+        <li class="sb-item sb-child" data-parent="s4"><a href="#s4-read" class="sb-sub"><span class="sb-t">How to read it 怎么读</span></a></li>
+        <li class="sb-item has-child" data-sec="s5"><a href="#s5"><span class="sb-t">5 Eros &amp; Thanatos 生与死本能</span><span class="sb-freq f-base">0/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s5"><a href="#s5-eros" class="sb-sub"><span class="sb-t">Eros 生本能</span></a></li>
+        <li class="sb-item sb-child" data-parent="s5"><a href="#s5-than" class="sb-sub"><span class="sb-t">Thanatos 死本能</span></a></li>
+        <li class="sb-item sb-child" data-parent="s5"><a href="#s5-why" class="sb-sub"><span class="sb-t">Why both matter 两个都记</span></a></li>
+        <li class="sb-item has-child" data-sec="s6"><a href="#s6"><span class="sb-t">6 Repression &amp; the Leaks 压抑与泄漏</span><span class="sb-freq f-low">1/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s6"><a href="#s6-rep" class="sb-sub"><span class="sb-t">Repression 压抑</span></a></li>
+        <li class="sb-item sb-child" data-parent="s6"><a href="#s6-leak" class="sb-sub"><span class="sb-t">How it leaks 泄漏方式</span></a></li>
+        <li class="sb-item sb-child" data-parent="s6"><a href="#s6-flow" class="sb-sub"><span class="sb-t">Leak path 泄漏路径图</span></a></li>
+        <li class="sb-group"><span class="sb-t">Part 2 · Personality &amp; Defence</span><span class="sb-freq f-mid">2/9</span></li>
+        <li class="sb-item has-child" data-sec="s7"><a href="#s7"><span class="sb-t">7 Id, Ego &amp; Superego 人格三我</span><span class="sb-freq f-mid">2/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s7"><a href="#s7-id" class="sb-sub"><span class="sb-t">Id 本我</span></a></li>
+        <li class="sb-item sb-child" data-parent="s7"><a href="#s7-ego" class="sb-sub"><span class="sb-t">Ego 自我</span></a></li>
+        <li class="sb-item sb-child" data-parent="s7"><a href="#s7-super" class="sb-sub"><span class="sb-t">Superego 超我</span></a></li>
+        <li class="sb-item sb-child" data-parent="s7"><a href="#s7-bal" class="sb-sub"><span class="sb-t">Dynamic balance 动态平衡</span></a></li>
+        <li class="sb-item has-child" data-sec="s8"><a href="#s8"><span class="sb-t">8 Conflict &amp; Role Play 冲突与角色扮演</span><span class="sb-freq f-base">0/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-act" class="sb-sub"><span class="sb-t">Activity 1 课本活动</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-from" class="sb-sub"><span class="sb-t">From tension to defences</span></a></li>
+        <li class="sb-item has-child" data-sec="s9"><a href="#s9"><span class="sb-t">9 Defence Mechanisms 防御机制</span><span class="sb-freq f-mid">2/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-disp" class="sb-sub"><span class="sb-t">Displacement 转移</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-denial" class="sb-sub"><span class="sb-t">Denial 否认</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-sort" class="sb-sub"><span class="sb-t">Scenario sorter 分类练习</span></a></li>
+        <li class="sb-group"><span class="sb-t">Part 3 · Evaluation &amp; Exam</span><span class="sb-freq f-mid">3/9</span></li>
+        <li class="sb-item has-child" data-sec="s10"><a href="#s10"><span class="sb-t">10 Evaluating Freud 评价</span><span class="sb-freq f-mid">3/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-subj" class="sb-sub"><span class="sb-t">Subjective 主观证据</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-unfals" class="sb-sub"><span class="sb-t">Unfalsifiable 不可证伪</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-gener" class="sb-sub"><span class="sb-t">Generalisability 代表性</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-however" class="sb-sub"><span class="sb-t">However 开创贡献</span></a></li>
+        <li class="sb-item"><a href="#s11"><span class="sb-t">11 Thinking Like a Psychologist</span></a></li>
+        <li class="sb-item has-child" data-sec="s12"><a href="#s12"><span class="sb-t">12 Checkpoint &amp; Exam Practice</span></a></li>
+        <li class="sb-item sb-child" data-parent="s12"><a href="#s12-cp" class="sb-sub"><span class="sb-t">Checkpoint 自测</span></a></li>
+        <li class="sb-item sb-child" data-parent="s12"><a href="#s12-exam" class="sb-sub"><span class="sb-t">Exam practice 真题</span></a></li>
+        <li class="sb-item"><a href="#s13"><span class="sb-t">13 Key Terms</span></a></li>
       </ul>
     </div>
   </aside>
@@ -411,15 +461,15 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
       <p>Freud was born in <strong>Moravia, Austria, in 1856</strong> and spent much of his life in Vienna working as a doctor. He mainly worked with patients with <strong>neurological disorders</strong>（神经疾病）, but suspected there was <strong>no biological cause</strong> for their symptoms.</p>
     </div>
     <div class="compare-card">
-      <h4>🎭 Paris — Charcot &amp; hypnosis（转折点）</h4>
+      <h4 id="s3-paris">🎭 Paris — Charcot &amp; hypnosis（转折点）</h4>
       <p>A turning point came when Freud went to Paris to work with <strong>Jean-Martin Charcot</strong>. Charcot treated hysteria patients and was able to <strong>alleviate symptoms using hypnosis</strong>（用催眠缓解症状）. This introduced Freud to the idea that these disorders may be <strong>explained by the mind rather than any biological cause</strong>.</p>
     </div>
     <div class="compare-card">
-      <h4>🗣️ Vienna again — Breuer &amp; Anna O（ talking cure 的雏形）</h4>
+      <h4 id="s3-breuer">🗣️ Vienna again — Breuer &amp; Anna O（ talking cure 的雏形）</h4>
       <p>On his return, Freud partnered with the physician <strong>Josef Breuer</strong>. Breuer had treated a patient named <strong>Anna O</strong> who suffered from a variety of symptoms. Breuer encouraged Anna O to <strong>talk about her symptoms</strong>, which seemed to offer relief — talking seemed to <strong>release hidden emotions</strong> thought to be the cause of her symptoms.</p>
     </div>
     <div class="compare-card green">
-      <h4>🧩 So what?（这一段在讲什么逻辑）</h4>
+      <h4 id="s3-so">🧩 So what?（这一段在讲什么逻辑）</h4>
       <p>Body is fine → hypnosis (a <em>mental</em> technique) helps → talking helps → therefore the cause must be <strong>mental, and hidden</strong>. These early influences led Freud to develop his <strong>theories of mind and personality development</strong> — everything in §4–§9 grows from this clinical starting point.</p>
     </div>
   </div>
@@ -463,13 +513,13 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
     </tr>
   </table>
 
-  <div class="figure">
+  <div class="figure" id="s4-ice">
     <img src="images/iceberg.png" alt="Figure 21.1 Freud's theory of the structure of the mind pictured as an iceberg" style="max-width:420px;">
     <div class="figure-caption">▲ Figure 21.1 Freud's theory of the structure of the mind can be pictured as an iceberg（课本原图）</div>
   </div>
 
   <div class="note-box blue-box">
-    <h4>🧊 How to read the iceberg（怎么读这张图）</h4>
+    <h4 id="s4-read">🧊 How to read the iceberg（怎么读这张图）</h4>
     <p>The <strong>tip above the water</strong> = the conscious mind: tiny, just what you are aware of now. The <strong>layer just below the waterline</strong> = the preconscious: memory stored knowledge, reachable if you dive a little. The <strong>huge mass at the bottom</strong> = the unconscious: instincts, fears, selfish motives — the <strong>largest part</strong>, and completely invisible. The picture's message is about <strong>size</strong>: what you are aware of is only a small fraction of what is going on in your mind.</p>
   </div>
 
@@ -483,13 +533,13 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
 
   <div class="compare-grid">
     <div class="compare-card red">
-      <h4>💀 Thanatos — the death instinct（死本能）</h4>
+      <h4 id="s5-than">💀 Thanatos — the death instinct（死本能）</h4>
       <p><em>Textbook:</em> "Thanatos motivates <strong>aggression and destruction</strong>."<br>
       <strong>In plain words:</strong> 推着我们去做破坏性、攻击性事情的原始力量。<br>
       <strong>Everyday:</strong> the urge to slam a door, snap at someone, or want to smash something when frustrated.</p>
     </div>
     <div class="compare-card green">
-      <h4>🌱 Eros — the life instinct（生本能）</h4>
+      <h4 id="s5-eros">🌱 Eros — the life instinct（生本能）</h4>
       <p><em>Textbook:</em> "Eros motivates <strong>creativity and preservation of life</strong>."<br>
       <strong>In plain words:</strong> 推着我们创造、维系生命、让生活更好的原始力量。<br>
       <strong>Everyday:</strong> making friends, cooking a meal, building something, caring for a pet.</p>
@@ -497,7 +547,7 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
   </div>
 
   <div class="note-box">
-    <h4>⚖️ Why both matter（两个都要记）</h4>
+    <h4 id="s5-why">⚖️ Why both matter（两个都要记）</h4>
     <p>Each primal instinct <strong>motivates us</strong> — every person carries both. Your behaviour at any moment can be read as the outcome of these two forces pulling from inside the unconscious. Hold this idea: it explains why the unconscious is not just a <em>storage room</em> but an <strong>engine</strong>（不是仓库，是发动机）.</p>
   </div>
 
@@ -515,16 +565,16 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
 
   <div class="compare-grid">
     <div class="compare-card">
-      <h4>🌫️ Part 1 — Repression hides, but does not erase（藏起来 ≠ 消失）</h4>
+      <h4 id="s6-rep">🌫️ Part 1 — Repression hides, but does not erase（藏起来 ≠ 消失）</h4>
       <p>Repression <strong>does not diminish the intensity</strong> of these thoughts: even though we are unaware of them, <strong>they exert great influence</strong> and <strong>we expand energy trying to hold them in the unconscious</strong>.（被压下去的想法劲头不减，我们还在持续花「心理能量」按住它。）</p>
     </div>
     <div class="compare-card">
-      <h4>💧 Part 2 — The unconscious leaks out（潜意识会漏出来）</h4>
+      <h4 id="s6-leak">💧 Part 2 — The unconscious leaks out（潜意识会漏出来）</h4>
       <p>Freud believed that <strong>the unconscious reveals itself through how we behave</strong> and <strong>the symbolic content of our dreams</strong>. These can be <strong>interpreted</strong> to reveal the nature of the unconscious mind.（行为和梦是潜意识的两扇窗户。）</p>
     </div>
   </div>
 
-  <div class="flowchart">
+  <div class="flowchart" id="s6-flow">
     <svg viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
       <rect x="10" y="10" width="660" height="190" fill="#ffffff" rx="10" stroke="#e2e8f0"/>
       <text x="340" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Why behaviour needs interpreting（为什么行为需要「解读」）</text>
@@ -596,19 +646,19 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
 
   <div class="compare-grid">
     <div class="compare-card red">
-      <h4>😈 Id — "I want it now!"（现在就要！）</h4>
+      <h4 id="s7-id">😈 Id — "I want it now!"（现在就要！）</h4>
       <p>The primitive part, entirely unconscious. It is like a demanding baby: drives and impulses only, and it wants them satisfied <strong>immediately</strong>. It does not care about consequences, reality, or morals — those are not its job.</p>
     </div>
     <div class="compare-card">
-      <h4>🧑‍💼 Ego — "I need a bit of planning to get it"（得计划一下）</h4>
+      <h4 id="s7-ego">🧑‍💼 Ego — "I need a bit of planning to get it"（得计划一下）</h4>
       <p>The rational part that negotiates between the id and reality. Note the direction: the ego does <em>not</em> crush the id — it works to <strong>satisfy</strong> the id's impulses, but in a <strong>realistic way</strong>, deciding when and how they can be released.</p>
     </div>
     <div class="compare-card green">
-      <h4>👮 Superego — "You can't have it. It's not right!"（不行，这不道德！）</h4>
+      <h4 id="s7-super">👮 Superego — "You can't have it. It's not right!"（不行，这不道德！）</h4>
       <p>The internalised voice of society: rules about right and wrong absorbed from parents and culture. It blocks or condemns impulses that violate morality — the source of guilt when you break your own moral code.</p>
     </div>
     <div class="compare-card">
-      <h4>🎭 The dynamic balance（动态平衡）</h4>
+      <h4 id="s7-bal">🎭 The dynamic balance（动态平衡）</h4>
       <p>The three interact <strong>dynamically</strong>: sometimes the id's demands are met, sometimes the superego is dominant. The <strong>ego tries to balance</strong> the demands of the id, reality and the superego. A <strong>weak ego can lead to impulse control issues</strong>（自我弱 → 管不住冲动）.</p>
     </div>
   </div>
@@ -622,7 +672,7 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
   <p class="section-subtitle">Sometimes dynamics between the three parts of personality can lead to conflict which can cause internal tension. When conflict arises, the ego can use defence mechanisms to manage the tension.</p>
 
   <div class="activity-box">
-    <h4>🍫 课本 ACTIVITY 1 — Teamwork, Collaboration, Creativity</h4>
+    <h4 id="s8-act">🍫 课本 ACTIVITY 1 — Teamwork, Collaboration, Creativity</h4>
     <p>In a small group of three, consider the following scenario: <strong>You are at a party and you want to eat a big piece of chocolate cake before the other guests.</strong> Role play what the id, ego and superego would do in this situation:</p>
     <ul>
       <li>What would the id do?</li>
@@ -645,7 +695,7 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
   </div>
 
   <div class="note-box">
-    <h4>➡️ From tension to defence mechanisms（从紧张到防御机制）</h4>
+    <h4 id="s8-from">➡️ From tension to defence mechanisms（从紧张到防御机制）</h4>
     <p>When the three parts clash, the result is <strong>internal tension</strong>（内在紧张）— anxiety. The ego cannot always solve this by planning alone, so it has a second toolkit: <strong>defence mechanisms</strong>, which we meet in §9.</p>
   </div>
 
@@ -659,19 +709,19 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
 
   <div class="compare-grid">
     <div class="compare-card">
-      <h4>↪️ Displacement（转移）</h4>
+      <h4 id="s9-disp">↪️ Displacement（转移）</h4>
       <p><em>Textbook:</em> one ego defence mechanism is displacement; this involves <strong>redirecting unacceptable impulses from one object to another which is less threatening</strong>.<br>
       <strong>Textbook example:</strong> A student receives a <strong>low grade for an essay that they worked really hard on</strong>. The student feels angry and frustrated <strong>but cannot confront his teacher about it</strong>, so they instead <strong>get into an argument with their friend</strong>.（怒气从「不敢惹的老师」转移到「惹得起的朋友」——对象换了，冲动没变。）</p>
     </div>
     <div class="compare-card green">
-      <h4>🚫 Denial（否认）</h4>
+      <h4 id="s9-denial">🚫 Denial（否认）</h4>
       <p><em>Textbook:</em> denial involves <strong>blocking unacceptable thoughts from the conscious mind</strong>.<br>
       <strong>Textbook example:</strong> A student <strong>forgetting to turn up for an exam and claiming they did not know about it</strong>.（「忘」了考试还说没人通知我——把无法接受的事实挡在意识之外。对照 §2 第 1 条：这「忘记」可能不是偶然。）</p>
     </div>
   </div>
 
   <div class="xp-block">
-    <h4><span class="xp-badge">INTERACTIVE</span> 🧭 Scenario sorter — displacement or denial?</h4>
+    <h4 id="s9-sort"><span class="xp-badge">INTERACTIVE</span> 🧭 Scenario sorter — displacement or denial?</h4>
     <p class="xp-intro">Four scenarios. Decide which defence mechanism each one shows. Judging tip: displacement <strong>moves an impulse to a safer target</strong>; denial <strong>refuses to let the fact into consciousness at all</strong>.</p>
     <div id="dm-quiz"></div>
     <div class="xp-controls" style="margin-top:10px;">
@@ -703,19 +753,19 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
 
   <div class="compare-grid">
     <div class="compare-card">
-      <h4>🔍 1 · Subjective evidence（证据是主观的）</h4>
+      <h4 id="s10-subj">🔍 1 · Subjective evidence（证据是主观的）</h4>
       <p>A main objection: his methods used <strong>data are considered unscientific</strong>. Freud <strong>interpreted his patients' and his own behaviours and dreams</strong> to develop his theories. These are <strong>subjective interpretations</strong> — not reliable, as he may have <strong>paid attention to data that fitted his theories and ignored data that did not</strong>（只留意支持自己理论的证据）.</p>
     </div>
     <div class="compare-card">
-      <h4>🧪 2 · Unfalsifiable（不可证伪）</h4>
+      <h4 id="s10-unfals">🧪 2 · Unfalsifiable（不可证伪）</h4>
       <p>There is <strong>no empirical evidence</strong> for the unconscious mind, and by definition it is <strong>inaccessible to direct study</strong>. We cannot test id, ego and superego — they are <strong>psychological constructs</strong>. If we cannot measure the constructs, the theory is <strong>unscientific</strong>: it is <strong>unfalsifiable</strong> — it <strong>cannot be proven or disproven</strong>. Being able to refute (prove false) a theory is an important principle of science.</p>
     </div>
     <div class="compare-card">
-      <h4>👥 3 · Generalisability（代表性不足）</h4>
+      <h4 id="s10-gener">👥 3 · Generalisability（代表性不足）</h4>
       <p>Freud gathered data from <strong>middle-class Viennese women during the late 1800s and early 1900s</strong> who suffered with hysteria. We <strong>cannot generalise</strong> a theory of the human mind and personality development from such a limited sample.（一小群特定时代、特定文化、特定问题的病人 → 全人类的心理理论。）</p>
     </div>
     <div class="compare-card green">
-      <h4>🌟 4 · However — the pioneering contribution（开创性贡献）</h4>
+      <h4 id="s10-however">🌟 4 · However — the pioneering contribution（开创性贡献）</h4>
       <p>His theories led to <strong>treating patients differently</strong> — gaining a deeper understanding of their <strong>unique experiences</strong> rather than focusing just on their symptoms. His research and therapy has also led to <strong>the development of modern psychotherapies</strong> used to treat mental illness.（从「只看症状」到「理解人」，心理治疗由此起步。）</p>
     </div>
   </div>
@@ -750,7 +800,7 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
   <h2>12. Checkpoint &amp; Exam Practice（关卡检查与真题演练）</h2>
 
   <div class="checkpoint">
-    <h3>✅ CHECKPOINT — Skills: Interpretation, Adaptive Learning</h3>
+    <h3 id="s12-cp">✅ CHECKPOINT — Skills: Interpretation, Adaptive Learning</h3>
 
     <h4 style="margin-top:14px;">1 · Match the parts of mind and personality to the correct description（连一连）</h4>
     <p style="font-size:.9em;">Pick the matching letter for each item, then press Check.（每项选出对应描述的字母，最后点 Check。）</p>
@@ -789,7 +839,7 @@ body.dark .xp-controls select, body.dark .xp-controls input { background: #1a1a2
   </div>
 
   <div class="exam-practice">
-    <h3>📝 EXAM PRACTICE — Skills: Critical Thinking, Reasoning</h3>
+    <h3 id="s12-exam">📝 EXAM PRACTICE — Skills: Critical Thinking, Reasoning</h3>
 
     <p><strong>1. Marta is preparing a birthday meal with lots of sweet treats. She lays out the sweet treats on a table. Her younger sister and brother, Noore and Suresh, see the sweet treats and want to eat them before the birthday meal. Marta forbids them from eating before the meal. Noore cannot resist, and eats a handful of sweet treats in front of Marta. Suresh goes off and plays outside because he knows it would be wrong to eat any sweet treats.</strong></p>
 
@@ -870,26 +920,49 @@ function toggleSummary(header) {
   }
 }
 
-// Scroll spy
-(function(){
-  var sections = document.querySelectorAll('.section[id^="s"]');
-  var links = document.querySelectorAll('.sb-item a');
-  function onScroll() {
-    var scrollPos = window.scrollY + 120;
-    var currentId = sections.length ? sections[0].id : null;
-    sections.forEach(function(sec) {
-      if (sec.offsetTop <= scrollPos) { currentId = sec.id; }
-    });
-    links.forEach(function(link) {
-      link.classList.toggle('sb-active', link.getAttribute('href') === '#' + currentId);
-    });
-    var btn = document.getElementById('backToTop');
-    if (btn) {
-      if (window.scrollY > 500) { btn.classList.add('show'); } else { btn.classList.remove('show'); }
-    }
+/* ---------- sidebar scroll spy + accordion ---------- */
+(function () {
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.sb-list a'));
+  var secEls = Array.prototype.slice.call(document.querySelectorAll('.section[id]'));
+  var childLis = Array.prototype.slice.call(document.querySelectorAll('.sb-child'));
+  var parentLis = Array.prototype.slice.call(document.querySelectorAll('.sb-item.has-child'));
+  function currentSectionId() {
+    var cur = '';
+    secEls.forEach(function (el) { if (el.getBoundingClientRect().top - 110 <= 0) cur = el.id; });
+    if (!cur && secEls.length) cur = secEls[0].id;
+    return cur;
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  function syncAccordion(secId) {
+    childLis.forEach(function (li) { li.classList.toggle('show', li.getAttribute('data-parent') === secId); });
+    parentLis.forEach(function (li) { li.classList.toggle('open', li.getAttribute('data-sec') === secId); });
+  }
+  function update() {
+    var secId = currentSectionId();
+    syncAccordion(secId);
+    var cur = secId;
+    navLinks.forEach(function (link) {
+      var id = (link.getAttribute('href') || '').replace('#', '');
+      var el = id && document.getElementById(id);
+      if (el && el.getBoundingClientRect().top - 110 <= 0) cur = id;
+    });
+    navLinks.forEach(function (link) {
+      link.classList.toggle('sb-active', link.getAttribute('href') === '#' + cur);
+    });
+    var btn = document.getElementById('backToTop') || document.getElementById('btt');
+    if (btn) { btn.classList.toggle('show', window.scrollY > 400); }
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      var id = (this.getAttribute('href') || '').replace('#', '');
+      var sec = id.indexOf('-') > 0 ? id.split('-')[0] : id;
+      syncAccordion(sec);
+      navLinks.forEach(function (l) { l.classList.remove('sb-active'); });
+      this.classList.add('sb-active');
+    });
+  });
+  update();
 })();
 
 // Dark mode with localStorage

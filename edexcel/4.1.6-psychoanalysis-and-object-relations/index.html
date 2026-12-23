@@ -36,8 +36,8 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helv
 .nav-btn:hover { border-color: var(--primary); color: var(--primary); }
 body.dark .nav-btn { border-color: #444; color: #aaa; }
 
-.page-layout { display: grid; grid-template-columns: 200px minmax(0,1fr); gap: 24px; align-items: start; }
-.sidebar { width: 200px; position: sticky; top: 60px; max-height: calc(100vh - 80px); overflow-y: auto; padding: 12px 0; z-index: 50; }
+.page-layout { display: grid; grid-template-columns: 212px minmax(0,1fr); gap: 24px; align-items: start; }
+.sidebar { width: 212px; position: sticky; top: 60px; max-height: calc(100vh - 80px); overflow-y: auto; padding: 12px 0; z-index: 50; }
 .sidebar::-webkit-scrollbar { width: 2px; }
 .sidebar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
 .sidebar-inner { background: #f8fafc; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
@@ -223,6 +223,35 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 .small { font-size: .84em; color: var(--text-secondary); }
 .tight { margin: 6px 0; }
 .tight li { margin: 3px 0; }
+
+    /* ===== Topic D sidebar two-level (sb-group / sb-freq / sb-child) ===== */
+    .sb-legend { padding: 8px 14px 7px; font-size: .58em; line-height: 1.55; color: #94a3b8; background: #fff; border-bottom: 1px solid #e2e8f0; }
+    .sb-group { display: flex; align-items: center; gap: 5px; padding: 10px 14px 3px; font-size: .57em; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: #94a3b8; }
+    .sb-group .sb-t { flex: 1 1 auto; min-width: 0; }
+    .sb-item a { display: flex; align-items: flex-start; gap: 6px; }
+    .sb-t { flex: 1 1 auto; min-width: 0; }
+    .sb-freq { flex: 0 0 auto; font-size: .88em; font-weight: 700; padding: 1px 5px; border-radius: 5px; margin-top: 1px; letter-spacing: 0; }
+    .f-hot { background: #fee2e2; color: #b91c1c; }
+    .f-mid { background: #fef3c7; color: #b45309; }
+    .f-low { background: #f1f5f9; color: #64748b; }
+    .f-base { background: transparent; color: #cbd5e1; }
+    .sb-item a.sb-sub { padding-left: 24px; font-size: .7em; font-weight: 450; color: #64748b; position: relative; opacity: 1; }
+    .sb-item a.sb-sub::before { content: ""; position: absolute; left: 13px; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: #cbd5e1; }
+    .sb-item a.sb-sub:hover::before, .sb-item a.sb-sub.sb-active::before { background: var(--primary); }
+    .sb-item.sb-child { display: none; }
+    .sb-item.sb-child.show { display: block; }
+    .sb-item.has-child > a .sb-t::after { content: "\25B8"; font-size: .8em; color: #cbd5e1; margin-left: 5px; }
+    .sb-item.has-child.open > a .sb-t::after { content: "\25BE"; color: var(--primary); }
+    body.dark .sb-legend { background: #16213e; color: #64748b; border-bottom-color: #334155; }
+    body.dark .sb-group { color: #64748b; }
+    body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
+    body.dark .f-mid { background: #78350f; color: #fde68a; }
+    body.dark .f-low { background: #1e293b; color: #94a3b8; }
+    body.dark .f-base { background: transparent; color: #475569; }
+    body.dark .sb-item a.sb-sub { color: #94a3b8; }
+    body.dark .sb-item.has-child > a .sb-t::after { color: #475569; }
+    body.dark .sb-item.has-child.open > a .sb-t::after { color: #f97316; }
+    .section[id], .section h3[id], .section h4[id], .section div[id], .section table[id] { scroll-margin-top: 76px; }
 </style></head>
 <body>
 <div class="container">
@@ -251,36 +280,57 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
         <div class="sb-header-title">4.1.6 · Contents</div>
         <div class="sb-header-sub">Psychoanalysis &amp; Object Relations</div>
       </div>
+      <div class="sb-legend">数字 = 9 套真题（2022.01–2026.01）里考过该考点的套数</div>
       <ul class="sb-list">
-        <li class="sb-group-label">Before we start</li>
-        <li class="sb-item"><a href="#s1">1. Getting Started</a></li>
-        <li class="sb-item"><a href="#s2">2. From Theory to Therapy</a></li>
-        <li class="sb-item"><a href="#s3">3. What It Is</a></li>
-        <li class="sb-item"><a href="#s4">4. The Setting</a></li>
-        <li class="sb-item"><a href="#s5">5. Session One</a></li>
-        <li class="sb-divider"></li>
-        <li class="sb-group-label">The techniques</li>
-        <li class="sb-item"><a href="#s6">6. Free Association</a></li>
-        <li class="sb-item"><a href="#s7">7. Dream Analysis</a></li>
-        <li class="sb-item"><a href="#s8">8. Transference</a></li>
-        <li class="sb-item"><a href="#s9">9. Counter-transference</a></li>
-        <li class="sb-item"><a href="#s10">10. Resistance</a></li>
-        <li class="sb-item"><a href="#s11">11. One Session</a></li>
-        <li class="sb-divider"></li>
-        <li class="sb-group-label">Object relations</li>
-        <li class="sb-item"><a href="#s12">12. The Idea</a></li>
-        <li class="sb-item"><a href="#s13">13. The Therapy</a></li>
-        <li class="sb-divider"></li>
-        <li class="sb-group-label">Evaluation</li>
-        <li class="sb-item"><a href="#s14">14. Psychoanalysis</a></li>
-        <li class="sb-item"><a href="#s15">15. Object Relations</a></li>
-        <li class="sb-item"><a href="#s16">16. Three Therapies</a></li>
-        <li class="sb-divider"></li>
-        <li class="sb-group-label">Exam</li>
-        <li class="sb-item"><a href="#s17">17. Exam Focus</a></li>
-        <li class="sb-item"><a href="#s18">18. Checkpoint</a></li>
-        <li class="sb-item"><a href="#s19">19. Exam Lab</a></li>
-        <li class="sb-item"><a href="#s20">20. Key Terms</a></li>
+        <li class="sb-item"><a href="#s1"><span class="sb-t">1 Getting Started</span></a></li>
+        <li class="sb-group"><span class="sb-t">Part 1 · Psychoanalysis 精神分析</span><span class="sb-freq f-mid">3/9</span></li>
+        <li class="sb-item"><a href="#s2"><span class="sb-t">2 From Theory to Therapy</span><span class="sb-freq f-low">1/9</span></a></li>
+        <li class="sb-item"><a href="#s3"><span class="sb-t">3 What Psychoanalysis Is 是什么</span><span class="sb-freq f-mid">2/9</span></a></li>
+        <li class="sb-item has-child" data-sec="s4"><a href="#s4"><span class="sb-t">4 The Setting 治疗设置</span><span class="sb-freq f-low">1/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s4"><a href="#s4-classic" class="sb-sub"><span class="sb-t">Classic arrangement 经典布置</span></a></li>
+        <li class="sb-item sb-child" data-parent="s4"><a href="#s4-away" class="sb-sub"><span class="sb-t">Facing away 背对坐</span></a></li>
+        <li class="sb-item sb-child" data-parent="s4"><a href="#s4-anon" class="sb-sub"><span class="sb-t">Anonymous therapist 匿名</span></a></li>
+        <li class="sb-item sb-child" data-parent="s4"><a href="#s4-rel" class="sb-sub"><span class="sb-t">Therapeutic relationship</span></a></li>
+        <li class="sb-item has-child" data-sec="s5"><a href="#s5"><span class="sb-t">5 Session One: Assessment 首次评估</span><span class="sb-freq f-low">1/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s5"><a href="#s5-eval" class="sb-sub"><span class="sb-t">Connect to evaluation 连到评价</span></a></li>
+        <li class="sb-item has-child" data-sec="s6"><a href="#s6"><span class="sb-t">6 Free Association 自由联想</span><span class="sb-freq f-mid">2/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s6"><a href="#s6-exp" class="sb-sub"><span class="sb-t">Two-minute experiment 两分钟实验</span></a></li>
+        <li class="sb-item has-child" data-sec="s7"><a href="#s7"><span class="sb-t">7 Dream Analysis 梦的解析</span><span class="sb-freq f-low">1/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s7"><a href="#s7-disp" class="sb-sub"><span class="sb-t">Displacement 置换</span></a></li>
+        <li class="sb-item sb-child" data-parent="s7"><a href="#s7-check" class="sb-sub"><span class="sb-t">Quick check 小测</span></a></li>
+        <li class="sb-item"><a href="#s8"><span class="sb-t">8 Transference 移情</span><span class="sb-freq f-low">1/9</span></a></li>
+        <li class="sb-item has-child" data-sec="s9"><a href="#s9"><span class="sb-t">9 Counter-transference 反移情</span><span class="sb-freq f-base">0/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-pos" class="sb-sub"><span class="sb-t">Positive 正向</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-neg" class="sb-sub"><span class="sb-t">Negative 负向</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-prot" class="sb-sub"><span class="sb-t">Protective 保护</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-rom" class="sb-sub"><span class="sb-t">Romantic 浪漫</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-why" class="sb-sub"><span class="sb-t">Why it matters</span></a></li>
+        <li class="sb-item has-child" data-sec="s10"><a href="#s10"><span class="sb-t">10 Resistance 阻抗</span><span class="sb-freq f-base">0/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-info" class="sb-sub"><span class="sb-t">Resistance is information</span></a></li>
+        <li class="sb-item"><a href="#s11"><span class="sb-t">11 One Session Start to Finish 完整一次</span><span class="sb-freq f-low">1/9</span></a></li>
+        <li class="sb-group"><span class="sb-t">Part 2 · Object Relations 客体关系</span><span class="sb-freq f-mid">2/9</span></li>
+        <li class="sb-item"><a href="#s12"><span class="sb-t">12 Object Relations: The Idea 理论</span><span class="sb-freq f-mid">2/9</span></a></li>
+        <li class="sb-item has-child" data-sec="s13"><a href="#s13"><span class="sb-t">13 Object Relations Therapy 治疗</span><span class="sb-freq f-mid">2/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s13"><a href="#s13-what" class="sb-sub"><span class="sb-t">What happens 治疗过程</span></a></li>
+        <li class="sb-item sb-child" data-parent="s13"><a href="#s13-tool" class="sb-sub"><span class="sb-t">Toolkit reused 借用工具</span></a></li>
+        <li class="sb-item sb-child" data-parent="s13"><a href="#s13-grav" class="sb-sub"><span class="sb-t">Different centre of gravity</span></a></li>
+        <li class="sb-item sb-child" data-parent="s13"><a href="#s13-goal" class="sb-sub"><span class="sb-t">The goal 目标</span></a></li>
+        <li class="sb-group"><span class="sb-t">Part 3 · Evaluation &amp; Exam 评价与应试</span><span class="sb-freq f-mid">3/9</span></li>
+        <li class="sb-item has-child" data-sec="s14"><a href="#s14"><span class="sb-t">14 Evaluation · Psychoanalysis</span><span class="sb-freq f-mid">2/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s14"><a href="#s14-str" class="sb-sub"><span class="sb-t">Strengths 优点</span></a></li>
+        <li class="sb-item sb-child" data-parent="s14"><a href="#s14-lim" class="sb-sub"><span class="sb-t">Limitations 局限</span></a></li>
+        <li class="sb-item has-child" data-sec="s15"><a href="#s15"><span class="sb-t">15 Evaluation · Object Relations</span><span class="sb-freq f-mid">2/9</span></a></li>
+        <li class="sb-item sb-child" data-parent="s15"><a href="#s15-str" class="sb-sub"><span class="sb-t">Strengths 优点</span></a></li>
+        <li class="sb-item sb-child" data-parent="s15"><a href="#s15-lim" class="sb-sub"><span class="sb-t">Limitations 局限</span></a></li>
+        <li class="sb-item"><a href="#s16"><span class="sb-t">16 Three Therapies Compared 三者对比</span></a></li>
+        <li class="sb-item has-child" data-sec="s17"><a href="#s17"><span class="sb-t">17 Exam Focus 应试</span></a></li>
+        <li class="sb-item sb-child" data-parent="s17"><a href="#s17-8" class="sb-sub"><span class="sb-t">The 8-mark paragraph</span></a></li>
+        <li class="sb-item has-child" data-sec="s18"><a href="#s18"><span class="sb-t">18 Checkpoint</span></a></li>
+        <li class="sb-item sb-child" data-parent="s18"><a href="#s18-q" class="sb-sub"><span class="sb-t">Eight quick questions</span></a></li>
+        <li class="sb-item has-child" data-sec="s19"><a href="#s19"><span class="sb-t">19 Exam Lab</span></a></li>
+        <li class="sb-item sb-child" data-parent="s19"><a href="#s19-q1" class="sb-sub"><span class="sb-t">Saisha and Omal (8 marks)</span></a></li>
+        <li class="sb-item sb-child" data-parent="s19"><a href="#s19-q2" class="sb-sub"><span class="sb-t">Object relations (4 marks)</span></a></li>
+        <li class="sb-item"><a href="#s20"><span class="sb-t">20 Key Terms</span></a></li>
       </ul>
     </div>
   </aside>
@@ -449,7 +499,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
   <p>Walk into a traditional psychoanalysis session and the first thing you notice is the furniture.</p>
 
   <div class="note-box">
-    <h4>The classic arrangement</h4>
+    <h4 id="s4-classic">The classic arrangement</h4>
     <p>The client <strong>lies on a couch facing away</strong> from the therapist, and the therapist remains <strong>anonymous</strong> — no judgements, no visible emotional reactions. Freud's own clients lay on a chaise longue facing away from him while they spoke.</p>
   </div>
 
@@ -457,15 +507,15 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   <div class="compare-grid">
     <div class="compare-card">
-      <h4>Facing away</h4>
+      <h4 id="s4-away">Facing away</h4>
       <p>The client cannot read the therapist's face, so they cannot edit what they say to please or annoy them. The flow of thought stays unfiltered.</p>
     </div>
     <div class="compare-card">
-      <h4>The anonymous therapist</h4>
+      <h4 id="s4-anon">The anonymous therapist</h4>
       <p>Not reacting means not judging. Without approval or disapproval to chase, the client is safe to say the embarrassing things — which are usually the important ones.</p>
     </div>
     <div class="compare-card green">
-      <h4>The therapeutic relationship</h4>
+      <h4 id="s4-rel">The therapeutic relationship</h4>
       <p>All of this establishes trust — an essential process in psychoanalysis. Nothing else in the therapy works without it.</p>
     </div>
   </div>
@@ -493,7 +543,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
   <p>This is not a formality. Psychoanalysis is interested in the <strong>whole person</strong>, not one behaviour — the assessment is where the map of the client's life is first drawn, and every later interpretation is checked against it.</p>
 
   <div class="note-box">
-    <h4>Connect this to the evaluation</h4>
+    <h4 id="s5-eval">Connect this to the evaluation</h4>
     <p>Remember this breadth: it is why psychoanalysis is called a <strong>holistic</strong> therapy later in this chapter, and it is the first strength you can quote in an exam.</p>
   </div>
 </section>
@@ -512,7 +562,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
   <p>As the client becomes more relaxed in the non-judgemental environment, they begin to express themselves <strong>without filtering or distorting</strong> unconscious thoughts. What leaks out — the pauses, the odd word, the story that arrives out of nowhere — is material for interpretation.</p>
 
   <div class="green-box">
-    <h4>A two-minute experiment</h4>
+    <h4 id="s6-exp">A two-minute experiment</h4>
     <p>Try saying honestly whatever comes to mind for one minute, forbidding yourself to censor. Notice how quickly an internal editor appears — “don't say that”, “that's irrelevant”. That editor is the defence mechanism at work; the therapist is listening for the moments it fails.</p>
   </div>
 
@@ -582,14 +632,14 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <div class="figure-caption">Figure 4.1.6b · Dreamwork turns the hidden wish into the remembered dream. Interpretation is the therapist reading the disguises backwards.</div>
   </div>
 
-  <h3>Displacement: the disguise itself</h3>
+  <h3 id="s7-disp">Displacement: the disguise itself</h3>
 
   <p>During dreamwork the latent content is disguised through <strong>displacement</strong>: we dream of something which is <strong>actually symbolic of something else</strong>. A dream about a snarling dog may carry feelings that actually belong to a frightening parent; a dream about missing an exam may carry anxieties about a job.</p>
 
   <p>Why does the disguise work at night? Because <strong>during sleep our ego defence mechanisms are weaker</strong>, allowing unconscious content to slip into the dream. The defences are still strong enough to demand a disguise — but not strong enough to block the dream entirely. That gap is what the therapist works in: <strong>the role of the therapist is to interpret these symbols to uncover the actual unconscious wish</strong>.</p>
 
   <div class="xp-block">
-    <h4>🎯 Quick check <span class="xp-badge">No notes</span></h4>
+    <h4 id="s7-check">🎯 Quick check <span class="xp-badge">No notes</span></h4>
     <p class="xp-intro">A client dreams of being chased by a large black dog. In the dream, the dog is…</p>
     <div class="xp-controls">
       <button class="q-option" onclick="dreamAns(this,'a')">the latent content — the true wish</button>
@@ -672,14 +722,14 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
   <p>Read the definition twice: the therapist is a person too. Week after week, a client may pour affection, hostility or helplessness into the room — and the therapist's own feelings respond. Those responses can include:</p>
 
   <div class="compare-grid">
-    <div class="compare-card"><h4>Positive feelings</h4><p>Warmth towards the client, a wish to help beyond the professional role.</p></div>
-    <div class="compare-card"><h4>Negative feelings</h4><p>Frustration or irritation — perhaps echoing the client's own hostility.</p></div>
-    <div class="compare-card"><h4>Protective feelings</h4><p>Wanting to shield the client, as a parent might shield a child.</p></div>
-    <div class="compare-card"><h4>Romantic feelings</h4><p>A response to the client's romantic transference — the most dangerous kind if unexamined.</p></div>
+    <div class="compare-card"><h4 id="s9-pos">Positive feelings</h4><p>Warmth towards the client, a wish to help beyond the professional role.</p></div>
+    <div class="compare-card"><h4 id="s9-neg">Negative feelings</h4><p>Frustration or irritation — perhaps echoing the client's own hostility.</p></div>
+    <div class="compare-card"><h4 id="s9-prot">Protective feelings</h4><p>Wanting to shield the client, as a parent might shield a child.</p></div>
+    <div class="compare-card"><h4 id="s9-rom">Romantic feelings</h4><p>A response to the client's romantic transference — the most dangerous kind if unexamined.</p></div>
   </div>
 
   <div class="note-box">
-    <h4>Why the therapist's feelings matter</h4>
+    <h4 id="s9-why">Why the therapist's feelings matter</h4>
     <p>The textbook is clear: both transference and counter-transference are <strong>important features of the therapeutic relationship</strong>, and the therapist should work to <strong>interpret them and explain their significance to the client</strong>. The therapist's feelings are not an obstacle to the therapy — handled properly, they are another source of information about the client's unconscious.</p>
   </div>
 
@@ -705,7 +755,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
   <p>Resistance is easy to misread as rudeness or laziness. In this therapy it is neither: it is the <strong>defence mechanisms defending</strong>, exactly where the defences are needed most. That is the clue:</p>
 
   <div class="green-box">
-    <h4>Resistance is information</h4>
+    <h4 id="s10-info">Resistance is information</h4>
     <p>Understanding the client's resistance becomes <strong>part of the therapy</strong>. The therapist can analyse it — because the client does not resist randomly. They resist precisely <strong>where it hurts</strong>, so the shape of the resistance traces the outline of the unconscious conflict underneath.</p>
   </div>
 
@@ -824,7 +874,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   <p>Object relations therapy is a <strong>non-directive therapy</strong>. Its aim is to understand the client's relationships and the internal representations of objects — the people carried inside.</p>
 
-  <h3>What happens in the therapy</h3>
+  <h3 id="s13-what">What happens in the therapy</h3>
 
   <div class="compare-grid">
     <div class="compare-card">
@@ -832,16 +882,16 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
       <p>Because the school focuses on early attachments, the therapy emphasises experiences in early childhood and the <strong>quality of the attachments</strong> that were formed. The client is encouraged to talk about these early relationships and the feelings and thoughts they have about them.</p>
     </div>
     <div class="compare-card">
-      <h4>The psychoanalytic toolkit, reused</h4>
+      <h4 id="s13-tool">The psychoanalytic toolkit, reused</h4>
       <p>Like psychoanalysis, the therapist analyses incidents of <strong>transference and counter-transference</strong>. There is also <strong>analysis of symbols</strong> and exploration of the unconscious.</p>
     </div>
     <div class="compare-card green">
-      <h4>A different centre of gravity</h4>
+      <h4 id="s13-grav">A different centre of gravity</h4>
       <p>But the focus stays on <strong>relationships with others and how they have been internalised</strong> — not on drives or wishes, as in classical psychoanalysis.</p>
     </div>
   </div>
 
-  <h3>The goal</h3>
+  <h3 id="s13-goal">The goal</h3>
 
   <div class="green-box">
     <h4>Differentiate self from others, and build boundaries</h4>
@@ -861,14 +911,14 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   <div class="compare-grid">
     <div class="compare-card green">
-      <h4>Strengths</h4>
+      <h4 id="s14-str">Strengths</h4>
       <ul class="tight">
         <li><strong>It treats the whole person.</strong> Psychoanalysis takes into account <strong>many factors</strong> about a person that may have led to mental health problems — history, relationships, unconscious conflict. Unlike systematic desensitisation, which focuses on learned behaviour, it is a <strong>holistic</strong> therapy.</li>
         <li><strong>It has been productive.</strong> It has led to the development of other therapies, most notably the <strong>object relations school of thought</strong>. A therapy whose ideas keep generating new treatments is doing something right.</li>
       </ul>
     </div>
     <div class="compare-card red">
-      <h4>Limitations</h4>
+      <h4 id="s14-lim">Limitations</h4>
       <ul class="tight">
         <li><strong>Interpretation is subjective — so the therapy is unreliable.</strong> Much of the therapy's principles are derived from psychodynamic theory, and Freud built that theory from <strong>case studies of his own patients</strong>. The interpretations of symbols and behaviours — in free association, dream analysis and transference — are made by the therapist about the nature of the unconscious, and they are <strong>subjective</strong>. A different therapist may have a completely different interpretation of the same dream. If the diagnosis depends on who is listening, psychoanalysis is an <strong>unreliable therapy</strong>.</li>
         <li><strong>It is slow, expensive and inaccessible.</strong> Sessions last around an hour, once a week, and therapy <strong>can go on for many years</strong>. It is a talking therapy that requires a degree of <strong>self-insight and understanding</strong> to take part in at all — which makes it inaccessible for many people, both financially and psychologically.</li>
@@ -899,13 +949,13 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   <div class="compare-grid">
     <div class="compare-card green">
-      <h4>Strengths</h4>
+      <h4 id="s15-str">Strengths</h4>
       <ul class="tight">
         <li><strong>A solid developmental base.</strong> Object relations therapy is built on <strong>extensive work in developmental psychology</strong> demonstrating the importance of early childhood relationships for later development. Its central claim — that early attachments matter — is one of the best-supported ideas in the whole discipline. (You will meet it again in Topic E, with Bowlby's theory of attachment and Ainsworth's attachment types.)</li>
       </ul>
     </div>
     <div class="compare-card red">
-      <h4>Limitations</h4>
+      <h4 id="s15-lim">Limitations</h4>
       <ul class="tight">
         <li><strong>The same subjectivity.</strong> The same criticism made of psychoanalysis can be made here: the therapist analyses symbols in the client's internal world and the impact of early relationships on the internal working model, and that analysis is <strong>subjective</strong>. However — and this is the textbook's important qualification — <strong>therapists are trained to acknowledge and minimise subjective interpretation</strong>. Instead of pronouncing meanings from above, they work <strong>with the client in a collaborative way to facilitate a shared understanding</strong> of the client's experiences. Two minds checking each other is still not objectivity, but it is a step towards it.</li>
         <li><strong>Case studies again.</strong> In the same way as psychoanalysis, object relations therapy is built on <strong>case study evidence</strong>, and it is <strong>difficult to measure its effectiveness</strong>. The therapy is also long-term, which raises the same issues of cost and accessibility.</li>
@@ -993,7 +1043,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <p>When asked to explain or discuss <strong>how</strong> a therapy is conducted, it is a process — like following a recipe. Frame the answer with <em>firstly, secondly, thirdly</em> so you write enough points and the examiner can see you know the sequence.</p>
   </div>
 
-  <h3>The 8-mark paragraph that usually scores</h3>
+  <h3 id="s17-8">The 8-mark paragraph that usually scores</h3>
   <div class="note-box">
     <p><strong>AO1 (about 4 marks).</strong> Psychoanalysis is a non-directive therapy which aims to give the client self-insight by making the unconscious conscious. The therapist would begin with an assessment of the client's concerns, history, relationships and symptoms. In sessions, the client would free-associate — speaking without censoring anything — so that weakened defences allow unconscious material to surface. Dreams would be analysed: the therapist interprets the manifest content, looking through displacement to the latent wish. Finally, the therapist would interpret transference — the client's feelings towards the therapist as if they were a parent — and any resistance, building a picture of the unconscious conflict and explaining it.</p>
     <p><strong>AO3 (about 4 marks).</strong> A strength is that the therapy is holistic: it considers many factors in the person's history rather than one behaviour, and it has generated further therapies such as object relations. However, interpretations are subjective — a different therapist might interpret the same dream differently — which makes the therapy unreliable. It is also time-consuming and costly, with weekly sessions for years, and Eysenck (1962) found only about half of patients improved while more recovered with no treatment at all, with no consistent measure of cure.</p>
@@ -1005,7 +1055,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
   <h2>18. Checkpoint</h2>
 
   <div class="checkpoint">
-    <h3>Eight quick questions</h3>
+    <h3 id="s18-q">Eight quick questions</h3>
 
     <div class="q-row">
       <div class="q-stem">Q1. The aim of psychoanalysis is to…</div>
@@ -1073,7 +1123,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
   <h2>19. Exam Lab</h2>
 
   <div class="exam-practice">
-    <h3>Question 1 · Saisha and Omal (8 marks)</h3>
+    <h3 id="s19-q1">Question 1 · Saisha and Omal (8 marks)</h3>
     <p>Saisha is a psychoanalyst. She has a new client, Omal, who has come to her for psychoanalysis because he has a phobia of flying. Discuss how Saisha might use psychoanalysis to help Omal with his phobia of flying. <strong>(8 marks)</strong></p>
     <p class="small">AO1 4 marks · AO3 4 marks. Keep referring back to Omal — a generic answer scores 0 in many mark schemes.</p>
 
@@ -1087,7 +1137,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
   </div>
 
   <div class="exam-practice">
-    <h3>Question 2 · Object relations therapy (4 marks)</h3>
+    <h3 id="s19-q2">Question 2 · Object relations therapy (4 marks)</h3>
     <p>Explain one strength and one weakness of the object relations school of thought therapy. <strong>(4 marks)</strong></p>
     <textarea class="answer-box" id="p2" placeholder="Two developed points: claim + because..."></textarea>
     <div class="xp-controls"><button class="xp-btn" onclick="revealAns('m2')">Show a model answer</button></div>
@@ -1214,26 +1264,50 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     if (el) { el.classList.toggle('show'); }
   };
 
-  var secs = document.querySelectorAll('.section');
-  var links = document.querySelectorAll('.sb-item a');
-  function highlight() {
-    var best = null;
-    var bestTop = -99999;
-    for (var i = 0; i < secs.length; i++) {
-      var r = secs[i].getBoundingClientRect();
-      if (r.top <= 140 && r.top > bestTop) { bestTop = r.top; best = secs[i]; }
-    }
-    if (!best && secs.length) { best = secs[0]; }
-    for (var j = 0; j < links.length; j++) { links[j].classList.remove('sb-active'); }
-    if (best) {
-      var target = best.getAttribute('id');
-      for (var k = 0; k < links.length; k++) {
-        if (links[k].getAttribute('href') === '#' + target) { links[k].classList.add('sb-active'); }
-      }
-    }
+/* ---------- sidebar scroll spy + accordion ---------- */
+(function () {
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.sb-list a'));
+  var secEls = Array.prototype.slice.call(document.querySelectorAll('.section[id]'));
+  var childLis = Array.prototype.slice.call(document.querySelectorAll('.sb-child'));
+  var parentLis = Array.prototype.slice.call(document.querySelectorAll('.sb-item.has-child'));
+  function currentSectionId() {
+    var cur = '';
+    secEls.forEach(function (el) { if (el.getBoundingClientRect().top - 110 <= 0) cur = el.id; });
+    if (!cur && secEls.length) cur = secEls[0].id;
+    return cur;
   }
-  window.addEventListener('scroll', highlight);
-  highlight();
+  function syncAccordion(secId) {
+    childLis.forEach(function (li) { li.classList.toggle('show', li.getAttribute('data-parent') === secId); });
+    parentLis.forEach(function (li) { li.classList.toggle('open', li.getAttribute('data-sec') === secId); });
+  }
+  function update() {
+    var secId = currentSectionId();
+    syncAccordion(secId);
+    var cur = secId;
+    navLinks.forEach(function (link) {
+      var id = (link.getAttribute('href') || '').replace('#', '');
+      var el = id && document.getElementById(id);
+      if (el && el.getBoundingClientRect().top - 110 <= 0) cur = id;
+    });
+    navLinks.forEach(function (link) {
+      link.classList.toggle('sb-active', link.getAttribute('href') === '#' + cur);
+    });
+    var btn = document.getElementById('backToTop') || document.getElementById('btt');
+    if (btn) { btn.classList.toggle('show', window.scrollY > 400); }
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      var id = (this.getAttribute('href') || '').replace('#', '');
+      var sec = id.indexOf('-') > 0 ? id.split('-')[0] : id;
+      syncAccordion(sec);
+      navLinks.forEach(function (l) { l.classList.remove('sb-active'); });
+      this.classList.add('sb-active');
+    });
+  });
+  update();
+})();
 
   var btt = document.getElementById('btt');
   window.addEventListener('scroll', function () {

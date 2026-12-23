@@ -36,8 +36,8 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helv
 .nav-btn:hover { border-color: var(--primary); color: var(--primary); }
 body.dark .nav-btn { border-color: #444; color: #aaa; }
 
-.page-layout { display: grid; grid-template-columns: 200px minmax(0,1fr); gap: 24px; align-items: start; }
-.sidebar { width: 200px; position: sticky; top: 60px; max-height: calc(100vh - 80px); overflow-y: auto; padding: 12px 0; z-index: 50; }
+.page-layout { display: grid; grid-template-columns: 212px minmax(0,1fr); gap: 24px; align-items: start; }
+.sidebar { width: 212px; position: sticky; top: 60px; max-height: calc(100vh - 80px); overflow-y: auto; padding: 12px 0; z-index: 50; }
 .sidebar::-webkit-scrollbar { width: 2px; }
 .sidebar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
 .sidebar-inner { background: #f8fafc; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
@@ -179,6 +179,35 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 .small { font-size: .84em; color: var(--text-secondary); }
 .tight { margin: 6px 0; }
 .tight li { margin: 3px 0; }
+
+    /* ===== Topic D sidebar two-level (sb-group / sb-freq / sb-child) ===== */
+    .sb-legend { padding: 8px 14px 7px; font-size: .58em; line-height: 1.55; color: #94a3b8; background: #fff; border-bottom: 1px solid #e2e8f0; }
+    .sb-group { display: flex; align-items: center; gap: 5px; padding: 10px 14px 3px; font-size: .57em; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; color: #94a3b8; }
+    .sb-group .sb-t { flex: 1 1 auto; min-width: 0; }
+    .sb-item a { display: flex; align-items: flex-start; gap: 6px; }
+    .sb-t { flex: 1 1 auto; min-width: 0; }
+    .sb-freq { flex: 0 0 auto; font-size: .88em; font-weight: 700; padding: 1px 5px; border-radius: 5px; margin-top: 1px; letter-spacing: 0; }
+    .f-hot { background: #fee2e2; color: #b91c1c; }
+    .f-mid { background: #fef3c7; color: #b45309; }
+    .f-low { background: #f1f5f9; color: #64748b; }
+    .f-base { background: transparent; color: #cbd5e1; }
+    .sb-item a.sb-sub { padding-left: 24px; font-size: .7em; font-weight: 450; color: #64748b; position: relative; opacity: 1; }
+    .sb-item a.sb-sub::before { content: ""; position: absolute; left: 13px; top: 50%; width: 5px; height: 5px; margin-top: -2px; border-radius: 50%; background: #cbd5e1; }
+    .sb-item a.sb-sub:hover::before, .sb-item a.sb-sub.sb-active::before { background: var(--primary); }
+    .sb-item.sb-child { display: none; }
+    .sb-item.sb-child.show { display: block; }
+    .sb-item.has-child > a .sb-t::after { content: "\25B8"; font-size: .8em; color: #cbd5e1; margin-left: 5px; }
+    .sb-item.has-child.open > a .sb-t::after { content: "\25BE"; color: var(--primary); }
+    body.dark .sb-legend { background: #16213e; color: #64748b; border-bottom-color: #334155; }
+    body.dark .sb-group { color: #64748b; }
+    body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
+    body.dark .f-mid { background: #78350f; color: #fde68a; }
+    body.dark .f-low { background: #1e293b; color: #94a3b8; }
+    body.dark .f-base { background: transparent; color: #475569; }
+    body.dark .sb-item a.sb-sub { color: #94a3b8; }
+    body.dark .sb-item.has-child > a .sb-t::after { color: #475569; }
+    body.dark .sb-item.has-child.open > a .sb-t::after { color: #f97316; }
+    .section[id], .section h3[id], .section h4[id], .section div[id], .section table[id] { scroll-margin-top: 76px; }
 </style>
 </head>
 <body>
@@ -207,23 +236,54 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     <div class="sb-header-title">4.3 Studies</div>
     <div class="sb-header-sub">Watson &amp; Rayner · Capafóns · Prot · Bastian · 学习理论研究</div>
   </div>
+  <div class="sb-legend">数字 = 9 套真题（2022.01–2026.01）里考过该考点的套数</div>
   <ul class="sb-list">
-    <li class="sb-item"><a href="#s1">1. Getting Started</a></li>
-    <li class="sb-item"><a href="#s2">2. Studies Map</a></li>
-    <li class="sb-item"><a href="#s3">3. W&amp;R: Aim &amp; Sample</a></li>
-    <li class="sb-item"><a href="#s4">4. W&amp;R: Procedure</a></li>
-    <li class="sb-item"><a href="#s5">5. W&amp;R: Conditioning Diagram</a></li>
-    <li class="sb-item"><a href="#s6">6. W&amp;R: Conclusions &amp; Evaluation</a></li>
-    <li class="sb-item"><a href="#s7">7. Capafóns: Method</a></li>
-    <li class="sb-item"><a href="#s8">8. Capafóns: Results &amp; Evaluation</a></li>
-    <li class="sb-item"><a href="#s9">9. Prot: Two Studies</a></li>
-    <li class="sb-item"><a href="#s10">10. Prot: Findings &amp; Evaluation</a></li>
-    <li class="sb-item"><a href="#s11">11. Bastian: Two Studies</a></li>
-    <li class="sb-item"><a href="#s12">12. Bastian: Findings &amp; Evaluation</a></li>
-    <li class="sb-item"><a href="#s13">13. Checkpoint</a></li>
-    <li class="sb-item"><a href="#s14">14. Exam Lab</a></li>
-    <li class="sb-item"><a href="#s15">15. Key Terms</a></li>
-  </ul>
+        <li class="sb-item"><a href="#s1"><span class="sb-t">1 Getting Started</span></a></li>
+        <li class="sb-item"><a href="#s2"><span class="sb-t">2 Studies Map 研究地图</span></a></li>
+        <li class="sb-group"><span class="sb-t">Part 1 · Watson &amp; Rayner (1920)</span><span class="sb-freq f-mid">2/9</span></li>
+        <li class="sb-item has-child" data-sec="s3"><a href="#s3"><span class="sb-t">3 Aim &amp; Sample 目的与样本</span></a></li>
+        <li class="sb-item sb-child" data-parent="s3"><a href="#s3-aim" class="sb-sub"><span class="sb-t">Aim 目的</span></a></li>
+        <li class="sb-item sb-child" data-parent="s3"><a href="#s3-sample" class="sb-sub"><span class="sb-t">Sample 样本</span></a></li>
+        <li class="sb-item has-child" data-sec="s4"><a href="#s4"><span class="sb-t">4 Procedure Timeline 程序时间线</span></a></li>
+        <li class="sb-item sb-child" data-parent="s4"><a href="#s4-end" class="sb-sub"><span class="sb-t">The ending 结尾</span></a></li>
+        <li class="sb-item"><a href="#s5"><span class="sb-t">5 The Conditioning Diagram 条件反射图</span></a></li>
+        <li class="sb-item has-child" data-sec="s6"><a href="#s6"><span class="sb-t">6 Conclusions &amp; Evaluation 结论与评价</span></a></li>
+        <li class="sb-item sb-child" data-parent="s6"><a href="#s6-conc" class="sb-sub"><span class="sb-t">Conclusions 结论</span></a></li>
+        <li class="sb-item sb-child" data-parent="s6"><a href="#s6-eval" class="sb-sub"><span class="sb-t">Evaluation 评价</span></a></li>
+        <li class="sb-item sb-child" data-parent="s6"><a href="#s6-nat" class="sb-sub"><span class="sb-t">Nature–nurture 天性教养</span></a></li>
+        <li class="sb-group"><span class="sb-t">Part 2 · Capafóns et al. (1998)</span><span class="sb-freq f-mid">2/9</span></li>
+        <li class="sb-item has-child" data-sec="s7"><a href="#s7"><span class="sb-t">7 Aim, Sample &amp; Procedure</span></a></li>
+        <li class="sb-item sb-child" data-parent="s7"><a href="#s7-aim" class="sb-sub"><span class="sb-t">Aim 目的</span></a></li>
+        <li class="sb-item sb-child" data-parent="s7"><a href="#s7-sample" class="sb-sub"><span class="sb-t">Sample 样本</span></a></li>
+        <li class="sb-item sb-child" data-parent="s7"><a href="#s7-meas" class="sb-sub"><span class="sb-t">Measures 测量</span></a></li>
+        <li class="sb-item sb-child" data-parent="s7"><a href="#s7-proc" class="sb-sub"><span class="sb-t">Procedure 程序</span></a></li>
+        <li class="sb-item has-child" data-sec="s8"><a href="#s8"><span class="sb-t">8 Results &amp; Evaluation 结果与评价</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-res" class="sb-sub"><span class="sb-t">Results 结果</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-conc" class="sb-sub"><span class="sb-t">Conclusions 结论</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-eval" class="sb-sub"><span class="sb-t">Evaluation 评价</span></a></li>
+        <li class="sb-group"><span class="sb-t">Part 3 · Contemporary Studies 当代研究</span><span class="sb-freq f-mid">2/9</span></li>
+        <li class="sb-item has-child" data-sec="s9"><a href="#s9"><span class="sb-t">9 Prot et al. (2014) 两项研究</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-s1" class="sb-sub"><span class="sb-t">Study one 七国横断</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-s2" class="sb-sub"><span class="sb-t">Study two 新加坡纵向</span></a></li>
+        <li class="sb-item has-child" data-sec="s10"><a href="#s10"><span class="sb-t">10 Prot: Findings &amp; Evaluation</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-res" class="sb-sub"><span class="sb-t">Study two results 结果</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-conc" class="sb-sub"><span class="sb-t">Conclusions 结论</span></a></li>
+        <li class="sb-item sb-child" data-parent="s10"><a href="#s10-eval" class="sb-sub"><span class="sb-t">Evaluation 评价</span></a></li>
+        <li class="sb-item has-child" data-sec="s11"><a href="#s11"><span class="sb-t">11 Bastian et al. (2012) 去人性化</span></a></li>
+        <li class="sb-item sb-child" data-parent="s11"><a href="#s11-s1" class="sb-sub"><span class="sb-t">Study one 暴力游戏</span></a></li>
+        <li class="sb-item sb-child" data-parent="s11"><a href="#s11-s2" class="sb-sub"><span class="sb-t">Study two 化身控制</span></a></li>
+        <li class="sb-item sb-child" data-parent="s11"><a href="#s11-conc" class="sb-sub"><span class="sb-t">Conclusions 结论</span></a></li>
+        <li class="sb-item has-child" data-sec="s12"><a href="#s12"><span class="sb-t">12 Bastian: Evaluation 评价</span></a></li>
+        <li class="sb-item sb-child" data-parent="s12"><a href="#s12-wider" class="sb-sub"><span class="sb-t">Wider issue 认识如何发展</span></a></li>
+        <li class="sb-group">Part 4 · Exam 应试</li>
+        <li class="sb-item has-child" data-sec="s13"><a href="#s13"><span class="sb-t">13 Checkpoint</span></a></li>
+        <li class="sb-item sb-child" data-parent="s13"><a href="#s13-q" class="sb-sub"><span class="sb-t">Textbook checkpoint</span></a></li>
+        <li class="sb-item has-child" data-sec="s14"><a href="#s14"><span class="sb-t">14 Exam Lab</span></a></li>
+        <li class="sb-item sb-child" data-parent="s14"><a href="#s14-q1" class="sb-sub"><span class="sb-t">State one aim</span></a></li>
+        <li class="sb-item sb-child" data-parent="s14"><a href="#s14-q2" class="sb-sub"><span class="sb-t">Watson &amp; Rayner questions</span></a></li>
+        <li class="sb-item sb-child" data-parent="s14"><a href="#s14-q3" class="sb-sub"><span class="sb-t">Evaluate Capafóns (8 marks)</span></a></li>
+        <li class="sb-item"><a href="#s15"><span class="sb-t">15 Key Terms</span></a></li>
+      </ul>
 </div>
 </aside>
 
@@ -287,10 +347,10 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 
   <p>John Watson and Rosalie Rayner wanted to see if they could <strong>condition a phobic response to a white rat in an infant</strong>.</p>
 
-  <h3>Aim</h3>
+  <h3 id="s3-aim">Aim</h3>
   <p>Using the principles of <strong>classical conditioning（经典条件反射）</strong>, investigate whether a human child could learn to be afraid of a <strong>previously neutral stimulus</strong>, a white rat, which initially caused no fear response, and whether this reaction would be <strong>generalised to similar objects</strong>.</p>
 
-  <h3>Sample</h3>
+  <h3 id="s3-sample">Sample</h3>
   <ul>
     <li>A <strong>single case experiment（单一个案实验）</strong> with one child, <strong>'Albert B'</strong>, given the pseudonym <strong>Little Albert</strong>.</li>
     <li>Nine months old, chosen for his <strong>'stolid and unemotional' character</strong>（沉稳不动感情的）.</li>
@@ -321,7 +381,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   </table>
 
   <div class="note-box">
-    <h4>The ending, which examiners like</h4>
+    <h4 id="s4-end">The ending, which examiners like</h4>
     <p>Albert's mother <strong>withdrew him from the experiment before he could be deconditioned</strong>, so it is possible to speculate the child spent his life with a phobia of white rats. The textbook adds two counterpoints: since it took many conditioning trials to build the fear, his reaction would likely not have persisted for long; and Little Albert <strong>died young from a childhood illness</strong>.</p>
   </div>
 
@@ -398,7 +458,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 <section class="section" id="s6">
   <h2>6. Watson and Rayner: Conclusions and Evaluation</h2>
 
-  <h3>Conclusions</h3>
+  <h3 id="s6-conc">Conclusions</h3>
   <ul>
     <li>A phobia of an object that was not previously feared <strong>could be learned</strong>: the neutral rat became associated with the loud noise, so the rat (now CS) produced fear (now CR).</li>
     <li><strong>Stimulus generalisation</strong> was observed: the feared response transferred to other animals and objects broadly similar to the rat.</li>
@@ -406,7 +466,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     <li>Since the reaction was still present one month after the initial association, such conditioned emotional responses <strong>have the potential to last a lifetime</strong>.</li>
   </ul>
 
-  <h3>Evaluation</h3>
+  <h3 id="s6-eval">Evaluation</h3>
   <div class="compare-grid">
     <div class="compare-card green">
       <h4>Strength 1 · Contribution to learning theory</h4>
@@ -427,7 +487,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   </div>
 
   <div class="blue-box">
-    <h4>Wider issue · The nature–nurture debate</h4>
+    <h4 id="s6-nat">Wider issue · The nature–nurture debate</h4>
     <p>We would assume a natural startled reaction to a loud noise. The study shows that natural reaction <strong>can be adjusted</strong> to become associated with certain items. The textbook's takeaway: it may be more productive to see behaviour through a <strong>composite explanation (an interaction) of nature and nurture</strong> rather than one or the other.</p>
   </div>
 
@@ -447,16 +507,16 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 
   <p>Juan <strong>Capafóns, Carmen Sosa and Pedro Avero</strong> aimed to <strong>validate the effectiveness of systematic desensitisation（系统脱敏）</strong> as a treatment for fear of flying, and to assess its therapeutic success for this specific phobia.</p>
 
-  <h3>Aim</h3>
+  <h3 id="s7-aim">Aim</h3>
   <p>To investigate the effectiveness of systematic desensitisation as a treatment for a fear of flying.</p>
 
-  <h3>Sample</h3>
+  <h3 id="s7-sample">Sample</h3>
   <ul>
     <li>Recruited through a <strong>media campaign</strong> advertising a <strong>free-of-charge intervention programme</strong> for fear of flying.</li>
     <li><strong>41 participants</strong> came forward. <strong>20 (8 males, 12 females)</strong> were <strong>randomly assigned to the treatment group</strong> (systematic desensitisation therapy); the remaining <strong>21 (9 males, 12 females)</strong> formed the <strong>control group</strong> (waiting for therapy).</li>
   </ul>
 
-  <h3>Measures used</h3>
+  <h3 id="s7-meas">Measures used</h3>
   <table>
     <tr><th>Measure</th><th>What it captures</th><th>Type</th></tr>
     <tr><td>IDG-FV</td><td>Spanish general diagnostic tool: life history of the fear of flying, including how afraid, whether they fly when there is no alternative, and 21 listed symptoms</td><td>Self-report interview</td></tr>
@@ -465,7 +525,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     <tr><td>Physiological recording</td><td><strong>Heart rate, muscle tension and skin temperature</strong>, measured for three minutes before the video, during take-off in the simulation</td><td>Objective</td></tr>
   </table>
 
-  <h3>Procedure</h3>
+  <h3 id="s7-proc">Procedure</h3>
   <ol class="tight">
     <li>All participants were <strong>interviewed individually</strong> and completed the IDG-FV.</li>
     <li>They watched a <strong>video of a plane trip</strong> (packing to arriving), preceded by a <strong>habituation session</strong>: three minutes to become acquainted with the situation while heart rate, temperature and muscular tension were measured. They were asked to 'feel as involved as possible'.</li>
@@ -485,7 +545,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 <section class="section" id="s8">
   <h2>8. Capafóns: Results, Conclusions and Evaluation</h2>
 
-  <h3>Results (Table 24.1 from the textbook)</h3>
+  <h3 id="s8-res">Results (Table 24.1 from the textbook)</h3>
   <p>Before treatment the two groups scored similarly, suggesting a fairly <strong>homogeneous sample</strong>.</p>
 
   <table>
@@ -501,10 +561,10 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     <li>Only <strong>ten per cent</strong> of those treated showed no significant reduction in fear measures.</li>
   </ul>
 
-  <h3>Conclusions</h3>
+  <h3 id="s8-conc">Conclusions</h3>
   <p>Given the lack of improvement in the control group and the significant improvement of the treatment group, systematic desensitisation is <strong>an effective treatment for decreasing or eradicating fear of flying</strong>. Capafóns noted it is <strong>not infallible</strong> (ten per cent incorrectly classified) and future research should examine why the therapy works better for some patients.</p>
 
-  <h3>Evaluation</h3>
+  <h3 id="s8-eval">Evaluation</h3>
   <div class="compare-grid">
     <div class="compare-card green">
       <h4>Strength 1 · Scientific assessment</h4>
@@ -559,7 +619,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 
   <p>Prot studied whether <strong>prosocial media（亲社会媒体）</strong> encourages helping behaviour, and whether <strong>empathy（共情）</strong> is the mediating factor. Two studies: a cross-sectional first study, then a longitudinal second study to establish causality.</p>
 
-  <h3>Study one · Cross-sectional, seven countries</h3>
+  <h3 id="s9-s1">Study one · Cross-sectional, seven countries</h3>
   <ul>
     <li><strong>Hypothesis:</strong> greater prosocial media use would be associated with more frequent helping behaviour, explained by empathy. They also examined the impact of age, gender and culture.</li>
     <li><strong>Sample:</strong> <strong>2202 adolescents and young adults</strong>, mean age 21 (SD = 5.6), from Australia (462), China (203), Croatia (438), Germany (200), Japan (395), Romania (233) and the USA (307).</li>
@@ -568,7 +628,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     <li><strong>Result:</strong> race, education, socioeconomic status and parent education were not significantly associated, so not analysed further. Across all seven countries there was <strong>an association between prosocial media use and helping behaviour, with empathy as the influencing variable</strong>.</li>
   </ul>
 
-  <h3>Study two · Longitudinal, Singapore</h3>
+  <h3 id="s9-s2">Study two · Longitudinal, Singapore</h3>
   <ul>
     <li><strong>Why:</strong> study one was cross-sectional, so <strong>no causal conclusions</strong> could be drawn; study two used a <strong>longitudinal design（纵向设计）</strong> to establish causal direction.</li>
     <li><strong>Sample:</strong> <strong>3034 children and adolescents</strong> from Singapore (73% male, 27% female), from six primary and six secondary schools, mean age 11.2. Second data collection: <strong>2360</strong>; third: <strong>2232</strong>.</li>
@@ -586,17 +646,17 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 <section class="section" id="s10">
   <h2>10. Prot: Findings, Conclusions and Evaluation</h2>
 
-  <h3>Study two results</h3>
+  <h3 id="s10-res">Study two results</h3>
   <p>Prosocial video game use at <strong>Time 1 had a positive indirect effect on prosocial behaviour at Time 3 through empathy at Time 2</strong>. Violent video game use at Time 1 had a <strong>negative indirect effect</strong> on later prosocial behaviour through its effect on empathy. Prosocial games raised empathy which explained later helping; violent games lowered empathy which explained lower helping.</p>
 
-  <h3>Conclusions</h3>
+  <h3 id="s10-conc">Conclusions</h3>
   <ul>
     <li>Both studies show prosocial media use is <strong>positively correlated with prosocial behaviour in real life</strong>, and the key to the relationship is <strong>empathy</strong>.</li>
     <li>Study two found <strong>long-term positive effects of prosocial media and long-term negative effects of violent media</strong>, both mediated by changes in empathy.</li>
     <li>More time using media of <strong>any</strong> content meant less prosocial behaviour (also mediated by empathy): less time interacting with others means fewer chances to learn empathy.</li>
   </ul>
 
-  <h3>Evaluation</h3>
+  <h3 id="s10-eval">Evaluation</h3>
   <div class="compare-grid">
     <div class="compare-card green">
       <h4>Strength 1 · Replicated（可重复）</h4>
@@ -632,7 +692,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 
   <p>Brock <strong>Bastian, Jolanda Jetten and Helena Radke</strong>: negative effects of violent video games were well documented, but before this research it was unknown whether violent game play could have <strong>dehumanising effects（去人性化）</strong> on the players themselves: their perception of their own humanity and that of co-players.</p>
 
-  <h3>Study one · Violent game vs non-violent game</h3>
+  <h3 id="s11-s1">Study one · Violent game vs non-violent game</h3>
   <ul>
     <li><strong>Aim:</strong> investigate whether playing violent video games has dehumanising consequences for oneself and others, in a context where players were violent towards each other.</li>
     <li><strong>Sample:</strong> <strong>106 participants</strong> (74 women, 32 men), undergraduates aged 17 to 34, <strong>randomly assigned</strong> to the violent game <strong>Mortal Kombat</strong> (52) or the non-violent <strong>Top Spin Tennis</strong> (54).</li>
@@ -640,7 +700,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     <li><strong>Results:</strong> both conditions found the games <strong>equally frustrating</strong>, but Mortal Kombat was <strong>more enjoyable and significantly more exciting</strong>. Mean self-humanity was <strong>lower in the violent condition (3.74 vs 4.35)</strong>; mean other-humanity lower too (<strong>4.43 vs 4.93</strong>). Findings remained statistically significant even after accounting for gender, enjoyment and frustration.</li>
   </ul>
 
-  <h3>Study two · Avatar control</h3>
+  <h3 id="s11-s2">Study two · Avatar control</h3>
   <p>Study one left questions: Mortal Kombat characters are not human; maybe participants saw themselves as game characters? Maybe <strong>any conflict</strong>, or feeling bad after playing, lowers perceived humanity?</p>
   <ul>
     <li><strong>Aim:</strong> investigate whether playing violently <strong>against computer avatars</strong> rather than a human opponent affects self-perception of humanity.</li>
@@ -649,7 +709,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     <li><strong>Results:</strong> self-humanity still <strong>lower after the violent game (3.82 vs 4.48)</strong>, but other-humanity <strong>did not differ (4.89 vs 4.86)</strong>.</li>
   </ul>
 
-  <h3>Conclusions</h3>
+  <h3 id="s11-conc">Conclusions</h3>
   <ul>
     <li>Playing a violent video game reduces perception of our <strong>own humanity even when the opponent is an avatar</strong>.</li>
     <li>Playing violent games <strong>does not make us feel bad or see ourselves negatively</strong>; it only affects how human we feel.</li>
@@ -705,7 +765,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   </div>
 
   <div class="blue-box">
-    <h4>Wider issue · How psychological understanding develops over time</h4>
+    <h4 id="s12-wider">Wider issue · How psychological understanding develops over time</h4>
     <p>Games have existed in basic forms for 20 to 30 years, but only in the last ten years have consoles produced life-like perspectives. Gaming was not a focus of psychological interest 40 years ago; now it is at the forefront. Psychology <strong>cannot be a static science</strong>: it changes with social behaviour and interest, and better knowledge of gaming effects can inform how games are developed in the future.</p>
   </div>
 
@@ -720,7 +780,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   <h2>13. Checkpoint</h2>
 
   <div class="xp-block">
-    <h4>🎯 Textbook checkpoint questions<span class="xp-badge">From memory</span></h4>
+    <h4 id="s13-q">🎯 Textbook checkpoint questions<span class="xp-badge">From memory</span></h4>
     <p class="xp-intro">Cover the sections above and answer. Click an answer to check it.</p>
     <div class="xp-result" id="res-s13"></div>
 
@@ -772,7 +832,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   </div>
 
   <div class="exam-practice">
-    <h3>Question 1 — State one aim (from the textbook)</h3>
+    <h3 id="s14-q1">Question 1 — State one aim (from the textbook)</h3>
     <p class="small">In your studies of learning theories and development you will have studied one of the following contemporary studies in detail: Prot (2014), or Bastian et al. (2012). State one aim from the contemporary study you have chosen. (1)</p>
   </div>
 
@@ -791,7 +851,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   </div>
 
   <div class="exam-practice">
-    <h3>Question 2 — Watson and Rayner (1920) (from the textbook)</h3>
+    <h3 id="s14-q2">Question 2 — Watson and Rayner (1920) (from the textbook)</h3>
     <p class="small">Watson and Rayner (1920) used classical conditioning in their study on Little Albert. (a) Identify the unconditioned stimulus (UCS). (1) (b) Explain two ethical weaknesses. (4) (c) Explain one improvement to the sample. (2)</p>
   </div>
 
@@ -830,7 +890,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   </div>
 
   <div class="exam-practice">
-    <h3>Question 3 — The 8-mark evaluation (from the textbook)</h3>
+    <h3 id="s14-q3">Question 3 — The 8-mark evaluation (from the textbook)</h3>
     <p class="small">Evaluate the contemporary study by Capafóns et al. (1998): Systematic desensitisation in the treatment of the fear of flying. (8)</p>
   </div>
 
@@ -903,14 +963,50 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     document.documentElement.style.fontSize = baseFont + 'px';
   };
 
-  var links = $$('.sb-item a');
-  var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-  function spy() {
-    var y = window.scrollY + 120, idx = 0;
-    for (var i = 0; i < sections.length; i++) { if (sections[i] && sections[i].offsetTop <= y) idx = i; }
-    links.forEach(function (a, i) { a.classList.toggle('sb-active', i === idx); });
+/* ---------- sidebar scroll spy + accordion ---------- */
+(function () {
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.sb-list a'));
+  var secEls = Array.prototype.slice.call(document.querySelectorAll('.section[id]'));
+  var childLis = Array.prototype.slice.call(document.querySelectorAll('.sb-child'));
+  var parentLis = Array.prototype.slice.call(document.querySelectorAll('.sb-item.has-child'));
+  function currentSectionId() {
+    var cur = '';
+    secEls.forEach(function (el) { if (el.getBoundingClientRect().top - 110 <= 0) cur = el.id; });
+    if (!cur && secEls.length) cur = secEls[0].id;
+    return cur;
   }
-  window.addEventListener('scroll', spy); spy();
+  function syncAccordion(secId) {
+    childLis.forEach(function (li) { li.classList.toggle('show', li.getAttribute('data-parent') === secId); });
+    parentLis.forEach(function (li) { li.classList.toggle('open', li.getAttribute('data-sec') === secId); });
+  }
+  function update() {
+    var secId = currentSectionId();
+    syncAccordion(secId);
+    var cur = secId;
+    navLinks.forEach(function (link) {
+      var id = (link.getAttribute('href') || '').replace('#', '');
+      var el = id && document.getElementById(id);
+      if (el && el.getBoundingClientRect().top - 110 <= 0) cur = id;
+    });
+    navLinks.forEach(function (link) {
+      link.classList.toggle('sb-active', link.getAttribute('href') === '#' + cur);
+    });
+    var btn = document.getElementById('backToTop') || document.getElementById('btt');
+    if (btn) { btn.classList.toggle('show', window.scrollY > 400); }
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      var id = (this.getAttribute('href') || '').replace('#', '');
+      var sec = id.indexOf('-') > 0 ? id.split('-')[0] : id;
+      syncAccordion(sec);
+      navLinks.forEach(function (l) { l.classList.remove('sb-active'); });
+      this.classList.add('sb-active');
+    });
+  });
+  update();
+})();
 
   window.addEventListener('scroll', function () {
     var b = document.getElementById('btt');
