@@ -1160,40 +1160,65 @@ body.dark .keyterm-box.kt-multi .kt-def,body.dark .keyterm-box.kt-multi .kt-exp{
       return false;
     }
     zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
     cards.forEach(function (card) {
       card.addEventListener('pointerdown', function (e) {
         if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
         var r = card.getBoundingClientRect();
-        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false };
-        card.setPointerCapture(e.pointerId);
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
       });
-      card.addEventListener('pointermove', function (e) {
-        if (!drag || drag.card !== card) return;
-        drag.moved = true;
-        card.classList.add('dq-drag');
-        card.style.width = drag.w + 'px';
-        card.style.left = (e.clientX - drag.dx) + 'px';
-        card.style.top = (e.clientY - drag.dy) + 'px';
-        var el = document.elementFromPoint(e.clientX, e.clientY);
-        var zone = el && el.closest ? el.closest('.dq-zone') : null;
-        zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
-      });
-      card.addEventListener('pointerup', function (e) {
-        if (!drag || drag.card !== card) return;
-        var moved = drag.moved; drag = null;
-        zones.forEach(function (z) { z.classList.remove('dq-over'); });
-        card.classList.remove('dq-drag'); resetCard(card);
-        if (!moved) {
-          if (picked === card) { clearPick(); }
-          else { clearPick(); picked = card; card.classList.add('dq-picked'); }
-          return;
-        }
-        var el = document.elementFromPoint(e.clientX, e.clientY);
-        var zone = el && el.closest ? el.closest('.dq-zone') : null;
-        if (zone) place(card, zone);
-      });
-      card.addEventListener('pointercancel', function () { if (drag && drag.card === card) { drag = null; resetCard(card); } });
     });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
     var reset = root.querySelector('.dq-reset');
     if (reset) reset.addEventListener('click', function () {
       cards.forEach(function (c) {
