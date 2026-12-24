@@ -208,6 +208,141 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     body.dark .sb-item.has-child > a .sb-t::after { color: #475569; }
     body.dark .sb-item.has-child.open > a .sb-t::after { color: #f97316; }
     .section[id], .section h3[id], .section h4[id], .section div[id], .section table[id] { scroll-margin-top: 76px; }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
+/* ev-table 抵掉全站斑马纹 */
+.ev-table tr:nth-child(even) { background: transparent; }
+body.dark .ev-table tr:nth-child(even) { background: transparent; }
+
+/* ===== TF-KIT: s0 Start Here 夹层式 + Socratic 追问 ===== */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+/* SVG 概念图固定用浅底：深色模式下保持可读 */
+.figure svg { background: #fff; border-radius: 10px; }
+body.dark .figure svg { background: #f8fafc; }
+body.dark .green-box h4 { color: #86efac; }
+body.dark .figure-caption { color: #94a3b8; }
+
+
+/* ===== TD-KIT: s0 predict options ===== */
+.sc-opts { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 4px; }
+.sc-opt { text-align: left; background: #fff; border: 1.5px solid #93c5fd; border-radius: 9px; padding: 9px 13px; font-size: .92em; color: #1e293b; cursor: pointer; line-height: 1.5; }
+.sc-opt:hover { border-color: #2563eb; background: #eff6ff; }
+.sc-opt.sc-ok { border-color: #16a34a; background: #f0fdf4; font-weight: 600; }
+.sc-opt.sc-bad { border-color: #dc2626; background: #fef2f2; }
+.sc-opt:disabled { cursor: default; }
+.sc-fb { display: none; margin-top: 10px; border-top: 1px dashed #bfdbfe; padding-top: 8px; font-size: .9em; line-height: 1.7; }
+.sc-fb.show { display: block; }
+.sc-fb p { margin: 0 0 6px; }
+.sc-fb .fb-verdict { font-weight: 700; }
+body.dark .sc-opt { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-opt:hover { border-color: #60a5fa; background: rgba(59,130,246,.12); }
+body.dark .sc-opt.sc-ok { border-color: #4ade80; background: rgba(22,163,74,.16); }
+body.dark .sc-opt.sc-bad { border-color: #f87171; background: rgba(220,38,38,.16); }
+body.dark .sc-fb { border-top-color: #334155; color: #cbd5e1; }
+.section td[id] { scroll-margin-top: 76px; }
+
 </style>
 </head>
 <body>
@@ -239,18 +374,22 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   <div class="sb-legend">数字 = 9 套真题（2022.01–2026.01）里考过该考点的套数</div>
   <ul class="sb-list">
         <li class="sb-item"><a href="#s1"><span class="sb-t">1 Getting Started</span></a></li>
-        <li class="sb-item"><a href="#s2"><span class="sb-t">2 Studies Map 研究地图</span></a></li>
+        <li class="sb-item"><a href="#s0"><span class="sb-t">🔎 Start Here 开场情景</span></a></li>
+        <li class="sb-item has-child" data-sec="s2"><a href="#s2"><span class="sb-t">2 Studies Map 研究地图</span></a></li>
+        <li class="sb-item sb-child" data-parent="s2"><a href="#s2-drag" class="sb-sub"><span class="sb-t">Detail sort 细节归类</span></a></li>
         <li class="sb-group"><span class="sb-t">Part 1 · Watson &amp; Rayner (1920)</span><span class="sb-freq f-mid">2/9</span></li>
         <li class="sb-item has-child" data-sec="s3"><a href="#s3"><span class="sb-t">3 Aim &amp; Sample 目的与样本</span></a></li>
         <li class="sb-item sb-child" data-parent="s3"><a href="#s3-aim" class="sb-sub"><span class="sb-t">Aim 目的</span></a></li>
         <li class="sb-item sb-child" data-parent="s3"><a href="#s3-sample" class="sb-sub"><span class="sb-t">Sample 样本</span></a></li>
         <li class="sb-item has-child" data-sec="s4"><a href="#s4"><span class="sb-t">4 Procedure Timeline 程序时间线</span></a></li>
         <li class="sb-item sb-child" data-parent="s4"><a href="#s4-end" class="sb-sub"><span class="sb-t">The ending 结尾</span></a></li>
+        <li class="sb-item sb-child" data-parent="s4"><a href="#s4-tl" class="sb-sub"><span class="sb-t">Timeline 时间线</span></a></li>
         <li class="sb-item"><a href="#s5"><span class="sb-t">5 The Conditioning Diagram 条件反射图</span></a></li>
         <li class="sb-item has-child" data-sec="s6"><a href="#s6"><span class="sb-t">6 Conclusions &amp; Evaluation 结论与评价</span></a></li>
         <li class="sb-item sb-child" data-parent="s6"><a href="#s6-conc" class="sb-sub"><span class="sb-t">Conclusions 结论</span></a></li>
         <li class="sb-item sb-child" data-parent="s6"><a href="#s6-eval" class="sb-sub"><span class="sb-t">Evaluation 评价</span></a></li>
         <li class="sb-item sb-child" data-parent="s6"><a href="#s6-nat" class="sb-sub"><span class="sb-t">Nature–nurture 天性教养</span></a></li>
+        <li class="sb-item sb-child" data-parent="s6"><a href="#s6-ev" class="sb-sub"><span class="sb-t">Evidence card 证据速查</span></a></li>
         <li class="sb-group"><span class="sb-t">Part 2 · Capafóns et al. (1998)</span><span class="sb-freq f-mid">2/9</span></li>
         <li class="sb-item has-child" data-sec="s7"><a href="#s7"><span class="sb-t">7 Aim, Sample &amp; Procedure</span></a></li>
         <li class="sb-item sb-child" data-parent="s7"><a href="#s7-aim" class="sb-sub"><span class="sb-t">Aim 目的</span></a></li>
@@ -261,6 +400,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
         <li class="sb-item sb-child" data-parent="s8"><a href="#s8-res" class="sb-sub"><span class="sb-t">Results 结果</span></a></li>
         <li class="sb-item sb-child" data-parent="s8"><a href="#s8-conc" class="sb-sub"><span class="sb-t">Conclusions 结论</span></a></li>
         <li class="sb-item sb-child" data-parent="s8"><a href="#s8-eval" class="sb-sub"><span class="sb-t">Evaluation 评价</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-fig" class="sb-sub"><span class="sb-t">Before / after 前后测图</span></a></li>
         <li class="sb-group"><span class="sb-t">Part 3 · Contemporary Studies 当代研究</span><span class="sb-freq f-mid">2/9</span></li>
         <li class="sb-item has-child" data-sec="s9"><a href="#s9"><span class="sb-t">9 Prot et al. (2014) 两项研究</span></a></li>
         <li class="sb-item sb-child" data-parent="s9"><a href="#s9-s1" class="sb-sub"><span class="sb-t">Study one 七国横断</span></a></li>
@@ -275,13 +415,18 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
         <li class="sb-item sb-child" data-parent="s11"><a href="#s11-conc" class="sb-sub"><span class="sb-t">Conclusions 结论</span></a></li>
         <li class="sb-item has-child" data-sec="s12"><a href="#s12"><span class="sb-t">12 Bastian: Evaluation 评价</span></a></li>
         <li class="sb-item sb-child" data-parent="s12"><a href="#s12-wider" class="sb-sub"><span class="sb-t">Wider issue 认识如何发展</span></a></li>
+        <li class="sb-item sb-child" data-parent="s12"><a href="#s12-ev" class="sb-sub"><span class="sb-t">Evidence card 证据速查</span></a></li>
         <li class="sb-group">Part 4 · Exam 应试</li>
         <li class="sb-item has-child" data-sec="s13"><a href="#s13"><span class="sb-t">13 Checkpoint</span></a></li>
-        <li class="sb-item sb-child" data-parent="s13"><a href="#s13-q" class="sb-sub"><span class="sb-t">Textbook checkpoint</span></a></li>
+        <li class="sb-item sb-child" data-parent="s13"><a href="#s13-q" class="sb-sub"><span class="sb-t">Checkpoint questions</span></a></li>
         <li class="sb-item has-child" data-sec="s14"><a href="#s14"><span class="sb-t">14 Exam Lab</span></a></li>
         <li class="sb-item sb-child" data-parent="s14"><a href="#s14-q1" class="sb-sub"><span class="sb-t">State one aim</span></a></li>
         <li class="sb-item sb-child" data-parent="s14"><a href="#s14-q2" class="sb-sub"><span class="sb-t">Watson &amp; Rayner questions</span></a></li>
         <li class="sb-item sb-child" data-parent="s14"><a href="#s14-q3" class="sb-sub"><span class="sb-t">Evaluate Capafóns (8 marks)</span></a></li>
+        <li class="sb-item sb-child" data-parent="s14"><a href="#s14-q4" class="sb-sub"><span class="sb-t">Capafóns: sampling and control (5)</span></a></li>
+        <li class="sb-item sb-child" data-parent="s14"><a href="#s14-q5" class="sb-sub"><span class="sb-t">Watson &amp; Rayner: results (4)</span></a></li>
+        <li class="sb-item sb-child" data-parent="s14"><a href="#s14-q6" class="sb-sub"><span class="sb-t">Watson &amp; Rayner: weaknesses (6)</span></a></li>
+        <li class="sb-item sb-child" data-parent="s14"><a href="#s14-q7" class="sb-sub"><span class="sb-t">Contemporary: results and strengths (7)</span></a></li>
         <li class="sb-item"><a href="#s15"><span class="sb-t">15 Key Terms</span></a></li>
       </ul>
 </div>
@@ -294,6 +439,8 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     <span class="badge">Topic D · Learning theories and development</span>
     <span class="badge">Studies</span>
     <span class="badge">Spec 4.3.1–4.3.4</span>
+    <span class="badge">📖 Textbook Book 1 · Ch.24 · pp.271–285</span>
+    <span class="badge">📝 Checkpoint 7 Qs + Exam 7 Qs (incl. 8-mark)</span>
   </div>
 </div>
 
@@ -307,11 +454,49 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   </ol>
 </div>
 
+<!-- ============ SECTION 0: START HERE ============ -->
+<section class="section" id="s0">
+  <h2>🔎 Start Here — Aisha and the lift（开场情景：Aisha 和电梯）</h2>
+
+  <div class="sc-item"><span class="sc-tag">背景 Background</span> Aisha is 19. Last year she was stuck in a lift for 40 minutes. Before that she used lifts every day without thinking about them. Since then her heart races and her hands sweat whenever she steps near one, and she climbs the stairs to the eighth floor even when she is late. A clinic is offering a free eight-week programme for fear of lifts.</div>
+  <div class="sc-item"><span class="sc-tag">角色 Role</span> You are Aisha's friend. She has read the clinic's leaflet and asks you three things: where her fear came from, why the programme needs a waiting group, and how the clinic will know whether it worked.</div>
+  <div class="sc-item"><span class="sc-tag">任务 Task</span> Say which learning process turned a lift into a feared object. Explain what the waiting group is for. Name the two kinds of measure the clinic takes before and after the eight weeks.</div>
+  <div class="sc-item"><span class="sc-tag">目标 Goal</span> By the end of this chapter you should be able to describe and evaluate Watson and Rayner (1920), Capafóns et al. (1998) and one contemporary study from memory.</div>
+
+  <div class="sc-predict">
+    <h4>🤔 Guess first — 先猜，再看正文</h4>
+    <p>电梯本来只是一个普通的地方。Aisha 的恐惧最可能是怎么来的？</p>
+    <div class="sc-opts">
+      <button class="sc-opt" type="button" data-why="操作条件反射讲的是行为的后果怎样改变行为。Aisha 的恐惧来自电梯和一次惊恐的配对，跟奖励和惩罚没有关系。">A · 操作条件反射，因为被困电梯像是一次惩罚</button>
+      <button class="sc-opt" type="button" data-ok="1" data-why="经典条件反射：电梯原本是中性刺激，和「被困 40 分钟的强烈惊恐」反复配对之后，电梯单独出现也会引起恐惧反应。">B · 经典条件反射，因为电梯和一次强烈的惊恐一起发生</button>
+      <button class="sc-opt" type="button" data-why="观察学习讲的是看别人做、然后模仿。Aisha 是自己被困在电梯里，不是在旁边看别人害怕。">C · 观察学习，因为别人也怕电梯</button>
+    </div>
+    <div class="sc-fb" id="sc0-fb"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4>🧠 Think it through — 两级追问</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">1 · 疗程给治疗组做，同时留了一个「等待组」八周后回来再测。为什么要多设这一组？</p>
+      <button class="ask-toggle" type="button" data-target="sc0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="sc0-h1"><p class="hint-label">提示</p><p>等待组什么都不做，八周后回来再测一次。如果只有治疗组的恐惧分掉下来，等待组没变，就排除了「时间过去自己也会好」这个解释。两组一开始的分数几乎一样，所以变化才能归给疗程。</p></div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">2 · 诊所要判断疗程有没有效，前后测的是哪两类数据？</p>
+      <button class="ask-toggle" type="button" data-target="sc0-h2">想好了？看提示 →</button>
+      <div class="ask-hint" id="sc0-h2"><p class="hint-label">提示</p><p>一类是自评量表：站在电梯里的恐惧分，还有「电梯会掉下去」这类念头出现的次数。一类是客观生理指标：心率、肌肉紧张和皮肤温度。两类都测，结论才不只靠被试自己说。</p></div>
+    </div>
+    <p class="ask-land">这一章走四个研究。Watson 和 Rayner 用经典条件反射在一个婴儿身上让恐惧出现；Capafóns 等人用系统脱敏把恐惧降下来，也就是 Aisha 要做的疗程；Prot 和 Bastian 研究媒体这种现代经历怎么改变共情和自我认知，这两个当代研究在考场上二选一写深。</p>
+  </div>
+
+  <div class="cn-note"><strong>中文理解：</strong>Aisha 的恐惧走的是经典条件反射那条路：电梯本来是中性刺激，和一次强烈的惊恐配对之后变成条件刺激。疗程把这条链条倒过来走：先学会放松，再把放松的状态和电梯逐级配对，恐惧一步一步退掉。等待组用来排除「时间过去自己也会好」；前后测同时用自评量表和生理指标，因为一个怕被试说得漂亮，一个只能测到身体反应。先猜的答案是 B。</div>
+</section>
+
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
   <h2>1. Getting Started</h2>
 
-  <p>Textbook opener: all four studies are about how behaviour can be influenced by <strong>exposure to different situations</strong>. Four situations to think about designing an experiment for:</p>
+  <p>All four studies in this chapter are about how behaviour can be influenced by <strong>exposure to different situations</strong>. Four situations to think about designing a study for:</p>
   <ul class="tight">
     <li>Being exposed to <strong>positive role models on television</strong>.</li>
     <li>Being <strong>punished for being violent</strong> in a video game.</li>
@@ -329,6 +514,53 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 <section class="section" id="s2">
   <h2>2. Studies Map — Which Study Is Fixed, Which Is Your Choice</h2>
 
+  <div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four studies in one chapter: Watson and Rayner on learning fear, Capafons on treating fear, and a choice between Prot on prosocial media and Bastian on violent games">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.4" fill="#1e293b" font-weight="700" text-anchor="middle">ONE CHAPTER, FOUR STUDIES · two fixed, one choice（四个研究：两个固定，一个二选一）</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · CLASSIC STUDY</text>
+    <text x="26" y="70" font-size="9.6" fill="#0f172a" font-weight="700">Watson &amp; Rayner (1920)</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.5"/>
+    <text x="26" y="94" font-size="8.4" fill="#334155">Can a baby learn to fear a rat?</text>
+    <text x="26" y="109.2" font-size="8.4" fill="#334155">Design: single case experiment</text>
+    <text x="26" y="124.4" font-size="8.4" fill="#334155">Sample: one infant, 9 months</text>
+    <text x="26" y="139.6" font-size="8.4" fill="#334155">Key move: rat + steel bar struck</text>
+    <text x="26" y="154.79999999999998" font-size="8.4" fill="#334155">behind his back</text>
+    <text x="26" y="169.99999999999997" font-size="8.4" fill="#334155">Result: rat alone → crying; fear</text>
+    <text x="26" y="185.19999999999996" font-size="8.4" fill="#334155">spreads to furry objects</text>
+    <text x="26" y="200.39999999999995" font-size="8.4" fill="#334155">Concept: classical conditioning</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · CONTEMPORARY STUDY</text>
+    <text x="246" y="70" font-size="9.6" fill="#0f172a" font-weight="700">Capafóns et al. (1998)</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.5"/>
+    <text x="246" y="94" font-size="8.4" fill="#334155">Can learned fear be unlearned?</text>
+    <text x="246" y="109.2" font-size="8.4" fill="#334155">Design: treatment vs waiting list</text>
+    <text x="246" y="124.4" font-size="8.4" fill="#334155">Sample: 41 adults (20 / 21)</text>
+    <text x="246" y="139.6" font-size="8.4" fill="#334155">Key move: 8 weeks, two one-hour</text>
+    <text x="246" y="154.79999999999998" font-size="8.4" fill="#334155">sessions, relaxation + imagined</text>
+    <text x="246" y="169.99999999999997" font-size="8.4" fill="#334155">and real exposure</text>
+    <text x="246" y="185.19999999999996" font-size="8.4" fill="#334155">Result: fear 25.6 → 13.25</text>
+    <text x="246" y="200.39999999999995" font-size="8.4" fill="#334155">Concept: systematic</text>
+    <text x="246" y="215.59999999999994" font-size="8.4" fill="#334155">desensitisation</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#166534" font-weight="700">C · YOUR CHOICE, ONE OF TWO</text>
+    <text x="466" y="70" font-size="9.6" fill="#0f172a" font-weight="700">Prot (2014) or Bastian (2012)</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#16a34a" stroke-width="1" opacity="0.5"/>
+    <text x="466" y="94" font-size="8.4" fill="#334155">Prot: prosocial media · 2,202 in</text>
+    <text x="466" y="109.2" font-size="8.4" fill="#334155">7 countries, then 3,034 in</text>
+    <text x="466" y="124.4" font-size="8.4" fill="#334155">Singapore · empathy is the</text>
+    <text x="466" y="139.6" font-size="8.4" fill="#334155">mediator</text>
+    <text x="466" y="154.79999999999998" font-size="8.4" fill="#334155">Bastian: violent games · 106,</text>
+    <text x="466" y="169.99999999999997" font-size="8.4" fill="#334155">then 38 vs an avatar</text>
+    <text x="466" y="185.19999999999996" font-size="8.4" fill="#334155">Self-humanity 3.74 vs 4.35</text>
+    <text x="466" y="200.39999999999995" font-size="8.4" fill="#334155">Key concept: dehumanisation</text>
+    <text x="466" y="215.59999999999994" font-size="8.4" fill="#334155">Empathy vs humanity</text>
+  </svg>
+  <div class="figure-caption">Figure 4.3.0 — One chapter, four studies: A and B are fixed for everyone, C is your choice of one.</div>
+  </div>
+
+
   <table>
     <tr><th>Spec point</th><th>Study</th><th>Status</th></tr>
     <tr><td>4.3.1 Classic study</td><td><strong>Watson and Rayner (1920)</strong>: Conditioned emotional reactions</td><td>Everyone studies this one</td></tr>
@@ -339,6 +571,34 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   <div class="exam-tip">
     <strong>Exam tip:</strong> the exam question on the contemporary study says <em>"one of the following contemporary studies"</em>, so you answer on the one you studied. But the checkpoint and data questions may still reference details of any of them, so know the headline numbers of both: Prot 2202 participants across seven countries, Bastian 106 undergraduates playing Mortal Kombat or Top Spin Tennis.
   </div>
+  <h3 id="s2-drag">Name the study（把细节归回研究）</h3>
+<div class="drag-quiz">
+  <p class="dq-head">🧩 Which study does this detail belong to? · 细节归类</p>
+  <p class="dq-sub">Drag each card to the study it comes from. 放对才出 why，放错只抖动。</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="wr" data-why="Watson & Rayner 的样本：单一个案，选的是情绪稳、不常哭的婴儿。">One nine-month-old boy, chosen for being stolid and unemotional.</div>
+    <div class="dq-card" data-answer="wr" data-why="噪音是 UCS，和老鼠配对之后老鼠变成 CS。">A steel bar struck behind his back when he touched the white rat.</div>
+    <div class="dq-card" data-answer="wr" data-why="换房间是为了检查恐惧会不会跟着情境走，结果在别的房间也怕。">He was moved to a large lecture room with a skylight to test him again.</div>
+    <div class="dq-card" data-answer="cap" data-why="Capafóns 的样本：志愿者抽样，治疗组 20 人，等待组 21 人。">41 volunteers; 20 were treated and 21 were placed on a waiting list.</div>
+    <div class="dq-card" data-answer="cap" data-why="疗程剂量：八周里每周两次，每次一小时。">Two one-hour sessions a week, between 12 and 15 in total.</div>
+    <div class="dq-card" data-answer="cap" data-why="EMV 恐惧分从 25.6 降到 13.25，等待组几乎没动，p<0.001。">Fear during flight fell from 25.6 to 13.25 while the waiting group stayed near 26.</div>
+    <div class="dq-card" data-answer="prot" data-why="研究一横断面七国 2202 人，研究二纵向新加坡 3034 人。">2,202 people in seven countries, then 3,034 children in Singapore.</div>
+    <div class="dq-card" data-answer="prot" data-why="共情用 IRI 的共情关注和观点采择两个分量表测。">Empathy was measured with the Interpersonal Reactivity Index.</div>
+    <div class="dq-card" data-answer="prot" data-why="纵向设计：同一批孩子两年里测三次，才看得出先后顺序。">The same children were measured three times over two years.</div>
+    <div class="dq-card" data-answer="bas" data-why="研究一：106 名大学生随机分到暴力游戏或网球游戏。">106 undergraduates played Mortal Kombat or Top Spin Tennis for 15 minutes.</div>
+    <div class="dq-card" data-answer="bas" data-why="研究一自我人性化：暴力组 3.74，非暴力组 4.35。">Self-humanity scored 3.74 after the violent game and 4.35 after the non-violent one.</div>
+    <div class="dq-card" data-answer="bas" data-why="研究二：38 人，合作对抗电脑，排除「对手是真人」这个解释。">38 students played Call of Duty 2 as co-players against a computer avatar.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="wr"><h5>Watson &amp; Rayner<br>1920</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="cap"><h5>Capafóns et al.<br>1998</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="prot"><h5>Prot<br>2014</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="bas"><h5>Bastian et al.<br>2012</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
+
 </section>
 
 <!-- ============ 3 ============ -->
@@ -368,7 +628,60 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 <section class="section" id="s4">
   <h2>4. Watson and Rayner: Procedure Timeline</h2>
 
-  <p>The textbook presents the procedure as a sequence of testing sessions at specific ages. Learn the order and the key ages; the details of each session support the conclusion sections.</p>
+  <p>The procedure is recorded as a sequence of testing sessions at specific ages. Learn the order and the key ages; the details of each session support the conclusion sections.</p>
+
+  <div class="figure" id="s4-tl">
+  <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Little Albert timeline: baseline at nine months, conditioning from eleven months three days, rat alone crying at eleven months ten days, generalisation at eleven months fifteen days, refresh and a new room at eleven months twenty days, still fearful at one year and twenty-one days">
+    <rect x="0" y="0" width="680" height="250" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.6" fill="#1e293b" font-weight="700" text-anchor="middle">Little Albert, session by session（六个节点：年龄越大，恐惧越稳）</text>
+    <line x1="30" y1="130" x2="650" y2="130" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="10" y="42" width="100" height="58" rx="8" fill="#fff7ed" stroke="#64748b" stroke-width="1.2"/>
+    <text x="60" y="57" font-size="8.0" fill="#7c2d12" text-anchor="middle">Baseline tests:</text>
+    <text x="60" y="70.2" font-size="8.0" fill="#7c2d12" text-anchor="middle">rat is neutral;</text>
+    <text x="60" y="83.4" font-size="8.0" fill="#7c2d12" text-anchor="middle">noise gives fear (UCS)</text>
+    <line x1="60" y1="100" x2="60" y2="122" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle cx="60" cy="130" r="6.5" fill="#64748b" stroke="#ffffff" stroke-width="1.6"/>
+    <text x="60" y="152" font-size="8.4" fill="#334155" font-weight="700" text-anchor="middle">9 months</text>
+    <rect x="122" y="164" width="100" height="58" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+    <text x="172" y="179" font-size="8.0" fill="#7c2d12" text-anchor="middle">Conditioning:</text>
+    <text x="172" y="192.2" font-size="8.0" fill="#7c2d12" text-anchor="middle">rat + steel bar,</text>
+    <text x="172" y="205.39999999999998" font-size="8.0" fill="#7c2d12" text-anchor="middle">twice</text>
+    <line x1="172" y1="138" x2="172" y2="164" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle cx="172" cy="130" r="6.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.6"/>
+    <text x="172" y="152" font-size="8.4" fill="#334155" font-weight="700" text-anchor="middle">11m 3d</text>
+    <rect x="234" y="42" width="100" height="58" rx="8" fill="#fff7ed" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="284" y="57" font-size="8.0" fill="#7c2d12" text-anchor="middle">Rat alone →</text>
+    <text x="284" y="70.2" font-size="8.0" fill="#7c2d12" text-anchor="middle">cries and crawls</text>
+    <text x="284" y="83.4" font-size="8.0" fill="#7c2d12" text-anchor="middle">away (CR)</text>
+    <line x1="284" y1="100" x2="284" y2="122" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle cx="284" cy="130" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.6"/>
+    <text x="284" y="152" font-size="8.4" fill="#334155" font-weight="700" text-anchor="middle">11m 10d</text>
+    <rect x="346" y="164" width="100" height="58" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.2"/>
+    <text x="396" y="179" font-size="8.0" fill="#7c2d12" text-anchor="middle">Rabbit, fur coat,</text>
+    <text x="396" y="192.2" font-size="8.0" fill="#7c2d12" text-anchor="middle">mask: all furry</text>
+    <text x="396" y="205.39999999999998" font-size="8.0" fill="#7c2d12" text-anchor="middle">objects feared</text>
+    <line x1="396" y1="138" x2="396" y2="164" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle cx="396" cy="130" r="6.5" fill="#c2410c" stroke="#ffffff" stroke-width="1.6"/>
+    <text x="396" y="152" font-size="8.4" fill="#334155" font-weight="700" text-anchor="middle">11m 15d</text>
+    <rect x="458" y="42" width="100" height="72" rx="8" fill="#fff7ed" stroke="#b45309" stroke-width="1.2"/>
+    <text x="508" y="57" font-size="8.0" fill="#7c2d12" text-anchor="middle">Refreshed with</text>
+    <text x="508" y="70.2" font-size="8.0" fill="#7c2d12" text-anchor="middle">noise; also</text>
+    <text x="508" y="83.4" font-size="8.0" fill="#7c2d12" text-anchor="middle">tested in a lecture</text>
+    <text x="508" y="96.60000000000001" font-size="8.0" fill="#7c2d12" text-anchor="middle">room</text>
+    <line x1="508" y1="114" x2="508" y2="122" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle cx="508" cy="130" r="6.5" fill="#b45309" stroke="#ffffff" stroke-width="1.6"/>
+    <text x="508" y="152" font-size="8.4" fill="#334155" font-weight="700" text-anchor="middle">11m 20d</text>
+    <rect x="570" y="164" width="100" height="58" rx="8" fill="#fff7ed" stroke="#991b1b" stroke-width="1.2"/>
+    <text x="620" y="179" font-size="8.0" fill="#7c2d12" text-anchor="middle">Still fearful</text>
+    <text x="620" y="192.2" font-size="8.0" fill="#7c2d12" text-anchor="middle">after about</text>
+    <text x="620" y="205.39999999999998" font-size="8.0" fill="#7c2d12" text-anchor="middle">a month</text>
+    <line x1="620" y1="138" x2="620" y2="164" stroke="#991b1b" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle cx="620" cy="130" r="6.5" fill="#991b1b" stroke="#ffffff" stroke-width="1.6"/>
+    <text x="620" y="152" font-size="8.4" fill="#334155" font-weight="700" text-anchor="middle">1y 21d</text>
+  </svg>
+  <div class="figure-caption">Figure 4.3.1 — Six test sessions from 9 months to 1 year 21 days: baseline, conditioning, the conditioned response, generalisation, refresh and a new room, then the one-month test.</div>
+  </div>
+
 
   <table>
     <tr><th>Age of Albert</th><th>What happened</th><th>What it showed</th></tr>
@@ -382,7 +695,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 
   <div class="note-box">
     <h4 id="s4-end">The ending, which examiners like</h4>
-    <p>Albert's mother <strong>withdrew him from the experiment before he could be deconditioned</strong>, so it is possible to speculate the child spent his life with a phobia of white rats. The textbook adds two counterpoints: since it took many conditioning trials to build the fear, his reaction would likely not have persisted for long; and Little Albert <strong>died young from a childhood illness</strong>.</p>
+    <p>Albert's mother <strong>withdrew him from the experiment before he could be deconditioned</strong>, so it is possible to speculate the child spent his life with a phobia of white rats. Two counterpoints are added: since it took many conditioning trials to build the fear, his reaction would likely not have persisted for long; and Little Albert <strong>died young from a childhood illness</strong>.</p>
   </div>
 
   <div class="cn-note">
@@ -406,7 +719,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 <section class="section" id="s5">
   <h2>5. The Conditioning Diagram</h2>
 
-  <p>The textbook activity asks you to draw a classical conditioning diagram for Little Albert. Here it is; be able to reproduce it from memory with the labels.</p>
+  <p>You should be able to draw a classical conditioning diagram for Little Albert. Here it is, with the labels; be able to reproduce it from memory.</p>
 
   <div class="figure">
   <svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
@@ -445,7 +758,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     <rect x="386" y="300" width="170" height="26" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
     <text x="471" y="318" text-anchor="middle" fill="#166534" font-size="12" font-weight="bold">Fear (CR): cries, crawls away</text>
   </svg>
-  <div class="figure-caption">Little Albert: NS → CS, UCR → CR, plus generalisation to furry objects</div>
+  <div class="figure-caption">Figure 4.3.2 — Little Albert: NS → CS and UCR → CR, plus generalisation to furry objects.</div>
   </div>
 
   <div class="cn-note">
@@ -488,17 +801,27 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 
   <div class="blue-box">
     <h4 id="s6-nat">Wider issue · The nature–nurture debate</h4>
-    <p>We would assume a natural startled reaction to a loud noise. The study shows that natural reaction <strong>can be adjusted</strong> to become associated with certain items. The textbook's takeaway: it may be more productive to see behaviour through a <strong>composite explanation (an interaction) of nature and nurture</strong> rather than one or the other.</p>
+    <p>We would assume a natural startled reaction to a loud noise. The study shows that natural reaction <strong>can be adjusted</strong> to become associated with certain items. The takeaway: it may be more productive to see behaviour through a <strong>composite explanation (an interaction) of nature and nurture</strong> rather than one or the other.</p>
   </div>
 
   <div class="exam-tip">
-    <strong>Exam tip (from the textbook):</strong> you may be asked how you would <strong>improve</strong> this study. Pick the most sensible weakness to fix (for example the single, unrepresentative sample) and <strong>justify why the improvement is useful</strong>.
+    <strong>Exam tip:</strong> you may be asked how you would <strong>improve</strong> this study. Pick the most sensible weakness to fix (for example the single, unrepresentative sample) and <strong>justify why the improvement is useful</strong>.
   </div>
 
   <div class="cn-note">
     <strong>中文理解：W&amp;R 评价的分档</strong><br>
     优点两条好写：贡献大（证明恐惧能习得）加科学方法（基线、换房间控制情境变量、全程记录）。缺点里<strong> Fridlund 2012 脑积水</strong>这条最值钱：它同时打击效度（被试本来就不健康）和伦理（Watson 可能知情），一句顶两句。单一样本和文化偏差是通用缺陷，写的时候挂上「专挑不哭的孩子」这个细节才落分。
   </div>
+  <h3 id="s6-ev">Evidence card — Watson and Rayner（名字 + 年份 → 结果 → 对应概念 → 用在哪）</h3>
+<table class="ev-table">
+<tr><th style="width:20%">Source（来源）</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Watson and Rayner (1920)</strong></td><td>Fear was measured before conditioning as a baseline, the study was run again in a second room, and behaviour at every stage was documented.</td><td>Backs the strength “scientific methodology”: control over the stimulus–response link and a record that can be replicated.</td><td>A lab-like setting and tasks a baby would not meet in everyday life lower ecological validity.</td></tr>
+<tr><td><strong>Fridlund et al. (2012)</strong></td><td>Claim Albert had suffered hydrocephalus since birth and present an argument that Watson knew about the condition.</td><td>Sharpens the ethics criticism and casts serious doubt over the findings.</td><td>A claim about a child who is now only identifiable from old film; it cannot be checked directly.</td></tr>
+<tr><td><strong>Watson and Rayner (1920)</strong></td><td>Albert was chosen for his stolid and unemotional character; one infant in one culture (USA).</td><td>Backs the limitation “sample and culture”: one child cannot represent other children.</td><td>A single case still gives the detailed, step-by-step record a group design would miss.</td></tr>
+<tr><td><strong>Watson and Rayner (1920)</strong></td><td>Albert was obviously distressed and his mother withdrew him before he could be deconditioned.</td><td>Backs the limitation “protection from harm”: he did not leave in the state he entered.</td><td>Watson noted his own reluctance and picked a child who rarely cried; modern guidelines did not exist.</td></tr>
+<tr><td><strong>Watson and Rayner (1920)</strong></td><td>The fear was still present a month after the emotional tests, and researchers could not test longer because he left the hospital.</td><td>Backs the conclusion that conditioned emotional responses can last a long time.</td><td>The reaction was weakening at the end, and no deconditioning was attempted.</td></tr>
+</table>
+
 </section>
 
 <!-- ============ 7 ============ -->
@@ -545,7 +868,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 <section class="section" id="s8">
   <h2>8. Capafóns: Results, Conclusions and Evaluation</h2>
 
-  <h3 id="s8-res">Results (Table 24.1 from the textbook)</h3>
+  <h3 id="s8-res">Results: pre-test and post-test means</h3>
   <p>Before treatment the two groups scored similarly, suggesting a fairly <strong>homogeneous sample</strong>.</p>
 
   <table>
@@ -560,6 +883,70 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     <li>The treatment group showed <strong>significant reduction in both self-reported fear and physiological measures</strong>, except two participants.</li>
     <li>Only <strong>ten per cent</strong> of those treated showed no significant reduction in fear measures.</li>
   </ul>
+
+  <div class="figure" id="s8-fig">
+  <svg viewBox="0 0 680 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Before and after eight weeks: the treatment group fell from 25.6 to 13.25 on fear during flight while the waiting list group stayed near 26; heart rate fell slightly in the treatment group and rose in the waiting list group">
+    <rect x="0" y="0" width="680" height="296" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.6" fill="#1e293b" font-weight="700" text-anchor="middle">Before and after eight weeks（治疗组往下走，等待组没动）</text>
+    <rect x="12" y="34" width="324" height="250" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+    <text x="26" y="52" font-size="9.8" fill="#9a3412" font-weight="700">A · Fear during flight (EMV, mean)</text>
+    <line x1="64" y1="186.0" x2="318" y2="186.0" stroke="#f1d4bb" stroke-width="1"/>
+    <text x="58" y="189.0" font-size="8" fill="#92400e" text-anchor="end">0</text>
+    <line x1="64" y1="149.5" x2="318" y2="149.5" stroke="#f1d4bb" stroke-width="1"/>
+    <text x="58" y="152.5" font-size="8" fill="#92400e" text-anchor="end">10</text>
+    <line x1="64" y1="113.0" x2="318" y2="113.0" stroke="#f1d4bb" stroke-width="1"/>
+    <text x="58" y="116.0" font-size="8" fill="#92400e" text-anchor="end">20</text>
+    <line x1="64" y1="76.5" x2="318" y2="76.5" stroke="#f1d4bb" stroke-width="1"/>
+    <text x="58" y="79.5" font-size="8" fill="#92400e" text-anchor="end">30</text>
+    <line x1="64" y1="56" x2="64" y2="186" stroke="#b45309" stroke-width="1.2"/>
+    <text x="140" y="202" font-size="8.2" fill="#7c2d12" font-weight="600" text-anchor="middle">Pre-test</text>
+    <text x="252" y="202" font-size="8.2" fill="#7c2d12" font-weight="600" text-anchor="middle">Post-test</text>
+    <line x1="140" y1="92.6" x2="252" y2="137.6" stroke="#ea580c" stroke-width="2.6"/>
+    <circle cx="140" cy="92.6" r="5" fill="#ea580c"/>
+    <circle cx="252" cy="137.6" r="5" fill="#ea580c"/>
+    <line x1="140" y1="90.9" x2="252" y2="91.8" stroke="#64748b" stroke-width="2.6"/>
+    <circle cx="140" cy="90.9" r="5" fill="#64748b"/>
+    <circle cx="252" cy="91.8" r="5" fill="#64748b"/>
+    <text x="140" y="70" font-size="8.2" fill="#7c2d12" font-weight="600" text-anchor="middle">both start ≈ 26</text>
+    <text x="262" y="140.6375" font-size="8.6" fill="#9a3412" font-weight="700">13.25</text>
+    <text x="262" y="94.79350000000001" font-size="8.6" fill="#475569" font-weight="700">25.81</text>
+    <text x="262" y="155.6375" font-size="7.8" fill="#166534" font-weight="600">p &lt; 0.001</text>
+    <line x1="28" y1="228" x2="48" y2="228" stroke="#ea580c" stroke-width="2.6"/>
+    <text x="54" y="231" font-size="8.2" fill="#7c2d12" font-weight="600">Treatment (n = 20): 25.6 → 13.25</text>
+    <line x1="28" y1="248" x2="48" y2="248" stroke="#64748b" stroke-width="2.6"/>
+    <text x="54" y="251" font-size="8.2" fill="#475569" font-weight="600">Waiting list (n = 21): 26.05 → 25.81</text>
+    <text x="28" y="272" font-size="8.2" fill="#7c2d12">Lower is better. Only the treated group moves.</text>
+    <rect x="344" y="34" width="324" height="250" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+    <text x="358" y="52" font-size="9.8" fill="#1d4ed8" font-weight="700">B · Heart rate at take-off (objective)</text>
+    <line x1="412" y1="171.0" x2="650" y2="171.0" stroke="#c7d7f0" stroke-width="1"/>
+    <text x="406" y="174.0" font-size="8" fill="#1e40af" text-anchor="end">1.0</text>
+    <line x1="412" y1="141.0" x2="650" y2="141.0" stroke="#c7d7f0" stroke-width="1"/>
+    <text x="406" y="143.99999999999994" font-size="8" fill="#1e40af" text-anchor="end">1.1</text>
+    <line x1="412" y1="111.0" x2="650" y2="111.0" stroke="#c7d7f0" stroke-width="1"/>
+    <text x="406" y="114.0" font-size="8" fill="#1e40af" text-anchor="end">1.2</text>
+    <line x1="412" y1="81.0" x2="650" y2="81.0" stroke="#c7d7f0" stroke-width="1"/>
+    <text x="406" y="83.99999999999997" font-size="8" fill="#1e40af" text-anchor="end">1.3</text>
+    <line x1="412" y1="56" x2="412" y2="186" stroke="#1d4ed8" stroke-width="1.2"/>
+    <text x="472" y="202" font-size="8.2" fill="#1e3a8a" font-weight="600" text-anchor="middle">Pre-test</text>
+    <text x="584" y="202" font-size="8.2" fill="#1e3a8a" font-weight="600" text-anchor="middle">Post-test</text>
+    <line x1="472" y1="159.0" x2="584" y2="174.0" stroke="#ea580c" stroke-width="2.6"/>
+    <circle cx="472" cy="159.0" r="5" fill="#ea580c"/>
+    <circle cx="584" cy="174.0" r="5" fill="#ea580c"/>
+    <line x1="472" y1="150.0" x2="584" y2="78.0" stroke="#64748b" stroke-width="2.6"/>
+    <circle cx="472" cy="150.0" r="5" fill="#64748b"/>
+    <circle cx="584" cy="78.0" r="5" fill="#64748b"/>
+    <text x="594" y="186.0" font-size="8.6" fill="#9a3412" font-weight="700">0.99</text>
+    <text x="594" y="75.99999999999997" font-size="8.6" fill="#475569" font-weight="700">1.31</text>
+    <text x="594" y="90.99999999999997" font-size="7.8" fill="#166534" font-weight="600">p &lt; 0.01</text>
+    <line x1="360" y1="228" x2="380" y2="228" stroke="#ea580c" stroke-width="2.6"/>
+    <text x="386" y="231" font-size="8.2" fill="#1e3a8a" font-weight="600">Treatment: 1.04 → 0.99</text>
+    <line x1="360" y1="248" x2="380" y2="248" stroke="#64748b" stroke-width="2.6"/>
+    <text x="386" y="251" font-size="8.2" fill="#475569" font-weight="600">Waiting list: 1.07 → 1.31</text>
+    <text x="360" y="272" font-size="8.2" fill="#1e3a8a">Just waiting, heart rate at take-off rose.</text>
+  </svg>
+  <div class="figure-caption">Figure 4.3.3 — Pre-test to post-test, about eight weeks apart: the treated group's fear score and heart rate both fall, while the waiting list group stays level or rises.</div>
+  </div>
+
 
   <h3 id="s8-conc">Conclusions</h3>
   <p>Given the lack of improvement in the control group and the significant improvement of the treatment group, systematic desensitisation is <strong>an effective treatment for decreasing or eradicating fear of flying</strong>. Capafóns noted it is <strong>not infallible</strong> (ten per cent incorrectly classified) and future research should examine why the therapy works better for some patients.</p>
@@ -593,12 +980,12 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   </div>
 
   <div class="exam-tip">
-    <strong>Exam tips (from the textbook):</strong> 'not significant' does not mean no difference was found; it means the difference could be due to chance at the five per cent level. A non-significant difference between a cheap therapy and an expensive one could actually help authorities direct resources to the cheaper one. Also: categorise your evaluation points by criteria such as validity, generalisability, objectivity, reliability or credibility.
+    <strong>Exam tips:</strong> 'not significant' does not mean no difference was found; it means the difference could be due to chance at the five per cent level. A non-significant difference between a cheap therapy and an expensive one could actually help authorities direct resources to the cheaper one. Also: categorise your evaluation points by criteria such as validity, generalisability, objectivity, reliability or credibility.
   </div>
 
   <div class="cn-note">
     <strong>中文理解：评价词要按标准分类背</strong><br>
-    课本给的 exam tip 很实用：把每个研究的评价点按 <strong>validity / generalisability / objectivity / reliability / credibility</strong> 五个标准归类。Capafóns 的分配：客观性强（生理指标）算 objectivity，样本 41 人算 generalisability，自评量表 best-fit 算 validity，等待组伦理算 ethics。背的时候带着标签背，考试按标签检索。
+    课本给的<strong>exam tip</strong>很实用：把每个研究的评价点按 <strong>validity / generalisability / objectivity / reliability / credibility</strong> 五个标准归类。Capafóns 的分配：客观性强（生理指标）算 objectivity，样本 41 人算 generalisability，自评量表 best-fit 算 validity，等待组伦理算 ethics。背的时候带着标签背，考试按标签检索。
   </div>
 
   <div class="xp-block">
@@ -638,7 +1025,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 
   <div class="cn-note">
     <strong>中文理解：为什么非要两个研究</strong><br>
-    研究一横断面只能给<strong>相关</strong>，给不了因果；研究二改纵向，两三年内三次测，看<strong>时间顺序</strong>（T1 玩亲社会游戏 → T2 共情变高 → T3 助人变多），因果链条才立得住。考试问 Prot 的研究设计，先答 study one 是 cross-sectional，study two 是 longitudinal，再各配一句为什么。这个「从相关到因果」的升级逻辑也是 AO3 素材。
+    研究一横断面只能给<strong>相关</strong>，给不了因果；研究二改纵向，两三年内三次测，看<strong>时间顺序</strong>（T1 玩亲社会游戏 → T2 共情变高 → T3 助人变多），因果链条才立得住。考试问 Prot 的研究设计，先答<strong>study one</strong>是 cross-sectional，<strong>study two</strong>是 longitudinal，再各配一句为什么。这个「从相关到因果」的升级逻辑也是 AO3 素材。
   </div>
 </section>
 
@@ -681,7 +1068,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   </div>
 
   <div class="cn-note">
-    <strong>中文理解：研究二的文化局限是必考点</strong><br>
+    <strong>中文理解：研究二的文化局限最常考</strong><br>
     Prot 评价的陷阱是「大样本」三个字只属于研究一：<strong>2202 人七个国家是研究一，3034 人全是新加坡孩子是研究二</strong>。考试把两个研究的样本搞混就丢分。答题安全写法：研究一跨文化是大优势，研究二单一文化是局限，两个都说才完整。
   </div>
 </section>
@@ -718,7 +1105,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 
   <div class="cn-note">
     <strong>中文理解：研究二是「排除法」设计</strong><br>
-    研究二的每个改动都在排除一个备选解释：<strong>对手换成电脑</strong>（排除真人互动的作用）、<strong>合作而非对抗</strong>（排除冲突本身的作用）、<strong>加测自尊和情绪</strong>（排除「玩完心情差所以评自己差」）。结果自我人性化仍然下降，说明<strong>是暴力内容本身</strong>在起作用。考试解释 study two 的目的时，就用「排除备选解释」这个说法。
+    研究二的每个改动都在排除一个备选解释：<strong>对手换成电脑</strong>（排除真人互动的作用）、<strong>合作而非对抗</strong>（排除冲突本身的作用）、<strong>加测自尊和情绪</strong>（排除「玩完心情差所以评自己差」）。结果自我人性化仍然下降，说明<strong>是暴力内容本身</strong>在起作用。考试解释<strong>study two</strong>的目的时，就用「排除备选解释」这个说法。
   </div>
 
   <div class="xp-block">
@@ -744,7 +1131,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     </div>
     <div class="compare-card green">
       <h4>Strength 2 · Convergent with prior research</h4>
-      <p>Results concur with previous video game research (Anderson and Bushman, 2001; Anderson, Gentile and Buckley, 2007), adding academic weight to Bastian's unique examination of <strong>dehumanisation</strong>, which had not been examined previously.</p>
+      <p>Results concur with previous video game research (<strong>Anderson and Bushman, 2001</strong>; <strong>Anderson, Gentile and Buckley, 2007</strong>), adding academic weight to the unique examination of <strong>dehumanisation</strong> in <strong>Bastian et al. (2012)</strong>, which had not been examined previously.</p>
     </div>
     <div class="compare-card green">
       <h4>Strength 3 · Ethically appropriate</h4>
@@ -760,7 +1147,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     </div>
     <div class="compare-card red">
       <h4>Limitation 3 · Rating validity</h4>
-      <p>Bastian himself admits participants might have felt compelled to rate themselves as less human given the context. However, participants indicated they <strong>did not suspect</strong> the research concerned a link between game violence and dehumanisation.</p>
+      <p><strong>Bastian et al. (2012)</strong> themselves admit participants might have felt compelled to rate themselves as less human given the context. However, participants indicated they <strong>did not suspect</strong> the research concerned a link between game violence and dehumanisation.</p>
     </div>
   </div>
 
@@ -771,8 +1158,47 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 
   <div class="cn-note">
     <strong>中文理解：victim 这个混淆变量要会用</strong><br>
-    Bastian 评价里最高级的一条是 victim confound：被试在游戏里<strong>既施暴也挨打</strong>，自我人性化下降可能是因为「挨打」而非「施暴」。考试写这条时先摆现象再给解释，这就是 AO3 的因果推理。样本局限（多数是女性）配 gynocentric 这个词，课本原文用它，答题也用它。
+    Bastian 评价里最高级的一条是 victim confound：被试在游戏里<strong>既施暴也挨打</strong>，自我人性化下降可能是因为「挨打」而非「施暴」。考试写这条时先摆现象再给解释，这就是 AO3 的因果推理。样本局限（多数是女性）配<strong>gynocentric</strong>这个词，课本原文用它，答题也用它。
   </div>
+  <h3 id="s12-ev">Evidence card — the contemporary studies（支持与反对两边）</h3>
+<table class="ev-table">
+<tr><th style="width:20%">Source（来源）</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Harrington and O'Connell (2016)</strong></td><td>Found that prosocial video game use could develop empathic concern and prosocial behaviour in children, as reported by their teachers.</td><td>Backs the strength “replicated”: the results of Prot et al. (2014) can be treated as reliable.</td><td>A teacher's report of a child is still a judgement; it is not the same measure as Prot's self-report scales.</td></tr>
+<tr><td><strong>Anderson and Bushman (2001)</strong></td><td>Earlier studies showed negative effects of video game violence on behaviour.</td><td>Backs the strength “convergent with prior research”: Bastian et al. (2012) agree with an established line of work.</td><td>Agreeing with earlier studies only helps if those studies measured the same thing; dehumanisation was new.</td></tr>
+<tr><td><strong>Anderson, Gentile and Buckley (2007)</strong></td><td>Reported further negative impacts of video gaming on behaviour.</td><td>Adds academic weight to Bastian et al. (2012): the effect is not a one-off finding.</td><td>Correlational gaming studies cannot rule out that aggressive people choose violent games.</td></tr>
+<tr><td><strong>Bastian et al. (2012)</strong></td><td>Players who were violent were also victims of game violence, attacked by the other player or by an avatar.</td><td>Backs the limitation “victim confound”: being a victim might lower self-humanity, not playing violently.</td><td>A two-player exchange of violence is hard to make one-sided in a real game.</td></tr>
+<tr><td><strong>Bastian et al. (2012)</strong></td><td>Across both studies most participants were women, and all were undergraduates.</td><td>Backs the limitation “generalisability”: a gynocentric student sample may not represent typical gamers.</td><td>The same students keep the sample controlled, so the comparison between games is still fair.</td></tr>
+</table>
+
+  <div class="green-box">
+    <h4>✅ Close the loop — back to Aisha</h4>
+    <p>Aisha's fear is <strong>classical conditioning</strong> in everyday clothing. The lift was a neutral stimulus; being stuck for 40 minutes was the event that naturally produced panic; after that pairing her body responds to a lift on its own. Her programme is <strong>Capafóns et al. (1998)</strong> in miniature: eight weeks, two one-hour sessions a week, relaxation first, then imagined (in vitro) and real (in vivo) exposure, so that calm and fear cannot both be present. The <strong>waiting group</strong> is the study's answer to “she would have got better anyway”: the waiting group's score stayed near 26 while the treated group fell from 25.6 to 13.25. The two kinds of measure are the self-report scales (EMV, EPAV, IDG-FV) and the objective physiological readings (heart rate, muscle tension, skin temperature), and both moved in the treated group.</p>
+    <p><strong>Reflect：</strong>If the clinic's waiting group had dropped from 26 to 20 on its own, what would that do to the claim that the therapy worked? Answer with the idea of a baseline comparison from §8.</p>
+  </div>
+
+  <h3>If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · Watson &amp; Rayner (1920)</h4>
+      <p><strong>Design:</strong> single case experiment, one infant chosen for being stolid and unemotional, tested from 9 months to 1 year 21 days.</p>
+      <p><strong>Mechanism:</strong> rat (NS) + loud noise (UCS) → fear (UCR); then rat alone → fear (CR). Fear spread to furry objects (generalisation); the blocks showed discrimination.</p>
+      <p><strong>Evaluation:</strong> strong control (baseline, second room, full record) against ethics (distress, no deconditioning, Fridlund et al., 2012) and one unrepresentative child.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · Capafóns et al. (1998)</h4>
+      <p><strong>Design:</strong> 41 volunteers from a media campaign, randomly assigned: 20 treatment, 21 waiting list; pre- and post-test about eight weeks apart.</p>
+      <p><strong>Treatment:</strong> two one-hour sessions a week, 12 to 15 in total, using breathing, progressive muscle relaxation, imagination, in vitro and in vivo exposure.</p>
+      <p><strong>Result:</strong> fear during flight 25.6 → 13.25 (p &lt; 0.001), heart rate 1.04 → 0.99 (p &lt; 0.01); waiting list unchanged; ten per cent did not respond.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>C · One contemporary study</h4>
+      <p><strong>Prot (2014):</strong> study one cross-sectional, 2,202 people in seven countries; study two longitudinal, 3,034 children in Singapore measured three times in two years. Empathy mediates the link between prosocial media and helping.</p>
+      <p><strong>Bastian et al. (2012):</strong> study one 106 students, Mortal Kombat vs Top Spin Tennis, self-humanity 3.74 vs 4.35; study two 38 students against a computer avatar, 3.82 vs 4.48, other-humanity unaffected.</p>
+      <p><strong>Both:</strong> self-report scales, so social desirability and rating validity are the weaknesses to name; small student samples are the generalisability limit.</p>
+    </div>
+  </div>
+
+
 </section>
 
 <!-- ============ 13 ============ -->
@@ -780,7 +1206,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   <h2>13. Checkpoint</h2>
 
   <div class="xp-block">
-    <h4 id="s13-q">🎯 Textbook checkpoint questions<span class="xp-badge">From memory</span></h4>
+    <h4 id="s13-q">🎯 Checkpoint questions<span class="xp-badge">From memory</span></h4>
     <p class="xp-intro">Cover the sections above and answer. Click an answer to check it.</p>
     <div class="xp-result" id="res-s13"></div>
 
@@ -818,6 +1244,20 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
       <button class="q-option" onclick="mcAns(this)">One two-hour session</button>
       <button class="q-option" onclick="mcAns(this)">One one-hour session</button>
     </div>
+
+    <p class="xp-intro"><strong>6.</strong> Which study recruited 2,202 adolescents and young adults from seven countries?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">Capafóns et al. (1998)</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Prot (2014), study one</button>
+      <button class="q-option" onclick="mcAns(this)">Prot (2014), study two</button>
+    </div>
+
+    <p class="xp-intro"><strong>7.</strong> Which sample belongs to Bastian et al. (2012), study one?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">38 undergraduates, mean age 20.18</button>
+      <button class="q-option" onclick="mcAns(this)">41 volunteers recruited by a media campaign</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">106 undergraduates aged 17 to 34</button>
+    </div>
   </div>
 </section>
 
@@ -826,13 +1266,13 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   <h2>14. Exam Lab</h2>
 
   <div class="syl-tags" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px">
-    <span class="syl-tag">Textbook exam practice</span>
+    <span class="syl-tag">Exam practice</span>
     <span class="syl-tag">AO1 + AO2 + AO3</span>
     <span class="syl-tag">8-mark evaluation</span>
   </div>
 
   <div class="exam-practice">
-    <h3 id="s14-q1">Question 1 — State one aim (from the textbook)</h3>
+    <h3 id="s14-q1">Question 1 — State one aim</h3>
     <p class="small">In your studies of learning theories and development you will have studied one of the following contemporary studies in detail: Prot (2014), or Bastian et al. (2012). State one aim from the contemporary study you have chosen. (1)</p>
   </div>
 
@@ -846,12 +1286,12 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     </div>
     <div class="cn-note">
       <strong>中文方法框：aim 只写一句话</strong><br>
-      一分题不值得冒险：<strong>写动词开头的 investigate 句，挂一个具体情境</strong>就满分。四个版本的 aim 上面都给了，背你选的那个研究的第一条即可。注意 Prot 要写清 study one 还是 study two，Bastian 同理。
+      一分题不值得冒险：<strong>写动词开头的「investigate」句，挂一个具体情境</strong>就满分。四个版本的<strong>aim</strong>上面都给了，背你选的那个研究的第一条即可。注意 Prot 要写清<strong>study one</strong>还是<strong>study two</strong>，<strong>Bastian</strong>同理。
     </div>
   </div>
 
   <div class="exam-practice">
-    <h3 id="s14-q2">Question 2 — Watson and Rayner (1920) (from the textbook)</h3>
+    <h3 id="s14-q2">Question 2 — Watson and Rayner (1920)</h3>
     <p class="small">Watson and Rayner (1920) used classical conditioning in their study on Little Albert. (a) Identify the unconditioned stimulus (UCS). (1) (b) Explain two ethical weaknesses. (4) (c) Explain one improvement to the sample. (2)</p>
   </div>
 
@@ -861,7 +1301,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
       <button class="xp-btn" onclick="revealAns('am2')">Show a model answer</button>
     </div>
     <div class="xp-result" id="am2">
-      <p>The <strong>loud noise</strong>: the steel bar being struck behind Albert's head. It naturally produced the fear response (the UCR) without learning.</p>
+      <p>The <strong>loud noise</strong>: the steel bar being struck behind his back. It naturally produced the fear response (the UCR) without learning.</p>
     </div>
   </div>
 
@@ -885,12 +1325,12 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
       <button class="xp-btn" onclick="revealAns('am4')">Show a model answer</button>
     </div>
     <div class="xp-result" id="am4">
-      <p>Watson and Rayner used <strong>one infant chosen for his unemotional character</strong>, so Albert may not represent children of the same age. An improvement would be to use a <strong>larger sample of infants selected randomly</strong>, across a range of temperaments, checking that none had pre-existing fears. This would make the sample more representative, so the finding that phobias can be classically conditioned could be generalised to infants in general rather than to one unusual child.</p>
+      <p><strong>Watson and Rayner (1920)</strong> used <strong>one infant chosen for his unemotional character</strong>, so Albert may not represent children of the same age. An improvement would be to use a <strong>larger sample of infants selected randomly</strong>, across a range of temperaments, checking that none had pre-existing fears. This would make the sample more representative, so the finding that phobias can be classically conditioned could be generalised to infants in general rather than to one unusual child.</p>
     </div>
   </div>
 
   <div class="exam-practice">
-    <h3 id="s14-q3">Question 3 — The 8-mark evaluation (from the textbook)</h3>
+    <h3 id="s14-q3">Question 3 — The 8-mark evaluation</h3>
     <p class="small">Evaluate the contemporary study by Capafóns et al. (1998): Systematic desensitisation in the treatment of the fear of flying. (8)</p>
   </div>
 
@@ -907,6 +1347,87 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
       四段结构：<strong>优点一（客观性：生理指标）→ 优点二（控制：等待组 + 前后测对齐）→ 缺点一（推广性：41 人志愿者）→ 缺点二（效度：封闭式自评）</strong>。每段一句「因为…所以…」，最后收一句总结。优点里引用具体数字（25.6 降到 13.25，对照组不动）是这条评价区别于背稿子的地方。
     </div>
   </div>
+
+  <div class="exam-practice">
+    <h3 id="s14-q4">Question 4 — Capafóns: sampling and control (5 marks)</h3>
+    <p>In your studies of learning theories and development you will have learnt about the contemporary study in detail by Capafóns et al. (1998).</p>
+    <p><strong>(a) State the sampling technique used by Capafóns et al. (1998). (1)</strong><br>
+    <strong>(b) Explain two ways that Capafóns et al. (1998) controlled extraneous variables in their study. (4)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('am6')">Show a model answer</button></div>
+    <div class="xp-result" id="am6">
+      <p><span class="xp-verdict">Model answer</span></p>
+      <p><strong>(a)</strong> Volunteer sampling (1): the 41 participants came forward themselves in answer to a media campaign advertising a free-of-charge intervention programme.</p>
+      <p><strong>(b) Way 1.</strong> The same published scales were used with every participant, at the start and at the end of the study (1), so any difference in fear of flying can be put down to having the treatment or not, rather than to different scales being given to the two groups (1).</p>
+      <p><strong>Way 2.</strong> The treatment group and the waiting group were matched at the start for their self-reported fear level (1), so the results cannot be explained by the waiting group starting off more afraid, which adds validity to the findings (1). <strong>(5)</strong></p>
+    </div>
+    <div class="cn-note">
+      <strong>中文方法框：控制变量题的两分公式</strong><br>
+      四分两点的骨架是<strong>做法（1 分）+ 这样做排除了什么（1 分）</strong>。Capafóns 最稳的两点是同一套量表前后测（两组用的尺子一样）、两组起点匹配（起点一样才比变化）。第一问的采样只填一个词：volunteer sampling，因为参与者是看了招募广告自己报名的。
+    </div>
+  </div>
+
+  <div class="exam-practice">
+    <h3 id="s14-q5">Question 5 — Watson and Rayner: the results (4 marks)</h3>
+    <p>In your studies of learning theories and development you will have learned about the following classic study in detail: Watson and Rayner (1920).</p>
+    <p><strong>Describe the results of the classic study by Watson and Rayner (1920). (4 marks)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('am7')">Show a model answer</button></div>
+    <div class="xp-result" id="am7">
+      <p><span class="xp-verdict">Model answer</span></p>
+      <p>At 11 months and 10 days, after the rat and the noise had been paired, the rat on its own made Little Albert cry and crawl away (1). At 11 months and 15 days the rat alone made him lean away, and a rabbit made him burst into tears and bury his head in the mattress (1). He also reacted negatively to other furry stimuli: a dog, a seal fur coat, cotton wool, Watson's hair and a Santa Claus mask (1). When he was taken to a large well-lit lecture room, the first time he saw the rat he held his hands away but did not cry, and he turned away from the dog and cried (1). <strong>(4)</strong></p>
+    </div>
+    <div class="cn-note">
+      <strong>中文方法框：结果题只写「看见什么行为」</strong><br>
+      描述结果题不写 aim、不写评价，只按时间往下数：<strong>十一月初十（配对之后老鼠单独出现就哭）→ 十一月初十五（怕兔子、怕毛皮、怕面具）→ 换到阶梯教室（手缩回来但没哭，狗一叫他哭了）</strong>。每一条一个年龄加一个行为，四点写满。
+    </div>
+  </div>
+
+  <div class="exam-practice">
+    <h3 id="s14-q6">Question 6 — Watson and Rayner: two weaknesses and one improvement (6 marks)</h3>
+    <p>In your studies of learning theories and development, you will have learned about the study by Watson and Rayner (1920).</p>
+    <p><strong>(a) Explain two weaknesses of the study by Watson and Rayner (1920). (4)</strong><br>
+    <strong>(b) Explain one improvement that could be made to the study by Watson and Rayner (1920). (2)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('am8')">Show a model answer for (a)</button></div>
+    <div class="xp-result" id="am8">
+      <p><span class="xp-verdict">Model answer (a)</span></p>
+      <p><strong>Weakness 1 (generalisability).</strong> Only one 11-month-old boy was conditioned, so the results may not generalise (1); Little Albert was chosen for being stolid and unemotional, so he is not representative of other children of the same age (1).</p>
+      <p><strong>Weakness 2 (protection from harm).</strong> Watson and Rayner deliberately made Little Albert cry when he saw the white rat (1), which breaks the ethical principle of protection from harm, as he did not leave the study in the same psychological state as he entered it (1). <strong>(4)</strong></p>
+    </div>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('am9')">Show a model answer for (b)</button></div>
+    <div class="xp-result" id="am9">
+      <p><span class="xp-verdict">Model answer (b)</span></p>
+      <p>Watson and Rayner could have conditioned a different reflexive reaction in Little Albert, such as eye blinking to a whistle (1), which would have been more ethical because it would not have scared him or caused him distress (1). <strong>(2)</strong></p>
+    </div>
+    <div class="cn-note">
+      <strong>中文方法框：改进题不必「换更好的改进」</strong><br>
+      评分标准里的示范答案没有改样本、也没有改设计，而是<strong>换一个不至于伤害孩子的条件反射</strong>（把眨眼和哨声配对）。逻辑是：同样证明「反应可以被条件化」，但不再让孩子害怕。写改进题先想哪条弱点最该修，再写改进（1 分）+ 为什么这样更好（1 分）。
+    </div>
+  </div>
+
+  <div class="exam-practice">
+    <h3 id="s14-q7">Question 7 — Your contemporary study: results and strengths (7 marks)</h3>
+    <p>In your studies of learning theories and development, you will have learned about one of the following contemporary studies in detail: Prot (2014) or Bastian et al. (2012).</p>
+    <p><strong>(a) Describe the results of your chosen contemporary study. (3)</strong><br>
+    <strong>(b) Explain two strengths of your chosen contemporary study. (4)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('am10')">Show a model answer — Bastian et al. (2012)</button></div>
+    <div class="xp-result" id="am10">
+      <p><span class="xp-verdict">Model answer — Bastian et al. (2012)</span></p>
+      <p><strong>(a)</strong> In study one both games were found equally frustrating, but both the self-humanity rating (3.74 against 4.35) and the other-humanity rating (4.43 against 4.93) were lower after the violent game (1). In study two, self-humanity was still lower after the violent game, 3.82 against 4.48 (1), while other-humanity did not differ, 4.89 against 4.86 (1).</p>
+      <p><strong>(b) Strength 1.</strong> Participants played real, commercially successful games (Mortal Kombat and Top Spin Tennis) (1), which raises the validity of the study because the games were not ones the experimenters built to produce an effect (1).</p>
+      <p><strong>Strength 2.</strong> Study two used a first-person shooter against computer avatars rather than a human opponent (1), so the researchers could be sure that it was the violence affecting self-humanity ratings rather than who the participants were playing against (1). <strong>(7)</strong></p>
+    </div>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('am11')">Show a model answer — Prot (2014)</button></div>
+    <div class="xp-result" id="am11">
+      <p><span class="xp-verdict">Model answer — Prot (2014)</span></p>
+      <p><strong>(a)</strong> Study one found an association between prosocial media use and helping behaviour across all seven countries, with empathy as the influencing variable (1). Study two found that prosocial game use at Time 1 had a positive indirect effect on prosocial behaviour at Time 3 through empathy at Time 2 (1), while violent game use at Time 1 had a negative indirect effect through empathy (1).</p>
+      <p><strong>(b) Strength 1.</strong> Prot used an established scale to measure empathy, the empathic-concern and perspective-taking subscales of the Interpersonal Reactivity Index (1), which increases reliability because other researchers can use the same scale and check for consistent results (1).</p>
+      <p><strong>Strength 2.</strong> The sample of study one was 2,202 participants from seven different countries (1), which increases generalisability because such a large, diverse sample is more representative of the target population (1). <strong>(7)</strong></p>
+    </div>
+    <div class="cn-note">
+      <strong>中文方法框：当代研究题的固定搭配</strong><br>
+      结果三分：<strong>每组一个具体数字或方向</strong>（Bastian 写 3.74 和 4.35、3.82 和 4.48 这两对；Prot 写两个「间接效应」的方向）。优点四分：<strong>优点名词（1 分）+ 它为什么提高效度或推广性（1 分）</strong>。写 Prot 时别拿研究二的新加坡样本说推广性，大样本和七国只属于研究一。
+    </div>
+  </div>
+
 </section>
 
 <!-- ============ 15 ============ -->
@@ -1020,36 +1541,42 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 
   var secWhy = {
     s4: [
-      'Correct. The fear spread from the rat to other furry objects: responding to stimuli broadly similar to the conditioned stimulus is stimulus generalisation.',
+      'The fear spread from the rat to other furry objects: responding to stimuli broadly similar to the conditioned stimulus is stimulus generalisation.',
       'Discrimination is the opposite: responding to the conditioned stimulus while ignoring others. The blocks showed discrimination; the rabbit and mask showed generalisation.',
       'Habituation is a response decreasing with repetition; Albert\'s fear stayed or grew with repeated pairings.'
     ],
     s8: [
       'The IDG-FV is a self-report diagnostic interview; answers depend on what participants choose to say.',
       'The EMV scales measure perceived anxiety by self-report.',
-      'Correct. Heart rate recorded before and during the video simulation is an objective physiological measure, unaffected by self-report bias.'
+      'Heart rate recorded before and during the video simulation is an objective physiological measure, unaffected by self-report bias.'
     ],
     s11: [
-      'Correct. Study two aimed to rule out the explanation that violent games simply make players feel bad, which would lower their self-ratings; self-esteem and mood were measured as controls.',
+      'Study two aimed to rule out the explanation that violent games simply make players feel bad, which would lower their self-ratings; self-esteem and mood were measured as controls.',
       'The study did not test whether games improve mood; PANAS measured positive and negative affect as control variables.',
       'Humanness was operationalised through the eight-item scale; self-esteem and mood were separate control measures.'
     ],
     s13: [
-      ['Correct. 41 participants came forward through a media campaign for free treatment: that is Capafóns.',
+      ['41 participants came forward through a media campaign for free treatment: that is Capafóns.',
        'Prot study one recruited 2202 adolescents and young adults across seven countries.',
        'Bastian study one recruited 106 undergraduates for Mortal Kombat or Top Spin Tennis.'],
       ['The loud noise was the UCS: it produced fear naturally, without learning.',
-       'Correct. The white rat was the neutral stimulus they attempted to turn into a conditioned stimulus for fear.',
+       'The white rat was the neutral stimulus they attempted to turn into a conditioned stimulus for fear.',
        'The room was the setting, and a second room was even used to control for context; it was never the feared stimulus.'],
       ['Crying at the mask shows generalisation: the fear spread to furry objects.',
-       'Correct. Discrimination means responding differently to the conditioned stimulus than to others: Albert showed no fear of the wooden blocks, which is why they were used to calm him between trials.',
+       'Discrimination means responding differently to the conditioned stimulus than to others: Albert showed no fear of the wooden blocks, which is why they were used to calm him between trials.',
        'Fear of the furry rabbit is generalisation, the opposite of discrimination.'],
       ['Psychoanalysis is the Freudian therapy from 4.1.6, not what Capafóns tested.',
        'Behaviour shaping is an operant technique, not the treatment used here.',
-       'Correct. Capafóns et al. tested systematic desensitisation: relaxation training combined with imagined and real exposure.'],
-      ['Correct. The treatment group had two one-hour sessions a week, 12 to 15 sessions over eight weeks.',
+       'Capafóns et al. tested systematic desensitisation: relaxation training combined with imagined and real exposure.'],
+      ['The treatment group had two one-hour sessions a week, 12 to 15 sessions over eight weeks.',
        'No group met for one two-hour session; the design was two one-hour sessions weekly.',
-       'One one-hour session a week would halve the dose; the textbook states two one-hour sessions.']
+       'One one-hour session a week would halve the dose; the study used two one-hour sessions.'],
+      ['Capafóns recruited 41 volunteers through a media campaign, not 2,202 participants.',
+       'Study one was the cross-sectional survey of 2,202 people in seven countries (Australia, China, Croatia, Germany, Japan, Romania and the USA).',
+       'Study two was the longitudinal study of 3,034 children and adolescents in Singapore, not 2,202 people across seven countries.'],
+      ['38 undergraduates with a mean age of 20.18 is the sample of study two, the avatar study.',
+       '41 volunteers from a media campaign is Capafóns et al. (1998).',
+       'Study one recruited 106 undergraduates aged 17 to 34 and randomly assigned them to Mortal Kombat or Top Spin Tennis.']
     ]
   };
 
@@ -1077,6 +1604,168 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     }
   };
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+
+/* ===== TF-KIT: progressive reveal for the Socratic 追问 layer ===== */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+
+
+/* ===== TD-KIT: s0 predict options ===== */
+(function () {
+  var opts = Array.prototype.slice.call(document.querySelectorAll('.sc-opt'));
+  if (!opts.length) return;
+  var fb = document.getElementById('sc0-fb');
+  opts.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.disabled) return;
+      var ok = b.getAttribute('data-ok') === '1';
+      opts.forEach(function (o) {
+        o.disabled = true;
+        if (o.getAttribute('data-ok') === '1') o.classList.add('sc-ok');
+      });
+      if (!ok) b.classList.add('sc-bad');
+      fb.innerHTML = '<p class="fb-verdict">' + (ok ? '✅ 答对了：电梯和一次强烈的惊恐配了对，这是经典条件反射' : '🤔 正确答案是 B：电梯原本是中性刺激，和强烈的惊恐配对之后才变成条件刺激') + '</p><p>' + b.getAttribute('data-why') + '</p>';
+      fb.classList.add('show');
+    });
+  });
+})();
+
 </script>
 </body>
 </html>
