@@ -223,6 +223,104 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 .objectives li { margin: 4px 0; font-size: .92em; }
 body.dark .objectives { background: linear-gradient(135deg, rgba(22,163,74,.10), rgba(34,197,94,.06)); border-left-color: #22c55e; }
 body.dark .objectives h4 { color: #4ade80; }
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.section[id] { scroll-margin-top: 78px; }
+@media(max-width:600px){
+  .section[id] { scroll-margin-top: 104px; }
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .45rem .7rem; }
+  .nav-breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .nav-pill { font-size: .74em; padding: .32rem .7rem; }
+  .nav-btn { padding: .28rem .5rem; font-size: .8em; }
+  .nav-controls { gap: .3rem; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  table th, table td { font-size: .84em; padding: 9px 10px; }
+}
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+/* TB-KIT v2: s0 Start Here scenario layer */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
 </style>
 </head>
 <body>
@@ -252,6 +350,7 @@ body.dark .objectives h4 { color: #4ade80; }
         <div class="sb-header-sub">Types &amp; explanations</div>
       </div>
       <ul class="sb-list">
+        <li class="sb-item"><a href="#s0">Start Here: The Banquet</a></li>
         <li class="sb-group-label">Before we start</li>
         <li class="sb-item"><a href="#s1">1. Getting Started</a></li>
         <li class="sb-item"><a href="#s2">2. What Conformity Is</a></li>
@@ -305,6 +404,90 @@ body.dark .objectives h4 { color: #4ade80; }
     <li>Evaluate the explanations: what each handles well and what it cannot explain.</li>
   </ul>
 </div>
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: The Banquet</h2>
+
+  <div class="sc-item"><span class="sc-tag">Background</span>Saturday night, your cousin&rsquo;s wedding banquet. Five forks lie beside the plate and you have no idea which one is for the fish. You wait half a second, watch the woman opposite, and pick up the same fork she does. Two hours later the speeches end. Nobody laughed much, but the whole room stands up to clap &mdash; and you stand up too.</div>
+  <div class="sc-item"><span class="sc-tag">Your role</span>Two moments, one evening, one table. In the first you copied to get something right. In the second you copied to stay part of the room. Your job is to say why those are not the same thing.</div>
+  <div class="sc-item"><span class="sc-tag">The task</span>This page supplies the names. Kelman (1958) sorts conformity into three types &mdash; compliance, identification and internalisation &mdash; by how deep the change goes and how long it lasts. Deutsch and Gerrard (1955) give two explanations, informational and normative influence, and each one leads to particular types. Then the page adds two extensions: conformity to social roles, and Latan&eacute;&rsquo;s social impact theory.</div>
+  <div class="sc-item"><span class="sc-tag">Your goal</span>Commit to a guess below before you read on. By the end you should be able to name the type from a two-line scenario and say which influence produced it.</div>
+
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>婚宴上的两个动作：拿叉子、站起来鼓掌。哪一个更可能改变你心里真正的想法？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="scAns(this)">站起来鼓掌那一下：人多的时候，人更容易被带进去</button>
+      <button class="q-option" data-ok="1" onclick="scAns(this)">拿叉子那一下：你在意的是别做错，于是把别人的做法当成了正确答案</button>
+      <button class="q-option" data-ok="0" onclick="scAns(this)">两个都一样：反正都是跟着别人做，没有区别</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：如果整桌人都在用最左边那把叉子，服务生却走过来说「鱼用中间那把」，你听谁的？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">触发条件不一样。ISI 在模糊情境（ambiguous situation）里启动：你不知道规则，别人就是唯一的信息；一旦有更可信的信息源出现，ISI 立刻让位。Sherif (1935) 的黑屋光点没有正确答案，估计才会收敛到小组答案；Asch (1956) 的线段题答案清清楚楚，压力就只能是社会性的（NSI）。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：再想一步：如果那天你一个人去吃饭，你还会站起来鼓掌吗？那把叉子呢？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">这就是持久度这一轴：compliance 只在多数压力存在时有效，identification 在你还属于那个圈子时有效，internalisation 最持久，因为信念本身变了。Kelman (1958) 就是按「改得多深、改多久」把三种分出来的。</div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看三种类型各自的标志，再看两种解释分别通向哪一种，最后看同一套理论怎样解释社会角色。</p>
+  </div>
+  <h3 id="s0-map">The whole page in one picture</h3>
+  <div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of conformity: Kelman 1958 three types (compliance, identification, internalisation) ordered by depth and duration; Deutsch and Gerrard 1955 two explanations (informational influence leading to internalisation, normative influence leading to compliance and identification) with Jenness 1932, Sherif 1935 and Asch 1956 as evidence; conformity to social roles with Zimbardo 1973 and the Reicher and Haslam BBC study; and Latané 1981 social impact theory with strength, immediacy and number, the light bulb analogy and Berkowitz Bickman and Milgram 1969">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">CONFORMITY ON ONE PAGE · three types, two explanations, roles and SIT</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · THREE TYPES · KELMAN (1958)</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">How deep, how long</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Compliance</text>
+    <text x="26" y="100.1" font-size="8.2" fill="#334155">Public acceptance only; no genuine belief.</text>
+    <text x="26" y="112.5" font-size="8.2" fill="#334155">Lasts while the majority is watching.</text>
+    <text x="26" y="124.9" font-size="8.7" fill="#0f172a" font-weight="700">Identification</text>
+    <text x="26" y="138.5" font-size="8.2" fill="#334155">Adopt the group’s behaviour to belong.</text>
+    <text x="26" y="150.9" font-size="8.2" fill="#334155">Lasts while you are in the role or group.</text>
+    <text x="26" y="163.3" font-size="8.7" fill="#0f172a" font-weight="700">Internalisation</text>
+    <text x="26" y="176.9" font-size="8.2" fill="#334155">Private acceptance: you truly believe it.</text>
+    <text x="26" y="189.3" font-size="8.2" fill="#334155">Most permanent change.</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · EXPLANATIONS · DEUTSCH & GERRARD</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">What the group gives you</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Informational (ISI)</text>
+    <text x="246" y="100.1" font-size="8.2" fill="#334155">I am unsure, so they must be right.</text>
+    <text x="246" y="112.5" font-size="8.2" fill="#334155">Ambiguous task; rational judgement.</text>
+    <text x="246" y="124.9" font-size="8.2" fill="#334155">Leads to internalisation.</text>
+    <text x="246" y="137.3" font-size="8.7" fill="#0f172a" font-weight="700">Normative (NSI)</text>
+    <text x="246" y="150.9" font-size="8.2" fill="#334155">I want to belong, not to be right.</text>
+    <text x="246" y="163.3" font-size="8.2" fill="#334155">Peer pressure; fear of rejection.</text>
+    <text x="246" y="175.70000000000002" font-size="8.2" fill="#334155">Leads to compliance, identification.</text>
+    <text x="246" y="196.10000000000002" font-size="8.7" fill="#0f172a" font-weight="700">The evidence</text>
+    <text x="246" y="209.70000000000002" font-size="8.2" fill="#334155">Jenness (1932) and Sherif (1935) → ISI.</text>
+    <text x="246" y="222.10000000000002" font-size="8.2" fill="#334155">Asch (1956): clear task → NSI.</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · ROLES AND SOCIAL IMPACT</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">The role, and the levers</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Conformity to social roles</text>
+    <text x="466" y="100.1" font-size="8.2" fill="#334155">Zimbardo (1973): prisoners passive,</text>
+    <text x="466" y="112.5" font-size="8.2" fill="#334155">guards aggressive — identification.</text>
+    <text x="466" y="124.9" font-size="8.2" fill="#334155">Reicher & Haslam (BBC): dynamic, not</text>
+    <text x="466" y="137.3" font-size="8.2" fill="#334155">automatic; it depends on identification.</text>
+    <text x="466" y="157.70000000000002" font-size="8.7" fill="#0f172a" font-weight="700">Latané (1981): I = f(S x I x N)</text>
+    <text x="466" y="171.3" font-size="8.2" fill="#334155">Strength, immediacy, number: multiplied.</text>
+    <text x="466" y="183.70000000000002" font-size="8.2" fill="#334155">Number levels off — the light-bulb</text>
+    <text x="466" y="196.10000000000002" font-size="8.2" fill="#334155">analogy (Berkowitz et al., 1969).</text>
+  </svg>
+  <div class="figure-caption"><span class="fig-num">Figure 1.1.4 · Overview</span> — Three columns that answer three different questions. A: what kind of conformity is it? (how deep, how long). B: why did it happen? (the two influences and the studies behind them). C: where else does the same pull work? (social roles, and Latané’s three levers).</div>
+  </div>
+</section>
+
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
   <h2>1. Getting Started</h2>
@@ -354,8 +537,8 @@ body.dark .objectives h4 { color: #4ade80; }
   <div class="cn-note">
     <strong>中文理解：先记住这两根轴</strong><br>
     判断任何一种从众，问两个问题：<br>
-    ① 你心里<strong>真的信了吗</strong>？（私下接受 vs 公开顺从）<br>
-    ② 离开这个群体后<strong>改变还在吗</strong>？（持久 vs 暂时）<br>
+    ① 你心里<strong>真的信了吗</strong>？（私下接受还是公开顺从？）<br>
+    ② 离开这个群体后<strong>改变还在吗</strong>？（持久还是暂时？）<br>
     Kelman 的三种类型（下一节）就是这两根轴组合出来的。
   </div>
 </section>
@@ -400,7 +583,7 @@ body.dark .objectives h4 { color: #4ade80; }
       <text x="640" y="215" font-size="11" fill="#475569" text-anchor="end">Deepest: belief itself changes.</text>
       <text x="340" y="238" font-size="10.5" font-style="italic" fill="#64748b" text-anchor="middle">All three were proposed by Kelman (1958).</text>
     </svg>
-    <div class="figure-caption">Figure 1 — the three types, arranged by how deep and how lasting the change is.</div>
+    <div class="figure-caption"><span class="fig-num">Figure 1.1.4 · A</span> — the three types, arranged by how deep and how lasting the change is.</div>
   </div>
 
   <div class="cn-note">
@@ -474,7 +657,7 @@ body.dark .objectives h4 { color: #4ade80; }
   </div>
 
   <div class="cn-note">
-    <strong>中文理解：compliance 和 identification 的区别在哪？</strong><br>
+    <strong>中文理解：compliance 和 identification，差在哪？</strong><br>
     两者都不是真信。区别在<strong>动机</strong>：compliance 是怕被拒绝 / 想被认可（我被迫跟着走）；identification 是<strong>想成为这个群体的一员</strong>，把群体的做法当成“我们做的事”（我愿意跟着走）。<br>
     两者都是公开顺从、都不持久：考试里最容易混的就是这一对。
   </div>
@@ -625,13 +808,32 @@ body.dark .objectives h4 { color: #4ade80; }
       <text x="585" y="226" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">Identification</text>
       <text x="585" y="243" font-size="10" fill="#475569" text-anchor="middle">temporary changes</text>
     </svg>
-    <div class="figure-caption">Figure 2 — the two routes into conformity. The situation decides which explanation, and the explanation decides which type.</div>
+    <div class="figure-caption"><span class="fig-num">Figure 1.1.4 · B</span> — the two routes into conformity. The situation decides which explanation, and the explanation decides which type.</div>
   </div>
 
   <div class="cn-note">
     <strong>中文理解：一句话抓住 NSI</strong><br>
     <strong>“我知道他们不对，但我不想被孤立。”</strong>，触发条件是<strong>想被接受 / 怕被拒绝</strong>；结果是公开顺从但心里不信（compliance / identification）。关键词：approval、rejection、peer pressure、belonging。<br>
     考试连招：ISI → internalisation；NSI → compliance + identification。写反了就丢分。
+  </div>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Which influence is at work?</p>
+    <p class="dq-sub">Drag each card onto the explanation it shows. Ask one question first: is the person trying to be right, or trying to belong?</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="isi" data-why="She is unsure which fork is correct, so the table is her best information: informational influence.">The diner copies whichever fork the other guests pick.</div>
+      <div class="dq-card" data-answer="nsi" data-why="There is nothing to be right about here; the reward is belonging and the risk is rejection: normative influence.">A student laughs at a joke she does not find funny.</div>
+      <div class="dq-card" data-answer="isi" data-why="No correct answer exists, so the group becomes the source of truth: ISI, and the change is internalisation.">Sherif (1935): estimates of the moving light converge on a group figure.</div>
+      <div class="dq-card" data-answer="nsi" data-why="The answer is clear, so the pressure cannot be about information: normative influence.">Asch (1956): a participant agrees with an obviously wrong line judgement.</div>
+      <div class="dq-card" data-answer="nsi" data-why="Adopting the group&rsquo;s style in order to belong: normative influence, producing identification.">A new band member starts dressing like the others to fit in.</div>
+      <div class="dq-card" data-answer="isi" data-why="Unsure how to act, she treats the crowd as information: informational influence.">A tourist copies the local queueing habit because she is unsure of the rule.</div>
+    </div>
+    <div class="dq-zones">
+      <div class="dq-zone" data-accept="isi"><h5>Informational (ISI)</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="nsi"><h5>Normative (NSI)</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
   </div>
 </section>
 
@@ -704,7 +906,7 @@ body.dark .objectives h4 { color: #4ade80; }
 
   <div class="cn-note">
     <strong>中文理解：为什么复制的结论不一样也很重要</strong><br>
-    Zimbardo 说“角色太强，一穿上就变了”；BBC 复制版说“没那么简单，关键看你是否<strong>认同</strong>这个群体”。考试里这是一对现成的 evaluate 素材：Zimbardo 是证据，Reicher &amp; Haslam 是边界条件：说明角色从众不是自动发生的。
+    Zimbardo 说“角色太强，一穿上就变了”；BBC 复制版说“没那么简单，关键看你是否<strong>认同</strong>这个群体”。考试里这是一对现成的评价素材：Zimbardo 是证据，Reicher &amp; Haslam 是边界条件，说明角色从众不是自动发生的。
   </div>
 </section>
 
@@ -753,7 +955,7 @@ body.dark .objectives h4 { color: #4ade80; }
       <text x="340" y="205" font-size="11" fill="#475569" text-anchor="middle">Latané's analogy: the first bulb gives the greatest illumination; each extra bulb adds less.</text>
       <text x="340" y="226" font-size="10.5" font-style="italic" fill="#64748b" text-anchor="middle">So a majority of 100 is not much more influential than a majority of 50.</text>
     </svg>
-    <div class="figure-caption">Figure 3 — the light bulb analogy for the force of Number: each added source contributes less than the one before.</div>
+    <div class="figure-caption"><span class="fig-num">Figure 1.1.4 · C</span> — the light bulb analogy for the force of Number: each added source contributes less than the one before.</div>
   </div>
 
   <div class="cn-note">
@@ -778,7 +980,7 @@ body.dark .objectives h4 { color: #4ade80; }
 
   <div class="blue-box">
     <h4>SIT also explains obedience</h4>
-    <p>Authority figures who are perceived to be <strong>legitimate</strong> (strength), who are <strong>immediate</strong> to the individual, and who are <strong>greater in number</strong> will be more likely to command obedience. Notice how neatly this maps onto Milgram's variations from 1.1.2: remove presence (immediacy) and obedience fell to 20.5%.</p>
+    <p>Authority figures who are perceived to be <strong>legitimate</strong> (strength), who are <strong>immediate</strong> to the individual, and who are <strong>greater in number</strong> will be more likely to command obedience. Notice how neatly this maps onto Milgram's variations from 1.1.2: remove presence (immediacy) and obedience fell to 22.5%.</p>
   </div>
 
   <div class="keyterm-box">
@@ -894,7 +1096,7 @@ body.dark .objectives h4 { color: #4ade80; }
   <div class="cn-note">
     <strong>中文理解：两种问法</strong><br>
     Describe 只描述不评价：写谁提出的、包含哪几种，写完就停。<br>
-    Explain 给机制：一个点配一个理由，一分一击。Fezile 那题的关键是「表面答应、心里不想」，这正是 compliance 的定义。
+    Explain 给机制：一个点配一个理由，一分一击。Fezile 那题的关键是「表面答应、心里不想」，这正是表面顺从（compliance）的定义。
   </div>
 
   <div class="blue-box">
@@ -932,6 +1134,49 @@ body.dark .objectives h4 { color: #4ade80; }
 
   <div class="exam-tip">
     <strong>Exam tip.</strong> For any named study you may be asked <strong>how it could be improved</strong>. Take a weakness, turn it into an improvement, then <strong>justify why it is an improvement</strong>: “Asch could include female participants instead of just 50 male students — this would make his findings about conformity more generalisable to a wider target population.”
+  </div>
+  <h3 id="s17-ev">📌 Evidence Card（证据速查：类型、解释、角色与理论）</h3>
+<p>评价题拿分靠三样：<strong>谁做的（名字 + 年份）、看到了什么（数字或结论）、它支撑或推翻哪个概念</strong>。下面把这一页出现过的证据排成一张卡，背的时候连同最右一列的「限制」一起记。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Kelman (1958)</strong></td><td>Three types of conformity: compliance, identification and internalisation, differing in depth and duration.</td><td>The typology of conformity</td><td>A framework; one real case can mix two types</td></tr>
+<tr><td><strong>Jenness (1932)</strong></td><td>Beans in a glass bottle: second individual estimates shifted toward the group estimate.</td><td>ISI: an ambiguous task, the group as information</td><td>No correct answer existed, so NSI cannot be tested here</td></tr>
+<tr><td><strong>Sherif (1935)</strong></td><td>Autokinetic light: estimates converged on a group estimate.</td><td>ISI leading to internalisation</td><td>The illusion is far from everyday judgements</td></tr>
+<tr><td><strong>Asch (1956)</strong></td><td>Participants sometimes gave an obviously wrong line judgement to match the group.</td><td>NSI: going along to avoid rejection</td><td>A controlled laboratory task with a clear-cut answer</td></tr>
+<tr><td><strong>Deutsch &amp; Gerrard (1955)</strong></td><td>Two forms of influence: to be right (ISI) and to be liked (NSI).</td><td>The two explanations</td><td>Ignores other motives such as personal safety; ignores individual differences</td></tr>
+<tr><td><strong>Zimbardo et al. (1973)</strong></td><td>Stanford prison: &lsquo;prisoners&rsquo; became passive, &lsquo;guards&rsquo; aggressive and controlling.</td><td>Conformity to social roles as identification</td><td>A simulation; demand characteristics; college students</td></tr>
+<tr><td><strong>Reicher &amp; Haslam</strong> &#8212; BBC prison study</td><td>Conformity to roles is dynamic and depends on identification with the group you represent.</td><td>A limit on Zimbardo&#8217;s claim</td><td>A television replication, not the same design</td></tr>
+<tr><td><strong>Latan&eacute; (1981)</strong></td><td>Social impact theory: I = f(S&middot;I&middot;N), and the effect is multiplicative.</td><td>A theory of both conformity and obedience</td><td>Reductionist: the target is treated as a passive receiver</td></tr>
+<tr><td><strong>Berkowitz, Bickman &amp; Milgram (1969)</strong></td><td>1 to 15 confederates looking up: passers-by copied, then the effect levelled off.</td><td>The diminishing force of Number</td><td>A street observation; passers-by were not asked why</td></tr>
+<tr><td><strong>Asch (1956)</strong> &#8212; size of majority</td><td>Conformity rose up to a majority of three or four, then levelled off; one dissenter reduced it.</td><td>Number, and the power of a dissenter</td><td>The same laboratory paradigm</td></tr>
+</table>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the banquet</h4>
+    <p>The fork and the standing ovation are one evening apart, but they are not the same act. With the fork you were unsure, so the table became your information: informational influence, and what it produced looks like internalisation &mdash; you would use that fork again alone. With the ovation you knew exactly what you thought of the speech; you stood because everyone stood: normative influence, and what it produced was compliance, gone when the room emptied. Kelman (1958) named the three types and ordered them by depth and duration; Deutsch and Gerrard (1955) named the two engines behind them. Zimbardo et al. (1973) showed that a role can carry the same pull, and Reicher and Haslam added that a role only works while you identify with the group you play it for. Latan&eacute; (1981) turned all of it into three levers &mdash; strength, immediacy and number &mdash; that work for a majority and for an authority alike.</p>
+    <p style="margin-top:8px"><strong>Reflect before the Checkpoint:</strong> if a colleague asks you to sign a petition at work, which one would you check first &mdash; how sure you are about the issue, or how many of your team have already signed?</p>
+  </div>
+
+  <h3 id="s17-recap">If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · Three types (Kelman, 1958)</h4>
+      <p><strong>Compliance:</strong> public acceptance only, held up while the majority is watching; produced by NSI.</p>
+      <p><strong>Identification:</strong> adopt the group&rsquo;s behaviour in order to belong; lasts while you are in the role or group.</p>
+      <p><strong>Internalisation:</strong> private acceptance, the most permanent change; produced by ISI.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · Two explanations (Deutsch &amp; Gerrard, 1955)</h4>
+      <p><strong>Informational (ISI):</strong> unsure, so the majority is the best information; ambiguous task; rational judgement; leads to internalisation. Evidence: <strong>Jenness (1932)</strong>, <strong>Sherif (1935)</strong>.</p>
+      <p><strong>Normative (NSI):</strong> need to be accepted, fear of rejection; peer pressure; leads to compliance and identification. Evidence: <strong>Asch (1956)</strong>.</p>
+      <p><strong>The criticism:</strong> laboratory tasks, and it ignores motivation and individual differences.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>C · Roles and SIT</h4>
+      <p><strong>Social roles:</strong> <strong>Zimbardo et al. (1973)</strong> &mdash; prisoners passive, guards aggressive; conformity to a role is identification.</p>
+      <p><strong>Reicher and Haslam:</strong> role conformity is dynamic and depends on identification with the group.</p>
+      <p><strong>Latan&eacute; (1981):</strong> I = f(S&middot;I&middot;N); number levels off (<strong>Berkowitz, Bickman and Milgram, 1969</strong>; <strong>Asch, 1956</strong>).</p>
+    </div>
   </div>
 </section>
 
@@ -987,7 +1232,7 @@ body.dark .objectives h4 { color: #4ade80; }
     if (!el) { return; }
     var head;
     if (c === 'moved') {
-      head = '<p><span class="xp-verdict">You moved toward the group.</span> Most people do: in Jenness\u2019 (1932) beans experiment, second individual estimates shifted toward the group estimate. Nobody ordered you to — the majority was simply the best available information.</p>';
+      head = '<p><span class="xp-verdict">You moved toward the group.</span> Most people do: in Jenness\u2019s (1932) beans experiment, second individual estimates shifted toward the group estimate. Nobody ordered you to — the majority was simply the best available information.</p>';
     } else if (c === 'stayed') {
       head = '<p><span class="xp-verdict">You held your ground.</span> A minority do — and this matters: individual differences are real, and later research (1.1.7) shows personality and confidence affect who resists.</p>';
     } else {
@@ -1086,6 +1331,173 @@ body.dark .objectives h4 { color: #4ade80; }
   var btt = document.getElementById('btt');
   window.addEventListener('scroll', function () {
     if (window.scrollY > 400) { btt.classList.add('show'); } else { btt.classList.remove('show'); }
+  });
+})();
+</script>
+<script>
+/* 1.1.4: s0 predict feedback */
+(function () {
+  var why = [
+    '站起来的动力是「别人都站了」，不是「这个致辞值得站」。人群一散，你心里的评价没有变：这是 normative influence，结果是 compliance。',
+    '对。你不知道哪把叉子对，就把整桌人当成信息（informational influence）；信了就是 internalisation，下次你一个人吃饭还会用那把。',
+    '差别在深度和持久度。一个把别人的做法当答案，可能真的信；一个怕自己显眼，不会真信。Kelman 的三个类型就是按这两根轴分的。'
+  ];
+  window.scAns = function (btn) {
+    var box = btn.closest('.sc-predict');
+    if (!box) { return; }
+    var opts = box.querySelectorAll('.q-option');
+    var ok = btn.getAttribute('data-ok') === '1';
+    var idx = Array.prototype.indexOf.call(opts, btn);
+    for (var i = 0; i < opts.length; i++) { opts[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var res = box.querySelector('.xp-result');
+    if (!res) { return; }
+    res.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + why[idx] + '</p>';
+    res.classList.add('show');
+  };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
   });
 })();
 </script>
