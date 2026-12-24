@@ -244,6 +244,122 @@ body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
 body.dark .f-mid { background: #78350f; color: #fde68a; }
 body.dark .f-low { background: #1e293b; color: #94a3b8; }
 body.dark .f-base { background: transparent; color: #475569; }
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.section[id] { scroll-margin-top: 78px; }
+@media(max-width:600px){
+  .section[id] { scroll-margin-top: 104px; }
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .45rem .7rem; }
+  .nav-breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .nav-pill { font-size: .74em; padding: .32rem .7rem; }
+  .nav-btn { padding: .28rem .5rem; font-size: .8em; }
+  .nav-controls { gap: .3rem; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  table th, table td { font-size: .84em; padding: 9px 10px; }
+  .mat2x2 { grid-template-columns: 92px minmax(0,1fr) minmax(0,1fr); }
+  .mat2x2 .mh, .mat2x2 .mv, .mat2x2 .cell { min-width: 0; }
+}
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+/* TB-KIT v2: s0 Start Here scenario layer */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+/* ==== TA-FREQ badges: exam frequency in the sidebar ==== */
+.sb-legend { padding: 7px 14px 7px; font-size: .58em; line-height: 1.5; color: #94a3b8; background: #fff; border-bottom: 1px solid #e2e8f0; }
+.sb-item a { display: flex; align-items: flex-start; gap: 6px; }
+.sb-t { flex: 1 1 auto; min-width: 0; }
+.sb-freq { flex: 0 0 auto; font-size: .88em; font-weight: 700; padding: 1px 5px; border-radius: 5px; margin-top: 1px; letter-spacing: 0; }
+.f-hot { background: #fee2e2; color: #b91c1c; }
+.f-mid { background: #fef3c7; color: #b45309; }
+.f-low { background: #f1f5f9; color: #64748b; }
+.f-base { background: transparent; color: #cbd5e1; }
+.sb-group-label { display: flex; align-items: center; gap: 5px; }
+.sb-group-label .sb-t { flex: 1 1 auto; min-width: 0; }
+body.dark .sb-legend { background: #16213e; color: #64748b; border-bottom-color: #334155; }
+body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
+body.dark .f-mid { background: #78350f; color: #fde68a; }
+body.dark .f-low { background: #1e293b; color: #94a3b8; }
+body.dark .f-base { background: transparent; color: #475569; }
 </style></head>
 <body>
 <div class="container">
@@ -273,6 +389,7 @@ body.dark .f-base { background: transparent; color: #475569; }
       </div>
       <div class="sb-legend">数字 = 7 套 Paper 1 真题（2023.06–2026.06）里考过该节的套数</div>
       <ul class="sb-list">
+        <li class="sb-item"><a href="#s0"><span class="sb-t">Start Here: Two Voices Say Green</span><span class="sb-freq f-base">0/7</span></a></li>
         <li class="sb-group-label"><span class="sb-t">Before we start</span><span class="sb-freq f-base">0/7</span></li>
         <li class="sb-item"><a href="#s1"><span class="sb-t">1. Getting Started</span><span class="sb-freq f-base">0/7</span></a></li>
         <li class="sb-item"><a href="#s2"><span class="sb-t">2. The Classic Study</span><span class="sb-freq f-base">0/7</span></a></li>
@@ -284,7 +401,7 @@ body.dark .f-base { background: transparent; color: #475569; }
         <li class="sb-item"><a href="#s6"><span class="sb-t">6. The Vision Check</span><span class="sb-freq f-low">1/7</span></a></li>
         <li class="sb-divider"></li>
         <li class="sb-group-label"><span class="sb-t">Three experiments</span><span class="sb-freq f-low">1/7</span></li>
-        <li class="sb-item"><a href="#s7"><span class="sb-t">7. Variation: Where They Sat</span><span class="sb-freq f-low">1/7</span></a></li>
+        <li class="sb-item"><a href="#s7"><span class="sb-t">7. Two Variations of Procedure</span><span class="sb-freq f-low">1/7</span></a></li>
         <li class="sb-item"><a href="#s8"><span class="sb-t">8. Experiment Two: Private</span><span class="sb-freq f-low">1/7</span></a></li>
         <li class="sb-item"><a href="#s9"><span class="sb-t">9. Experiment Three: Inconsistent</span><span class="sb-freq f-low">1/7</span></a></li>
         <li class="sb-item"><a href="#s10"><span class="sb-t">10. The Control Groups</span><span class="sb-freq f-low">1/7</span></a></li>
@@ -341,6 +458,94 @@ body.dark .f-base { background: transparent; color: #475569; }
     <li>Compare minority-influence research with Asch's majority research.</li>
   </ul>
 </div>
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: Two Voices Say Green</h2>
+
+  <div class="sc-item"><span class="sc-tag">Background</span>Six students sit in a row facing a screen. A slide appears, and it is clearly blue. The first two students, one after the other, say &ldquo;green&rdquo;. Then it is your turn, and after you three more. You are one of the four real participants; the first two work for the researchers and say &ldquo;green&rdquo; every single time. This runs for 36 slides: each time you say the colour aloud and rate the light intensity from 0 to 5. The researchers also run a second experiment, where nobody can hear your answer, and a third, where the two confederates start contradicting each other.</div>
+  <div class="sc-item"><span class="sc-tag">Your role</span>You are the third person in the row, and nobody has told you that the first two are confederates.</div>
+  <div class="sc-item"><span class="sc-tag">The task</span>This page walks the study in the order an exam answer needs it: the three aims, the sample, the colour task and its controls, the three experiments one by one, the numbers they produced, the conclusion, and the evaluation.</div>
+  <div class="sc-item"><span class="sc-tag">Your goal</span>Commit to a guess below before you read on. By the end you should be able to quote 8.42%, 0.25% and 1.25%, say why consistency is the engine, and explain what the private test in experiment two showed about perception.</div>
+
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>如果托儿改成 36 次里说 24 次绿、12 次蓝（不一致），跟着说绿的比例会怎么变？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="scAns(this)">基本不变：只要有人坚持说绿，比例就还在 8.42% 上下</button>
+      <button class="q-option" data-ok="1" onclick="scAns(this)">明显下降：从 8.42% 掉到 1.25%</button>
+      <button class="q-option" data-ok="0" onclick="scAns(this)">反而升高：托儿有时说蓝，看起来更客观</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：为什么两个托儿要一路说满 36 次「绿」，只在几张幻灯片上说错不就够了吗？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">少数派影响靠的是行为风格（behaviour style），其中最重要的是<strong>一致性</strong>：一个人偶尔说错，别人可以当他看走眼或者开玩笑；每一次都给出同一个错误答案，才构成一个稳定到无法忽略的立场。实验三把托儿改成说绿 24 次、蓝 12 次，跟随率掉到 1.25%，正好从反面证明这件事。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：实验二里，那些当众从没跟着说绿的人，为什么私下写答案时反而更容易偏向绿？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">公开场合有面子压力，很多人把话憋住了；纸板隔开、只写不念之后，这层压力被拿走，剩下的偏移只能来自内部标准的变化，也就是<strong>知觉码</strong>（perceptual code）被改动。所以结论说：一致少数派改的是「怎么想」，多数派影响改的是「说什么」。</div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看三个 aim，再看 6 人小组和 36 张幻灯片怎么搭起来，然后按一致、私下写、不一致三级看三个实验，最后用结论和评价收口。</p>
+  </div>
+  <h3 id="s0-map">The whole page in one picture</h3>
+  <div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of Moscovici et al. 1969 in three panels. Panel A: the set-up. Groups of six, two confederates and four naive participants, all female students of liberal arts, law or social science. Say the colour aloud and rate light intensity from 0 to 5; six slides shown six times for 15 seconds each, 36 judgements; a vision test comes first; the two confederates say green every time. Panel B: the three experiments. Main procedure with a consistent minority: 8.42 per cent green answers against 0.25 per cent in the 22-person control, 32 per cent conformed at least once and 57 per cent matched inside yielding groups. Experiment two: ten groups, 16 discs of which ten ambiguous, cardboard screens, answers written privately; those who had not agreed in public shifted more, so the perceptual code moved. Experiment three: 11 groups, green 24 times and blue 12 times, agreement fell to 1.25 per cent. Panel C: the verdict and the critiques. Minorities exert some, albeit small, effect; consistency is the engine; a consistent minority changes what is seen more than what is said, while majority influence changes what is said. Evaluation: female students only, American students only, artificial laboratory with low ecological validity; improvement: add male participants for a more representative sample.">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">MOSCOVICI ET AL. (1969) ON ONE PAGE · set-up, three experiments, verdict</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · THE SET-UP</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Six in a row, one blue slide</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">The group</text>
+    <text x="26" y="100.1" font-size="8.0" fill="#334155">6 per group: 2 confederates, 4 naïve.</text>
+    <text x="26" y="112.3" font-size="8.0" fill="#334155">All were female students of liberal arts,</text>
+    <text x="26" y="124.5" font-size="8.0" fill="#334155">law or social science.</text>
+    <text x="26" y="136.7" font-size="8.7" fill="#0f172a" font-weight="700">The task</text>
+    <text x="26" y="150.29999999999998" font-size="8.0" fill="#334155">Say the colour aloud; rate light 0–5.</text>
+    <text x="26" y="162.49999999999997" font-size="8.0" fill="#334155">6 slides × 6 times × 15 s = 36 judgements.</text>
+    <text x="26" y="174.69999999999996" font-size="8.0" fill="#334155">Vision test first: all have normal colour.</text>
+    <text x="26" y="186.89999999999995" font-size="8.7" fill="#0f172a" font-weight="700">The minority</text>
+    <text x="26" y="200.49999999999994" font-size="8.0" fill="#334155">The two confederates say green every time.</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · THREE EXPERIMENTS, THREE NUMBERS</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">The staircase of three experiments</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Main: consistent</text>
+    <text x="246" y="100.1" font-size="8.0" fill="#334155">Always green. 8.42% green answers</text>
+    <text x="246" y="112.3" font-size="8.0" fill="#334155">vs 0.25% in the 22-person control.</text>
+    <text x="246" y="124.5" font-size="8.0" fill="#334155">32% conformed once; 57% in yielding groups.</text>
+    <text x="246" y="136.7" font-size="8.7" fill="#0f172a" font-weight="700">Two: private and written</text>
+    <text x="246" y="150.29999999999998" font-size="8.0" fill="#334155">10 groups; 16 discs, 10 ambiguous.</text>
+    <text x="246" y="162.49999999999997" font-size="8.0" fill="#334155">Screens up; answers written down.</text>
+    <text x="246" y="174.69999999999996" font-size="8.0" fill="#334155">Non-agreers shifted more: the code moved.</text>
+    <text x="246" y="186.89999999999995" font-size="8.7" fill="#0f172a" font-weight="700">Three: inconsistent</text>
+    <text x="246" y="200.49999999999994" font-size="8.0" fill="#334155">11 groups; green 24 times, blue 12.</text>
+    <text x="246" y="212.69999999999993" font-size="8.0" fill="#334155">Agreement fell to 1.25%.</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · WHAT IT MEANS, HOW TO JUDGE IT</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">The verdict and the three critiques</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Conclusion</text>
+    <text x="466" y="100.1" font-size="8.0" fill="#334155">Minorities exert some, albeit small, effect.</text>
+    <text x="466" y="112.3" font-size="8.0" fill="#334155">Consistency is the engine: 8.42% vs 1.25%.</text>
+    <text x="466" y="124.5" font-size="8.0" fill="#334155">A consistent minority changes what is seen,</text>
+    <text x="466" y="136.7" font-size="8.0" fill="#334155">more than what is said.</text>
+    <text x="466" y="148.89999999999998" font-size="8.7" fill="#0f172a" font-weight="700">Mirror image</text>
+    <text x="466" y="162.49999999999997" font-size="8.0" fill="#334155">Majority influence: changes what is said.</text>
+    <text x="466" y="174.69999999999996" font-size="8.0" fill="#334155">Consistent minority: changes what is seen.</text>
+    <text x="466" y="186.89999999999995" font-size="8.7" fill="#0f172a" font-weight="700">Evaluation</text>
+    <text x="466" y="200.49999999999994" font-size="8.0" fill="#334155">Female students only; American only.</text>
+    <text x="466" y="212.69999999999993" font-size="8.0" fill="#334155">Artificial lab: low ecological validity.</text>
+    <text x="466" y="224.89999999999992" font-size="8.0" fill="#334155">Improvement: add males, more representative.</text>
+  </svg>
+  <div class="figure-caption"><span class="fig-num">Figure 1.3.1 · Overview</span> — Moscovici et al. (1969) on one page. A: the set-up — six in a row, two confederates, 36 blue slides, one consistent answer. B: the three experiments and the three numbers — 8.42%, 0.25%, 1.25%. C: the verdict and the critiques — the mirror image of majority influence, and what limits it.</div>
+  </div>
+</section>
+
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
   <h2>1. Getting Started</h2>
@@ -496,7 +701,7 @@ body.dark .f-base { background: transparent; color: #475569; }
       <text x="280" y="246" font-size="11.5" font-weight="700" fill="#c2410c" text-anchor="middle">Two answers per slide</text>
       <text x="280" y="264" font-size="10.5" fill="#475569" text-anchor="middle">1 · the colour, out loud  2 · light intensity, rated 0 (dimmest) to 5 (brightest)</text>
     </svg>
-    <div class="figure-caption">Figure 1 — The basic task: two confederates answer before the four naïve participants and keep saying "green".</div>
+    <div class="figure-caption"><span class="fig-num">Figure 1.3.1 · A</span> — The basic task: six in a row, two confederates answering before the four naïve participants and keeping to "green" on every slide; each participant says the colour aloud and rates light intensity from 0 to 5 across 36 slides.</div>
   </div>
 
   <div class="cn-note">
@@ -533,9 +738,9 @@ body.dark .f-base { background: transparent; color: #475569; }
 
 <!-- ============ 7 ============ -->
 <section class="section" id="s7">
-  <h2>7. Variation One: Where the Confederates Sat</h2>
+  <h2>7. The Two Variations of the Procedure</h2>
 
-  <p>In the first variation of the procedure, the seating and answering positions of the two confederates were changed across groups:</p>
+  <p>The procedure was varied in two ways. In the first variation, the seating and answering positions of the two confederates were changed across groups:</p>
 
   <table>
     <tr><th style="width:38%;">Groups</th><th>What the confederates did</th></tr>
@@ -545,10 +750,14 @@ body.dark .f-base { background: transparent; color: #475569; }
 
   <p>The finding: <strong>there was no difference</strong> between the responses given under the two arrangements. Whether the two "green" voices sat together or were split apart, the amount of influence stayed the same.</p>
 
+  <h4>Second variation: the one-minute pause</h4>
+
+  <p>In <strong>13 groups</strong> the run of slides was interrupted by <strong>one-minute pauses after slides 12 and 24</strong>. In these groups the confederates gave the <strong>first and fourth</strong> responses. The pause was aimed at testing the confederates&rsquo; <strong>commitment to their first response</strong> and allowing a possible change in response.</p>
+
   <div class="cn-note">
     <strong>中文理解：拆开坐是在测什么</strong><br>
     两个托儿挨着坐，看起来像"一伙的"；一个答第 1 位、一个答第 4 位，中间隔着两个真被试，第二个托儿就显得<strong>像是自己独立做出的判断</strong>。<br>
-    结果两种摆法影响一样大。起作用的始终是<strong>"又有人说绿了"这件事本身</strong>，托儿之间坐得远近、看起来像不像一伙，都排不上号。
+    结果两种摆法影响一样大。起作用的始终是<strong>"又有人说绿了"这件事本身</strong>，托儿之间坐得远近、看起来像不像一伙，都排不上号。<br>第二个变式换的是节奏：第 12 张和第 24 张之后各停一分钟，托儿前后要答两轮，停顿等于留出改口的机会，用来测他们对第一个答案的承诺有多牢。
   </div>
 </section>
 
@@ -630,7 +839,7 @@ body.dark .f-base { background: transparent; color: #475569; }
       <rect x="30" y="196" width="620" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
       <text x="340" y="221" font-size="11.5" fill="#475569" text-anchor="middle">Each experiment had its own control group of 22 participants with no confederates present.</text>
     </svg>
-    <div class="figure-caption">Figure 2 — The three experiments, each answering a different aim, each with its own control group.</div>
+    <div class="figure-caption"><span class="fig-num">Figure 1.3.1 · B</span> — The three experiments, each answering a different aim and each with its own control group: the main procedure with a consistent minority, experiment two with private written judgements, experiment three with an inconsistent minority (green 24, blue 12).</div>
   </div>
 </section>
 
@@ -691,7 +900,7 @@ body.dark .f-base { background: transparent; color: #475569; }
 
       <text x="340" y="292" font-size="11" fill="#475569" text-anchor="middle">Consistency multiplies the influence: 8.42 against 1.25 is close to a seven-fold gap.</text>
     </svg>
-    <div class="figure-caption">Figure 3 — Green responses under a consistent minority, no minority, and an inconsistent minority.</div>
+    <div class="figure-caption"><span class="fig-num">Figure 1.3.1 · C</span> — Green responses under a consistent minority (8.42%), with no minority at all (0.25%) and under an inconsistent minority (1.25%): consistency multiplies the influence.</div>
   </div>
 
   <p>Three more findings complete the picture:</p>
@@ -746,6 +955,29 @@ body.dark .f-base { background: transparent; color: #475569; }
     <strong>中文理解：结论的镜像结构</strong><br>
     多数派改变「嘴上说什么」（社会反应），一致少数派改变「眼睛看到什么」（知觉码）。多数派靠人数压你表态，少数派靠坚持让你重新看世界；压力方向与改变层次互相配套。<br>
     记法：多数管「说」，少数管「看」。写论述题时这一句可以直接当论点。
+  </div>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Which term does each card describe?</p>
+    <p class="dq-sub">Drag each card onto consistent minority, inconsistent minority, perceptual code or social response. Ask one question first: does the card describe who kept the same answer, what changed inside perception, or what people said out loud?</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="consistent" data-why="Consistent minority: the two confederates never changed their answer, and that behaviour style drove the 8.42%.">Said green on every slide, all 36 times.</div>
+      <div class="dq-card" data-answer="inconsistent" data-why="Inconsistent minority: experiment three&rsquo;s minority contradicted itself, green 24 times and blue 12 times.">Said green 24 times and blue 12 times.</div>
+      <div class="dq-card" data-answer="consistent" data-why="Consistent minority: 8.42% against the 0.25% control baseline is the effect of a minority that never wavered.">Green answers rose to 8.42% of responses, against 0.25% with no minority.</div>
+      <div class="dq-card" data-answer="inconsistent" data-why="Inconsistent minority: once the minority wavered, agreement collapsed to 1.25%, so consistency is an important behaviour style.">Agreement collapsed to 1.25% of responses.</div>
+      <div class="dq-card" data-answer="perceptual" data-why="Perceptual code: with no audience and no spoken answer, a shift can only be a change in how the colour is perceived.">In experiment two, those who had never agreed in public still shifted their private written judgements.</div>
+      <div class="dq-card" data-answer="perceptual" data-why="Perceptual code: the textbook&rsquo;s key term &mdash; a way of perceiving or interpreting information.">A way of perceiving or interpreting information that a minority can challenge.</div>
+      <div class="dq-card" data-answer="social" data-why="Social response: Asch-style majority influence is more likely to change the public answer than the perceptual code.">Majority influence mostly changes what people say out loud.</div>
+      <div class="dq-card" data-answer="social" data-why="Social response: a consistent minority is more capable of modifying the perceptual code than the social response.">What a consistent minority changes less than it changes perception.</div>
+    </div>
+    <div class="dq-zones dq-four">
+      <div class="dq-zone" data-accept="consistent"><h5>Consistent minority</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="inconsistent"><h5>Inconsistent minority</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="perceptual"><h5>Perceptual code</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="social"><h5>Social response</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
   </div>
 </section>
 
@@ -928,6 +1160,51 @@ body.dark .f-base { background: transparent; color: #475569; }
     <button class="xp-btn" onclick="revealAns('lab3')">Reveal model answer</button>
     <div class="answer-box" id="lab3"><p>Only female liberal arts, law and social science students took part, so the findings may not represent the behaviour of <strong>males or non-students</strong> in minority influence situations. This limits the findings about conformity to a minority to a female student population only, which reduces the <strong>generalisability</strong> of the conclusions.</p></div>
   </div>
+  <h3 id="s19-ev">📌 Evidence Card（证据速查：三个实验、三个数字、一套评价）</h3>
+<p>这一页只有一个具名研究，但考法很密：describe 题考 aim、sample、procedure、results、conclusion 五格，evaluate 题考样本、控制与生态效度，improvement 题考「改什么 + 为什么」。下表按课本 Ch.6 pp.59–62 的页序排好，最右一列是限制或用法。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Aims</strong> (Book 1, pp.59–60)</td><td>Three questions: can a minority influence a majority into a wrong answer; is a consistent minority stronger than an inconsistent one; does minority influence change verbal response only, or perception too.</td><td>The three aims</td><td>Name the aim before the procedure</td></tr>
+<tr><td><strong>Sample</strong> (Book 1, p.60)</td><td>All female liberal arts, law or social science students, placed in groups of six: two confederates and four naïve participants. Female participants were chosen because the researchers thought they would have a greater involvement in evaluating colour.</td><td>Who was tested</td><td>All-female students only</td></tr>
+<tr><td><strong>Colour task</strong> (Book 1, p.60)</td><td>Blue slides projected through coloured filters; say the colour aloud and judge light intensity 0–5 (0 dimmest, 5 brightest); six slides shown six times for 15 seconds each, so 36 judgements per participant, after a practice trial; the confederates consistently reported green.</td><td>The procedure</td><td>The minority always spoke before the majority</td></tr>
+<tr><td><strong>Vision test</strong> (Book 1, p.60)</td><td>All group members were tested for visual abnormalities and shown that everyone had normal vision, so different colour judgements could not be attributed to visual differences.</td><td>A key control</td><td>Removes poor vision as an explanation</td></tr>
+<tr><td><strong>Variation one</strong> (Book 1, p.60)</td><td>12 groups: confederates sat next to each other and gave the first and second responses; 20 groups: gave the first and fourth responses, so the second confederate appeared independent of the first.</td><td>Seating and answering position</td><td>Result: no difference between the two</td></tr>
+<tr><td><strong>Variation two</strong> (Book 1, p.60)</td><td>13 groups had one-minute pauses after slides 12 and 24, with the confederates answering first and fourth; the pause aimed to test commitment to their first response.</td><td>Commitment to a first answer</td><td>The pause allowed a possible change of response</td></tr>
+<tr><td><strong>Experiment two</strong> (Book 1, p.60)</td><td>Ten groups from experiment one agreed to another researcher&rsquo;s study on the effect of exercise on visual phenomena: 16 discs (three blue, three green, ten ambiguous), five seconds each, participants behind cardboard screens writing answers privately.</td><td>Testing perception itself</td><td>Private answers strip away social pressure</td></tr>
+<tr><td><strong>Experiment three</strong> (Book 1, p.60)</td><td>11 groups heard a minority that said the slide was green 24 times and blue 12 times: inconsistency in their judgement.</td><td>Testing consistency</td><td>Only the consistency changed</td></tr>
+<tr><td><strong>Control group</strong> (Book 1, p.60)</td><td>22 participants judged colours in groups of six with no confederates present; there was a control group for each experiment conducted.</td><td>The baseline</td><td>0.25% green responses</td></tr>
+<tr><td><strong>Main results</strong> (Book 1, pp.60–61)</td><td>Green responses were given for 8.42% of answers in the first two experiments (n = 128) against 0.25% in the control; 32% of naïve participants conformed at least once; in yielding groups 57% matched the confederates (an average of two per group); no difference by seating; influence greatest at weak light intensity.</td><td>Minority influence is small but real</td><td>The effect size is small</td></tr>
+<tr><td><strong>Experiment two result</strong> (Book 1, p.61)</td><td>Those who did not publicly agree with the minority in experiment one were more likely to shift their judgement in phase two than those who did publicly agree.</td><td>Modification in perceptual code</td><td>More than a change of verbal response</td></tr>
+<tr><td><strong>Experiment three result</strong> (Book 1, p.61)</td><td>With an inconsistent minority, only 1.25% of responses agreed with the minority.</td><td>Consistency as a behaviour style</td><td>The drop from 8.42% is the point</td></tr>
+<tr><td><strong>Conclusion</strong> (Book 1, p.61)</td><td>Minorities can exert some, albeit small, influence in a laboratory using female participants, particularly if consistent; a consistent minority can modify the perceptual code or norm of a majority, more than the social response &mdash; the opposite of majority influence.</td><td>The mirror-image conclusion</td><td>Contrast with Asch&rsquo;s majority study</td></tr>
+<tr><td><strong>Post-experimental interviews</strong> (Book 1, p.61)</td><td>Those who tended to agree with the minority saw a range of green-blue shades; those who did not claimed the slides were simply blue &mdash; perhaps informational social influence.</td><td>How the majority weighed the minority</td><td>Self-report, not a direct measure</td></tr>
+<tr><td><strong>Sample and culture</strong> (Book 1, p.61)</td><td>Only female liberal arts, law and social science students were used, and the study was only conducted with American students: findings may not represent males, non-students or other countries.</td><td>Evaluation: generalisability</td><td>Cross-cultural variation in social influence</td></tr>
+<tr><td><strong>Control and replication</strong> (Book 1, pp.61–62)</td><td>Standardised procedure with variables tightly controlled: the vision test, random allocation to the experimental or control group, and controlled light intensity &mdash; so the study can be replicated.</td><td>Evaluation: a strength</td><td>Random allocation removes personality bias</td></tr>
+<tr><td><strong>Ecological validity</strong> (Book 1, p.62)</td><td>A laboratory environment is artificial and may not reflect how minority groups exert influence in real-life situations over real issues.</td><td>Evaluation: a limitation</td><td>Low ecological validity</td></tr>
+<tr><td><strong>Improvement</strong> (Book 1, p.62)</td><td>Use male and female participants, since only female students were used: a more representative sample increases generalisability.</td><td>The model 2-mark answer</td><td>Fix plus justification</td></tr>
+</table>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the row of six</h4>
+    <p>The first two in the row said green every time, and the four behind them still said blue on most slides: 8.42% of answers went green, against 0.25% when no minority was in the room. The vision test had already ruled out eyesight as an explanation, so what was left was social influence from a minority of two. The size of that effect depended on one variable: when the two confederates contradicted themselves (green 24, blue 12), agreement fell to 1.25%. And the private test in experiment two showed where the change lands &mdash; people who never said green out loud still shifted their written judgements, so the minority had moved the perceptual code, not just the spoken answer. That is the mirror image of Asch: majority influence changes what people say, a consistent minority changes what people see.</p>
+    <p style="margin-top:8px"><strong>Reflect before the Checkpoint:</strong> if you had to defend &ldquo;minority influence is real&rdquo; with one number and one control, which number and which control would you pick?</p>
+  </div>
+
+  <h3 id="s19-recap">If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · The set-up</h4>
+      <p><strong>Groups of six:</strong> two confederates and four naïve participants, all female liberal arts, law or social science students. <strong>36 slides each:</strong> say the colour aloud and rate light intensity 0–5. <strong>Vision test first;</strong> the two confederates say green every time; a control group of 22 judges colours with no confederates.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · The three experiments</h4>
+      <p><strong>Main:</strong> 8.42% green answers against 0.25% in the control; 32% conformed at least once. <strong>Two:</strong> private written answers on 16 discs &mdash; those who never agreed in public shifted more, so the perceptual code had changed. <strong>Three:</strong> green 24, blue 12 &mdash; agreement fell to 1.25%.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>C · Verdict and evaluation</h4>
+      <p><strong>Conclusion:</strong> a consistent minority changes what is seen more than what is said; majority influence works the other way round. <strong>Evaluation:</strong> female students only, American students only, artificial laboratory (low ecological validity); <strong>strength:</strong> standardised controls (vision test, random allocation, light intensity). <strong>Improvement:</strong> use both sexes.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 20 ============ -->
@@ -953,6 +1230,7 @@ body.dark .f-base { background: transparent; color: #475569; }
 <div class="footer-note">1.3.1 Classic Study · Moscovici et al. (1969) · Social Psychology · previous: <a href="../1.2.5-sampling-techniques/">1.2.5 sampling techniques</a> · next: <a href="../1.3.2-contemporary-study-burger-2009/">1.3.2 contemporary study: Burger (2009)</a></div>
 
   </main>
+</div>
 </div>
 
 <button id="btt" class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -1055,6 +1333,173 @@ body.dark .f-base { background: transparent; color: #475569; }
   window.addEventListener('scroll', function () {
     if (!btt) { return; }
     if (window.scrollY > 400) { btt.classList.add('show'); } else { btt.classList.remove('show'); }
+  });
+})();
+</script>
+<script>
+/* 1.3.1: s0 predict feedback */
+(function () {
+  var why = [
+    '如果一致性不是关键，说绿的比例应该和 8.42% 差不多。实际掉到了 1.25%，几乎是原来的七分之一。',
+    '对。一致时 8.42%，不一致时 1.25%，两个数字之间只差「一致性」这一个变量。',
+    '「显得更客观」听起来合理，但数据走的是反方向：不一致的少数派只拿到 1.25% 的跟随，比一致时低得多。'
+  ];
+  window.scAns = function (btn) {
+    var box = btn.closest('.sc-predict');
+    if (!box) { return; }
+    var opts = box.querySelectorAll('.q-option');
+    var ok = btn.getAttribute('data-ok') === '1';
+    var idx = Array.prototype.indexOf.call(opts, btn);
+    for (var i = 0; i < opts.length; i++) { opts[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var res = box.querySelector('.xp-result');
+    if (!res) { return; }
+    res.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + why[idx] + '</p>';
+    res.classList.add('show');
+  };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
   });
 })();
 </script>
