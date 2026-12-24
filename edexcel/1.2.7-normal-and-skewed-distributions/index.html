@@ -237,6 +237,122 @@ body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
 body.dark .f-mid { background: #78350f; color: #fde68a; }
 body.dark .f-low { background: #1e293b; color: #94a3b8; }
 body.dark .f-base { background: transparent; color: #475569; }
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.section[id] { scroll-margin-top: 78px; }
+@media(max-width:600px){
+  .section[id] { scroll-margin-top: 104px; }
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .45rem .7rem; }
+  .nav-breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .nav-pill { font-size: .74em; padding: .32rem .7rem; }
+  .nav-btn { padding: .28rem .5rem; font-size: .8em; }
+  .nav-controls { gap: .3rem; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  table th, table td { font-size: .84em; padding: 9px 10px; }
+  .mat2x2 { grid-template-columns: 92px minmax(0,1fr) minmax(0,1fr); }
+  .mat2x2 .mh, .mat2x2 .mv, .mat2x2 .cell { min-width: 0; }
+}
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+/* TB-KIT v2: s0 Start Here scenario layer */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+/* ==== TA-FREQ badges: exam frequency in the sidebar ==== */
+.sb-legend { padding: 7px 14px 7px; font-size: .58em; line-height: 1.5; color: #94a3b8; background: #fff; border-bottom: 1px solid #e2e8f0; }
+.sb-item a { display: flex; align-items: flex-start; gap: 6px; }
+.sb-t { flex: 1 1 auto; min-width: 0; }
+.sb-freq { flex: 0 0 auto; font-size: .88em; font-weight: 700; padding: 1px 5px; border-radius: 5px; margin-top: 1px; letter-spacing: 0; }
+.f-hot { background: #fee2e2; color: #b91c1c; }
+.f-mid { background: #fef3c7; color: #b45309; }
+.f-low { background: #f1f5f9; color: #64748b; }
+.f-base { background: transparent; color: #cbd5e1; }
+.sb-group-label { display: flex; align-items: center; gap: 5px; }
+.sb-group-label .sb-t { flex: 1 1 auto; min-width: 0; }
+body.dark .sb-legend { background: #16213e; color: #64748b; border-bottom-color: #334155; }
+body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
+body.dark .f-mid { background: #78350f; color: #fde68a; }
+body.dark .f-low { background: #1e293b; color: #94a3b8; }
+body.dark .f-base { background: transparent; color: #475569; }
 </style>
 </head>
 <body>
@@ -265,6 +381,7 @@ body.dark .f-base { background: transparent; color: #475569; }
   </div>
   <div class="sb-legend">数字 = 7 套 Paper 1 真题（2023.06–2026.06）里考过该节的套数</div>
   <ul class="sb-list">
+    <li class="sb-item"><a href="#s0"><span class="sb-t">Start Here: The Mean That Says 19</span><span class="sb-freq f-base">0/7</span></a></li>
     <li class="sb-item"><a href="#s1"><span class="sb-t">1. The Shape of Data</span><span class="sb-freq f-base">0/7</span></a></li>
     <li class="sb-item"><a href="#s2"><span class="sb-t">2. The Normal Distribution</span><span class="sb-freq f-base">0/7</span></a></li>
     <li class="sb-item"><a href="#s3"><span class="sb-t">3. Working with σ</span><span class="sb-freq f-base">0/7</span></a></li>
@@ -309,6 +426,94 @@ body.dark .f-base { background: transparent; color: #475569; }
     <li><strong>Justify conclusions about a data set</strong> by referring to its distribution shape.</li>
   </ul>
 </div>
+
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: The Mean That Says 19</h2>
+
+  <div class="sc-item"><span class="sc-tag">Background</span>A class of 200 students sits a vocabulary test. Most of them score in the low twenties; a few score very low and stretch the scores out to the left. The results come back as three numbers: the mode is 24, the median is 22 and the mean is 19. The head of department reads the mean and says the class did badly. Your job is to explain how a class where almost everyone scored above 20 can have a mean of 19.</div>
+  <div class="sc-item"><span class="sc-tag">Your role</span>You have to show that the mean is not wrong &mdash; it is being pulled &mdash; and name the shape of the scores.</div>
+  <div class="sc-item"><span class="sc-tag">The task</span>This page starts with the shape of a data set and why averages throw it away. Then the normal curve: its three defining features and the 68% and 95% rules, worked on a set of obedience scores with a mean of 7 and a standard deviation of 2.8, plus a slider you can move to see what the standard deviation does. Then the two skewed distributions, how each one arises, and where the mean, median and mode stand on any curve.</div>
+  <div class="sc-item"><span class="sc-tag">Your goal</span>Commit to a guess below before you read on. By the end you should be able to name a skew from the order of three averages, estimate the range holding 68% or 95% of a population from its mean and standard deviation, and say which average to quote for a skewed set of scores.</div>
+
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>大多数人都在 22 分以上，只有几个分数很低，结果 mode 24、median 22、mean 19。mean 为什么会被拉到 19？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="scAns(this)">平均数算错了：多数人都在 22 分以上，平均数不可能低于 22。</button>
+      <button class="q-option" data-ok="1" onclick="scAns(this)">平均数要算进每一个分数，那几个极低分把它拽向低分端，而中位数和众数不受这几个分影响。</button>
+      <button class="q-option" data-ok="0" onclick="scAns(this)">中位数本来就永远比平均数高，这是它的定义。</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：这条尾巴在左边还是右边？这个分布该叫什么名字？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">大多数人的分数堆在高分端（右边），少数极低分把尾巴拖向低分端（左边）。命名跟尾巴走：尾巴在低分端，就是负偏态。所以这里的排队从左到右是平均数 19、中位数 22、众数 24：众数最大，平均数最小。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：如果同一份卷子难得大家都考得很低，只有几个人考了高分，三个平均数的顺序会怎么变？mean 又会站在哪里？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">分数会堆在低分端（左边），尾巴拖向高分端（右边），这就是正偏态。那几个高分要参与平均，把平均数拉向右边，于是平均数高于众数，顺序变成众数最小、中位数居中、平均数最大。中位数始终站在中间，众数始终站在峰顶，只有平均数跟着尾巴走。</div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看为什么形状本身就是信息，再看正态曲线的三个特征和 68 与 95 两条规则，然后用滑杆亲手改一改均值和标准差，最后看两种偏态和三个平均数怎么排队。</p>
+  </div>
+  <h3 id="s0-map">The whole page in one picture</h3>
+  <div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of normal and skewed distributions in three panels. Panel A: the normal curve. Three features: mean, median and mode coincide at the centre, the tails never touch the horizontal axis, and fixed proportions sit under the curve. The 68% and 95% rules: plus or minus one standard deviation holds 68% of the population, plus or minus two holds 95%, and with a mean of 7 and a standard deviation of 2.8 the ranges are 4.2 to 9.8 and 1.4 to 12.6. Panel B: naming a skew by its tail. Positive skew: a hard test or low aptitude, scores bunch on the left with the tail on the right, the mean is dragged right so mean is greater than mode. Negative skew: an easy test or high aptitude, scores bunch on the right with the tail on the left, the mean is dragged left so mean is less than mode. The tail names the skew and only the mean moves. Panel C: placing the three averages. Median in the middle, mode at the peak, mean dragged towards the tail. Normal: all three equal. Negative skew: mean below median below mode. Positive skew: mode below median below mean. Exam habit: name the skew, then justify with the bunching, tail position, or average order.">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">NORMAL AND SKEWED DISTRIBUTIONS ON ONE PAGE · curve, skew, averages</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · THE NORMAL CURVE</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">A symmetric bell and what it predicts</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Three features</text>
+    <text x="26" y="100.1" font-size="8.2" fill="#334155">Mean, median and mode meet at the centre.</text>
+    <text x="26" y="112.5" font-size="8.2" fill="#334155">Tails never touch the horizontal axis.</text>
+    <text x="26" y="124.9" font-size="8.2" fill="#334155">Fixed proportions sit under the curve.</text>
+    <text x="26" y="137.3" font-size="8.7" fill="#0f172a" font-weight="700">The 68% and 95% rules</text>
+    <text x="26" y="150.9" font-size="8.2" fill="#334155">±1σ holds 68% of the population.</text>
+    <text x="26" y="163.3" font-size="8.2" fill="#334155">±2σ holds 95% of the population.</text>
+    <text x="26" y="175.70000000000002" font-size="8.2" fill="#334155">Mean 7, σ 2.8 → 4.2 to 9.8, 1.4 to 12.6.</text>
+    <text x="26" y="188.10000000000002" font-size="8.7" fill="#0f172a" font-weight="700">Why it is useful</text>
+    <text x="26" y="201.70000000000002" font-size="8.2" fill="#334155">It turns "how unusual is this score?" into</text>
+    <text x="26" y="214.10000000000002" font-size="8.2" fill="#334155">arithmetic from the mean and the SD.</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · SKEW: NAME IT BY THE TAIL</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">When the heap leans to one side</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Positive skew</text>
+    <text x="246" y="100.1" font-size="8.2" fill="#334155">Hard test or low aptitude: scores bunch</text>
+    <text x="246" y="112.5" font-size="8.2" fill="#334155">on the left, tail on the right (high end).</text>
+    <text x="246" y="124.9" font-size="8.2" fill="#334155">The mean is dragged right: mean > mode.</text>
+    <text x="246" y="137.3" font-size="8.7" fill="#0f172a" font-weight="700">Negative skew</text>
+    <text x="246" y="150.9" font-size="8.2" fill="#334155">Easy test or high aptitude: scores bunch</text>
+    <text x="246" y="163.3" font-size="8.2" fill="#334155">on the right, tail on the left (low end).</text>
+    <text x="246" y="175.70000000000002" font-size="8.2" fill="#334155">The mean is dragged left: mean < mode.</text>
+    <text x="246" y="188.10000000000002" font-size="8.7" fill="#0f172a" font-weight="700">The one rule to remember</text>
+    <text x="246" y="201.70000000000002" font-size="8.2" fill="#334155">The tail names the skew, and the tail is</text>
+    <text x="246" y="214.10000000000002" font-size="8.2" fill="#334155">the only thing that moves the mean.</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · PLACING THE THREE AVERAGES</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Who stands where on the curve</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Three placement rules</text>
+    <text x="466" y="100.1" font-size="8.2" fill="#334155">Median: in the middle of the scores.</text>
+    <text x="466" y="112.5" font-size="8.2" fill="#334155">Mode: at the peak, where most scores sit.</text>
+    <text x="466" y="124.9" font-size="8.2" fill="#334155">Mean: dragged towards the tail.</text>
+    <text x="466" y="137.3" font-size="8.7" fill="#0f172a" font-weight="700">The order tells you the shape</text>
+    <text x="466" y="150.9" font-size="8.2" fill="#334155">Normal: mean = median = mode.</text>
+    <text x="466" y="163.3" font-size="8.2" fill="#334155">Negative skew: mean < median < mode.</text>
+    <text x="466" y="175.70000000000002" font-size="8.2" fill="#334155">Positive skew: mode < median < mean.</text>
+    <text x="466" y="188.10000000000002" font-size="8.7" fill="#0f172a" font-weight="700">Exam habit</text>
+    <text x="466" y="201.70000000000002" font-size="8.2" fill="#334155">Name the skew, then justify with the</text>
+    <text x="466" y="214.10000000000002" font-size="8.2" fill="#334155">bunching, tail position, or average order.</text>
+  </svg>
+  <div class="figure-caption"><span class="fig-num">Figure 1.2.7 · Overview</span> — The shape of a data set in three panels. A: the normal curve, its three defining features and the 68% and 95% rules. B: the two skewed distributions, how each one arises and which way the mean is dragged. C: where the mean, median and mode stand on any curve, and how their order names the shape before you look at a graph.</div>
+  </div>
+</section>
 
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
@@ -359,7 +564,7 @@ body.dark .f-base { background: transparent; color: #475569; }
     <text x="340" y="135" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#166534">95% of the population</text>
     <text x="340" y="250" text-anchor="middle" font-size="11" fill="#64748b" font-style="italic">The curve is symmetric: mean, median and mode coincide at the mid-point</text>
   </svg>
-  <div class="figure-caption">Figure: a normal distribution curve, with the 68% and 95% bands marked</div>
+  <div class="figure-caption"><span class="fig-num">Figure 1.2.7 · A</span> — a normal distribution curve: the mean, median and mode coincide at the mid-point, ±1σ holds 68% of the population and ±2σ holds 95%, and the tails never touch the horizontal axis.</div>
   </div>
 
   <p>Three features define the normal distribution:</p>
@@ -463,7 +668,7 @@ body.dark .f-base { background: transparent; color: #475569; }
     <text x="618" y="198" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a5f">mean</text>
     <text x="565" y="212" text-anchor="middle" font-size="10.5" fill="#64748b">tail on the right (high end)</text>
   </svg>
-  <div class="figure-caption">Figure: the tail always drags the mean; the median stays in the middle and the mode stays on the peak</div>
+  <div class="figure-caption"><span class="fig-num">Figure 1.2.7 · B</span> — the tail always drags the mean; the median stays in the middle and the mode stays on the peak. On a negative skew the order is mean, median, mode; on a positive skew it is mode, median, mean.</div>
   </div>
 
   <h3>How each skew arises</h3>
@@ -484,7 +689,7 @@ body.dark .f-base { background: transparent; color: #475569; }
 
   <p>When plotting the mean, median and mode on any distribution curve, three placement rules hold:</p>
   <ul>
-    <li>The <strong>median</strong> is always exactly in the middle of the x-axis, because that is its definition: half the scores below, half above.</li>
+    <li>The <strong>median</strong> stays in the middle: it is a positional measure, so the tail cannot drag it &mdash; half the scores fall below it and half above.</li>
     <li>The <strong>mode</strong> sits where the most values are, which is the peak of the curve.</li>
     <li>The <strong>mean</strong> is dragged toward the tail: right on a positive skew, left on a negative skew. The mean is affected by extreme scores, by the lower scores on a negative skew and by the higher scores on a positive skew, so the mean will be lower than the mode in a negative skew and higher than the mode in a positive skew.</li>
   </ul>
@@ -497,6 +702,29 @@ body.dark .f-base { background: transparent; color: #475569; }
   <div class="cn-note">
     <strong>中文理解：三个平均数的排队规律</strong><br>
     任何曲线上的站位：中数永远站正中间（一半人左一半人右），众数站峰顶（分数最密集处），均值被尾巴拉走。所以负偏态（尾巴在左）排队是 mean、median、mode 从左到右，正偏态（尾巴在右）排队是 mode、median、mean。鲸鱼记法：把曲线想象成一条鲸鱼，往纵轴游是在「回家」（正偏态），远离纵轴是「离家」（负偏态）。
+  </div>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Which distribution is being described?</p>
+    <p class="dq-sub">Drag each card onto normal, positive skew or negative skew. Look at the tail first, then check the order of the three averages.</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="normal" data-why="Normal: the curve is symmetric, so the mean, median and mode coincide at the mid-point.">Mean, median and mode all sit at the same point.</div>
+      <div class="dq-card" data-answer="normal" data-why="Normal: the left and right halves mirror each other, and the tails never touch the horizontal axis.">The two tails mirror each other around the centre.</div>
+      <div class="dq-card" data-answer="normal" data-why="Normal: only a symmetric bell lets you read 68% off ±1σ and 95% off ±2σ around the mean.">68% of scores fall between 4.2 and 9.8, and 95% between 1.4 and 12.6.</div>
+      <div class="dq-card" data-answer="positive skew" data-why="Positive skew: a hard test or a low-aptitude sample. Scores bunch on the left, with a tail on the right, the positive (high) end of the axis.">A hard test: most students score low, a few score very high.</div>
+      <div class="dq-card" data-answer="positive skew" data-why="Positive skew: the high scores in the right tail drag the mean above the mode, while the median stays in the middle.">mode &lt; median &lt; mean</div>
+      <div class="dq-card" data-answer="positive skew" data-why="The mean is pulled towards the tail; on a positive skew that tail is the high end, so the mean sits above the mode.">Most people score low, yet the mean is higher than the mode.</div>
+      <div class="dq-card" data-answer="negative skew" data-why="Negative skew: an easy test or a high-aptitude sample. Scores bunch on the right, with a tail on the left, the negative (low) end of the axis.">An easy test: most students score high, a few score very low.</div>
+      <div class="dq-card" data-answer="negative skew" data-why="Negative skew: the low scores in the left tail drag the mean below the mode, while the median stays in the middle.">mean &lt; median &lt; mode</div>
+      <div class="dq-card" data-answer="negative skew" data-why="Mean lowest, mode highest: the tail is at the low end, which is a negative skew.">Mean 19, median 22, mode 24.</div>
+    </div>
+    <div class="dq-zones">
+      <div class="dq-zone" data-accept="normal"><h5>Normal</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="positive skew"><h5>Positive skew</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="negative skew"><h5>Negative skew</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
   </div>
 </section>
 
@@ -587,6 +815,44 @@ body.dark .f-base { background: transparent; color: #475569; }
       <li><strong>Name, then justify.</strong> "Negative skew" alone is one mark; the second mark comes from evidence: where the scores bunch, where the tail is, or the mode > median > mean ordering.</li>
       <li><strong>Use all three averages as a diagnostic.</strong> If the question gives you mean, median and mode, their order tells you the shape before you look at any graph: mean lowest → negative skew; mean highest → positive skew; all equal → normal.</li>
     </ul>
+  </div>
+  <h3 id="s7-ev">📌 Evidence Card（证据速查：形状、规则、两种偏态）</h3>
+<p>这一页没有具名实验，考点是<strong>分布的形状、68 与 95 两条规则、偏态的命名与平均数的站位</strong>。下表按课本 Ch.5 pp.51–53 的页序排好：Source 一列给页码，Result 一列给定义或结论，最右一列是限制或用法。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Distribution</strong> (Book 1, p.51)</td><td>The overall frequency of the values in a data set; with larger samples the shape can show trends a small sample hides.</td><td>The shape averages throw away</td><td>Needs a large sample to be seen</td></tr>
+<tr><td><strong>Normal distribution</strong> (Book 1, p.52)</td><td>A symmetric bell curve: the mean, median and mode align at the mid-point, and the tails never meet the horizontal axis.</td><td>The predictable shape</td><td>Not every measurement is normally distributed</td></tr>
+<tr><td><strong>68% and 95% rules</strong> (Book 1, p.52)</td><td>68% of the population falls between ±1σ of the mid-point, and 95% between ±2σ.</td><td>Turning a mean and an SD into a range</td><td>The SD must be calculated on the raw scores</td></tr>
+<tr><td><strong>Worked example</strong> (Book 1, p.52)</td><td>Mean, median and mode 7 with σ = 2.8: 68% score between 4.2 and 9.8, and 95% between 1.4 and 12.6.</td><td>The rule applied to real scores</td><td>An estimate from the curve, not a headcount</td></tr>
+<tr><td><strong>Positive skew</strong> (Book 1, p.53)</td><td>A difficult test or a low-aptitude sample: scores bunch on the left with a tail on the right, and the mean is higher than the mode.</td><td>Naming a skew by its tail</td><td>The mean no longer describes the typical score</td></tr>
+<tr><td><strong>Negative skew</strong> (Book 1, p.53)</td><td>An easy test or a high-aptitude sample: scores bunch on the right with a tail on the left, and the mean is lower than the mode.</td><td>Naming a skew by its tail</td><td>The mean is dragged down by the few low scores</td></tr>
+<tr><td><strong>Placing the averages</strong> (Book 1, p.53)</td><td>The median stays in the middle, the mode at the peak, the mean towards the tail: mean &lt; median &lt; mode on a negative skew, mode &lt; median &lt; mean on a positive skew.</td><td>Reading a shape from three numbers</td><td>Only the mean is moved by extreme scores</td></tr>
+<tr><td><strong>Whale mnemonic</strong> (Book 1, p.53)</td><td>Draw a face on the curve: a whale swimming towards the vertical axis is coming home, so positive; swimming away is leaving, so negative.</td><td>Remembering which skew is which</td><td>A memory aid, not an explanation</td></tr>
+</table>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the mean that says 19</h4>
+    <p>Read the three averages in order: the <strong>mean (19)</strong> is the lowest and the <strong>mode (24)</strong> the highest, with the median at 22 between them. That order says the tail sits at the low (left) end, so the distribution is a <strong>negative skew</strong> &mdash; exactly what the description said: scores bunched at the high end with a long tail stretching left. The few very low scores in the tail pull the mean down, because the mean uses every score; the median (a position) and the mode (a frequency count) do not move with the tail. So the head of department was reading the one average the tail distorts: the median of 22 and the mode of 24 describe the typical student far better. Had the same test been extremely difficult, the tail would have moved to the right, the order would have flipped to mode &lt; median &lt; mean, and the shape would have been a positive skew.</p>
+    <p style="margin-top:8px"><strong>Reflect before the Checkpoint:</strong> sketch the curve for a test you have taken. Where is the peak, which way does the tail go, and which average would you quote to the class?</p>
+  </div>
+
+  <h3 id="s7-recap">If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · Shape and the normal curve</h4>
+      <p><strong>Distribution:</strong> the overall frequency of every value; it carries the shape that a mean and an SD throw away. <strong>Normal:</strong> symmetric bell, mean = median = mode at the mid-point, tails never touch the axis.</p>
+      <p><strong>68% / 95%:</strong> ±1σ holds 68% and ±2σ holds 95%. With mean 7 and σ 2.8 that is 4.2 to 9.8 and 1.4 to 12.6.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · Skew: name it by the tail</h4>
+      <p><strong>Positive skew:</strong> hard test or low aptitude; scores bunch left, tail right, mean &gt; mode. <strong>Negative skew:</strong> easy test or high aptitude; scores bunch right, tail left, mean &lt; mode.</p>
+      <p>The mean is the only average the tail drags; the median stays in the middle and the mode stays at the peak.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>C · Placing the averages and the exam</h4>
+      <p><strong>Placement:</strong> median in the middle, mode at the peak, mean towards the tail. Negative: mean &lt; median &lt; mode. Positive: mode &lt; median &lt; mean.</p>
+      <p><strong>Exam:</strong> name the skew, then justify it with the bunching, the tail, or the order of the three averages &mdash; and quote the median when the mean is distorted.</p>
+    </div>
   </div>
 </section>
 
@@ -791,6 +1057,173 @@ body.dark .f-base { background: transparent; color: #475569; }
   muR.addEventListener('input', draw);
   sdR.addEventListener('input', draw);
   draw();
+})();
+</script>
+<script>
+/* 1.2.7: s0 predict feedback */
+(function () {
+  var why = [
+    '不是算错。平均数低于大多数人的分数，恰恰是偏态的典型信号：极少数离群值参与平均，就能把平均数拽向自己那一端。',
+    '对。平均数用上了每一个分数，那几个极低分把结果拉下来；中位数只看排队后的位置，众数只看出现次数，这两个都不受尾巴影响。',
+    '中位数不是「永远比平均数高」。正态分布里三者相等；正偏态里中位数比平均数低。谁更高，取决于尾巴在哪一端。'
+  ];
+  window.scAns = function (btn) {
+    var box = btn.closest('.sc-predict');
+    if (!box) { return; }
+    var opts = box.querySelectorAll('.q-option');
+    var ok = btn.getAttribute('data-ok') === '1';
+    var idx = Array.prototype.indexOf.call(opts, btn);
+    for (var i = 0; i < opts.length; i++) { opts[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var res = box.querySelector('.xp-result');
+    if (!res) { return; }
+    res.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + why[idx] + '</p>';
+    res.classList.add('show');
+  };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
+  });
 })();
 </script>
 </body>
