@@ -228,6 +228,104 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 .objectives li { margin: 4px 0; font-size: .92em; }
 body.dark .objectives { background: linear-gradient(135deg, rgba(22,163,74,.10), rgba(34,197,94,.06)); border-left-color: #22c55e; }
 body.dark .objectives h4 { color: #4ade80; }
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.section[id] { scroll-margin-top: 78px; }
+@media(max-width:600px){
+  .section[id] { scroll-margin-top: 104px; }
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .45rem .7rem; }
+  .nav-breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .nav-pill { font-size: .74em; padding: .32rem .7rem; }
+  .nav-btn { padding: .28rem .5rem; font-size: .8em; }
+  .nav-controls { gap: .3rem; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  table th, table td { font-size: .84em; padding: 9px 10px; }
+}
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+/* TB-KIT v2: s0 Start Here scenario layer */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
 </style></head>
 <body>
 <div class="container">
@@ -257,6 +355,7 @@ body.dark .objectives h4 { color: #4ade80; }
         <div class="sb-header-sub">Minority Influence</div>
       </div>
       <ul class="sb-list">
+        <li class="sb-item"><a href="#s0">Start Here: Half a Portion</a></li>
         <li class="sb-group-label">Before we start</li>
         <li class="sb-item"><a href="#s1">1. Getting Started</a></li>
         <li class="sb-item"><a href="#s2">2. Two Directions of Influence</a></li>
@@ -312,13 +411,99 @@ body.dark .objectives h4 { color: #4ade80; }
 <div class="objectives">
   <h4>Learning Objectives 学习目标</h4>
   <ul class="tight">
-    <li>Explain how minorities change majorities: consistency, commitment and flexibility.</li>
-    <li>Describe the snowball effect, the augmentation principle and social cryptoamnesia.</li>
-    <li>Apply the three factors to real social-change examples.</li>
+    <li>Explain how minorities change majorities: behavioural style, consistency and flexibility.</li>
+    <li>Describe conversion and the gradual shift in majority opinion.</li>
+    <li>Apply consistency and flexibility to real social-change examples.</li>
     <li>Evaluate minority influence explanations with evidence.</li>
-    <li>Contrast minority influence with majority (majority-type) conformity.</li>
+    <li>Contrast minority influence with majority influence.</li>
   </ul>
 </div>
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: Half a Portion</h2>
+
+  <div class="sc-item"><span class="sc-tag">Background</span>First week of term, four classmates start a campaign in the canteen: ask for half a portion, and go back for more if you are still hungry. Nobody joins them. Someone posts an eye-roll sticker in the class group. They do not stop. Every class meeting they show the same three photos of rice scraped into the bin and make the same point. By half term they are allowed to try one serving window. By the end of term, half the year group asks for half a portion, and most say they believe the waste matters.</div>
+  <div class="sc-item"><span class="sc-tag">Your role</span>You were one of the people who thought it was a fuss. Nobody punished you, nobody persuaded you, and no teacher made you change your mind. Your job is to explain how four people with no power moved the whole group.</div>
+  <div class="sc-item"><span class="sc-tag">The task</span>This page supplies the names. Moscovici (1976) argues that minorities lack power in numbers, so their influence must come from their behavioural style: consistency, the same viewpoint held over time, plus flexibility, a willingness to negotiate. The influence travels through informational social influence and ends in internalisation, and the slow change is called conversion. Two named studies carry the evidence: Moscovici et al. (1969) on colour judgements, and Nemeth and Brilmayer (1987) on a mock jury.</div>
+  <div class="sc-item"><span class="sc-tag">Your goal</span>Commit to a guess below before you read on. By the end you should be able to explain the theory in four steps and match each study to the half of the style it supports.</div>
+
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>四个同学没有人数、没有权力，也从来没有惩罚过谁。按 Moscovici 的说法，他们最可能靠什么让全班改主意？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="scAns(this)">他们私下一直在施压，只是别人没看见</button>
+      <button class="q-option" data-ok="1" onclick="scAns(this)">他们每次说同一件事，而且愿意商量具体怎么做</button>
+      <button class="q-option" data-ok="0" onclick="scAns(this)">他们的说法一开始就得到了老师的支持</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：如果这四个人只在第一次班会上讲了一次，后来再也不提，结果会不一样吗？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">会。少数派的第一个条件是一致性（consistency）：同一立场反复出现，多数派才会开始怀疑自己原本的立场。Moscovici et al. (1969) 的颜色判断任务里，坚持同一答案的少数派影响最大。课本那句「没有持续一致的立场被建立并维持，这样的改变不可能发生」，讲的就是这一步。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：再想一步：如果他们拒绝任何修改，坚持「必须全部禁掉一次性餐盒」，结果会怎样？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">不妥协的少数派会被看成偏激，观点连人一起被否定；愿意听、愿意谈的少数派才会被认真考虑，这就是灵活性（flexibility）。Nemeth and Brilmayer (1987) 的模拟陪审团里，72 名男学生面对一个可协商的赔偿方案，比面对一个不妥协的方案更容易被说服。所以少数派要同时做到：目标坚定，路线灵活。</div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看少数派影响怎样通过信息性社会影响通向内化，再看两个研究分别证明了什么，最后把这些证据整理成评价题的素材。</p>
+  </div>
+  <h3 id="s0-map">The whole page in one picture</h3>
+  <div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of minority influence: Moscovici 1976 definition (reject the majority norms and move towards the minority), behavioural style (consistency and flexibility), the channel (informational social influence leading to internalisation, and gradual change as conversion); the evidence from Moscovici et al. 1969 colour perception task with a consistent minority, and Nemeth and Brilmayer 1987 mock jury with 72 male students where a negotiated offer beat an uncompromising one; the audience (individual differences, culture, social identity theory and ingroup) and the limits (artificial tasks, the tension between consistency and flexibility, and conversion being slow and hard to test)">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">MINORITY INFLUENCE ON ONE PAGE · Moscovici (1976)</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · MOSCOVICI (1976) · STYLE</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">No numbers, so style does the work</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">The definition</text>
+    <text x="26" y="100.1" font-size="8.2" fill="#334155">Reject the majority’s norms; move</text>
+    <text x="26" y="112.5" font-size="8.2" fill="#334155">towards the minority’s view.</text>
+    <text x="26" y="124.9" font-size="8.7" fill="#0f172a" font-weight="700">Behavioural style</text>
+    <text x="26" y="138.5" font-size="8.2" fill="#334155">Consistency: same message, over time,</text>
+    <text x="26" y="150.9" font-size="8.2" fill="#334155">by every member.</text>
+    <text x="26" y="163.3" font-size="8.2" fill="#334155">Flexibility: listen and negotiate;</text>
+    <text x="26" y="175.70000000000002" font-size="8.2" fill="#334155">a rigid minority looks extreme.</text>
+    <text x="26" y="188.10000000000002" font-size="8.7" fill="#0f172a" font-weight="700">The channel</text>
+    <text x="26" y="201.70000000000002" font-size="8.2" fill="#334155">ISI → internalisation; gradual</text>
+    <text x="26" y="214.10000000000002" font-size="8.2" fill="#334155">change is conversion.</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · THE EVIDENCE · TWO STUDIES</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Two studies, two halves of style</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Moscovici et al. (1969)</text>
+    <text x="246" y="100.1" font-size="8.2" fill="#334155">Colour perception task; the minority</text>
+    <text x="246" y="112.5" font-size="8.2" fill="#334155">gave wrong answers.</text>
+    <text x="246" y="124.9" font-size="8.2" fill="#334155">A consistent minority swayed the</text>
+    <text x="246" y="137.3" font-size="8.2" fill="#334155">majority most: consistency.</text>
+    <text x="246" y="149.70000000000002" font-size="8.7" fill="#0f172a" font-weight="700">Nemeth and Brilmayer (1987)</text>
+    <text x="246" y="163.3" font-size="8.2" fill="#334155">Mock jury: 72 male students judged</text>
+    <text x="246" y="175.70000000000002" font-size="8.2" fill="#334155">a ski-accident compensation claim.</text>
+    <text x="246" y="188.10000000000002" font-size="8.2" fill="#334155">A negotiated offer beat an</text>
+    <text x="246" y="200.50000000000003" font-size="8.2" fill="#334155">uncompromising one: flexibility.</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · AUDIENCE AND LIMITS</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Who is swayed, and what goes wrong</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">The audience</text>
+    <text x="466" y="100.1" font-size="8.2" fill="#334155">Individual differences and culture:</text>
+    <text x="466" y="112.5" font-size="8.2" fill="#334155">some people are easier to sway.</text>
+    <text x="466" y="124.9" font-size="8.2" fill="#334155">Social identity theory: we listen</text>
+    <text x="466" y="137.3" font-size="8.2" fill="#334155">to a minority in our ingroup.</text>
+    <text x="466" y="149.70000000000002" font-size="8.7" fill="#0f172a" font-weight="700">The limits</text>
+    <text x="466" y="163.3" font-size="8.2" fill="#334155">Artificial tasks: slides, mock jury;</text>
+    <text x="466" y="175.70000000000002" font-size="8.2" fill="#334155">hard to generalise to decades.</text>
+    <text x="466" y="188.10000000000002" font-size="8.2" fill="#334155">Consistency vs flexibility tension.</text>
+    <text x="466" y="200.50000000000003" font-size="8.2" fill="#334155">Conversion is slow, hard to test.</text>
+  </svg>
+  <div class="figure-caption"><span class="fig-num">Figure 1.1.6 · Overview</span> — Three columns that answer three questions. A: how can a minority with no numbers win? (behavioural style, and the channel it travels through). B: what evidence backs each half of the style? (the colour task and the mock jury). C: who listens, and what limits the claim? (the audience and the three weaknesses of the evidence).</div>
+  </div>
+</section>
+
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
   <h2>1. Getting Started</h2>
@@ -412,13 +597,14 @@ body.dark .objectives h4 { color: #4ade80; }
       <text x="580" y="158" text-anchor="middle" font-family="Arial" font-size="11" fill="#475569">the many</text>
       <text x="505" y="232" text-anchor="middle" font-family="Arial" font-size="11.5" fill="#9a3412">change is created</text>
     </svg>
+    <div class="figure-caption"><span class="fig-num">Figure 1.1.6 · A</span> — two directions of influence. Majority influence presses the individual into the group and keeps order; minority influence pulls the group towards the few and creates change.</div>
   </div>
 
   <div class="cn-note">
     <strong>中文理解：两个箭头，两个结果</strong><br>
     左图：<strong>多数 → 个人</strong>，大家把你「压」进来，维持秩序（Asch 讲的就是这个）。<br>
     右图：<strong>少数 → 多数</strong>，几个人把整个群体「拉」过去，产生变化（本章讲的就是这个）。<br>
-    考试如果问「minority influence 和 majority influence 有什么不同」，先答方向，再答机制（人多 vs 行为风格）。
+    考试如果问「少数派影响和多数派影响有什么不同」，先答方向，再答机制（人多还是行为风格）。
   </div>
 </section>
 
@@ -531,7 +717,7 @@ body.dark .objectives h4 { color: #4ade80; }
     <strong>中文理解：重复本身就是说服力</strong><br>
     第一次听到有人说「要回收」，你觉得多事；第十次、第一百次听到不同的人说同样的话，你就会开始想「是不是真有问题」。<br>
     <strong>consistency 的本质：把「一个奇怪的想法」重复成「一个值得认真对待的想法」。</strong><br>
-    注意 dedication 一词：投入/坚持也常和 consistency 一起考：既相同又坚持，缺一不可。
+    注意 dedication（投入与坚持）也常与一致性一起考：既相同又坚持，缺一不可。
   </div>
 </section>
 
@@ -584,6 +770,7 @@ body.dark .objectives h4 { color: #4ade80; }
 
       <text x="340" y="258" text-anchor="middle" font-family="Arial" font-size="11.5" fill="#475569">Consistent on the goal — flexible about the route</text>
     </svg>
+    <div class="figure-caption"><span class="fig-num">Figure 1.1.6 · B</span> — the same message in two styles. A rigid minority is judged extreme and its message is dismissed; a flexible minority is judged reasonable and its message is considered.</div>
   </div>
 
   <div class="green-box">
@@ -640,6 +827,7 @@ body.dark .objectives h4 { color: #4ade80; }
       <circle cx="560" cy="146" r="6" fill="#ea580c"/>
       <text x="560" y="212" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#9a3412">accepted — internalised</text>
     </svg>
+    <div class="figure-caption"><span class="fig-num">Figure 1.1.6 · C</span> — conversion as a slow slide: majority opinion moves step by step towards the minority viewpoint, and the last stage is internalisation.</div>
   </div>
 
   <p>That final stage matters most. When the two lines meet, the majority hasn't just copied a behaviour — the <strong>belief itself has moved</strong>. That is why the endpoint of minority influence is internalisation, and why changes it produces tend to <strong>stick</strong> even when the original campaigners are long gone.</p>
@@ -647,7 +835,7 @@ body.dark .objectives h4 { color: #4ade80; }
   <div class="cn-note">
     <strong>中文理解：温水式的改变</strong><br>
     conversion（转化）的关键词是 <strong>gradual（渐进）</strong>：从「这想法好怪」→「好像也有点道理」→「他们是对的」。<br>
-    类比烧水：温度一格一格爬升，某个时刻突然沸腾。社会观念的变化也是这样，看起来「突然」，背后一直是 minorities 在持续加热。
+    类比烧水：温度一格一格爬升，某个时刻突然沸腾。社会观念的变化也是这样，看起来「突然」，背后一直是少数派在持续加热。
   </div>
 </section>
 
@@ -685,6 +873,25 @@ body.dark .objectives h4 { color: #4ade80; }
     <strong>中文理解：把「理论」套到「新闻」上</strong><br>
     考试若要求举例说明 minority influence，四个现成例子任选：<strong>feminism、civil rights、right to education、environmental change</strong>。<br>
     答题公式：<em>"This change could not have occurred without a consistent viewpoint being established and maintained."</em>，一句话同时覆盖 consistency + dedication 两个考点。
+  </div>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Which half of the behavioural style is this?</p>
+    <p class="dq-sub">Drag each card onto consistency or flexibility. Ask one question first: is the group holding the goal, or bending the route?</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="consistency" data-why="The same message at every meeting, for a month: consistency is the same viewpoint held over time.">The same three photos at every class meeting for a month.</div>
+      <div class="dq-card" data-answer="flexibility" data-why="They kept the goal but negotiated the route: flexibility makes the majority see them as reasonable.">The group accepts a trial at one serving window instead of a total ban.</div>
+      <div class="dq-card" data-answer="consistency" data-why="Moscovici et al. (1969): the consistent minority that never changed its wrong answer swayed the majority most.">Moscovici et al. (1969): a minority that never changed its wrong answer.</div>
+      <div class="dq-card" data-answer="flexibility" data-why="Nemeth and Brilmayer (1987): the negotiated compensation offer was more effective than an uncompromising one.">Nemeth and Brilmayer (1987): the negotiated compensation offer.</div>
+      <div class="dq-card" data-answer="consistency" data-why="A campaign that keeps one demand for ten years shows the same viewpoint maintained over time.">Campaigners keep the same demand for ten years.</div>
+      <div class="dq-card" data-answer="flexibility" data-why="Willing to listen and adjust the plan: flexibility, as change is negotiated.">The minority agrees to a smaller first step and will review it.</div>
+    </div>
+    <div class="dq-zones">
+      <div class="dq-zone" data-accept="consistency"><h5>Consistency</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="flexibility"><h5>Flexibility</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
   </div>
 </section>
 
@@ -758,7 +965,7 @@ body.dark .objectives h4 { color: #4ade80; }
     <strong>中文理解：两个实验各管一半理论</strong><br>
     <strong>Moscovici (1969)</strong>：颜色任务 → 证明 <strong>consistency</strong> 有效。<br>
     <strong>Nemeth &amp; Brilmayer (1987)</strong>：模拟陪审团 → 证明 <strong>flexibility</strong>（会谈判）比死顶更有效。<br>
-    两个一起记，evaluation 就有两个现成的 named study 可写。
+    两个一起记，评价题就有两个现成的具名研究可写。
   </div>
 </section>
 
@@ -973,6 +1180,43 @@ body.dark .objectives h4 { color: #4ade80; }
       <p><strong>AO3.</strong> The campaign displays exactly this style: the students keep raising the same arguments (consistency) yet negotiate practical steps such as smaller portions (flexibility), and the outcome — most students privately believing waste matters — is internalisation, not mere compliance. This fits Moscovici et al. (1969), where a consistent minority swayed a majority's colour-perception judgements, and Nemeth and Brilmayer (1987), where a negotiated offer was more effective than an uncompromising one. However, both studies used artificial tasks, so caution is needed when applying them to a year-long real campaign; and acceptance also depends on the audience — students may comply because the campaigners are part of their ingroup, so individual differences and culture, not style alone, helped the minority succeed.</p>
     </div>
   </div>
+  <h3 id="s16-ev">📌 Evidence Card（证据速查：理论、两个研究与评价）</h3>
+<p>评价题拿分靠三样：<strong>谁做的（名字 + 年份）、看到了什么（数字或结论）、它支撑或推翻哪个概念</strong>。这一页只有两个具名研究，但每个都要能说清它证明的是行为风格的哪一半。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Moscovici (1976)</strong></td><td>Minorities lack power in numbers, so their influence is explained by behavioural style: consistent conviction in their views, supported by flexibility.</td><td>The theory of minority influence</td><td>A framework; the audience also matters</td></tr>
+<tr><td><strong>Moscovici (1976)</strong> &#8212; the channel</td><td>Minority influence comes from informational social influence and results in internalisation of the new belief.</td><td>ISI &#8594; internalisation, not mere compliance</td><td>Majority pressure usually buys compliance (NSI) instead</td></tr>
+<tr><td><strong>Moscovici et al. (1969)</strong></td><td>Colour perception judgement task: a minority giving wrong answers swayed the majority, particularly when the minority was consistent.</td><td>Consistency: consistent conviction moves a majority</td><td>A laboratory task; the full procedure is in 1.3.1</td></tr>
+<tr><td><strong>Nemeth &amp; Brilmayer (1987)</strong></td><td>Mock jury, 72 male students deciding ski-accident compensation: a consistent, uncompromising offer was less effective than a negotiated one.</td><td>Flexibility: negotiating beats rigidity</td><td>An artificial task with male students only</td></tr>
+<tr><td><strong>Social identity theory</strong> &#8212; the ingroup</td><td>We are more likely to identify with a minority if they form part of our ingroup.</td><td>The audience: who is willing to listen</td><td>Individual differences and culture also moderate the effect</td></tr>
+<tr><td><strong>Social change examples</strong></td><td>Feminism, civil rights, the right to education and environmental change all began with a consistent viewpoint held by dedicated minority individuals.</td><td>Consistency and dedication in real movements</td><td>Illustrations of the theory, not experimental evidence</td></tr>
+</table>
+
+  <div class="green-box">
+    <h4>Close the loop: back to half a portion</h4>
+    <p>Four classmates with no authority moved the whole year group, and <strong>Moscovici (1976)</strong> explains how. They had no numbers, so the influence had to come from their <strong>behavioural style</strong>: the same three photos and the same point at every meeting is <strong>consistency</strong>, and accepting a trial at one serving window is <strong>flexibility</strong>. Because nobody was afraid of them, the message travelled through <strong>informational social influence</strong> and ended in <strong>internalisation</strong>: students said they believed the waste matters, not just that they queued differently. The shift took a term, which is <strong>conversion</strong>. <strong>Moscovici et al. (1969)</strong> supports the consistency half, since a consistent minority swayed a colour judgement task, and <strong>Nemeth and Brilmayer (1987)</strong> supports the flexibility half, since a negotiated offer beat an uncompromising one. The limits are the ones the evidence carries: artificial tasks, an audience that may or may not identify with the minority, and a process too slow for one experiment to capture.</p>
+    <p style="margin-top:8px"><strong>Reflect before the Checkpoint:</strong> think of a group you belong to where one or two people keep raising the same issue. What would make you start taking them seriously, and what would make you dismiss them?</p>
+  </div>
+
+  <h3 id="s16-recap">If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · The theory (Moscovici, 1976)</h4>
+      <p><strong>Definition:</strong> people reject the established norms of the majority and move towards the minority.</p>
+      <p><strong>Style:</strong> consistency (same viewpoint, over time, all members) plus flexibility (listen and negotiate; a rigid minority looks extreme).</p>
+      <p><strong>Channel:</strong> ISI &#8594; internalisation; the slow shift is conversion.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · The evidence</h4>
+      <p><strong>Moscovici et al. (1969):</strong> colour perception task; a consistent minority giving wrong answers swayed the majority &mdash; supports consistency.</p>
+      <p><strong>Nemeth and Brilmayer (1987):</strong> mock jury, 72 male students, ski-accident compensation; a negotiated offer beat an uncompromising one &mdash; supports flexibility.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>C · Audience and limits</h4>
+      <p><strong>Audience:</strong> individual differences and culture; social identity theory says we identify with a minority in our ingroup.</p>
+      <p><strong>Limits:</strong> artificial tasks (colour slides, mock jury), consistency and flexibility pull against each other, and conversion is too slow to test in one session.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 17 ============ -->
@@ -998,6 +1242,7 @@ body.dark .objectives h4 { color: #4ade80; }
 <div class="footer-note">1.1.6 Minority influence (Moscovici, 1976) · Social Psychology (Topic A) · previous: <a href="../1.1.5-research-into-conformity/">← 1.1.5 Research into conformity (Asch)</a> · next: <a href="../1.1.7-factors-affecting-conformity/">1.1.7 Factors affecting conformity and minority influence →</a></div>
 
   </main>
+</div>
 </div>
 
 <button id="btt" class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -1111,6 +1356,173 @@ body.dark .objectives h4 { color: #4ade80; }
   window.addEventListener('scroll', function () {
     if (!btt) { return; }
     if (window.scrollY > 400) { btt.classList.add('show'); } else { btt.classList.remove('show'); }
+  });
+})();
+</script>
+<script>
+/* 1.1.6: s0 predict feedback */
+(function () {
+  var why = [
+    '这一页的两个研究都排除了惩罚：颜色判断和模拟陪审团里，少数派能用的只有自己的说法和姿态。',
+    '对。同一立场反复出现（consistency），又愿意谈细节（flexibility），这是行为风格的两个关键。',
+    '老师的支持是后来的事：先有持续一致的立场，才换来被认真对待；课本强调的正是少数派没有权威时怎么办。'
+  ];
+  window.scAns = function (btn) {
+    var box = btn.closest('.sc-predict');
+    if (!box) { return; }
+    var opts = box.querySelectorAll('.q-option');
+    var ok = btn.getAttribute('data-ok') === '1';
+    var idx = Array.prototype.indexOf.call(opts, btn);
+    for (var i = 0; i < opts.length; i++) { opts[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var res = box.querySelector('.xp-result');
+    if (!res) { return; }
+    res.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + why[idx] + '</p>';
+    res.classList.add('show');
+  };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
   });
 })();
 </script>
