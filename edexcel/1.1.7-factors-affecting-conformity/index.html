@@ -228,6 +228,104 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 .objectives li { margin: 4px 0; font-size: .92em; }
 body.dark .objectives { background: linear-gradient(135deg, rgba(22,163,74,.10), rgba(34,197,94,.06)); border-left-color: #22c55e; }
 body.dark .objectives h4 { color: #4ade80; }
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.section[id] { scroll-margin-top: 78px; }
+@media(max-width:600px){
+  .section[id] { scroll-margin-top: 104px; }
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .45rem .7rem; }
+  .nav-breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .nav-pill { font-size: .74em; padding: .32rem .7rem; }
+  .nav-btn { padding: .28rem .5rem; font-size: .8em; }
+  .nav-controls { gap: .3rem; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  table th, table td { font-size: .84em; padding: 9px 10px; }
+}
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+/* TB-KIT v2: s0 Start Here scenario layer */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
 </style></head>
 <body>
 <div class="container">
@@ -257,6 +355,7 @@ body.dark .objectives h4 { color: #4ade80; }
         <div class="sb-header-sub">Factors Affecting Conformity</div>
       </div>
       <ul class="sb-list">
+        <li class="sb-item"><a href="#s0">Start Here: One Screenshot, Three Reactions</a></li>
         <li class="sb-group-label">Before we start</li>
         <li class="sb-item"><a href="#s1">1. Getting Started</a></li>
         <li class="sb-item"><a href="#s2">2. Three Lenses</a></li>
@@ -321,11 +420,99 @@ body.dark .objectives h4 { color: #4ade80; }
     <li>Apply the factors to a scenario and predict whether conformity rises or falls.</li>
   </ul>
 </div>
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: One Screenshot, Three Reactions</h2>
+
+  <div class="sc-item"><span class="sc-tag">Background</span>Friday night, someone posts a screenshot in the class group: no school on Monday. Within half an hour more than thirty people have forwarded it. Your cousin checks the school calendar, sees mid-term exams next week and does not forward it. Your deskmate forwards it, then messages you privately: I don&rsquo;t really believe it either, but everyone is sending it. Your cousin&rsquo;s school abroad met the same kind of rumour last year: the students asked the teacher first, and nobody passed it on.</div>
+  <div class="sc-item"><span class="sc-tag">Your role</span>One message, three reactions. Your job is to give each reaction a name and to say which lens it belongs to: the person, the situation, or the culture.</div>
+  <div class="sc-item"><span class="sc-tag">The task</span>This page splits the factors into three drawers. Person: locus of control and desire for control, plus low self-esteem, need for approval, anxiety and insecurity. Situation: size of the majority and of the minority, unity of the majority, ambiguity, and the status or credibility of the source. Culture: the cross-cultural scoreboard, Berry (1967) on two subsistence cultures, and Smith and Bond (1996) on 133 studies in 17 countries. Each drawer has named evidence.</div>
+  <div class="sc-item"><span class="sc-tag">Your goal</span>Commit to a guess below before you read on. By the end you should be able to take any factor, name its drawer, and give one study and one number for it.</div>
+
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>同桌明明不信那条消息，还是转发了。用这一页的三层滤镜，最该用哪一层解释他？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="scAns(this)">他的控制点：他相信自己能控制结果</button>
+      <button class="q-option" data-ok="1" onclick="scAns(this)">情境：三十个人都在转，规模和一致性给了他压力</button>
+      <button class="q-option" data-ok="0" onclick="scAns(this)">文化：他来自集体主义文化</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：表姐没转，表哥那边的同学也没转。他们的差别可能在哪一层？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">表姐的差别在个人层：她信「结果由我自己查清楚」，这就是内控（internal locus of control），这类人较少受规范性社会影响。表哥那边的差别在文化层：集体主义文化强调合作与相互依赖，规范必须遵守；个人主义文化更容忍不同意见。Berry (1967) 用农耕与狩猎两种生计文化解释了这条链，Smith and Bond (1996) 用 133 项研究、17 个国家做了总结。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：再想一步：如果那条消息只有一个人转，同桌还会转吗？如果转发的人里有一位他很信任的学长呢？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">两问都在情境层。多数派一团结，从众就高：Asch 的变式里多数派一破裂，从众率从 33% 掉到 5.5%。来源的可信度同样算数：地位、声誉、专业性都会放大影响力，学长就是高可信度来源。顺带记住一句：少数派规模的研究结论不一（research is mixed），Avtgis (1998) 的元分析也说证据混杂。</div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看个人层的两个控制，再看情境层的四个因素，最后看文化层的三组证据和整页的评价。</p>
+  </div>
+  <h3 id="s0-map">The whole page in one picture</h3>
+  <div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of factors affecting conformity and minority influence in three lenses: person (locus of control internal and external, evidence from Biondo 1971, Ritchie and Phares 1969 and Avtgis 1998 meta-analysis; desire for control Burger and Cooper 1979 and Burger 1987 cartoon rating study; low self-esteem, need for social approval, anxiety, insecurity), situation (size of majority optimal at three, minority size research mixed, unity of the majority 33 percent to 5.5 percent, ambiguity leading to informational social influence, source status and credibility such as Greta Thunberg), and culture (cross-cultural replications Neto 1995, Whittaker and Meade 1967, Chandra 1973, Timaeus 1968, Milgram 1961, Perrin and Spencer 1980, Triandis 1988; Berry 1967 Temne and Inuit; Smith and Bond 1996 meta-analysis of 133 studies in 17 countries)">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">FACTORS AFFECTING CONFORMITY ON ONE PAGE · person, situation, culture</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · LENS 1 · THE PERSON</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">What you bring into the room</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Locus of control</text>
+    <text x="26" y="100.1" font-size="8.2" fill="#334155">Internal: my actions decide; resists.</text>
+    <text x="26" y="112.5" font-size="8.2" fill="#334155">External: luck and others decide;</text>
+    <text x="26" y="124.9" font-size="8.2" fill="#334155">relies on opinions, conforms more.</text>
+    <text x="26" y="137.3" font-size="8.7" fill="#0f172a" font-weight="700">Desire for control</text>
+    <text x="26" y="150.9" font-size="8.2" fill="#334155">High: assertive, resists (Burger 1987:</text>
+    <text x="26" y="163.3" font-size="8.2" fill="#334155">55 students, cartoons, 3 confederates).</text>
+    <text x="26" y="175.70000000000002" font-size="8.2" fill="#334155">Evidence: Biondo (1971), Ritchie &</text>
+    <text x="26" y="188.10000000000002" font-size="8.2" fill="#334155">Phares (1969), Avtgis (1998): mixed.</text>
+    <text x="26" y="200.50000000000003" font-size="8.2" fill="#334155">Other: low self-esteem, approval,</text>
+    <text x="26" y="212.90000000000003" font-size="8.2" fill="#334155">anxiety, insecurity.</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · LENS 2 · THE SITUATION</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">What the room contains</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Size</text>
+    <text x="246" y="100.1" font-size="8.2" fill="#334155">Majority: three is optimal, more adds</text>
+    <text x="246" y="112.5" font-size="8.2" fill="#334155">nothing. Minority: research is mixed.</text>
+    <text x="246" y="124.9" font-size="8.7" fill="#0f172a" font-weight="700">Unity</text>
+    <text x="246" y="138.5" font-size="8.2" fill="#334155">Broken majority: conformity fell</text>
+    <text x="246" y="150.9" font-size="8.2" fill="#334155">from 33% to 5.5%.</text>
+    <text x="246" y="163.3" font-size="8.7" fill="#0f172a" font-weight="700">Ambiguity and the source</text>
+    <text x="246" y="176.9" font-size="8.2" fill="#334155">Unclear task: ISI, a more</text>
+    <text x="246" y="189.3" font-size="8.2" fill="#334155">persistent change.</text>
+    <text x="246" y="201.70000000000002" font-size="8.2" fill="#334155">High status or credibility: Greta</text>
+    <text x="246" y="214.10000000000002" font-size="8.2" fill="#334155">Thunberg; environmental policy.</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · LENS 3 · THE CULTURE</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Where the room sits</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">The scoreboard</text>
+    <text x="466" y="100.1" font-size="8.2" fill="#334155">Higher: Neto (1995), Zimbabwe, Norway,</text>
+    <text x="466" y="112.5" font-size="8.2" fill="#334155">Fiji 36% (Chandra). Lower: Germany,</text>
+    <text x="466" y="124.9" font-size="8.2" fill="#334155">England, Japan to strangers.</text>
+    <text x="466" y="137.3" font-size="8.7" fill="#0f172a" font-weight="700">Berry (1967) and Smith & Bond (1996)</text>
+    <text x="466" y="150.9" font-size="8.2" fill="#334155">Temne farmers conformed more than</text>
+    <text x="466" y="163.3" font-size="8.2" fill="#334155">Inuit hunter-gatherers: cooperation</text>
+    <text x="466" y="175.70000000000002" font-size="8.2" fill="#334155">instilled by how food is produced.</text>
+    <text x="466" y="188.10000000000002" font-size="8.2" fill="#334155">133 studies, 17 countries: collectivistic</text>
+    <text x="466" y="200.50000000000003" font-size="8.2" fill="#334155">conform more. But many variables act,</text>
+    <text x="466" y="212.90000000000003" font-size="8.2" fill="#334155">so the exact influence stays unknown.</text>
+  </svg>
+  <div class="figure-caption"><span class="fig-num">Figure 1.1.7 · Overview</span> — Three lenses, one page. A: the person — two beliefs and motivations that change how much you yield. B: the situation — four features of the room that raise or lower conformity. C: the culture — the cross-cultural scoreboard, Berry’s two subsistence cultures, and the 133-study meta-analysis.</div>
+  </div>
+</section>
+
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
   <h2>1. Getting Started</h2>
 
-  <p>In Asch's baseline study, about <strong>three in four participants went along with the wrong answer at least once</strong>; one in four never did. Some people caved in minutes; others held out from the first trial.</p>
+  <p>In Asch's baseline study, <strong>some participants conformed in almost every trial and some never conformed at all</strong>. Some people caved in minutes; others held out from the first trial.</p>
 
   <p>Stop and think about what that means. The <strong>situation was identical</strong> for everyone — same room, same task, the same seven confederates. So the difference between those who yielded and those who resisted has to come from <strong>something the situation didn't contain</strong>: the person. Their personality. What they believe about who controls their life.</p>
 
@@ -384,8 +571,28 @@ body.dark .objectives h4 { color: #4ade80; }
     <strong>中文理解：三个抽屉，各放各的</strong><br>
     <strong>人</strong>：控制点（locus of control）与控制欲（desire for control），再加上低自尊、需要被认可、焦虑和不安；<br>
     <strong>情境</strong>：多数派/少数派规模、多数派是否团结、情境是否模糊，以及信息来源的地位与可信度；<br>
-    <strong>文化</strong>：集体主义 vs 个人主义、Berry 的农耕 vs 狩猎。<br>
+    <strong>文化</strong>：集体主义还是个人主义、Berry 的农耕还是狩猎。<br>
     答题时先判断题目问的是哪个抽屉，再从对应抽屉里拿证据，不会乱。
+  </div>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Which lens does each factor belong to?</p>
+    <p class="dq-sub">Drag each card onto the person, the situation or the culture. Ask one question first: is this about who you are, where you are, or where you grew up?</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="person" data-why="Locus of control is a belief you bring into the room: internals feel less pressure and resist normative social influence.">An internal locus of control: less pressure from others.</div>
+      <div class="dq-card" data-answer="situation" data-why="Unity of the majority is a feature of the room: one dissenter cut conformity from 33% to 5.5%.">A broken majority: conformity falls from 33% to 5.5%.</div>
+      <div class="dq-card" data-answer="culture" data-why="Berry (1967): the crop-farming Temne conformed more than the hunter-gatherer Inuit because food production demanded cooperation.">Temne farmers conform more than Inuit hunters (Berry, 1967).</div>
+      <div class="dq-card" data-answer="person" data-why="Desire for control is a motivation: Burger (1987) found high desire-for-control students conformed less.">High desire for control: assertive and resistant (Burger, 1987).</div>
+      <div class="dq-card" data-answer="situation" data-why="Source credibility is a feature of the situation: status, reputation and expertise raise influence for majorities and minorities alike.">A credible source: Greta Thunberg on environmental policy.</div>
+      <div class="dq-card" data-answer="culture" data-why="Smith and Bond (1996) meta-analysed 133 Asch-type studies in 17 countries: collectivistic countries conformed more.">133 studies, 17 countries: collectivistic countries conform more.</div>
+    </div>
+    <div class="dq-zones">
+      <div class="dq-zone" data-accept="person"><h5>The person</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="situation"><h5>The situation</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="culture"><h5>The culture</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
   </div>
 </section>
 
@@ -435,6 +642,7 @@ body.dark .objectives h4 { color: #4ade80; }
       <text x="90"  y="212" font-family="Arial" font-size="11" fill="#166534">less pressure to fit in · resists group norms</text>
       <text x="620" y="212" text-anchor="end" font-family="Arial" font-size="11" fill="#991b1b">relies on others' opinions · conforms more</text>
     </svg>
+    <div class="figure-caption"><span class="fig-num">Figure 1.1.7 · A</span> — locus of control on one spectrum. Moving from internal to external, susceptibility to normative social influence rises: internals feel less pressure to fit in, externals rely on other people’s opinions.</div>
   </div>
 
   <div class="cn-note">
@@ -650,6 +858,7 @@ body.dark .objectives h4 { color: #4ade80; }
       <text x="340" y="112" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" fill="#475569">conformity</text>
       <text x="340" y="130" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" fill="#475569">× 1/6</text>
     </svg>
+    <div class="figure-caption"><span class="fig-num">Figure 1.1.7 · B</span> — unity of the majority. With a united majority 33% conformed; one dissenter broke the majority and conformity fell to 5.5%, about one sixth.</div>
   </div>
 
   <p>Why such a collapse? A united majority says <em>"everyone agrees, so you must be wrong."</em> A broken majority says <em>"reasonable people can disagree."</em> The social cost of disagreeing suddenly drops — the participant is no longer alone against the world, they are one of two.</p>
@@ -735,7 +944,7 @@ body.dark .objectives h4 { color: #4ade80; }
     <div class="cell"><strong>Less conforming than Americans</strong>.</div>
 
     <div class="mv">Milgram (1961)</div>
-    <div class="cell">Norwegians (and French)</div>
+    <div class="cell">Norwegians</div>
     <div class="cell"><strong>Higher conformity in Norwegians</strong>.</div>
 
     <div class="mv">Perrin &amp; Spencer (1980)</div>
@@ -824,6 +1033,7 @@ body.dark .objectives h4 { color: #4ade80; }
       <line x1="316" y1="120" x2="364" y2="120" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#sbAr)"/>
       <text x="340" y="212" text-anchor="middle" font-family="Arial" font-size="11.5" fill="#475569">one direction of difference — but many variables shape it</text>
     </svg>
+    <div class="figure-caption"><span class="fig-num">Figure 1.1.7 · C</span> — Smith and Bond (1996): collectivistic cultures emphasise cooperation and interdependence and conform more; individualistic cultures nurture independence and tolerate dissent, and conform less.</div>
   </div>
 
   <div class="blue-box">
@@ -865,7 +1075,7 @@ body.dark .objectives h4 { color: #4ade80; }
 
   <div class="cn-note">
     <strong>中文理解：AO3 的两把刀</strong><br>
-    这页的 evaluation 有两把最锋利的刀：<br>
+    这一页的评价部分有两把最锋利的刀：<br>
     ① <strong>"evidence in this area is mixed"</strong>（LOC、少数派规模都是）→ 任何「某因素导致从众」的说法都要加条件；<br>
     ② <strong>"the exact influence of socio-cultural factors cannot be determined"</strong>（变量太多）→ 文化结论只能谈趋势，不能下断言。<br>
     优势面就写「三层证据 + 三视角互补」。
@@ -990,6 +1200,53 @@ body.dark .objectives h4 { color: #4ade80; }
       <p><strong>Cultural factor — Chi's observation.</strong> The cousin's school may sit in a more collectivistic culture, which emphasises group cooperation and interdependence, so social norms are expected to be adhered to. Smith and Bond (1996) found in a meta-analysis of 133 Asch-type studies across 17 countries that collectivistic countries show higher conformity than individualistic ones — though the exact influence of socio-cultural factors cannot be determined, as many variables are at work.</p>
     </div>
   </div>
+  <h3 id="s16-ev">📌 Evidence Card（证据速查：三层滤镜与所有具名研究）</h3>
+<p>这一页的 2 分题只问一句：一个因素加一句机制。评价题则需要<strong>名字 + 年份 + 结果 + 它支撑哪个概念</strong>。下表按三层排好，最右一列是限制，一起记。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Biondo et al. (1971)</strong></td><td>Students with an external locus of control were more influenced by overt attempts to persuade attitude change; internals reacted against overt influence and ignored subtle influence.</td><td>Locus of control: externals conform more</td><td>One early experiment on persuasion</td></tr>
+<tr><td><strong>Ritchie &amp; Phares (1969)</strong></td><td>Externals were more persuaded by communication from a source of high prestige than internals were.</td><td>Locus of control and source prestige</td><td>An experiment on persuasion, not conformity</td></tr>
+<tr><td><strong>Avtgis (1998)</strong></td><td>Meta-analysis: most research showed higher external locus of control went with more conformity, but the evidence is mixed and depends on the type and source of persuasion.</td><td>The general trend, with a caution</td><td>Mixed evidence; context-dependent</td></tr>
+<tr><td><strong>Burger &amp; Cooper (1979)</strong></td><td>Proposed desire for control as a motivation: high = assertive, decisive, leadership; low = passive and influenced by others.</td><td>Desire for control: an individual difference</td><td>A concept, not a test of conformity</td></tr>
+<tr><td><strong>Burger (1987)</strong></td><td>55 students in groups of four rated cartoon funniness (1&#8211;100) publicly after three confederates: high desire for control conformed less.</td><td>Desire for control reduces conformity</td><td>Laboratory task; students only</td></tr>
+<tr><td><strong>Asch</strong> &#8212; majority size and unity</td><td>A majority of three was optimal and larger numbers added nothing; a broken majority cut conformity from 33% to 5.5%.</td><td>Size and unity of the majority</td><td>From Asch's own laboratory variations</td></tr>
+<tr><td><strong>Neto (1995)</strong></td><td>Female Portuguese university students conformed at a higher rate than Asch found.</td><td>Cross-cultural replication: higher</td><td>One sample, one country</td></tr>
+<tr><td><strong>Whittaker &amp; Meade (1967)</strong></td><td>Brazilian students showed similar conformity to Asch; Zimbabweans showed greater conformity.</td><td>Cross-cultural replication: similar and higher</td><td>Two samples, one direction each</td></tr>
+<tr><td><strong>Chandra (1973)</strong></td><td>Native Fijians were more conforming than Indians; the Fijians displayed 36%, comparable to Asch's American students.</td><td>Cross-cultural replication: higher</td><td>Two groups within one country</td></tr>
+<tr><td><strong>Timaeus (1968)</strong></td><td>German students were less conforming than Americans.</td><td>Cross-cultural replication: lower</td><td>One sample</td></tr>
+<tr><td><strong>Milgram (1961)</strong></td><td>Higher conformity in Norwegians.</td><td>Cross-cultural replication: higher</td><td>One sample</td></tr>
+<tr><td><strong>Perrin &amp; Spencer (1980)</strong></td><td>A virtual absence of conformity in England.</td><td>Asch's effect is not universal</td><td>One sample; a different decade</td></tr>
+<tr><td><strong>Triandis et al. (1988)</strong></td><td>Japanese students reported conforming less than US students in general, but conformed more to fellow students than to strangers.</td><td>Ingroup and outgroup: the audience matters</td><td>Self-report, not observed conformity</td></tr>
+<tr><td><strong>Berry (1967)</strong></td><td>Using an adaptation of Asch's line study, the crop-farming Temne showed higher conformity than the hunter-gatherer Canadian Inuit.</td><td>Subsistence culture shapes conformity</td><td>Two cultures; many variables differ</td></tr>
+<tr><td><strong>Smith &amp; Bond (1996)</strong></td><td>Meta-analysis of 133 Asch-type studies across 17 countries: collectivistic countries tended to show higher conformity.</td><td>Collectivism and conformity</td><td>Many variables; the exact influence cannot be determined</td></tr>
+</table>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the screenshot</h4>
+    <p>One screenshot, three reactions, three drawers. Your cousin checked the calendar herself and refused to forward: that is the <strong>person</strong> lens &mdash; an internal locus of control, the belief that outcomes depend on her own actions, so she feels less pressure to fit in (<strong>Biondo et al., 1971</strong>; <strong>Avtgis, 1998</strong>). Your deskmate did not believe the message and forwarded it anyway: that is the <strong>situation</strong> lens &mdash; a large, united majority and a broken majority would have changed everything, since conformity fell from 33% to 5.5% when one person dissented. Your cousin&rsquo;s school abroad is the <strong>culture</strong> lens: collectivistic cultures emphasise cooperation and interdependence and conform more, individualistic cultures tolerate dissent &mdash; the pattern <strong>Berry (1967)</strong> traced to how a culture gets its food and <strong>Smith and Bond (1996)</strong> found across 133 studies in 17 countries. The caution travels with it: the evidence is mixed, and because many variables influence conformity, the exact influence of socio-cultural factors cannot be determined.</p>
+    <p style="margin-top:8px"><strong>Reflect before the Checkpoint:</strong> think of the last rumour you did not pass on. Was it because of who you are, who was watching, or what your school taught you to do?</p>
+  </div>
+
+  <h3 id="s16-recap">If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · The person</h4>
+      <p><strong>Locus of control:</strong> internal resists, external conforms (<strong>Biondo et al., 1971</strong>; <strong>Ritchie &amp; Phares, 1969</strong>; <strong>Avtgis, 1998</strong> &mdash; mixed).</p>
+      <p><strong>Desire for control:</strong> high desire resists (<strong>Burger &amp; Cooper, 1979</strong>; <strong>Burger, 1987</strong>: 55 students, cartoons, three confederates).</p>
+      <p><strong>Also:</strong> low self-esteem, need for social approval, anxiety, insecurity.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · The situation</h4>
+      <p><strong>Size:</strong> majority of three is optimal, more adds nothing; minority size research is mixed.</p>
+      <p><strong>Unity:</strong> broken majority cut conformity from 33% to 5.5%.</p>
+      <p><strong>Ambiguity:</strong> unclear tasks conform for information (ISI, more persistent). <strong>Source:</strong> status and credibility raise influence (Greta Thunberg; environmental policy).</p>
+    </div>
+    <div class="compare-card red">
+      <h4>C · The culture</h4>
+      <p><strong>Scoreboard:</strong> higher in Portugal (<strong>Neto, 1995</strong>), Zimbabwe (<strong>Whittaker &amp; Meade, 1967</strong>), Fiji 36% (<strong>Chandra, 1973</strong>), Norway (<strong>Milgram, 1961</strong>); lower in Germany (<strong>Timaeus, 1968</strong>) and England (<strong>Perrin &amp; Spencer, 1980</strong>).</p>
+      <p><strong>Berry (1967):</strong> Temne farmers conformed more than Inuit hunters. <strong>Smith and Bond (1996):</strong> 133 studies, 17 countries, collectivistic conform more &mdash; but many variables act.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 17 ============ -->
@@ -1015,6 +1272,7 @@ body.dark .objectives h4 { color: #4ade80; }
 <div class="footer-note">1.1.7 Factors affecting conformity and minority influence · Social Psychology (Topic A) · previous: <a href="../1.1.6-minority-influence/">← 1.1.6 Minority influence</a> · next: <a href="../1.2.1-questionnaires-and-interviews/">1.2.1 Questionnaires and interviews →</a></div>
 
   </main>
+</div>
 </div>
 
 <button id="btt" class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -1139,6 +1397,173 @@ body.dark .objectives h4 { color: #4ade80; }
   window.addEventListener('scroll', function () {
     if (!btt) { return; }
     if (window.scrollY > 400) { btt.classList.add('show'); } else { btt.classList.remove('show'); }
+  });
+})();
+</script>
+<script>
+/* 1.1.7: s0 predict feedback */
+(function () {
+  var why = [
+    '控制点讲的是一个人相信结果由自己还是由外界决定。同桌的问题不在信念，而在眼前这一屏的三十个人。',
+    '对。他信的不是消息，是人群：群体规模与多数一致都是情境层的因素。',
+    '文化层解释的是群体之间「谁更容易从众」的差异；他一个人的反应，先看眼前的情境。'
+  ];
+  window.scAns = function (btn) {
+    var box = btn.closest('.sc-predict');
+    if (!box) { return; }
+    var opts = box.querySelectorAll('.q-option');
+    var ok = btn.getAttribute('data-ok') === '1';
+    var idx = Array.prototype.indexOf.call(opts, btn);
+    for (var i = 0; i < opts.length; i++) { opts[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var res = box.querySelector('.xp-result');
+    if (!res) { return; }
+    res.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + why[idx] + '</p>';
+    res.classList.add('show');
+  };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
   });
 })();
 </script>
