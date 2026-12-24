@@ -244,6 +244,122 @@ body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
 body.dark .f-mid { background: #78350f; color: #fde68a; }
 body.dark .f-low { background: #1e293b; color: #94a3b8; }
 body.dark .f-base { background: transparent; color: #475569; }
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.section[id] { scroll-margin-top: 78px; }
+@media(max-width:600px){
+  .section[id] { scroll-margin-top: 104px; }
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .45rem .7rem; }
+  .nav-breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .nav-pill { font-size: .74em; padding: .32rem .7rem; }
+  .nav-btn { padding: .28rem .5rem; font-size: .8em; }
+  .nav-controls { gap: .3rem; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  table th, table td { font-size: .84em; padding: 9px 10px; }
+  .mat2x2 { grid-template-columns: 92px minmax(0,1fr) minmax(0,1fr); }
+  .mat2x2 .mh, .mat2x2 .mv, .mat2x2 .cell { min-width: 0; }
+}
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+/* TB-KIT v2: s0 Start Here scenario layer */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+/* ==== TA-FREQ badges: exam frequency in the sidebar ==== */
+.sb-legend { padding: 7px 14px 7px; font-size: .58em; line-height: 1.5; color: #94a3b8; background: #fff; border-bottom: 1px solid #e2e8f0; }
+.sb-item a { display: flex; align-items: flex-start; gap: 6px; }
+.sb-t { flex: 1 1 auto; min-width: 0; }
+.sb-freq { flex: 0 0 auto; font-size: .88em; font-weight: 700; padding: 1px 5px; border-radius: 5px; margin-top: 1px; letter-spacing: 0; }
+.f-hot { background: #fee2e2; color: #b91c1c; }
+.f-mid { background: #fef3c7; color: #b45309; }
+.f-low { background: #f1f5f9; color: #64748b; }
+.f-base { background: transparent; color: #cbd5e1; }
+.sb-group-label { display: flex; align-items: center; gap: 5px; }
+.sb-group-label .sb-t { flex: 1 1 auto; min-width: 0; }
+body.dark .sb-legend { background: #16213e; color: #64748b; border-bottom-color: #334155; }
+body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
+body.dark .f-mid { background: #78350f; color: #fde68a; }
+body.dark .f-low { background: #1e293b; color: #94a3b8; }
+body.dark .f-base { background: transparent; color: #475569; }
 </style></head>
 <body>
 <div class="container">
@@ -273,6 +389,7 @@ body.dark .f-base { background: transparent; color: #475569; }
       </div>
       <div class="sb-legend">数字 = 7 套 Paper 1 真题（2023.06–2026.06）里考过该节的套数</div>
       <ul class="sb-list">
+        <li class="sb-item"><a href="#s0"><span class="sb-t">Start Here: Who Copies the Crowd?</span><span class="sb-freq f-base">0/7</span></a></li>
         <li class="sb-group-label"><span class="sb-t">Before we start</span><span class="sb-freq f-low">1/7</span></li>
         <li class="sb-item"><a href="#s1"><span class="sb-t">1. Getting Started</span><span class="sb-freq f-base">0/7</span></a></li>
         <li class="sb-item"><a href="#s2"><span class="sb-t">2. Why Compare Species?</span><span class="sb-freq f-base">0/7</span></a></li>
@@ -337,6 +454,95 @@ body.dark .f-base { background: transparent; color: #475569; }
     <li>Justify what the study adds to the explanation of conformity.</li>
   </ul>
 </div>
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: Who Copies the Crowd?</h2>
+
+  <div class="sc-item"><span class="sc-tag">Background</span>A box with three coloured sections sits in front of you, a hole on top of each and a reward waiting at the bottom. You learn that one colour pays, until you get it right eight times out of ten. Then you are moved two metres away and watch three peers you know: each one drops a ball into a different colour, twice, and gets a reward every time. After six demonstrations you are brought back and given three balls, one at a time. This time every hole pays, whichever you choose. The same box is put in front of two-year-old children, chimpanzees and orangutans.</div>
+  <div class="sc-item"><span class="sc-tag">Your role</span>You are the participant. You learned your own hole alone, and the majority you just watched used a different one.</div>
+  <div class="sc-item"><span class="sc-tag">The task</span>This page follows the study in the order an exam answer needs: why species are compared at all, the aim, the sample, the box, the three phases, the scoring rule, Table 6.3, the conclusion, then evaluation and application.</div>
+  <div class="sc-item"><span class="sc-tag">Your goal</span>Commit to a guess below before you read on. By the end you should be able to quote 12 of 18, 10 of 12 and 8 of 12, explain why every hole paying makes the switch pure social influence, and say what the cross-species design adds.</div>
+
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>测试阶段三个洞都出奖励。孩子改按同伴的洞，是因为同伴的洞奖励更好吗？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="scAns(this)">是：孩子发现同伴的洞奖励更好，才换过去的</button>
+      <button class="q-option" data-ok="1" onclick="scAns(this)">不是：三个洞都出奖励，换了也不多拿，换本身就是从众</button>
+      <button class="q-option" data-ok="0" onclick="scAns(this)">不是：孩子原来那个洞后来坏掉了</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：为什么第一阶段一定要练到 8/10 才算学会，才让进入下一阶段？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">8/10 是学习标准（learning criterion）：只有证明被试已经独立掌握了「自己的洞」，后面换不换才算数。没有这条标准，换洞可能只是因为本来就没学会，从众就无从谈起。这也正是研究目的里「个体自己学会」（individually acquired）的意思。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：球只在参与者看着的时候才递给示范者，没看就重演一遍。这个细节堵住了什么解释？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">堵住「没看见，所以没跟着换」。六次示范（三个示范者各两次）都被确认看进眼里，孩子如果还守着自己的洞，就不能拿没注意来解释；猿类一直不换，也不是因为没看见。注意力因此成了一个被控制的变量。</div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看为什么要拿猿类来比，再看 18 个孩子和 24 只猿的样本、三格盒子与三个阶段，然后看 Table 6.3 的 12/6、2/10、2/8 与结论，最后用评价和应用收口。</p>
+  </div>
+  <h3 id="s0-map">The whole page in one picture</h3>
+  <div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of Haun et al. 2014 in three panels. Panel A: the box and the sample. A box with three coloured sections, the middle one shorter, a hole on top of each and a reward at the bottom; placed on the ground for children and attached to steel mesh for apes. Sample: 18 children, nine male and nine female, mean 28 months; 12 chimpanzees, seven female and five male, mean 121 months; 12 orangutans, six male and six female, mean 102 months. Rewards: chocolate drops for children, peanuts for apes. Panel B: three phases and one score. Phase one, learn: one colour pays, criterion eight out of ten. Phase two, watch: two metres away, three familiar conspecific peers each demonstrate the other colour twice, six demonstrations, only while the participant is looking. Phase three, choose: after 30 seconds, three balls one at a time, all rewarded; coded as switch, stay or other response. Score: switch minus stay, from minus three to plus three; positive means conformity. Panel C: results, verdict and evaluation. Table 6.3: children 12 switch, 6 stay, 0 other, conforming in over half of trials; chimpanzees 2, 10, 0; orangutans 2, 8, 2. Conclusion: children adjusted to the peer majority, the apes did not; peer conformity shows early in human development. Weaknesses: artificial task, captive primates, individual variation, no lasting effect tested. Strengths: standardised procedures, causal control, familiar peers. Application: peers promote litter picking, turning off appliances and cutting electricity use.">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">HAUN ET AL. (2014) ON ONE PAGE · box, three phases, verdict</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · THE BOX AND THE SAMPLE</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">One box, three species</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">The box</text>
+    <text x="26" y="100.1" font-size="8.0" fill="#334155">Three coloured sections; middle one shorter.</text>
+    <text x="26" y="112.3" font-size="8.0" fill="#334155">A hole on top of each; reward at the bottom.</text>
+    <text x="26" y="124.5" font-size="8.0" fill="#334155">Children: on the ground. Apes: on steel mesh.</text>
+    <text x="26" y="136.7" font-size="8.7" fill="#0f172a" font-weight="700">The sample</text>
+    <text x="26" y="150.29999999999998" font-size="8.0" fill="#334155">18 children (9m, 9f), mean 28 months.</text>
+    <text x="26" y="162.49999999999997" font-size="8.0" fill="#334155">12 chimpanzees (7f, 5m), mean 121 months.</text>
+    <text x="26" y="174.69999999999996" font-size="8.0" fill="#334155">12 orangutans (6m, 6f), mean 102 months.</text>
+    <text x="26" y="186.89999999999995" font-size="8.7" fill="#0f172a" font-weight="700">Rewards</text>
+    <text x="26" y="200.49999999999994" font-size="8.0" fill="#334155">Chocolate drops for children; peanuts for apes.</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · THREE PHASES, ONE SCORE</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Learn, watch, choose</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Phase 1: learn</text>
+    <text x="246" y="100.1" font-size="8.0" fill="#334155">One colour pays; criterion 8 out of 10.</text>
+    <text x="246" y="112.3" font-size="8.7" fill="#0f172a" font-weight="700">Phase 2: watch</text>
+    <text x="246" y="125.89999999999999" font-size="8.0" fill="#334155">Two metres away; three familiar peers.</text>
+    <text x="246" y="138.1" font-size="8.0" fill="#334155">Each demonstrates the other colour twice:</text>
+    <text x="246" y="150.29999999999998" font-size="8.0" fill="#334155">six demonstrations, only while looking.</text>
+    <text x="246" y="162.49999999999997" font-size="8.7" fill="#0f172a" font-weight="700">Phase 3: choose</text>
+    <text x="246" y="176.09999999999997" font-size="8.0" fill="#334155">After 30 seconds, three balls, all rewarded.</text>
+    <text x="246" y="188.29999999999995" font-size="8.0" fill="#334155">Coded as switch, stay or other response.</text>
+    <text x="246" y="200.49999999999994" font-size="8.7" fill="#0f172a" font-weight="700">Score</text>
+    <text x="246" y="214.09999999999994" font-size="8.0" fill="#334155">Switch minus stay: −3 to +3.</text>
+    <text x="246" y="226.29999999999993" font-size="8.0" fill="#334155">Positive = conformity; negative = none.</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · RESULTS, VERDICT, EVALUATION</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Who copied the crowd</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Table 6.3 (switch / stay / other)</text>
+    <text x="466" y="100.1" font-size="8.0" fill="#334155">Children 12/6/0; over half of trials.</text>
+    <text x="466" y="112.3" font-size="8.0" fill="#334155">Chimps 2/10/0; orangutans 2/8/2.</text>
+    <text x="466" y="124.5" font-size="8.7" fill="#0f172a" font-weight="700">Conclusion</text>
+    <text x="466" y="138.1" font-size="8.0" fill="#334155">Children adjusted to peers; the apes did not.</text>
+    <text x="466" y="150.29999999999998" font-size="8.0" fill="#334155">Peer conformity shows early in development.</text>
+    <text x="466" y="162.49999999999997" font-size="8.7" fill="#0f172a" font-weight="700">Evaluation and application</text>
+    <text x="466" y="176.09999999999997" font-size="8.0" fill="#334155">Weaknesses: artificial task, captive apes,</text>
+    <text x="466" y="188.29999999999995" font-size="8.0" fill="#334155">individual variation, no lasting effect tested.</text>
+    <text x="466" y="200.49999999999994" font-size="8.0" fill="#334155">Strengths: standardised, causal, familiar.</text>
+    <text x="466" y="212.69999999999993" font-size="8.0" fill="#334155">Application: peers promote litter picking,</text>
+    <text x="466" y="224.89999999999992" font-size="8.0" fill="#334155">turning off appliances, cutting electricity.</text>
+  </svg>
+  <div class="figure-caption"><span class="fig-num">Figure 1.3.4 · Overview</span> — Haun et al. (2014) on one page. A: one box, three species. B: learn, watch, choose — and the switch-minus-stay score. C: who copied the crowd, what it means, and what limits it.</div>
+  </div>
+</section>
+
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
   <h2>1. Getting Started</h2>
@@ -452,7 +658,7 @@ body.dark .f-base { background: transparent; color: #475569; }
       <text x="70" y="28" font-size="11.5" font-weight="700" fill="#334155">The box</text>
       <text x="680" y="28" font-size="10.5" fill="#94a3b8" text-anchor="end">ground for children · steel mesh for primates</text>
     </svg>
-    <div class="figure-caption">Figure 1 — Three coloured sections, one active trigger, a reward waiting at the bottom of the correct one.</div>
+    <div class="figure-caption"><span class="fig-num">Figure 1.3.4 · A</span> — The box: three coloured sections, the middle one shorter, a hole on top of each and a reward waiting at the bottom of the active one; on the ground for children, attached to the steel mesh for primates, with chocolate drops or peanuts as the reward.</div>
   </div>
 
   <div class="cn-note">
@@ -553,6 +759,29 @@ body.dark .f-base { background: transparent; color: #475569; }
     switch 减 stay：换的次数多，得正数，说明跟着大多数人走；守的次数多，得负数，说明守着自己学会的办法。<br>
     三个球，两种主要选择的差值落在 −3 到 +3 之间。负数、正数，方向一目了然，不需要复杂的统计。
   </div>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Which phase of the study does each card describe?</p>
+    <p class="dq-sub">Drag each card onto phase one, phase two, phase three or the score. Ask one question first: is the card about learning the box, watching the peers, making the choice, or counting it up?</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="phase1" data-why="Phase one, learn: the ball goes into any hole, but only one colour dispenses a reward, and learning is measured as eight out of ten.">Drop the ball into any section until only one colour pays, to a criterion of 8 out of 10.</div>
+      <div class="dq-card" data-answer="phase1" data-why="Phase one: the strategy is learned alone, before any peer appears, which is what individually acquired means.">The strategy is learned alone, before any peer appears: individually acquired.</div>
+      <div class="dq-card" data-answer="phase2" data-why="Phase two, watch: three familiar conspecific demonstrators each place the ball in another colour twice, six demonstrations in total.">Three familiar conspecific demonstrators each place the ball in another colour twice.</div>
+      <div class="dq-card" data-answer="phase2" data-why="Phase two: the ball is handed over only while the participant is looking, and the trial is repeated if attention drifts.">The ball is handed over only while the participant is watching; missed trials are repeated.</div>
+      <div class="dq-card" data-answer="phase3" data-why="Phase three, choose: after 30 seconds, three balls one at a time, and every hole rewards the choice.">After 30 seconds, three balls one at a time; every hole rewards the choice.</div>
+      <div class="dq-card" data-answer="phase3" data-why="Phase three: choices were video recorded and coded by two independent observers as switch, stay or other response.">Choices are video recorded and coded as switch, stay or other response.</div>
+      <div class="dq-card" data-answer="score" data-why="The score: switch responses minus stay responses; −3 is total loyalty to the learned strategy, +3 is total conformity.">Switch responses minus stay responses; −3 is total loyalty, +3 is total conformity.</div>
+      <div class="dq-card" data-answer="score" data-why="The score: a positive number demonstrates conformity, a negative number demonstrates no conformity.">A positive number means conformity; a negative number means none.</div>
+    </div>
+    <div class="dq-zones dq-four">
+      <div class="dq-zone" data-accept="phase1"><h5>Phase 1: learn</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="phase2"><h5>Phase 2: watch</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="phase3"><h5>Phase 3: choose</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="score"><h5>The score</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
+  </div>
 </section>
 
 <!-- ============ 10 ============ -->
@@ -608,7 +837,7 @@ body.dark .f-base { background: transparent; color: #475569; }
       <rect x="240" y="258" width="12" height="12" rx="2" fill="#fdba74"/>
       <text x="258" y="268" font-size="10.5" fill="#475569">stay with their own preference</text>
     </svg>
-    <div class="figure-caption">Figure 2 — Table 6.3 as a picture. Children dominate the "switch" column; the apes dominate the "stay" column.</div>
+    <div class="figure-caption"><span class="fig-num">Figure 1.3.4 · B</span> — Table 6.3 as a picture: children 12 switch and 6 stay, chimpanzees 2 switch and 10 stay, orangutans 2 switch and 8 stay. Children dominate the "switch" column; the apes dominate the "stay" column.</div>
   </div>
 
   <ul>
@@ -816,6 +1045,50 @@ body.dark .f-base { background: transparent; color: #475569; }
     <button class="xp-btn" onclick="revealAns('lab3')">Reveal model answer</button>
     <div class="answer-box" id="lab3"><p>Conformity was tested with an artificial task: watching a conspecific place a ball in a hole for a reward is not a typical everyday activity. The behaviour change was demonstrated only under contrived conditions, so the findings may not reflect how people conform to peers in everyday situations such as the playground, limiting the ecological validity of the conclusions.</p></div>
   </div>
+  <h3 id="s17-ev">📌 Evidence Card（证据速查：三格盒子、三个阶段、三组数字）</h3>
+<p>这一页是选项研究（option study），考题只出一般性内容：aim、sample、procedure、results、conclusion，加上强弱项与改进。下表按课本 Ch.6 pp.67–70 的页序排好，最右一列是限制或用法。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Aim</strong> (Book 1, p.67)</td><td>To investigate human and non-human animals&rsquo; tendencies to adjust their behaviour to a majority of peers in a similar situation: specifically, whether two-year-old children and primates (chimpanzees and orangutans) would adjust an individually acquired strategy after exposure to a majority using an equally effective but different strategy.</td><td>The aim in one sentence</td><td>Individually acquired and equally effective carry the marks</td></tr>
+<tr><td><strong>Sample</strong> (Book 1, p.67)</td><td>18 two-year-old children (nine male, nine female), mean age 28 months; 12 chimpanzees (seven female, five male), mean age 121 months; 12 orangutans (six male, six female), mean age 102 months.</td><td>Who was tested</td><td>Three groups, one task</td></tr>
+<tr><td><strong>The box</strong> (Book 1, p.67)</td><td>A box with three differently coloured sections arranged horizontally: the two outer sections of equal height, the middle one shorter; each section top had a hole. On the ground for children, attached to the outside of a steel mesh observation room for primates; peanuts for primates, chocolate drops for children.</td><td>The apparatus</td><td>Researchers controlled which hole was active</td></tr>
+<tr><td><strong>Phase one: learn</strong> (Book 1, p.67)</td><td>A ball would go into any hole, but only one dispensed a reward; participants dropped balls until they learned which colour paid; learning was measured as dropping the ball into the correct section eight out of ten times.</td><td>The learning criterion</td><td>Proves the strategy was individually acquired</td></tr>
+<tr><td><strong>Phase two: watch</strong> (Book 1, pp.67&ndash;68)</td><td>Taken two metres from the box to watch three familiar conspecific peers (demonstrators) interact one at a time; demonstrators were trained to prefer a different colour section; the first did it twice and the procedure was repeated for the other two, producing a majority of six demonstrations; the ball was handed over only while the participant was looking, and trials were repeated if attention drifted; afterwards the demonstrators stayed able to see the participant.</td><td>The majority demonstration</td><td>Attention was controlled</td></tr>
+<tr><td><strong>Phase three: choose</strong> (Book 1, p.68)</td><td>After 30 seconds, participants were given three balls one at a time and could place each in a hole of their choice; all three choices were rewarded regardless of hole; choices were video recorded and coded by two independent observers as switch, stay or other response.</td><td>The test</td><td>All holes pay, so switching is pure social influence</td></tr>
+<tr><td><strong>Scoring</strong> (Book 1, p.68)</td><td>&lsquo;Stay&rsquo; responses were subtracted from &lsquo;switch&rsquo; responses: &minus;3 meant the preferred response every time, +3 meant matching the peer majority every time; negative scores demonstrated no conformity, positive scores demonstrated conformity.</td><td>How conformity was measured</td><td>One number per participant, &minus;3 to +3</td></tr>
+<tr><td><strong>Table 6.3</strong> (Book 1, p.68)</td><td>Children (n = 18): 12 switch, 6 stay, 0 other. Chimpanzees (n = 12): 2 switch, 10 stay, 0 other. Orangutans (n = 12): 2 switch, 8 stay, 2 other.</td><td>The raw counts</td><td>Learn 12/6, 2/10 and 2/8/2</td></tr>
+<tr><td><strong>Results</strong> (Book 1, p.68)</td><td>Children, but not primates, were more likely to change from an initial preferred strategy to that of their peers; further analysis showed children conformed in over half of trials, while primates almost exclusively stayed with their preferred choice.</td><td>Who conformed</td><td>Children only</td></tr>
+<tr><td><strong>Conclusion</strong> (Book 1, p.68)</td><td>In a situation where children, chimpanzees and orangutans observe a conspecific peer majority performing a different strategy from the one they learned, it was children who were more likely to adjust their behavioural strategy than primates.</td><td>Conformity is human, and early</td><td>Shows by age two</td></tr>
+<tr><td><strong>Weakness: artificial task</strong> (Book 1, p.69)</td><td>Watching a conspecific place a ball in a hole and receive a reward is not a typical everyday task, so behaviour change was demonstrated only under contrived conditions, which may not reflect conformity in everyday situations such as the playground; however, conformity was objectively measured as switch, stay or other response.</td><td>Evaluation: ecological validity</td><td>Contrived, but measured objectively</td></tr>
+<tr><td><strong>Weakness: captive primates</strong> (Book 1, p.69)</td><td>The study used captive primates, so their behaviour may not usefully reflect that of wild chimpanzees and orangutans.</td><td>Evaluation: generalisability to wild apes</td><td>Zoo apes are not wild apes</td></tr>
+<tr><td><strong>Weakness: variation and lasting effect</strong> (Book 1, p.69)</td><td>There is considerable variation in conformity between individuals, which may have influenced the findings, so they may not generalise beyond the sample; and we cannot be certain the peers had any lasting effect on behaviour change, as this was not tested.</td><td>Evaluation: individual differences and time</td><td>No follow-up test</td></tr>
+<tr><td><strong>Strength: standardised and causal</strong> (Book 1, p.69)</td><td>Highly standardised procedures and controls ensured all children and primates took part in exactly the same way, so the behaviour adjustments can be retested, and we can be sure the changes were a direct result of observing a peer demonstrating an alternative strategy.</td><td>Evaluation: reliability and cause</td><td>Same task across species</td></tr>
+<tr><td><strong>Strength: familiar peers</strong> (Book 1, p.69)</td><td>The peer was known to the participant, so the findings reflect conformity to someone familiar and not to a stranger.</td><td>Evaluation: realism of the social source</td><td>Conformity to a stranger is another matter</td></tr>
+<tr><td><strong>Application</strong> (Book 1, p.69)</td><td>Peers are a source of social influence that mediates behaviour change: peers can be used to encourage compliant behaviours such as picking up litter or turning off electrical appliances; knowing we consume more electricity than our neighbours may influence household owners to reduce energy consumption.</td><td>Application: positive behaviour change</td><td>Use peers, not instructions</td></tr>
+<tr><td><strong>Exam tip: option study</strong> (Book 1, p.70)</td><td>Only general questions are set on the option study: describing aim, sample, procedure, results and conclusions, and asking for strengths, weaknesses and improvements.</td><td>What the exam can ask</td><td>Separate the five boxes when revising</td></tr>
+</table>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the three holes</h4>
+    <p>You learned one colour to a criterion of eight out of ten, watched three familiar peers use another colour six times while you were looking, and then every hole paid. If you switched, you did what <strong>12 of 18 two-year-olds</strong> did &mdash; and what only <strong>2 of 12 chimpanzees</strong> and <strong>2 of 12 orangutans</strong> did. Because all three choices were rewarded, the switch cannot be explained by a better payoff: the only thing that changed between learning and choosing was the peer majority. That is why the design is built this way &mdash; the same box, the same three phases, the same scoring rule for every species, with the strategy individually acquired and attention checked, so the gap between children and apes is the finding rather than a side effect. Conformity to peers is not something schooling or culture installs later; it is already there at two years old.</p>
+    <p style="margin-top:8px"><strong>Reflect before the Checkpoint:</strong> if an examiner asks why the apes matter, what does their refusal to switch prove about human conformity?</p>
+  </div>
+
+  <h3 id="s17-recap">If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · Box, sample, three phases</h4>
+      <p><strong>Box:</strong> three coloured sections, middle one shorter, a hole on top, reward below. <strong>Sample:</strong> 18 children (28 months), 12 chimpanzees (121 months), 12 orangutans (102 months). <strong>Phases:</strong> learn to 8/10 &rarr; watch three familiar peers demonstrate another colour twice each &rarr; after 30 seconds choose three times, all rewarded.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · Score, results, conclusion</h4>
+      <p><strong>Score:</strong> switch minus stay, &minus;3 to +3; positive = conformity. <strong>Results:</strong> children 12 switch / 6 stay, conforming in over half of trials; chimpanzees 2 / 10; orangutans 2 / 8 (2 other). <strong>Conclusion:</strong> children adjusted to the peer majority; the apes did not.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>C · Evaluation and application</h4>
+      <p><strong>Weaknesses:</strong> artificial task, captive primates, individual variation, no lasting effect tested. <strong>Strengths:</strong> standardised procedures, causal control, familiar peers. <strong>Application:</strong> peers promote litter picking, turning off appliances and cutting electricity use.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 18 ============ -->
@@ -841,6 +1114,7 @@ body.dark .f-base { background: transparent; color: #475569; }
 <div class="footer-note">1.3.4 Contemporary Study · Haun et al. (2014) · Social Psychology · previous: <a href="../1.3.2-contemporary-study-burger-2009/">1.3.2 contemporary study: Burger (2009)</a> · next: <a href="../../index.html">back to course overview</a></div>
 
   </main>
+</div>
 </div>
 
 <button id="btt" class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -943,6 +1217,173 @@ body.dark .f-base { background: transparent; color: #475569; }
   window.addEventListener('scroll', function () {
     if (!btt) { return; }
     if (window.scrollY > 400) { btt.classList.add('show'); } else { btt.classList.remove('show'); }
+  });
+})();
+</script>
+<script>
+/* 1.3.4: s0 predict feedback */
+(function () {
+  var why = [
+    '测试阶段三个洞都出奖励，换过去不会多拿一颗巧克力。',
+    '对。三个洞都出奖励，所以换成同伴的做法没有任何实际好处，换本身只能解释成社会影响，也就是从众。',
+    '没有这种安排：三个洞都有效，奖励一样，差别只在跟不跟同伴。'
+  ];
+  window.scAns = function (btn) {
+    var box = btn.closest('.sc-predict');
+    if (!box) { return; }
+    var opts = box.querySelectorAll('.q-option');
+    var ok = btn.getAttribute('data-ok') === '1';
+    var idx = Array.prototype.indexOf.call(opts, btn);
+    for (var i = 0; i < opts.length; i++) { opts[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var res = box.querySelector('.xp-result');
+    if (!res) { return; }
+    res.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + why[idx] + '</p>';
+    res.classList.add('show');
+  };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
   });
 })();
 </script>
