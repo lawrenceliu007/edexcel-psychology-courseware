@@ -208,6 +208,141 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     body.dark .sb-item.has-child > a .sb-t::after { color: #475569; }
     body.dark .sb-item.has-child.open > a .sb-t::after { color: #f97316; }
     .section[id], .section h3[id], .section h4[id], .section div[id], .section table[id] { scroll-margin-top: 76px; }
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
+/* ev-table 抵掉全站斑马纹 */
+.ev-table tr:nth-child(even) { background: transparent; }
+body.dark .ev-table tr:nth-child(even) { background: transparent; }
+
+/* ===== TF-KIT: s0 Start Here 夹层式 + Socratic 追问 ===== */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+/* SVG 概念图固定用浅底：深色模式下保持可读 */
+.figure svg { background: #fff; border-radius: 10px; }
+body.dark .figure svg { background: #f8fafc; }
+body.dark .green-box h4 { color: #86efac; }
+body.dark .figure-caption { color: #94a3b8; }
+
+
+/* ===== TD-KIT: s0 predict options ===== */
+.sc-opts { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 4px; }
+.sc-opt { text-align: left; background: #fff; border: 1.5px solid #93c5fd; border-radius: 9px; padding: 9px 13px; font-size: .92em; color: #1e293b; cursor: pointer; line-height: 1.5; }
+.sc-opt:hover { border-color: #2563eb; background: #eff6ff; }
+.sc-opt.sc-ok { border-color: #16a34a; background: #f0fdf4; font-weight: 600; }
+.sc-opt.sc-bad { border-color: #dc2626; background: #fef2f2; }
+.sc-opt:disabled { cursor: default; }
+.sc-fb { display: none; margin-top: 10px; border-top: 1px dashed #bfdbfe; padding-top: 8px; font-size: .9em; line-height: 1.7; }
+.sc-fb.show { display: block; }
+.sc-fb p { margin: 0 0 6px; }
+.sc-fb .fb-verdict { font-weight: 700; }
+body.dark .sc-opt { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-opt:hover { border-color: #60a5fa; background: rgba(59,130,246,.12); }
+body.dark .sc-opt.sc-ok { border-color: #4ade80; background: rgba(22,163,74,.16); }
+body.dark .sc-opt.sc-bad { border-color: #f87171; background: rgba(220,38,38,.16); }
+body.dark .sc-fb { border-top-color: #334155; color: #cbd5e1; }
+.section td[id] { scroll-margin-top: 76px; }
+
 </style>
 </head>
 <body>
@@ -238,8 +373,10 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   </div>
   <div class="sb-legend">数字 = 9 套真题（2022.01–2026.01）里考过该考点的套数</div>
   <ul class="sb-list">
+        <li class="sb-item"><a href="#s0"><span class="sb-t">🔎 Start Here 开场情景</span></a></li>
         <li class="sb-item"><a href="#s1"><span class="sb-t">1 Getting Started</span></a></li>
-        <li class="sb-item"><a href="#s2"><span class="sb-t">2 Practical Map 任务地图</span></a></li>
+        <li class="sb-item has-child" data-sec="s2"><a href="#s2"><span class="sb-t">2 Practical Map 任务地图</span></a></li>
+        <li class="sb-item sb-child" data-parent="s2"><a href="#s2-map" class="sb-sub"><span class="sb-t">Overview map 总览图</span></a></li>
         <li class="sb-group"><span class="sb-t">Part 1 · Planning 计划</span><span class="sb-freq f-low">1/9</span></li>
         <li class="sb-item has-child" data-sec="s3"><a href="#s3"><span class="sb-t">3 Worked Example 范例</span></a></li>
         <li class="sb-item sb-child" data-parent="s3"><a href="#s3-link" class="sb-sub"><span class="sb-t">Link to learning theories</span></a></li>
@@ -253,12 +390,15 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
         <li class="sb-item sb-child" data-parent="s6"><a href="#s6-ctrl" class="sb-sub"><span class="sb-t">Controls 控制</span></a></li>
         <li class="sb-item sb-child" data-parent="s6"><a href="#s6-eth" class="sb-sub"><span class="sb-t">Ethics 伦理</span></a></li>
         <li class="sb-group"><span class="sb-t">Part 2 · Analysis 数据分析</span><span class="sb-freq f-low">1/9</span></li>
-        <li class="sb-item"><a href="#s7"><span class="sb-t">7 Analysing Quantitative Data 定量</span></a></li>
+        <li class="sb-item has-child" data-sec="s7"><a href="#s7"><span class="sb-t">7 Analysing Quantitative Data 定量</span></a></li>
+        <li class="sb-item sb-child" data-parent="s7"><a href="#s7-fig" class="sb-sub"><span class="sb-t">Bar graph 条形图</span></a></li>
         <li class="sb-item has-child" data-sec="s8"><a href="#s8"><span class="sb-t">8 Chi-Squared Worked Through 卡方</span></a></li>
         <li class="sb-item sb-child" data-parent="s8"><a href="#s8-s1" class="sb-sub"><span class="sb-t">Step 1 期望值</span></a></li>
         <li class="sb-item sb-child" data-parent="s8"><a href="#s8-s2" class="sb-sub"><span class="sb-t">Step 2 计算</span></a></li>
         <li class="sb-item sb-child" data-parent="s8"><a href="#s8-s3" class="sb-sub"><span class="sb-t">Step 3 自由度与临界值</span></a></li>
-        <li class="sb-item"><a href="#s9"><span class="sb-t">9 Thematic Analysis 主题分析</span></a></li>
+        <li class="sb-item sb-child" data-parent="s8"><a href="#s8-lad" class="sb-sub"><span class="sb-t">Critical values 临界值阶梯</span></a></li>
+        <li class="sb-item has-child" data-sec="s9"><a href="#s9"><span class="sb-t">9 Thematic Analysis 主题分析</span></a></li>
+        <li class="sb-item sb-child" data-parent="s9"><a href="#s9-ph" class="sb-sub"><span class="sb-t">Five phases 五阶段图</span></a></li>
         <li class="sb-item"><a href="#s10"><span class="sb-t">10 Writing Up: Conclusions 结论</span></a></li>
         <li class="sb-group"><span class="sb-t">Part 3 · Evaluation 评价</span><span class="sb-freq f-low">1/9</span></li>
         <li class="sb-item has-child" data-sec="s11"><a href="#s11"><span class="sb-t">11 Evaluating Your Investigation 评价</span></a></li>
@@ -266,12 +406,17 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
         <li class="sb-item sb-child" data-parent="s11"><a href="#s11-v2" class="sb-sub"><span class="sb-t">Validity improvements 效度改进</span></a></li>
         <li class="sb-item sb-child" data-parent="s11"><a href="#s11-rel" class="sb-sub"><span class="sb-t">Reliability 信度</span></a></li>
         <li class="sb-item sb-child" data-parent="s11"><a href="#s11-gen" class="sb-sub"><span class="sb-t">Generalisability 推广性</span></a></li>
+        <li class="sb-item sb-child" data-parent="s11"><a href="#s11-ev" class="sb-sub"><span class="sb-t">Evidence card 证据速查</span></a></li>
+        <li class="sb-item sb-child" data-parent="s11"><a href="#s11-drag" class="sb-sub"><span class="sb-t">Term sort 术语归类</span></a></li>
         <li class="sb-item"><a href="#s12"><span class="sb-t">12 Improving Your Investigation 改进</span></a></li>
         <li class="sb-group">Part 4 · Exam 应试</li>
         <li class="sb-item has-child" data-sec="s13"><a href="#s13"><span class="sb-t">13 Checkpoint</span></a></li>
-        <li class="sb-item sb-child" data-parent="s13"><a href="#s13-q" class="sb-sub"><span class="sb-t">Textbook checkpoint</span></a></li>
+        <li class="sb-item sb-child" data-parent="s13"><a href="#s13-q" class="sb-sub"><span class="sb-t">Checkpoint questions</span></a></li>
         <li class="sb-item has-child" data-sec="s14"><a href="#s14"><span class="sb-t">14 Exam Lab</span></a></li>
-        <li class="sb-item sb-child" data-parent="s14"><a href="#s14-q" class="sb-sub"><span class="sb-t">Textbook exam practice</span></a></li>
+        <li class="sb-item sb-child" data-parent="s14"><a href="#s14-q" class="sb-sub"><span class="sb-t">Your practical (8 marks)</span></a></li>
+        <li class="sb-item sb-child" data-parent="s14"><a href="#s14-q2" class="sb-sub"><span class="sb-t">Own practical: conclusion and themes (7)</span></a></li>
+        <li class="sb-item sb-child" data-parent="s14"><a href="#s14-q3" class="sb-sub"><span class="sb-t">Pip: ethics and critical value (7)</span></a></li>
+        <li class="sb-item sb-child" data-parent="s14"><a href="#s14-q4" class="sb-sub"><span class="sb-t">Reece: chi-squared and improvements (10)</span></a></li>
         <li class="sb-item"><a href="#s15"><span class="sb-t">15 Key Terms</span></a></li>
       </ul>
 </div>
@@ -284,6 +429,8 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     <span class="badge">Topic D · Learning theories and development</span>
     <span class="badge">Practical investigation</span>
     <span class="badge">Spec 4.4.1</span>
+    <span class="badge">📖 Textbook Book 1 · Ch.25 · pp.288–298</span>
+    <span class="badge">📝 Checkpoint 7 Qs + Exam 4 Qs (incl. 8-mark practical)</span>
   </div>
 </div>
 
@@ -297,11 +444,49 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   </ol>
 </div>
 
+<!-- ============ SECTION 0: START HERE ============ -->
+<section class="section" id="s0">
+  <h2>🔎 Start Here — Meera and the 3.00 bus（开场情景：Meera 和三点那班车）</h2>
+
+  <div class="sc-item"><span class="sc-tag">背景 Background</span> Meera is 17 and takes the same bus home from college every day. She has noticed that some passengers thank the driver as they get off and some just walk past, and she thinks women thank the driver more often than men. Her psychology teacher has agreed that she can turn this into her learning theories practical: one bus route, one Thursday, 3.00 to 4.00 p.m., a tally of who thanks the driver and a notebook of what people actually say.</div>
+  <div class="sc-item"><span class="sc-tag">角色 Role</span> You are helping Meera plan the practical. She asks you three things: which statistical test suits her tallies, why her hypothesis should not say which gender thanks more, and how a notebook full of quotes turns into findings.</div>
+  <div class="sc-item"><span class="sc-tag">任务 Task</span> Name the test for her tallies. Say why her hypothesis is non-directional. Explain how she analyses the notes she writes in the notebook.</div>
+  <div class="sc-item"><span class="sc-tag">目标 Goal</span> By the end of this chapter you should be able to design and defend your own observation practical: hypothesis, behavioural categories, coding sheet, controls, ethics, chi-squared, thematic analysis, evaluation and improvements.</div>
+
+  <div class="sc-predict">
+    <h4>🤔 Guess first — 先猜，再看正文</h4>
+    <p>Meera 的编码表记的是「男性 / 女性有没有说谢谢」，一格一个正字。她的数据该用哪个统计检验？</p>
+    <div class="sc-opts">
+      <button class="sc-opt" type="button" data-why="Spearman 相关检验要两列配对的分数，看的是「一个变量变高，另一个是否跟着变」。Meera 记的是两类人的计数，不是成对分数。">A · Spearman 相关检验，因为看性别和礼貌有没有关系</button>
+      <button class="sc-opt" type="button" data-ok="1" data-why="卡方检验的三个条件全满足：预测的是差异（男和女说不说谢谢不一样）、两组人互不相关（一名乘客只能属于男或女）、数据是称名计数（说 / 没说）。">B · 卡方检验，因为是差异、两组独立、称名计数</button>
+      <button class="sc-opt" type="button" data-why="Wilcoxon 符号秩检验用于相关设计的有序数据，比如同一批人测两次。Meera 的乘客分成男、女两组，是独立组。">C · Wilcoxon 符号秩检验，因为是两组比较</button>
+    </div>
+    <div class="sc-fb" id="sc0-fb"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4>🧠 Think it through — 两级追问</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">1 · Meera 本来想写「女性说谢谢的比男性多」。为什么这一章把假设写成「男女说谢谢的人数会有差异」？</p>
+      <button class="ask-toggle" type="button" data-target="sc0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="sc0-h1"><p class="hint-label">提示</p><p>背景文献是混合的：Eagly (2009) 说男女都会做亲社会行为，只是方式不同（女性偏 communal，男性偏 agentic）；Leslie, Snyder and Glomb (2013) 却发现女性捐款更多。方向说不死，就用非定向假设：只说「有差异」，不说谁多。</p></div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">2 · 编码表记完正字，Meera 的笔记本里还写了什么？这些内容怎么变成结论？</p>
+      <button class="ask-toggle" type="button" data-target="sc0-h2">想好了？看提示 →</button>
+      <div class="ask-hint" id="sc0-h2"><p class="hint-label">提示</p><p>定性数据包括乘客的原话、有没有眼神接触，以及司机的性别和乘客大概的年龄。整理方法靠的是主题分析：Braun and Clarke (2006) 五步，从通读笔记一直走到定义并命名主题。</p></div>
+    </div>
+    <p class="ask-land">这一章就是一条实操流水线：把假设和类目定清楚（Plan），用编码表和笔记本同时收两类数据，再做预实验、控制和伦理（Collect），计数进卡方检验、笔记进主题分析（Analyse），最后用效度、信度、推广性和可信度给自己的实操打分（Evaluate）。考场上问「你的实操」，答案全部出自这四步。</p>
+  </div>
+
+  <div class="cn-note"><strong>中文理解：</strong>Meera 的表格一格一个正字，数的是「男 / 女有没有说谢谢」，这是称名数据、两组独立、检验的是差异，所以用卡方。假设写成非定向，是因为文献两边都有：Eagly (2009) 说男女都帮人但方式不同，Leslie, Snyder and Glomb (2013) 说女性捐得多。笔记里的原话交给主题分析：先通读，再编码，再找主题，换一趟车验证，最后命名写报告。先猜的答案是 B。</div>
+</section>
+
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
   <h2>1. Getting Started — Observation Is Systematic</h2>
 
-  <p>An observation is more than simply seeing: it is the <strong>systematic collection of pre-defined behaviours</strong>, with careful consideration of what behaviours would be expected for a given aim. The textbook gives three example aims; for each, think what pre-defined behaviours you would expect:</p>
+  <p>An observation is more than simply seeing: it is the <strong>systematic collection of pre-defined behaviours</strong>, with careful consideration of what behaviours would be expected for a given aim. Three example aims show the point; for each, think what pre-defined behaviours you would expect:</p>
   <ul class="tight">
     <li>Investigate <strong>non-verbal communication patterns during job interviews</strong>.</li>
     <li>Investigate <strong>classroom behaviour when teachers use different behaviour management strategies</strong>.</li>
@@ -317,6 +502,54 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 <!-- ============ 2 ============ -->
 <section class="section" id="s2">
   <h2>2. Practical Map — What the Spec Requires</h2>
+
+  <div class="tc-map" id="s2-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One practical in three stages: plan the hypothesis, categories and coding sheet; collect tallies and notes with a pilot, controls and ethics; analyse the tallies with chi-squared and the notes with thematic analysis">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">ONE PRACTICAL, THREE STAGES · plan → collect → analyse（一张实操流水线：计划 → 收集 → 分析）</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · PLAN</text>
+    <text x="26" y="70" font-size="9.2" fill="#0f172a" font-weight="700">Decide before you watch</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.5"/>
+    <text x="26" y="94" font-size="8.4" fill="#334155">Aim: gender and polite behaviour</text>
+    <text x="26" y="109.2" font-size="8.4" fill="#334155">on a bus</text>
+    <text x="26" y="124.4" font-size="8.4" fill="#334155">Hypothesis: non-directional,</text>
+    <text x="26" y="139.6" font-size="8.4" fill="#334155">because the literature is mixed</text>
+    <text x="26" y="154.79999999999998" font-size="8.4" fill="#334155">Categories: thank the driver,</text>
+    <text x="26" y="169.99999999999997" font-size="8.4" fill="#334155">give up a seat, help with a</text>
+    <text x="26" y="185.19999999999996" font-size="8.4" fill="#334155">pushchair · coding sheet = tally</text>
+    <text x="26" y="200.39999999999995" font-size="8.4" fill="#334155">Pilot: position, journey length,</text>
+    <text x="26" y="215.59999999999994" font-size="8.4" fill="#334155">can you see everyone?</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · COLLECT</text>
+    <text x="246" y="70" font-size="9.2" fill="#0f172a" font-weight="700">Two tracks of data at once</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.5"/>
+    <text x="246" y="94" font-size="8.4" fill="#334155">Quantitative: tallies on the</text>
+    <text x="246" y="109.2" font-size="8.4" fill="#334155">coding sheet (nominal counts)</text>
+    <text x="246" y="124.4" font-size="8.4" fill="#334155">Qualitative: what was said, eye</text>
+    <text x="246" y="139.6" font-size="8.4" fill="#334155">contact, driver gender, ages</text>
+    <text x="246" y="154.79999999999998" font-size="8.4" fill="#334155">Controls: second observer and</text>
+    <text x="246" y="169.99999999999997" font-size="8.4" fill="#334155">inter-rater reliability; check</text>
+    <text x="246" y="185.19999999999996" font-size="8.4" fill="#334155">for suspicion (confounding)</text>
+    <text x="246" y="200.39999999999995" font-size="8.4" fill="#334155">Ethics: public place, no names,</text>
+    <text x="246" y="215.59999999999994" font-size="8.4" fill="#334155">consent after if practical</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#166534" font-weight="700">C · ANALYSE</text>
+    <text x="466" y="70" font-size="9.2" fill="#0f172a" font-weight="700">Two tests for two tracks</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#16a34a" stroke-width="1" opacity="0.5"/>
+    <text x="466" y="94" font-size="8.4" fill="#334155">Counts → chi-squared:</text>
+    <text x="466" y="109.2" font-size="8.4" fill="#334155">E = row × column / total;</text>
+    <text x="466" y="124.4" font-size="8.4" fill="#334155">df = 1 → critical value 3.84</text>
+    <text x="466" y="139.6" font-size="8.4" fill="#334155">Observed 6.07 &gt; 3.84 → significant</text>
+    <text x="466" y="154.79999999999998" font-size="8.4" fill="#334155">Notes → thematic analysis</text>
+    <text x="466" y="169.99999999999997" font-size="8.4" fill="#334155">(Braun and Clarke, 2006): five</text>
+    <text x="466" y="185.19999999999996" font-size="8.4" fill="#334155">phases from familiarising with</text>
+    <text x="466" y="200.39999999999995" font-size="8.4" fill="#334155">the notes to naming themes</text>
+    <text x="466" y="215.59999999999994" font-size="8.4" fill="#334155">Then evaluate the whole study</text>
+  </svg>
+  <div class="figure-caption">Figure 4.4.0 — One practical, two data tracks, three stages: what you decide before observing, what you record while observing, and what you do with the two kinds of data afterwards.</div>
+  </div>
+
 
   <table>
     <tr><th>Requirement (spec 4.4.1)</th><th>What it means in practice</th><th>Where in this page</th></tr>
@@ -356,7 +589,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     <line x1="180" y1="154" x2="180" y2="168" stroke="#cbd5e1" stroke-width="1.2"/>
     <line x1="500" y1="154" x2="500" y2="168" stroke="#cbd5e1" stroke-width="1.2"/>
   </svg>
-  <div class="figure-caption">One observation, two data tracks, two analyses</div>
+  <div class="figure-caption">Figure 4.4.1 — One observation, two data tracks, two analyses.</div>
   </div>
 </section>
 
@@ -364,7 +597,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 <section class="section" id="s3">
   <h2>3. The Worked Example: Prosocial Behaviour on Public Transport</h2>
 
-  <p>The textbook works through one complete practical: <strong>gender differences in prosocial or polite behaviour on a bus</strong>. <strong>Prosocial behaviour（亲社会行为）</strong> is defined as any behaviour that is intended to benefit another.</p>
+  <p>This chapter works through one complete practical: <strong>gender differences in prosocial or polite behaviour on a bus</strong>. <strong>Prosocial behaviour（亲社会行为）</strong> is defined as any behaviour that is intended to benefit another.</p>
 
   <h3 id="s3-link">Link to learning theories</h3>
   <p>Chapter 15 of this book covered Bandura: children observing an aggressive role model later model that antisocial behaviour. By observing prosocial behaviour you can test whether <strong>social learning theory also explains the modelling of prosocial behaviours</strong> in society.</p>
@@ -378,6 +611,14 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     <strong>中文理解：实操也要有理论背景</strong><br>
     4.4 的考察形式是「描述你的实操」，但高分答案里必须出现<strong>为什么研究这个行为</strong>的理论依据：SLT 说性别化行为是被榜样和强化教出来的，所以礼貌行为是合适的「习得行为」素材。Eagly 和 Leslie 那两条研究告诉你背景文献是<strong>混合的</strong>，这正是下一步选非定向假设的理由。因果链一路通到底。
   </div>
+  <h3 id="s3-ev">Evidence card — why politeness counts as learned behaviour（理论背景 → 对应哪个设计决定）</h3>
+<table class="ev-table">
+<tr><th style="width:20%">Source（来源）</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Bandura (social learning theory, see Chapter 15)</strong></td><td>Children who watched an aggressive adult model later copied the aggression (Chapter 15). SLT says gender-appropriate behaviour is modelled by parents, teachers, siblings, peers and the media and reinforced by rewards and punishments.</td><td>Backs the aim: politeness is learned behaviour, so it can be observed as a test of whether modelling also spreads prosocial acts.</td><td>Watching one bus route shows what people do, not how they learned it; the modelling itself stays untested.</td></tr>
+<tr><td><strong>Eagly (2009)</strong></td><td>Women and men both engage in prosocial behaviour, equally, but women tend towards communal and relational acts while men tend towards agentic acts that gain status or show strength.</td><td>Backs the non-directional hypothesis: both genders help, in different ways, so the direction on a bus cannot be predicted.</td><td>Communal versus agentic is hard to see in a single tally of whether someone said thank you.</td></tr>
+<tr><td><strong>Leslie, Snyder and Glomb (2013)</strong></td><td>A study of workplace donations to charity suggested that women donated more than men.</td><td>Backs the expectation that women may show more polite behaviour, which is why the background is called mixed.</td><td>Donating money at work is not thanking a bus driver, so this evidence pulls the other way from Eagly (2009).</td></tr>
+</table>
+
 </section>
 
 <!-- ============ 4 ============ -->
@@ -482,13 +723,55 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 
   <p>This is a <strong>two-by-two contingency table</strong> suitable for nominal data. Reading it: 11 men and 18 women thanked the driver; 16 men and 6 women did not. There is a <strong>fairly equal frequency of male and female passengers</strong> overall, and a visible difference in who thanked the driver.</p>
 
+  <div class="figure" id="s7-fig">
+  <svg viewBox="0 0 680 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar graph of the worked example: 11 men and 18 women thanked the bus driver, 16 men and 6 women did not">
+    <rect x="0" y="0" width="680" height="286" fill="#ffffff" rx="12"/>
+    <text x="340" y="21" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">Bar graph for nominal data（称名数据配条形图：类目在横轴，人数在纵轴）</text>
+    <rect x="12" y="32" width="656" height="206" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+    <line x1="70" y1="200.0" x2="646" y2="200.0" stroke="#f1d4bb" stroke-width="1"/>
+    <text x="62" y="203.0" font-size="8" fill="#92400e" text-anchor="end">0</text>
+    <line x1="70" y1="165.0" x2="646" y2="165.0" stroke="#f1d4bb" stroke-width="1"/>
+    <text x="62" y="168.0" font-size="8" fill="#92400e" text-anchor="end">5</text>
+    <line x1="70" y1="130.0" x2="646" y2="130.0" stroke="#f1d4bb" stroke-width="1"/>
+    <text x="62" y="133.0" font-size="8" fill="#92400e" text-anchor="end">10</text>
+    <line x1="70" y1="95.0" x2="646" y2="95.0" stroke="#f1d4bb" stroke-width="1"/>
+    <text x="62" y="98.0" font-size="8" fill="#92400e" text-anchor="end">15</text>
+    <line x1="70" y1="60.0" x2="646" y2="60.0" stroke="#f1d4bb" stroke-width="1"/>
+    <text x="62" y="63.0" font-size="8" fill="#92400e" text-anchor="end">20</text>
+    <line x1="70" y1="56" x2="70" y2="200" stroke="#b45309" stroke-width="1.2"/>
+    <line x1="70" y1="200" x2="646" y2="200" stroke="#b45309" stroke-width="1.2"/>
+    <text x="80" y="50" font-size="8.2" fill="#92400e" font-weight="600">Frequency (passengers)</text>
+    <rect x="150" y="123.0" width="72" height="77.0" rx="4" fill="#ea580c"/>
+    <text x="186" y="117.0" font-size="9" fill="#334155" font-weight="700" text-anchor="middle">11</text>
+    <text x="186" y="216" font-size="8.0" fill="#7c2d12" font-weight="600" text-anchor="middle">Thanked</text>
+    <rect x="232" y="88.0" width="72" height="112.0" rx="4" fill="#64748b"/>
+    <text x="268" y="82.0" font-size="9" fill="#334155" font-weight="700" text-anchor="middle">16</text>
+    <text x="268" y="216" font-size="8.0" fill="#7c2d12" font-weight="600" text-anchor="middle">Did not thank</text>
+    <rect x="420" y="74.0" width="72" height="126.0" rx="4" fill="#ea580c"/>
+    <text x="456" y="68.0" font-size="9" fill="#334155" font-weight="700" text-anchor="middle">18</text>
+    <text x="456" y="216" font-size="8.0" fill="#7c2d12" font-weight="600" text-anchor="middle">Thanked</text>
+    <rect x="502" y="158.0" width="72" height="42.0" rx="4" fill="#64748b"/>
+    <text x="538" y="152.0" font-size="9" fill="#334155" font-weight="700" text-anchor="middle">6</text>
+    <text x="538" y="216" font-size="8.0" fill="#7c2d12" font-weight="600" text-anchor="middle">Did not thank</text>
+    <text x="227" y="231" font-size="8.4" fill="#334155" font-weight="700" text-anchor="middle">Men (n = 27)</text>
+    <text x="497" y="231" font-size="8.4" fill="#334155" font-weight="700" text-anchor="middle">Women (n = 24)</text>
+    <rect x="70" y="250" width="12" height="12" rx="2" fill="#ea580c"/>
+    <text x="88" y="260" font-size="8.2" fill="#7c2d12" font-weight="600">Thanked the driver</text>
+    <rect x="250" y="250" width="12" height="12" rx="2" fill="#64748b"/>
+    <text x="268" y="260" font-size="8.2" fill="#475569" font-weight="600">Did not thank the driver</text>
+    <text x="470" y="260" font-size="8.2" fill="#475569">Bar height = frequency, not a score.</text>
+  </svg>
+  <div class="figure-caption">Figure 4.4.2 — The graph for the worked example: nominal categories on the horizontal axis, frequency on the vertical axis. 11 men and 18 women thanked the driver; 16 men and 6 women did not.</div>
+  </div>
+
+
   <div class="exam-tip">
-    <strong>Maths tip (from the textbook):</strong> nominal data calls for a <strong>bar graph</strong> as the graphical representation. Match the graph type to the level of measurement. The best descriptive statistic to summarise this quantitative data is <strong>frequency</strong>.
+    <strong>Maths tip:</strong> nominal data calls for a <strong>bar graph</strong> as the graphical representation. Match the graph type to the level of measurement. The best descriptive statistic to summarise this quantitative data is <strong>frequency</strong>.
   </div>
 
   <div class="cn-note">
     <strong>中文理解：先读表再算卡方</strong><br>
-    拿到列联表先做两件事：<strong>检查行列总数是否对得上（27+24=51）</strong>，再把四个格子的数和行列总数抄清楚。考试描述数据时用一句话概括模式：「女性感谢司机的比例更高」。<strong>称名数据配频次和条形图</strong>，这两个搭配是 checkpoint 原题。
+    拿到列联表先做两件事：<strong>检查行列总数是否对得上（27+24=51）</strong>，再把四个格子的数和行列总数抄清楚。考试描述数据时用一句话概括模式：「女性感谢司机的比例更高」。<strong>称名数据配频次和条形图</strong>，这两个搭配就是<strong>checkpoint</strong>原题。
   </div>
 </section>
 
@@ -530,8 +813,47 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     <li>The observed/calculated value must <strong>equal or exceed</strong> the critical value to be significant at the level shown.</li>
   </ul>
 
+  <div class="figure" id="s8-lad">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chi-squared critical values for df = 1: 1.64 at 0.20, 2.71 at 0.10, 3.84 at 0.05, 5.02 at 0.025, 6.64 at 0.01 and 10.83 at 0.001 two-tailed; the observed 6.07 falls between 5.02 and 6.64">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">Where 6.07 sits on the chi-squared table (df = 1)（观测值落在哪两个临界值之间）</text>
+    <rect x="12" y="34" width="656" height="160" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+    <rect x="258.9" y="136" width="145.0" height="28" rx="4" fill="#bbf7d0" opacity="0.65"/>
+    <line x1="60" y1="150" x2="640" y2="150" stroke="#b45309" stroke-width="1.6"/>
+    <line x1="144.9" y1="143" x2="144.9" y2="157" stroke="#b45309" stroke-width="1.4"/>
+    <text x="144.92857142857144" y="134" font-size="7.8" fill="#7c2d12" font-weight="600" text-anchor="middle">0.20</text>
+    <text x="144.92857142857144" y="172" font-size="8.4" fill="#334155" font-weight="700" text-anchor="middle">1.64</text>
+    <line x1="200.3" y1="143" x2="200.3" y2="157" stroke="#b45309" stroke-width="1.4"/>
+    <text x="200.33928571428572" y="134" font-size="7.8" fill="#7c2d12" font-weight="600" text-anchor="middle">0.10</text>
+    <text x="200.33928571428572" y="172" font-size="8.4" fill="#334155" font-weight="700" text-anchor="middle">2.71</text>
+    <line x1="258.9" y1="143" x2="258.9" y2="157" stroke="#b45309" stroke-width="1.4"/>
+    <text x="258.8571428571429" y="134" font-size="7.8" fill="#7c2d12" font-weight="600" text-anchor="middle">0.05</text>
+    <text x="258.8571428571429" y="172" font-size="8.4" fill="#334155" font-weight="700" text-anchor="middle">3.84</text>
+    <line x1="320.0" y1="143" x2="320.0" y2="157" stroke="#b45309" stroke-width="1.4"/>
+    <text x="319.9642857142857" y="134" font-size="7.8" fill="#7c2d12" font-weight="600" text-anchor="middle">0.025</text>
+    <text x="319.9642857142857" y="172" font-size="8.4" fill="#334155" font-weight="700" text-anchor="middle">5.02</text>
+    <line x1="403.9" y1="143" x2="403.9" y2="157" stroke="#b45309" stroke-width="1.4"/>
+    <text x="403.8571428571429" y="134" font-size="7.8" fill="#7c2d12" font-weight="600" text-anchor="middle">0.01</text>
+    <text x="403.8571428571429" y="172" font-size="8.4" fill="#334155" font-weight="700" text-anchor="middle">6.64</text>
+    <line x1="620.8" y1="143" x2="620.8" y2="157" stroke="#b45309" stroke-width="1.4"/>
+    <text x="620.8392857142858" y="134" font-size="7.8" fill="#7c2d12" font-weight="600" text-anchor="middle">0.001</text>
+    <text x="620.8392857142858" y="172" font-size="8.4" fill="#334155" font-weight="700" text-anchor="middle">10.83</text>
+    <text x="60" y="122" font-size="8.0" fill="#92400e" font-weight="600">two-tailed level</text>
+    <text x="60" y="186" font-size="8.0" fill="#92400e" font-weight="600">critical value</text>
+    <line x1="374.3" y1="76" x2="374.3" y2="150" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <circle cx="374.3" cy="150" r="6" fill="#16a34a" stroke="#ffffff" stroke-width="1.6"/>
+    <text x="374.3392857142858" y="68" font-size="9.0" fill="#166534" font-weight="700" text-anchor="middle">observed 6.07</text>
+    <text x="331.3571428571429" y="100" font-size="7.8" fill="#166534" font-weight="600" text-anchor="middle">significant here (two-tailed)</text>
+    <text x="18" y="204" font-size="8.6" fill="#334155">Observed 6.07 is greater than 3.84 (p &lt; 0.05, two-tailed): the result is significant and the null hypothesis is rejected.</text>
+    <text x="18" y="220" font-size="8.6" fill="#334155">It is also above 5.02 (p &lt; 0.025) but below 6.64 (p &lt; 0.01), so it is not significant at the stricter 1% level.</text>
+    <text x="18" y="236" font-size="8.6" fill="#334155">Same df = 1 row read from the other end: one-tailed 0.05 = 2.71, one-tailed 0.01 = 5.02, one-tailed 0.005 = 6.64.</text>
+  </svg>
+  <div class="figure-caption">Figure 4.4.3 — The df = 1 row of the critical values table. The green band is where the observed value rejects the null at the two-tailed 0.05 and 0.025 levels; reading the same row under the one-tailed headings gives 2.71, 5.02 and 6.64.</div>
+  </div>
+
+
   <div class="exam-tip">
-    <strong>Maths tip (from the textbook):</strong> chi-squared has no 'n' column on the critical values table because nominal data gives no individual scores; that is why we calculate <strong>degrees of freedom</strong> instead. The df column replaces the n column.
+    <strong>Maths tip:</strong> chi-squared has no 'n' column on the critical values table because nominal data gives no individual scores; that is why we calculate <strong>degrees of freedom</strong> instead. The df column replaces the n column.
   </div>
 
   <div class="cn-note">
@@ -544,7 +866,41 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 <section class="section" id="s9">
   <h2>9. Thematic Analysis（主题分析）</h2>
 
-  <p>Qualitative data cannot be summarised in a chart or graph. Its analysis involves recognising repeated themes. <strong>Braun and Clarke (2006)</strong> outline a <strong>five-phase approach</strong>, shown here with the bus example from the textbook:</p>
+  <p>Qualitative data cannot be summarised in a chart or graph. Its analysis involves recognising repeated themes. <strong>Braun and Clarke (2006)</strong> outline a <strong>five-phase approach</strong>, shown here with the bus example:</p>
+
+  <div class="figure" id="s9-ph">
+  <svg viewBox="0 0 680 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Braun and Clarke 2006 five phases of thematic analysis with the bus example: familiarisation, generating initial codes, searching for themes, reviewing themes, defining and naming themes">
+    <rect x="0" y="0" width="680" height="240" fill="#ffffff" rx="12"/>
+    <text x="340" y="21" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">Braun and Clarke (2006) five phases on the bus notes（五步：从通读笔记到命名主题）</text>
+    <rect x="18" y="40" width="644" height="34" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+    <circle cx="38" cy="57" r="11" fill="#ea580c"/>
+    <text x="38" y="61" font-size="10" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+    <text x="58" y="54" font-size="9.0" fill="#9a3412" font-weight="700">Familiarisation with the data</text>
+    <text x="58" y="67" font-size="8.0" fill="#475569">Males said 'Thanks' or 'Thank you, driver' and made small talk; females added 'Goodbye' and eye contact.</text>
+    <rect x="18" y="78" width="644" height="34" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+    <circle cx="38" cy="95" r="11" fill="#ea580c"/>
+    <text x="38" y="99" font-size="10" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+    <text x="58" y="92" font-size="9.0" fill="#9a3412" font-weight="700">Generating initial codes</text>
+    <text x="58" y="105" font-size="8.0" fill="#475569">'thank you, with familiarity', 'thank you, with no familiarity', 'departure greeting', 'small talk'</text>
+    <rect x="18" y="116" width="644" height="34" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+    <circle cx="38" cy="133" r="11" fill="#ea580c"/>
+    <text x="38" y="137" font-size="10" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+    <text x="58" y="130" font-size="9.0" fill="#9a3412" font-weight="700">Searching for themes</text>
+    <text x="58" y="143" font-size="8.0" fill="#475569">Codes are grouped by meaning: 'implied familiarity' = passengers make small talk with the driver.</text>
+    <rect x="18" y="154" width="644" height="34" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+    <circle cx="38" cy="171" r="11" fill="#ea580c"/>
+    <text x="38" y="175" font-size="10" fill="#ffffff" font-weight="700" text-anchor="middle">4</text>
+    <text x="58" y="168" font-size="9.0" fill="#9a3412" font-weight="700">Reviewing themes</text>
+    <text x="58" y="181" font-size="8.0" fill="#475569">Try the themes on a new set of data (another journey); if new observations fit, the theme is worth further study.</text>
+    <rect x="18" y="192" width="644" height="34" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+    <circle cx="38" cy="209" r="11" fill="#ea580c"/>
+    <text x="38" y="213" font-size="10" fill="#ffffff" font-weight="700" text-anchor="middle">5</text>
+    <text x="58" y="206" font-size="9.0" fill="#9a3412" font-weight="700">Defining and naming themes</text>
+    <text x="58" y="219" font-size="8.0" fill="#475569">Define each theme clearly, then write the report, selecting quotes and examples that tell the story of the themes.</text>
+  </svg>
+  <div class="figure-caption">Figure 4.4.4 — The five phases in order, each with the bus example: familiarisation, initial codes, searching for themes, reviewing themes, defining and naming themes.</div>
+  </div>
+
 
   <table>
     <tr><th>Phase</th><th>What you do</th><th>Bus example</th></tr>
@@ -559,7 +915,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 
   <div class="cn-note">
     <strong>中文理解：五阶段考试就考顺序和例子</strong><br>
-    主题分析五步背顺序：<strong>熟悉 → 编码 → 找主题 → 复核 → 定义命名</strong>。每步配一个公交车例句，答题时「阶段名 + 做什么 + 公交例」三件套展开。优缺点各记一句：<strong>细节丰富但主观</strong>。考点通常问 phase 内容或让你说出 themes 怎么来的，五步顺序乱了就全错。
+    主题分析五步背顺序：<strong>熟悉 → 编码 → 找主题 → 复核 → 定义命名</strong>。每步配一个公交车例句，答题时「阶段名 + 做什么 + 公交例」三件套展开。优缺点各记一句：<strong>细节丰富但主观</strong>。考点通常问每个<strong>phase</strong>要做什么，或让你说出<strong>themes</strong>是怎么来的，五步顺序乱了就全错。
   </div>
 </section>
 
@@ -599,15 +955,82 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 
   <div class="cn-note">
     <strong>中文理解：四个评价词对应四套工具</strong><br>
-    这是实操评价题的检索表：<strong>效度</strong>（自然情境 + 类目客观，改进用 respondent validation 和 triangulation）、<strong>信度</strong>（inter-rater + test-retest）、<strong>推广性</strong>（时段和年龄构成）、<strong>可信度</strong>（可重复、可测量）。考试问哪条答哪条，别把四套工具混在一起写。
+    这是实操评价题的检索表：<strong>效度</strong>（自然情境 + 类目客观，改进用<strong>respondent validation</strong>和<strong>triangulation</strong>）、<strong>信度</strong>（inter-rater + test-retest）、<strong>推广性</strong>（时段和年龄构成）、<strong>可信度</strong>（可重复、可测量）。考试问哪条答哪条，别把四套工具混在一起写。
   </div>
+  <h3 id="s11-ev">Evidence card — the background, the analysis tool and the worked data（支持与限制两边）</h3>
+<table class="ev-table">
+<tr><th style="width:20%">Source（来源）</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Braun and Clarke (2006)</strong></td><td>Set out five phases for thematic analysis: familiarisation, generating initial codes, searching for themes, reviewing themes, defining and naming themes.</td><td>Backs the strength that the qualitative notes are analysed in a stated order, which can be reported and repeated, supporting credibility.</td><td>The phases do not remove the researcher's own reading; another observer may code the same notes differently, so inter-rater checks are still needed.</td></tr>
+<tr><td><strong>Eagly (2009)</strong></td><td>Women and men both engage in prosocial behaviour, but women tend towards communal acts and men towards agentic ones.</td><td>Backs the design decision to use a non-directional hypothesis, because the background literature on gender and helping is mixed.</td><td>A two-tailed test is stricter: the critical value is 3.84, not 2.71, so a real difference is harder to detect.</td></tr>
+<tr><td><strong>Leslie, Snyder and Glomb (2013)</strong></td><td>Workplace donations to charity suggested that women donated more than men.</td><td>Backs the finding that the 18 women against 11 men thanking the driver fits a trend seen in another prosocial setting.</td><td>Workplace donations are not bus politeness, so moving from one setting to the other weakens the support.</td></tr>
+<tr><td><strong>Worked example data (Table 25.2)</strong></td><td>51 passengers were observed on one bus journey between 3.00 and 4.00 p.m. on a Thursday: 24 women and 27 men.</td><td>Backs the strength that both genders were present in fairly equal numbers, which makes the chi-squared comparison meaningful.</td><td>One hour on one route limits generalisability: rush-hour passengers may be too hurried for polite interactions.</td></tr>
+</table>
+
+  <h3 id="s11-drag">Which evaluation term covers this?（评价术语归类）</h3>
+<div class="drag-quiz">
+  <p class="dq-head">🧩 Validity, reliability, generalisability or credibility? · 术语归类</p>
+  <p class="dq-sub">Drag each statement to the evaluation term it belongs to. 放对才出 why，放错只抖动。</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="val" data-why="效度里的类目客观：说没说谢谢不需要猜，定性笔记里的「small talk」才需要解释。">'Thank you' is tallied with no judgement, so the category is objective.</div>
+    <div class="dq-card" data-answer="val" data-why="自然情境 → 生态效度高，但推不出因果，也不能说「这是学习来的」。">Watching passengers on a real bus keeps the behaviour natural.</div>
+    <div class="dq-card" data-answer="val" data-why="定性数据带观察者解释，效度较低；改进用「respondent validation」和「triangulation」。">Notes on 'small talk' depend on how the observer reads them.</div>
+    <div class="dq-card" data-answer="rel" data-why="评分者间信度 inter-rater reliability：两位观察者一致，说明类目用得住。">Two observers tally the same journey and compare their counts.</div>
+    <div class="dq-card" data-answer="rel" data-why="重测法 test-retest：隔一周同一路线再做一次，结果相似才算可靠。">Repeat the observation on the same route a week later.</div>
+    <div class="dq-card" data-answer="rel" data-why="一致率低说明类目定义要修；要修的是量具，结果本身没错。">If observers disagree, the behavioural categories are rewritten.</div>
+    <div class="dq-card" data-answer="gen" data-why="时段决定样本：高峰乘客赶时间，礼貌互动可能更少，结果推不到其他时段。">Rush-hour passengers are in a hurry and make less small talk.</div>
+    <div class="dq-card" data-answer="gen" data-why="一小时、一条线上的 51 人，推广性有限；要多个时段和路线。">The sample was 51 passengers on one Thursday afternoon.</div>
+    <div class="dq-card" data-answer="gen" data-why="年龄分布均衡减少偏差；车上退休乘客多，礼貌互动可能更多。">An even spread of ages in the sample reduces bias.</div>
+    <div class="dq-card" data-answer="cred" data-why="可信度取决于可重复、可测量等科学原则。">The observation is replicable and measures behaviour you can see.</div>
+    <div class="dq-card" data-answer="cred" data-why="可信度要靠重复观察整体评估，不能只凭一次。">One route and one hour cannot show the result would hold; repeat it.</div>
+    <div class="dq-card" data-answer="cred" data-why="可信度要把强弱两边摆出来称：自然情境是优点，单一时段是弱点。">Weigh the naturalistic strength against the one-hour weakness.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="val"><h5>Validity</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="rel"><h5>Reliability</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="gen"><h5>Generalisability</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="cred"><h5>Credibility</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
+
+  <div class="green-box">
+    <h4>✅ Close the loop — back to Meera</h4>
+    <p>Meera's plan is <strong>the worked example</strong> almost step for step. Her tally of who thanks the driver is <strong>nominal data in two unrelated groups</strong>, so the test is <strong>chi-squared</strong>. Her hypothesis has to say there will be <strong>a difference in the number of women and men who thank the driver before alighting</strong>, because the background is mixed: <strong>Eagly (2009)</strong> says both genders behave prosocially in different ways, while <strong>Leslie, Snyder and Glomb (2013)</strong> found women gave more. A directional hypothesis needs literature pointing one way; hers does not.</p>
+    <p>The notebook is the second half of her data. What passengers actually said, whether they made eye contact, the gender of the driver and rough ages are <strong>qualitative notes</strong>, and they are analysed with the <strong>Braun and Clarke (2006) five phases</strong> rather than with a statistic: read the notes, label codes such as small talk, group the codes into a theme such as implied familiarity, test the theme on another journey, then define and name it. When she has 51 passengers like the worked example, her tallies would give chi-squared = 6.07 with df = 1, above the two-tailed critical value of 3.84, so she would reject the null and report that women were more likely to thank the driver.</p>
+    <p><strong>Reflect：</strong>Meera wrote a directional hypothesis and planned a one-tailed test at p &lt; 0.05. If her chi-squared had come out as 2.9 instead of 6.07, what would she conclude, and how would that differ from her non-directional plan? Check the critical values in §8 before you answer.</p>
+  </div>
+
+  <h3>If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · Plan and collect</h4>
+      <p><strong>Aim:</strong> gender differences in prosocial or polite behaviour on public transport; prosocial behaviour is any behaviour intended to benefit another.</p>
+      <p><strong>Hypothesis:</strong> non-directional because the literature is mixed (Eagly, 2009; Leslie, Snyder and Glomb, 2013); naturalistic observation with opportunity sampling; behavioural categories on a coding sheet with tallies, plus qualitative notes.</p>
+      <p><strong>Pilot, controls, ethics:</strong> a pilot checks practicalities and never validity or reliability; a second observer gives inter-rater reliability; public places are acceptable as long as no names or personal data are collected.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · Analyse</h4>
+      <p><strong>Chi-squared:</strong> 51 passengers (24 women, 27 men); E = row total × column total ÷ overall total; chi-squared = 6.07 with df = 1, above the two-tailed critical value of 3.84 at p &lt; 0.05, so the null is rejected.</p>
+      <p><strong>Descriptive:</strong> nominal data is summarised as frequencies and shown in a bar graph.</p>
+      <p><strong>Thematic analysis:</strong> Braun and Clarke (2006) five phases, from familiarisation with the notes to defining and naming themes; rich detail, but subjective.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>C · Evaluate and improve</h4>
+      <p><strong>Validity:</strong> naturalistic setting is a strength; 'thank you' is objective but small talk is interpretation; improve with respondent validation and triangulation.</p>
+      <p><strong>Reliability:</strong> inter-rater reliability between observers and the test–retest method on another day; disagreeing observers revise the categories.</p>
+      <p><strong>Generalisability and credibility:</strong> time of day and age spread shape the sample; credibility rests on replicable, measurable methods and repeated observations.</p>
+    </div>
+  </div>
+
+
 </section>
 
 <!-- ============ 12 ============ -->
 <section class="section" id="s12">
   <h2>12. Improving Your Practical Investigation</h2>
 
-  <p>The textbook's six improvement questions. For each, name the problem and the fix:</p>
+  <p>Six improvement questions. For each, name the problem and the fix:</p>
   <table>
     <tr><th>Question to ask</th><th>What a fix looks like</th></tr>
     <tr><td>Was the sample representative?</td><td>Observe at different times and days so different passenger types are included</td></tr>
@@ -624,7 +1047,7 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   <h2>13. Checkpoint</h2>
 
   <div class="xp-block">
-    <h4 id="s13-q">🎯 Textbook checkpoint questions<span class="xp-badge">From memory</span></h4>
+    <h4 id="s13-q">🎯 Checkpoint questions<span class="xp-badge">From memory</span></h4>
     <p class="xp-intro">Cover the sections above and answer. Click an answer to check it.</p>
     <div class="xp-result" id="res-s13"></div>
 
@@ -662,6 +1085,20 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
       <button class="q-option" onclick="mcAns(this)">A correlation is predicted, the data is interval, and the design is repeated measures</button>
       <button class="q-option" onclick="mcAns(this)">A difference is predicted, the data is ordinal, and the groups are related</button>
     </div>
+
+    <p class="xp-intro"><strong>6.</strong> In Braun and Clarke's thematic analysis, which phase comes immediately after generating initial codes?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">Searching for themes</button>
+      <button class="q-option" onclick="mcAns(this)">Familiarisation with the data</button>
+      <button class="q-option" onclick="mcAns(this)">Defining and naming themes</button>
+    </div>
+
+    <p class="xp-intro"><strong>7.</strong> Which statement about the pilot study in this practical is correct?</p>
+    <div class="xp-controls">
+      <button class="q-option" onclick="mcAns(this)">It tests whether the behavioural categories are valid.</button>
+      <button class="q-option" onclick="mcAns(this)">It tests whether the observation is reliable.</button>
+      <button class="q-option" onclick="mcAns(this)" data-ok="1">It checks whether the apparatus, timings and observation position work.</button>
+    </div>
   </div>
 </section>
 
@@ -670,13 +1107,13 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
   <h2>14. Exam Lab</h2>
 
   <div class="syl-tags" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px">
-    <span class="syl-tag">Textbook exam practice</span>
+    <span class="syl-tag">Exam practice</span>
     <span class="syl-tag">AO1 + AO2</span>
     <span class="syl-tag">Your own practical</span>
   </div>
 
   <div class="exam-practice">
-    <h3 id="s14-q">Textbook exam practice (from the textbook)</h3>
+    <h3 id="s14-q">Question 1 — Your practical: procedure, validity and reliability (8 marks)</h3>
     <p class="small">In your studies of learning theories and development, you will have conducted a practical investigation.</p>
     <ul class="tight small">
       <li>(a) Describe the procedure of your learning theories and development practical investigation. (4)</li>
@@ -722,6 +1159,105 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
       这题的标准答案池就两个：<strong>test-retest（隔一周重测同一线路，比对频次）</strong>和 <strong>inter-rater（第二名观察员，比对一致性，不一致就修类目定义）</strong>。写法都是「方法 + 怎么判断可靠」。选一个写透即可，别两个都只写半句。
     </div>
   </div>
+
+  <div class="exam-practice">
+    <h3 id="s14-q2">Question 2 — Your own practical: conclusion, qualitative data and improvements (7 marks)</h3>
+    <p>In your studies about learning theories and development, you will have conducted a practical investigation that collected quantitative and qualitative data.</p>
+    <p><strong>(a) State one conclusion you made from the quantitative data you collected for your learning theories and development practical investigation. (1)</strong><br>
+    <strong>(b) Describe how you analysed the qualitative data from your learning theories and development practical investigation. (2)</strong><br>
+    <strong>(c) Explain two improvements you could make to your learning theories and development practical investigation. (4)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('am4')">Show a model answer for (a)</button></div>
+    <div class="xp-result" id="am4">
+      <p><span class="xp-verdict">Model answer (a)</span></p>
+      <p>The chi-squared test was significant, so we concluded that females were more likely than males to thank the bus driver before alighting (1).</p>
+    </div>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('am5')">Show a model answer for (b)</button></div>
+    <div class="xp-result" id="am5">
+      <p><span class="xp-verdict">Model answer (b)</span></p>
+      <p>We read through our notes on what the males and females had said to the driver (1), then grouped the notes into themes, such as 'implied familiarity' for passengers who made small talk with the driver (1). <strong>(2)</strong></p>
+    </div>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('am6')">Show a model answer for (c)</button></div>
+    <div class="xp-result" id="am6">
+      <p><span class="xp-verdict">Model answer (c)</span></p>
+      <p><strong>Improvement 1.</strong> We could have observed on more than one bus route and at more than one time of day (1), so that the passengers observed are more representative of the target population and the results are more generalisable (1).</p>
+      <p><strong>Improvement 2.</strong> We could have had a second observer tally the same journey (1), so that agreement between the two sets of tallies would show the behavioural categories are applied consistently, raising the reliability of the data (1). <strong>(4)</strong></p>
+    </div>
+    <div class="cn-note">
+      <strong>中文方法框：自己的实操题，结论句必须带方向</strong><br>
+      三小问是 1 + 2 + 4 分。结论题只写一句「来自你的数据的方向」，例如<strong>女性比男性更可能说谢谢</strong>，不写 aim、不写数字也可得分。定性分析只写两步：<strong>读笔记 → 归类成主题</strong>（可以举一个主题名）。改进题写两个，每个都是<strong>改什么（1 分）+ 为什么更好（1 分）</strong>：多几条路线和时段管推广性，第二名观察员管信度。
+    </div>
+  </div>
+
+  <div class="exam-practice">
+    <h3 id="s14-q3">Question 3 — Pip: ethics, the critical value and covert observation (7 marks)</h3>
+    <p>Pip carried out a covert observation. He investigated whether children would imitate pro-social acts that were demonstrated by an adult. He went to a local school at a staff meeting and asked two teachers to help in his research. Pip asked one teacher to help their class tidy up the books. He asked the other teacher not to help their class tidy up the books. Pip observed the children in each class the next week. He tallied how many children tidied up the books for the teacher.</p>
+    <p><strong>(a) Describe one ethical issue Pip may have considered when carrying out his observation. (2)</strong><br>
+    <strong>(b) Pip used a chi-squared test on his data. He found a significant difference between the children who saw the teacher help tidy up the books and the children who did not. Identify the critical value Pip used for a one-tailed (directional) test at p ≤ 0.01 where df = 1. (1)</strong><br>
+    <strong>(c) Explain one strength of Pip using a covert observation. (2)</strong><br>
+    <strong>(d) Explain one improvement Pip could make to his observation. (2)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('am7')">Show a model answer</button></div>
+    <div class="xp-result" id="am7">
+      <p><span class="xp-verdict">Model answer</span></p>
+      <p><strong>(a)</strong> As Pip is using children, he should get fully informed consent from their parents and the head teacher at the school (1), which means telling them that he will be observing the children to see if they will help pick up the books (1).</p>
+      <p><strong>(b)</strong> 5.02 (1). For df = 1 the one-tailed 0.01 column sits under the two-tailed 0.025 heading, not the 0.01 one.</p>
+      <p><strong>(c)</strong> There would have been less chance of the children showing demand characteristics when deciding whether to help tidy up the books, as they would not be aware that Pip was observing them (1), so their behaviour would have been more natural, increasing the validity of the results on the effect of the teacher's behaviour (1).</p>
+      <p><strong>(d)</strong> Pip could have used the same teacher to help tidy up the books and to not help tidy up the books (1), so whether the children helped or not was not affected by the personal characteristics of the teacher (1). <strong>(7)</strong></p>
+    </div>
+    <div class="cn-note">
+      <strong>中文方法框：临界值读表 + 未成年人的伦理</strong><br>
+      读表诀窍：<strong>df = 1 那一行从左往右数</strong>，单尾 0.01 对齐的是双尾 0.025 那一列，值是 5.02；单尾 0.05 是 2.71。遇到未成年被试，伦理写「家长 + 学校负责人知情同意」并说清同意了什么。隐蔽观察的优点固定三步：<strong>不知道被观察 → 没有需求特征 → 行为自然 → 结果效度更高</strong>。改进题写「同一名老师做两种条件」，排除了老师个人特点这个混淆变量。
+    </div>
+  </div>
+
+  <div class="exam-practice">
+    <h3 id="s14-q4">Question 4 — Reece: calculating chi-squared and judging significance (10 marks)</h3>
+    <p>Reece conducted an observation to investigate the effect of rewards on the behaviour of boys and girls. He went to a local school that used a points system to reward children who did as the teacher requested. He split the boys and girls into two conditions:</p>
+    <ul class="tight small">
+      <li>Condition A: those who only got 1 point or less during the day.</li>
+      <li>Condition B: those who got 5 or more points during the day.</li>
+    </ul>
+    <p>Reece observed the children during one day using an overt observation. He noted down how many points the boys and girls received.</p>
+    <p>Reece analysed his data using chi-squared.</p>
+    <p><strong>(b) (i) Calculate the chi-squared for the data gathered by Reece by completing Table 2. Your answers should all be correct to one decimal place. (4)</strong></p>
+    <table>
+      <tr><th>Condition</th><th>Group</th><th>Observed</th><th>Expected</th></tr>
+      <tr><td>A · 1 point or less</td><td>Boys</td><td>3</td><td>6</td></tr>
+      <tr><td>A · 1 point or less</td><td>Girls</td><td>8</td><td>5</td></tr>
+      <tr><td>B · 5 points or more</td><td>Boys</td><td>9</td><td>6</td></tr>
+      <tr><td>B · 5 points or more</td><td>Girls</td><td>2</td><td>5</td></tr>
+    </table>
+    <p><strong>(ii) Determine, using your answer for (b)(i), whether Reece's results are significant at p ≤ 0.05 for a one-tailed test where df = 1. (2)</strong><br>
+    <strong>(c) Explain two improvements Reece could make to his observation. (4)</strong></p>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('am8')">Show a model answer for (b)(i)</button></div>
+    <div class="xp-result" id="am8">
+      <p><span class="xp-verdict">Model answer (b)(i)</span></p>
+      <table>
+        <tr><th>Condition</th><th>Group</th><th>O</th><th>E</th><th>O − E</th><th>(O − E)²</th><th>(O − E)² ÷ E</th></tr>
+        <tr><td>A · 1 point or less</td><td>Boys</td><td>3</td><td>6</td><td>−3</td><td>9</td><td>1.5</td></tr>
+        <tr><td>A · 1 point or less</td><td>Girls</td><td>8</td><td>5</td><td>3</td><td>9</td><td>1.8</td></tr>
+        <tr><td>B · 5 points or more</td><td>Boys</td><td>9</td><td>6</td><td>3</td><td>9</td><td>1.5</td></tr>
+        <tr><td>B · 5 points or more</td><td>Girls</td><td>2</td><td>5</td><td>−3</td><td>9</td><td>1.8</td></tr>
+        <tr><td><strong>Total</strong></td><td></td><td></td><td></td><td></td><td></td><td><strong>6.6</strong></td></tr>
+      </table>
+      <p>Chi-squared = 1.5 + 1.8 + 1.5 + 1.8 = <strong>6.6</strong> (to one decimal place). <strong>(4)</strong></p>
+    </div>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('am9')">Show a model answer for (b)(ii)</button></div>
+    <div class="xp-result" id="am9">
+      <p><span class="xp-verdict">Model answer (b)(ii)</span></p>
+      <p>Reece found a significant difference in the number of boys and girls who received 1 point or fewer and those who received 5 points or more (1), because the calculated value of 6.6 is greater than the critical value of 2.71 for a one-tailed test at p ≤ 0.05 where df = 1 (1). <strong>(2)</strong></p>
+    </div>
+    <div class="xp-controls"><button class="xp-btn" onclick="revealAns('am10')">Show a model answer for (c)</button></div>
+    <div class="xp-result" id="am10">
+      <p><span class="xp-verdict">Model answer (c)</span></p>
+      <p><strong>Improvement 1.</strong> Reece could have used a covert observation, with the teacher's consent, when observing whether the boys and girls did as the teacher requested (1), so that the children would not be aware that he was observing them and the number of points they received would be more realistic (1).</p>
+      <p><strong>Improvement 2.</strong> Reece could have observed the boys and girls for a longer period, such as a week (1), so that a child's mood on one particular day would not have as much of an effect, making the results more valid (1). <strong>(4)</strong></p>
+    </div>
+    <div class="cn-note">
+      <strong>中文方法框：算表 + 判显著，两步都要写「为什么」</strong><br>
+      算表四列每列一分：<strong>O−E → 平方 → 除以 E → 四项相加得 6.6</strong>（题目已给期望值，别再算 E）。判显著两步：<strong>结论（有显著差异，1 分）+ 比大小（6.6 大于单尾 0.05 的临界值 2.71，1 分）</strong>，单尾就用 2.71，写成 3.84 就没分。改进题两条：公开观察改隐蔽观察管需求特征，一天改一周管情绪这个混淆变量。
+    </div>
+  </div>
+
 </section>
 
 <!-- ============ 15 ============ -->
@@ -833,21 +1369,27 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 
   var secWhy = {
     s13: [
-      ['Correct. Everything starts from the expected frequencies, calculated as row total × column total ÷ overall total.',
+      ['Everything starts from the expected frequencies, calculated as row total × column total ÷ overall total.',
        'Subtracting E from O is step two; you need the expected values before you can subtract them.',
        'Comparing with the critical value is the last step, after the chi-squared value is calculated.'],
       ['Expected values come first, not last.',
-       'Correct. Once each cell score is totalled to give the overall chi-squared value, the next step is comparing it with the critical value.',
+       'Once each cell score is totalled to give the overall chi-squared value, the next step is comparing it with the critical value.',
        'Squaring happens per cell early in the sequence, before the totals are combined.'],
       ['The mean cannot be calculated meaningfully from category tallies; there are no individual scores to average.',
        'The median needs ordered individual scores, which nominal frequency data does not provide.',
-       'Correct. With nominal data counted in categories, frequency is the appropriate descriptive statistic.'],
+       'With nominal data counted in categories, frequency is the appropriate descriptive statistic.'],
       ['A scattergraph is for correlations between two sets of scores, not category frequencies.',
-       'Correct. Nominal data (frequencies in categories) is best shown in a bar graph.',
+       'Nominal data (frequencies in categories) is best shown in a bar graph.',
        'A line graph suits continuous data over time, not category tallies.'],
-      ['Correct. Chi-squared fits when a difference is predicted, the design uses unrelated groups (male or female), and the data is nominal frequencies.',
+      ['Chi-squared fits when a difference is predicted, the design uses unrelated groups (male or female), and the data is nominal frequencies.',
        'Chi-squared is not a correlation test and does not use interval data or repeated measures.',
-       'Ordinal data and related groups belong to other tests; chi-squared needs nominal data and independent groups.']
+       'Ordinal data and related groups belong to other tests; chi-squared needs nominal data and independent groups.'],
+      ['Searching for themes is phase three: the codes from phase two are grouped by meaning into candidate themes.',
+       'Familiarisation with the data is phase one, before any coding begins.',
+       'Defining and naming themes is the last phase, after the themes have been reviewed.'],
+      ['A pilot study is not used to test whether an investigation is valid or reliable.',
+       'Reliability is assessed by repeating the observation or by using a second observer, not by the pilot run.',
+       'A pilot checks practicalities: apparatus, timings, the best position to observe from and whether everyone can be seen at busy times.']
     ]
   };
 
@@ -875,6 +1417,168 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
     }
   };
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+
+/* ===== TF-KIT: progressive reveal for the Socratic 追问 layer ===== */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+
+
+/* ===== TD-KIT: s0 predict options ===== */
+(function () {
+  var opts = Array.prototype.slice.call(document.querySelectorAll('.sc-opt'));
+  if (!opts.length) return;
+  var fb = document.getElementById('sc0-fb');
+  opts.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.disabled) return;
+      var ok = b.getAttribute('data-ok') === '1';
+      opts.forEach(function (o) {
+        o.disabled = true;
+        if (o.getAttribute('data-ok') === '1') o.classList.add('sc-ok');
+      });
+      if (!ok) b.classList.add('sc-bad');
+      fb.innerHTML = '<p class="fb-verdict">' + (ok ? '✅ 答对了：一格一个正字就是称名计数，男和女是两组独立的人，检验的是差异，三条件齐了才用卡方' : '🤔 正确答案是 B：卡方检验要三件事同时成立——预测差异、两组独立、数据是称名计数') + '</p><p>' + b.getAttribute('data-why') + '</p>';
+      fb.classList.add('show');
+    });
+  });
+})();
+
 </script>
 </body>
 </html>
