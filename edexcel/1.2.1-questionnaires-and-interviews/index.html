@@ -229,6 +229,104 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 .objectives li { margin: 4px 0; font-size: .92em; }
 body.dark .objectives { background: linear-gradient(135deg, rgba(22,163,74,.10), rgba(34,197,94,.06)); border-left-color: #22c55e; }
 body.dark .objectives h4 { color: #4ade80; }
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.section[id] { scroll-margin-top: 78px; }
+@media(max-width:600px){
+  .section[id] { scroll-margin-top: 104px; }
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .45rem .7rem; }
+  .nav-breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .nav-pill { font-size: .74em; padding: .32rem .7rem; }
+  .nav-btn { padding: .28rem .5rem; font-size: .8em; }
+  .nav-controls { gap: .3rem; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  table th, table td { font-size: .84em; padding: 9px 10px; }
+}
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+/* TB-KIT v2: s0 Start Here scenario layer */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
 </style></head>
 <body>
 <div class="container">
@@ -258,6 +356,7 @@ body.dark .objectives h4 { color: #4ade80; }
         <div class="sb-header-sub">Questionnaires &amp; Interviews</div>
       </div>
       <ul class="sb-list">
+        <li class="sb-item"><a href="#s0">Start Here: The Survey Your Deskmate Edited</a></li>
         <li class="sb-group-label">Before we start</li>
         <li class="sb-item"><a href="#s1">1. Getting Started</a></li>
         <li class="sb-item"><a href="#s2">2. What Is Self-Report?</a></li>
@@ -313,12 +412,102 @@ body.dark .objectives h4 { color: #4ade80; }
   <h4>Learning Objectives 学习目标</h4>
   <ul class="tight">
     <li>Design questionnaire items: open and closed questions, Likert and ranked scales, and explain the detail-speed trade-off.</li>
-    <li>Avoid the three design traps: social desirability, question construction and privacy.</li>
+    <li>Avoid the three design traps: social desirability, question construction and response bias.</li>
     <li>Assess reliability (test-retest, split-half) and validity (face, predictive, concurrent) of self-report data.</li>
     <li>Compare structured, unstructured and semi-structured interviews, and manage researcher effects.</li>
     <li>Design or fix a self-report item for a given scenario.</li>
   </ul>
 </div>
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: The Survey Your Deskmate Edited</h2>
+
+  <div class="sc-item"><span class="sc-tag">Background</span>Your class monitor sends out a ten-question survey about revision habits. Your deskmate fills it in at the back of the room. On &ldquo;How many hours a day do you spend on your phone?&rdquo;, he crosses out 4 and writes 2. On &ldquo;Why did you not start revising earlier?&rdquo;, the only options are Too lazy / No time / Do not know how. None of them is his reason, so he leaves it blank. On &ldquo;I revise well enough&rdquo;, there are five boxes from strongly agree to strongly disagree, and he ticks the middle one. At the end, the survey asks whether he would agree to a ten-minute interview.</div>
+  <div class="sc-item"><span class="sc-tag">Your role</span>You are the one who has to design the next version. His four reactions point to four different ideas on this page: an edited answer, a blank answer, a middle tick, and an invitation to talk.</div>
+  <div class="sc-item"><span class="sc-tag">The task</span>This page does three jobs. It sorts questions into closed, open and attitude scales (Likert and ranked) and shows how the type of question decides the kind of data. It gives the three design traps (social desirability, question construction, response bias) and the two checks a questionnaire must survive: reliability (test-retest, split-half) and validity (face, predictive, concurrent). Then it moves from paper to people: structured, semi-structured and unstructured interviews, researcher effects, primary and secondary data, and the alternative hypothesis.</div>
+  <div class="sc-item"><span class="sc-tag">Your goal</span>Commit to a guess below before you read on. By the end you should be able to take one question from this survey, name its type, say what data it gives, name the trap it risks and say how you would fix it.</div>
+
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>同桌把「每天刷手机几小时」从 4 小时改成 2 小时。这一改动最该用哪个术语解释？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="scAns(this)">Question construction：题目太技术、太模糊，他看不懂</button>
+      <button class="q-option" data-ok="1" onclick="scAns(this)">Social desirability：按社会规范把自己写得更好看的答案</button>
+      <button class="q-option" data-ok="0" onclick="scAns(this)">Response bias：整份问卷的句子同向，他一口气全勾了同意</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：同桌跳过的那道题，三个选项都不是他想说的。这暴露了封闭式问题的什么代价？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">封闭式问题快、好分析，给的是数量数据，但预设选项对不上他的真实想法时，答题人只会觉得沮丧；而且研究者永远不知道他为什么这样答，细节有限。课本说，态度量表就是为补这个洞设计的：把一句是或否换成一排选项，量出意见的强弱。至于他为什么没早点开始复习，那要开放式问题才答得出来，得到的是质性数据。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：他在 Likert 那一题勾了最中间的「一般」。把五个选项改成四个，会发生什么？再想一步：如果整份问卷都是「我觉得我……」这种正向句子，又会出什么问题？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">奇数选项留着中间值，答题人更常选它，等于留了一扇中立逃生门；偶数选项把中间项拿掉，逼他站队。全是正向或全是反向的陈述会诱发反应偏差，答题人一路勾同意，连题目都不读。课本 Table 4.1 的修法是把句子反过来再打乱混排，例如 Employment helps society to function 要配一句 Employment does not help society to function。</div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看封闭式、开放式与两种量表，再看三个设计陷阱、信度与效度，最后看三种访谈、研究者效应、一手二手数据与备择假设。</p>
+  </div>
+  <h3 id="s0-map">The whole page in one picture</h3>
+  <div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of questionnaires and interviews in three panels. Panel A, question types and data: a survey is a self-report method; closed questions have preset answers and yield quantitative data, open questions yield qualitative data; Likert-style and ranked attitude scales, odd and even numbers of options. Panel B, design, reliability and validity: social desirability, question construction, response bias; external reliability by test-retest, internal reliability by split-half; face, predictive and concurrent validity. Panel C, interviews, researcher effects and data sources: structured, semi-structured and unstructured interviews; researcher effects and confirmation bias; primary and secondary data; directional and non-directional alternative hypotheses.">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">QUESTIONNAIRES AND INTERVIEWS ON ONE PAGE · question types, trust, interviews</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · QUESTION TYPES AND DATA</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Questions decide the data</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Survey = self-report method</text>
+    <text x="26" y="100.1" font-size="8.2" fill="#334155">How people feel, attitudes, opinions and</text>
+    <text x="26" y="112.5" font-size="8.2" fill="#334155">traits, through a questionnaire or interview.</text>
+    <text x="26" y="124.9" font-size="8.7" fill="#0f172a" font-weight="700">Closed and open questions</text>
+    <text x="26" y="138.5" font-size="8.2" fill="#334155">Closed: preset answers, quantitative data.</text>
+    <text x="26" y="150.9" font-size="8.2" fill="#334155">Open: free answers, qualitative data,</text>
+    <text x="26" y="163.3" font-size="8.2" fill="#334155">subjective, richer, but slower to analyse.</text>
+    <text x="26" y="175.70000000000002" font-size="8.7" fill="#0f172a" font-weight="700">Attitude scales</text>
+    <text x="26" y="189.3" font-size="8.2" fill="#334155">Likert: rate agreement on a fixed set.</text>
+    <text x="26" y="201.70000000000002" font-size="8.2" fill="#334155">Ranked: order options, each preference</text>
+    <text x="26" y="214.10000000000002" font-size="8.2" fill="#334155">weighted. Odd leaves a neutral; even forces.</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · DESIGN, RELIABILITY, VALIDITY</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Three traps, then two checks</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Three design traps</text>
+    <text x="246" y="100.1" font-size="8.2" fill="#334155">Social desirability: a favourable answer.</text>
+    <text x="246" y="112.5" font-size="8.2" fill="#334155">Question construction: clear, not leading,</text>
+    <text x="246" y="124.9" font-size="8.2" fill="#334155">respects privacy. Response bias: reverse.</text>
+    <text x="246" y="137.3" font-size="8.7" fill="#0f172a" font-weight="700">Reliability = consistency</text>
+    <text x="246" y="150.9" font-size="8.2" fill="#334155">External: test-retest, same people again.</text>
+    <text x="246" y="163.3" font-size="8.2" fill="#334155">Internal: split-half, both halves should</text>
+    <text x="246" y="175.70000000000002" font-size="8.2" fill="#334155">score the same.</text>
+    <text x="246" y="188.10000000000002" font-size="8.7" fill="#0f172a" font-weight="700">Validity = the right thing</text>
+    <text x="246" y="201.70000000000002" font-size="8.2" fill="#334155">Face: does each item make sense?</text>
+    <text x="246" y="214.10000000000002" font-size="8.2" fill="#334155">Predictive: predicts later behaviour.</text>
+    <text x="246" y="226.50000000000003" font-size="8.2" fill="#334155">Concurrent: agrees with another test.</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · INTERVIEWS, EFFECTS, DATA</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Asking in person, where data starts</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Three interviews</text>
+    <text x="466" y="100.1" font-size="8.2" fill="#334155">Structured: same questions, same way.</text>
+    <text x="466" y="112.5" font-size="8.2" fill="#334155">Semi-structured: preset questions, can</text>
+    <text x="466" y="124.9" font-size="8.2" fill="#334155">deviate. Unstructured: loose aim, talk.</text>
+    <text x="466" y="137.3" font-size="8.7" fill="#0f172a" font-weight="700">Researcher effects</text>
+    <text x="466" y="150.9" font-size="8.2" fill="#334155">Sex, age, manner, expectations can shape</text>
+    <text x="466" y="163.3" font-size="8.2" fill="#334155">answers. Confirmation bias: questions</text>
+    <text x="466" y="175.70000000000002" font-size="8.2" fill="#334155">that confirm. Fix: independent researcher.</text>
+    <text x="466" y="188.10000000000002" font-size="8.7" fill="#0f172a" font-weight="700">Data and prediction</text>
+    <text x="466" y="201.70000000000002" font-size="8.2" fill="#334155">Primary: you collect it. Secondary:</text>
+    <text x="466" y="214.10000000000002" font-size="8.2" fill="#334155">existing studies, literature review.</text>
+    <text x="466" y="226.50000000000003" font-size="8.2" fill="#334155">Alternative hypothesis: directional or not.</text>
+  </svg>
+  <div class="figure-caption"><span class="fig-num">Figure 1.2.1 · Overview</span> — Asking, and trusting the answers. A: the kinds of question and the data each one gives. B: the three traps in design, then the two checks, reliability and validity. C: interviews, researcher effects, where data comes from, and the alternative hypothesis.</div>
+  </div>
+</section>
+
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
   <h2>1. Getting Started</h2>
@@ -429,6 +618,7 @@ body.dark .objectives h4 { color: #4ade80; }
       <text x="502" y="189" text-anchor="middle" font-family="Arial" font-size="11.5" font-weight="700" fill="#15803d">Subjective: meanings in prose</text>
       <text x="502" y="204" text-anchor="middle" font-family="Arial" font-size="11.5" font-weight="700" fill="#15803d">are open to interpretation</text>
     </svg>
+    <div class="figure-caption"><span class="fig-num">Figure 1.2.1 · A</span> — same person, two kinds of answer. Quantitative data is numerical and objective, because numbers are not open to interpretation; qualitative data is non-numerical prose and can be subjective, because the meanings found in prose are open to interpretation.</div>
   </div>
 
   <div class="exam-tip">
@@ -507,6 +697,7 @@ body.dark .objectives h4 { color: #4ade80; }
 
       <text x="340" y="222" text-anchor="middle" font-family="Arial" font-size="11.5" fill="#475569">Every question you design sits somewhere on this line — you are always trading detail against speed.</text>
     </svg>
+    <div class="figure-caption"><span class="fig-num">Figure 1.2.1 · B</span> — the detail–speed trade-off: closed questions at one end (quick to answer and analyse), open questions at the other (more detail and depth), and attitude scales in between, trading detail against speed.</div>
   </div>
 
   <div class="xp-block">
@@ -523,7 +714,7 @@ body.dark .objectives h4 { color: #4ade80; }
   <p>The preset list of options makes it <strong>closed</strong>, and closed questions yield <strong>quantitative</strong> data — you can count how many people circle each option.</p>
 
   <div class="cn-note">
-    <strong>中文理解：怎么判断一个问题是 closed 还是 open？</strong><br>
+    <strong>中文理解：怎么判断一道题是封闭式还是开放式？</strong><br>
     只看一件事：<strong>答案是不是出题人预先写好的。</strong><br>
     是 → closed：用勾选、圈选这类格式，或 Yes/No、选项列表、Likert 打分与排序；<br>
     不是、答题人自己写 → open（「为什么」「请解释」「描述一下」）。<br>
@@ -570,6 +761,7 @@ body.dark .objectives h4 { color: #4ade80; }
       </g>
       <text x="340" y="200" text-anchor="middle" font-family="Arial" font-size="11.5" fill="#475569">Five options = strength of opinion on a line, not just yes or no.</text>
     </svg>
+    <div class="figure-caption"><span class="fig-num">Figure 1.2.1 · C</span> — a Likert-style question (textbook Figure 4.1): the respondent rates agreement with the statement on a fixed set of options, from strongly agree to strongly disagree. A Likert scale was used in the <strong>Adorno et al.</strong> survey on authoritarianism.</div>
   </div>
 
   <div class="blue-box">
@@ -601,10 +793,31 @@ body.dark .objectives h4 { color: #4ade80; }
   </div>
 
   <div class="cn-note">
-    <strong>中文理解：Likert 与 ranked 怎么区分？</strong><br>
+    <strong>中文理解：李克特量表与排序量表怎么区分？</strong><br>
     <strong>Likert = 给一句话打分</strong>（非常同意 → 非常不同意），测「你对这句话有多同意」；<br>
     <strong>ranked = 给一堆东西排序</strong>（最怕的动物排第 1，最不怕的排第 4），测「相对偏好」。<br>
     记忆口诀：<strong>Likert 竖着打分，ranked 横着排队。</strong>注意细节：odd 选项留了中立逃生门，even 逼人站队；全正向的题目会诱发 response bias，要混入反向陈述。
+  </div>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Which kind of item is this?</p>
+    <p class="dq-sub">Drag each item onto closed, open, Likert or ranked. Ask one question first: are the answers already written down, and if so, do they rate agreement or rank options?</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="closed" data-why="Preset yes/no options that the respondent circles or ticks: closed questions yield quantitative data.">Do you have a pet? Yes / No (please circle)</div>
+      <div class="dq-card" data-answer="open" data-why="No preset answers: the respondent writes freely, which yields qualitative data that needs qualitative analysis.">Explain why you chose your A level subjects.</div>
+      <div class="dq-card" data-answer="likert" data-why="Likert-style scale: the respondent rates agreement with a statement on a fixed set of options.">&ldquo;I am happy with my purchase today&rdquo;: Strongly agree to Strongly disagree</div>
+      <div class="dq-card" data-answer="closed" data-why="A preset list of age bands: fixed choice, so the data can be counted.">Age: 18–40 / 41–60 / 60+ (please circle)</div>
+      <div class="dq-card" data-answer="open" data-why="Free prose about a feeling: qualitative data, rich in meaning but slower to analyse.">Describe how you felt on your first day at this school.</div>
+      <div class="dq-card" data-answer="ranked" data-why="Ranked scale: options are ordered relative to each other and each preference is given a weighting.">Rank four animals from most feared to least feared.</div>
+    </div>
+    <div class="dq-zones dq-four">
+      <div class="dq-zone" data-accept="closed"><h5>Closed (fixed choice)</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="open"><h5>Open</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="likert"><h5>Likert-style</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="ranked"><h5>Ranked</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
   </div>
 </section>
 
@@ -712,7 +925,7 @@ body.dark .objectives h4 { color: #4ade80; }
     <strong>face</strong> = 「看脸」，读一遍题目，像不像在测这个东西；<br>
     <strong>predictive</strong> = 「预言」，今天测出的分数，能不能预测以后的行为（智力分 → 学业成绩）；<br>
     <strong>concurrent</strong> = 「对照」，和别的同主题测试比一比，结果一致才说明测的是同一个东西。<br>
-    别和信度搞混：<strong>信度问「稳不稳」，效度问「准不准」。</strong>一支尺子每次都量出同一个错的数：信但不住，稳但不准。
+    别和信度搞混：<strong>信度问「稳不稳」，效度问「准不准」。</strong>一支尺子每次都量出同一个错的数：很稳，但不准。
   </div>
 </section>
 
@@ -764,6 +977,7 @@ body.dark .objectives h4 { color: #4ade80; }
       <text x="545" y="215" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#b91c1c">− not replicable (different</text>
       <text x="545" y="230" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#b91c1c">questions each time)</text>
     </svg>
+    <div class="figure-caption"><span class="fig-num">Figure 1.2.1 · D</span> — one spectrum, three stops: the structured interview keeps a fully fixed script, the semi-structured interview has preset questions but can deviate, and the unstructured interview begins with a loose aim and gathers information as a conversation.</div>
   </div>
 
   <div class="blue-box">
@@ -827,7 +1041,7 @@ body.dark .objectives h4 { color: #4ade80; }
   <div class="cn-note">
     <strong>中文理解：researcher effects 为什么存在？</strong><br>
     面对面提问时，<strong>提问者本身就是环境的一部分</strong>：你的性别年龄、语气表情，都在影响对方敢不敢说真话。<br>
-    两条腿：<strong>你是谁</strong>（male interviewer 问 female participant 闺蜜话题 → 问不出细节）+ <strong>你盼什么</strong>（expected outcomes → confirmation bias，点头微笑把答案「钓」出来）。<br>
+    两条腿：<strong>你是谁</strong>（男访谈者问女参与者闺蜜话题 → 问不出细节）+ <strong>你盼什么</strong>（研究者盼什么，就会不自觉把答案「钓」出来：confirmation bias，点头微笑也算）。<br>
     对策一句话：<strong>换一个不知道研究目的的独立访谈者。</strong>
   </div>
 </section>
@@ -905,6 +1119,7 @@ body.dark .objectives h4 { color: #4ade80; }
       <text x="551" y="228" text-anchor="middle" font-family="Arial" font-size="11.5" font-weight="700" fill="#15803d">Second-hand data</text>
       <text x="551" y="242" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#166534">broad but less fitted</text>
     </svg>
+    <div class="figure-caption"><span class="fig-num">Figure 1.2.1 · E</span> — where the data comes from: primary data is collected first-hand for the researcher’s own aim (survey, experiment); secondary data comes from existing studies, through a literature review or meta-analysis.</div>
   </div>
 
   <div class="cn-note">
@@ -992,7 +1207,7 @@ body.dark .objectives h4 { color: #4ade80; }
     1）先报术语：One weakness is social desirability bias…（点出术语名）；<br>
     2）解释机制：…because people don't want to be seen as disobedient…（说清为什么）；<br>
     3）落回社会心理学：…so they may say they are more obedient than they actually are.（绑定本学科场景）。<br>
-    缺第 3 步 = 泛泛而谈 = 低分。考纲明说 Generic answers score 0。
+    缺第 3 步 = 泛泛而谈 = 低分。课本的提示很明确：答案必须落到社会心理学本身，不能写成别的学科也成立的空话。
   </div>
 </section>
 
@@ -1111,6 +1326,59 @@ body.dark .objectives h4 { color: #4ade80; }
     <button class="xp-btn" onclick="revealAns('lab2')">Reveal model answer</button>
     <div class="answer-box" id="lab2"><p><strong>Firstly</strong>, Crystal would decide which subgroups exist in the office building, such as managers, clerks, cleaners. <strong>Secondly</strong>, she would calculate the percentage of managers, clerks and cleaners that represents the whole target population in the office building. <strong>Thirdly</strong>, she would randomly select the proportionate number of employees in each subgroup and ask if they would complete the questionnaire on how good the food was in the office canteen.</p><p class="small">The full stratified sampling walkthrough is in 1.2.5 Sampling Techniques — this page previews the exam pattern so the two connect.</p></div>
   </div>
+  <h3 id="s15-ev">📌 Evidence Card（证据速查：每个术语测什么、撑哪个概念、限制在哪）</h3>
+<p>这一页没有具名实验，考点是<strong>术语与它撑住的概念</strong>：设计题要你写出一种题型并说清给什么数据，评价题要你说清一个陷阱或一项检查的机制。下表按课本 Ch.4 的页序排好，最右一列是限制或用法。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Closed questions</strong> (Book 1, p.36)</td><td>Preset fixed answers, circled or ticked: yes/no, or a list of options. Closed questions yield quantitative data.</td><td>Question type decides the data</td><td>Quick, but the detail is limited: you cannot know why</td></tr>
+<tr><td><strong>Open questions</strong> (Book 1, p.37)</td><td>No preset answers; respondents answer freely, elaborate and justify their opinions. Yield qualitative data.</td><td>Open questions give depth</td><td>More time and effort; needs qualitative analysis</td></tr>
+<tr><td><strong>Likert-style scale</strong> (Book 1, p.37)</td><td>Fixed set of options to rate agreement with statements; a Likert scale was used in the <strong>Adorno et al.</strong> survey on authoritarianism.</td><td>Attitude scale: strength of opinion</td><td>Response bias if every statement points the same way</td></tr>
+<tr><td><strong>Ranked scale</strong> (Book 1, p.37)</td><td>Options are ranked relative to each other; each preference is given a weighting.</td><td>Attitude scale: relative preference</td><td>Hard to compare many options at once</td></tr>
+<tr><td><strong>Social desirability</strong> (Book 1, p.38)</td><td>A respondent gives an answer that depicts them in a more favourable light, according to prevailing social norms (e.g. admitting to cheating).</td><td>Design trap 1: the respondent</td><td>Worst for socially sensitive issues</td></tr>
+<tr><td><strong>Question construction</strong> (Book 1, p.38)</td><td>Questions must not be technical, ambiguous or leading, and must respect privacy.</td><td>Design trap 2: the question</td><td>The researcher is usually not present</td></tr>
+<tr><td><strong>Response bias</strong> (Book 1, p.38, Table 4.1)</td><td>All-favourable wording invites blanket agreement; fix by reversing and mixing statements.</td><td>Design trap 3: the format</td><td>An odd number of options leaves a neutral</td></tr>
+<tr><td><strong>Test-retest method</strong> (Book 1, p.39)</td><td>Same people, same questionnaire, a different occasion; similar responses establish external reliability.</td><td>External reliability: over time</td><td>Respondents may remember or change</td></tr>
+<tr><td><strong>Split-half method</strong> (Book 1, p.39)</td><td>Split the questions into two halves and compare; both halves should score the same.</td><td>Internal reliability: within itself</td><td>A mismatch suggests a different concept</td></tr>
+<tr><td><strong>Face validity</strong> (Book 1, p.39)</td><td>Looking at each question to see whether it makes sense for the construct; an expert can review the questions.</td><td>Validity: does it look right?</td><td>A judgement, not a statistical test</td></tr>
+<tr><td><strong>Predictive validity</strong> (Book 1, p.39)</td><td>Results predict the same construct in the future, e.g. an intelligence score and degree grading.</td><td>Validity: does it predict?</td><td>Needs a later measure to compare with</td></tr>
+<tr><td><strong>Concurrent validity</strong> (Book 1, p.39)</td><td>Comparing evidence from several studies testing the same thing, or comparing the questionnaire with another test of the same construct.</td><td>Validity: does it agree?</td><td>Depends on the other test being valid</td></tr>
+<tr><td><strong>Structured interview</strong> (Book 1, pp.39–40)</td><td>Standardised: all respondents get the same preset questions in the same way; easy to administer and repeat.</td><td>Structure: a fully fixed script</td><td>Superficial; the respondent may feel stifled</td></tr>
+<tr><td><strong>Semi-structured interview</strong> (Book 1, p.40)</td><td>Preset questions, no standardised format; the researcher can deviate and gathers both quantitative and qualitative data.</td><td>Structure: a loose guide</td><td>Answers are less comparable</td></tr>
+<tr><td><strong>Unstructured interview</strong> (Book 1, p.40)</td><td>A loose research aim gathered as a conversation; needs rapport, listening skills and non-judgemental language.</td><td>Structure: just an aim</td><td>Time consuming; not replicable</td></tr>
+<tr><td><strong>Researcher effects</strong> (Book 1, p.40)</td><td>The interviewer's sex, age, manner and personality can affect how a person responds, whether they are truthful, and whether they disclose information at all.</td><td>The asker shapes the answer</td><td>Controlled by an independent researcher</td></tr>
+<tr><td><strong>Confirmation bias</strong> (Book 1, p.40)</td><td>Conducting research in a way that confirms the intended outcomes, e.g. smiling in approval or asking questions that confirm expectations.</td><td>Researcher expectations</td><td>Reduced when the researcher is unaware of the aims</td></tr>
+<tr><td><strong>Primary data</strong> (Book 1, p.41)</td><td>Gathered directly by a researcher from participants (experiment, observation, survey, content analysis); first-hand and fitted to the aims.</td><td>Where the data comes from</td><td>Time consuming to collect</td></tr>
+<tr><td><strong>Secondary data</strong> (Book 1, p.41)</td><td>Gathered from existing studies (literature review, meta-analysis); second-hand, may not be specific to the aims.</td><td>Where the data comes from</td><td>May be out of date</td></tr>
+<tr><td><strong>Alternative hypothesis</strong> (Book 1, p.41)</td><td>A clear, testable, precise prediction naming the variables, made at the start; directional or non-directional.</td><td>The prediction before the study</td><td>Guided by previous research</td></tr>
+</table>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the survey your deskmate edited</h4>
+    <p>Four reactions, four ideas. He crossed out 4 and wrote 2: that is <strong>social desirability</strong> &mdash; a respondent gives an answer that depicts them in a more favourable light, which is why questionnaires on sensitive topics are designed to detect it. He left the &ldquo;why&rdquo; question blank: the preset options did not match his reason, so the detail was lost. Closed questions are quick and give quantitative data, but they cannot tell you why; attitude scales were designed to close that gap, and the Likert scale in the <strong>Adorno et al.</strong> survey on authoritarianism is the textbook example. He ticked the middle box on a five-option item: an odd number of options gives a middle value that is chosen more often, so the next version should use an even number and force a choice, and should reverse and mix its statements to defeat <strong>response bias</strong> (Book 1, Table 4.1). The invitation at the end is where interviews begin: structured interviews keep the script and lose the depth, unstructured interviews gain the depth and lose replicability, and in either one the interviewer&rsquo;s sex, age, manner and expectations &mdash; <strong>researcher effects</strong> &mdash; can shape the answer, which is why an independent researcher who does not know the aims is the fix.</p>
+    <p style="margin-top:8px"><strong>Reflect before the Checkpoint:</strong> think of the last survey you filled in. Which question did you edit, which one did you leave blank, and what would you have asked instead?</p>
+  </div>
+
+  <h3 id="s15-recap">If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · Question types and data</h4>
+      <p><strong>Closed:</strong> preset answers, circled or ticked &rarr; quantitative data, objective and quick, but no reasons. <strong>Open:</strong> no preset answers &rarr; qualitative data, subjective, richer but slower.</p>
+      <p><strong>Attitude scales:</strong> Likert rates agreement on a fixed set of options (<strong>Adorno et al.</strong> used one on authoritarianism); ranked orders options, each preference weighted.</p>
+      <p><strong>Design:</strong> odd options leave a neutral, even options force a choice; all-same-direction statements invite response bias, so reverse and mix them.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · Reliability and validity</h4>
+      <p><strong>Reliability = consistency.</strong> External: test-retest, same people, same questionnaire, a different occasion. Internal: split-half, both halves should score the same.</p>
+      <p><strong>Validity = measuring what it intends.</strong> Face: does each question make sense? Predictive: does the score predict later behaviour (intelligence and degree grading)? Concurrent: does it agree with another test of the same construct?</p>
+      <p><strong>Traps:</strong> social desirability, question construction (clear, not leading, respects privacy), response bias.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>C · Interviews, effects and data</h4>
+      <p><strong>Structured:</strong> same preset questions, same way, easy to repeat, can be superficial. <strong>Semi-structured:</strong> preset questions, can deviate, both kinds of data. <strong>Unstructured:</strong> loose aim, conversation, depth, not replicable.</p>
+      <p><strong>Researcher effects:</strong> sex, age, manner, personality, expectations; confirmation bias; fix = an independent researcher unaware of the aims.</p>
+      <p><strong>Data:</strong> primary is collected first-hand for the aim; secondary comes from existing studies (literature review), quick and broad but maybe out of date. <strong>Alternative hypothesis:</strong> directional or non-directional, naming the variables.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 16 ============ -->
@@ -1151,6 +1419,7 @@ body.dark .objectives h4 { color: #4ade80; }
 <div class="footer-note">1.2.1 Questionnaires and Interviews · Social Psychology · previous: <a href="../1.1.7-factors-affecting-conformity/">1.1.7 factors affecting conformity</a> · next: <a href="../1.2.5-sampling-techniques/">1.2.5 sampling techniques</a></div>
 
   </main>
+</div>
 </div>
 
 <button id="btt" class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -1297,6 +1566,173 @@ body.dark .objectives h4 { color: #4ade80; }
   window.addEventListener('scroll', function () {
     if (!btt) { return; }
     if (window.scrollY > 400) { btt.classList.add('show'); } else { btt.classList.remove('show'); }
+  });
+})();
+</script>
+<script>
+/* 1.2.1: s0 predict feedback */
+(function () {
+  var why = [
+    '题目措辞讲的是题目本身的问题：太技术、太模糊、有引导性。这里题目问得很清楚，问题出在答案上。',
+    '对。社会赞许性：答题人按社会规范给出了一个把自己写得更好看的答案。',
+    '反应偏差指的是一整套同向陈述让人一路勾同意。他只改了一道题的答案，这是社会赞许性。'
+  ];
+  window.scAns = function (btn) {
+    var box = btn.closest('.sc-predict');
+    if (!box) { return; }
+    var opts = box.querySelectorAll('.q-option');
+    var ok = btn.getAttribute('data-ok') === '1';
+    var idx = Array.prototype.indexOf.call(opts, btn);
+    for (var i = 0; i < opts.length; i++) { opts[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var res = box.querySelector('.xp-result');
+    if (!res) { return; }
+    res.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + why[idx] + '</p>';
+    res.classList.add('show');
+  };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
   });
 })();
 </script>
