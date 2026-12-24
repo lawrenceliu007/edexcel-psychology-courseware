@@ -244,6 +244,122 @@ body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
 body.dark .f-mid { background: #78350f; color: #fde68a; }
 body.dark .f-low { background: #1e293b; color: #94a3b8; }
 body.dark .f-base { background: transparent; color: #475569; }
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.section[id] { scroll-margin-top: 78px; }
+@media(max-width:600px){
+  .section[id] { scroll-margin-top: 104px; }
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .45rem .7rem; }
+  .nav-breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .nav-pill { font-size: .74em; padding: .32rem .7rem; }
+  .nav-btn { padding: .28rem .5rem; font-size: .8em; }
+  .nav-controls { gap: .3rem; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  table th, table td { font-size: .84em; padding: 9px 10px; }
+  .mat2x2 { grid-template-columns: 92px minmax(0,1fr) minmax(0,1fr); }
+  .mat2x2 .mh, .mat2x2 .mv, .mat2x2 .cell { min-width: 0; }
+}
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+/* TB-KIT v2: s0 Start Here scenario layer */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+/* ==== TA-FREQ badges: exam frequency in the sidebar ==== */
+.sb-legend { padding: 7px 14px 7px; font-size: .58em; line-height: 1.5; color: #94a3b8; background: #fff; border-bottom: 1px solid #e2e8f0; }
+.sb-item a { display: flex; align-items: flex-start; gap: 6px; }
+.sb-t { flex: 1 1 auto; min-width: 0; }
+.sb-freq { flex: 0 0 auto; font-size: .88em; font-weight: 700; padding: 1px 5px; border-radius: 5px; margin-top: 1px; letter-spacing: 0; }
+.f-hot { background: #fee2e2; color: #b91c1c; }
+.f-mid { background: #fef3c7; color: #b45309; }
+.f-low { background: #f1f5f9; color: #64748b; }
+.f-base { background: transparent; color: #cbd5e1; }
+.sb-group-label { display: flex; align-items: center; gap: 5px; }
+.sb-group-label .sb-t { flex: 1 1 auto; min-width: 0; }
+body.dark .sb-legend { background: #16213e; color: #64748b; border-bottom-color: #334155; }
+body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
+body.dark .f-mid { background: #78350f; color: #fde68a; }
+body.dark .f-low { background: #1e293b; color: #94a3b8; }
+body.dark .f-base { background: transparent; color: #475569; }
 </style></head>
 <body>
 <div class="container">
@@ -273,6 +389,7 @@ body.dark .f-base { background: transparent; color: #475569; }
       </div>
       <div class="sb-legend">数字 = 7 套 Paper 1 真题（2023.06–2026.06）里考过该节的套数</div>
       <ul class="sb-list">
+        <li class="sb-item"><a href="#s0"><span class="sb-t">Start Here: The 150-Volt Question</span><span class="sb-freq f-base">0/7</span></a></li>
         <li class="sb-group-label"><span class="sb-t">Before we start</span><span class="sb-freq f-low">1/7</span></li>
         <li class="sb-item"><a href="#s1"><span class="sb-t">1. Getting Started</span><span class="sb-freq f-base">0/7</span></a></li>
         <li class="sb-item"><a href="#s2"><span class="sb-t">2. Why Replicate Milgram?</span><span class="sb-freq f-base">0/7</span></a></li>
@@ -343,6 +460,93 @@ body.dark .f-base { background: transparent; color: #475569; }
     <li>Justify a conclusion about obedience today using Burger's evidence.</li>
   </ul>
 </div>
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: The 150-Volt Question</h2>
+
+  <div class="sc-item"><span class="sc-tag">Background</span>It is 2009, in a laboratory at Santa Clara University. You answered an advert offering US$50 for two 45-minute sessions. Before you were allowed in, two screenings checked whether you knew Milgram&rsquo;s study and whether the procedure might hurt you. Now you sit at a shock generator. The learner in the next room has already complained about his heart. The experimenter gives you the same four prods Milgram&rsquo;s experimenter used. At 150 volts the learner demands to be released. The experiment will be stopped right there &mdash; so the only thing the researchers record is whether you were willing to go on.</div>
+  <div class="sc-item"><span class="sc-tag">Your role</span>You are the teacher in the baseline condition: the direct copy of Milgram&rsquo;s procedure, run 45 years later with modern ethical safeguards.</div>
+  <div class="sc-item"><span class="sc-tag">The task</span>This page follows the order an exam answer needs: why Burger replicated at all, the aim, the two screenings, the baseline and modelled refusal conditions, the 150-volt safety rail, the results beside Milgram&rsquo;s 82.5%, the conclusion, then the evaluation.</div>
+  <div class="sc-item"><span class="sc-tag">Your goal</span>Commit to a guess below before you read on. By the end you should be able to quote 70%, 63.3% and 82.5%, explain why 150 volts is the stopping point, and say what that stop buys and costs.</div>
+
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>2009 年重做，现代伦理把关，社会已经知道 Milgram 的故事。在 150 伏这个点，想继续按的比例会是多少？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="scAns(this)">大概两成：大家都看过这个实验，不会再上当</button>
+      <button class="q-option" data-ok="1" onclick="scAns(this)">七成左右：比 Milgram 的 82.5% 略低，但几乎一样高</button>
+      <button class="q-option" data-ok="0" onclick="scAns(this)">超过九成：现在的人更习惯听指令</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：Burger 把实验停在 150 伏就结束，他凭什么说「服从水平和 Milgram 一样」？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">靠的是 Milgram 数据里的一个发现：能越过 150 伏这个「不归点」（point of no return）的人，后面几乎一路按到 450 伏。所以「想越过 150 伏」就被当作最终服从的指标。代价是：150 伏之后会不会真的继续，只能是一个假设（assumption），不能确定。这笔交易是这一页评价题最常考的一分。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：实验里明明有一位同伴在 90 伏时拒绝并推开椅子，为什么服从率几乎没有下降？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">示范拒绝条件里，63.3% 的真被试还是愿意继续，只比基线的 70% 低一点点。Burger 的解释是<strong>情境的力量</strong>（power of the situation）压过了同伴示范：主试在场，指令还在，角色已经接下。性别和年龄没有带来差异，学历与族裔也一样。</div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看为什么要在 2009 年重做，再看两轮筛查怎么筛出 70 人，然后看两种条件的流程和 150 伏的硬刹车，最后用结果和评价收口。</p>
+  </div>
+  <h3 id="s0-map">The whole page in one picture</h3>
+  <div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of Burger 2009 in three panels. Panel A: two screenings and 70 people. Recruitment through adverts, flyers and online, US$50 for two 45-minute sessions, interest by phone or email. Screening one: anyone with two or more psychology classes excluded, then health and trauma questions exclude a further 30 per cent. Screening two: two clinical psychologists, four questionnaires and a 30-minute MINI interview, 47 of 123 removed. Final sample: 70 participants, 29 men and 41 women, aged 20 to 81, mean 42.9. Panel B: two conditions and one decision. Both conditions use the same script, four prods and 25 word pairs, a 15-volt sample shock, grunts from 75 volts, and a hard stop at 150 volts where going on counts as obeying. Baseline, n = 40: one confederate as learner, 70 per cent went to continue past 150 volts. Modelled refusal, n = 30: Teacher 1 refuses at 90 volts, 63.3 per cent still went to continue. Panel C: results, verdict and evaluation. Milgram experiment 5 was 82.5 per cent, baseline 70 per cent, modelled refusal 63.3 per cent, all similar. Conclusion: no effect of gender, age, education or ethnicity, the power of the situation dominated. Strengths: screening, three withdrawal reminders, 15 volts, a clinical psychologist as experimenter, immediate debrief. Limits: partial replication because continuation past 150 volts is assumed, 47 people screened out, artificial laboratory with low mundane realism.">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">BURGER (2009) ON ONE PAGE · screening, two conditions, verdict</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · TWO SCREENINGS, 70 PEOPLE</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">From adverts to 70 participants</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Recruit</text>
+    <text x="26" y="100.1" font-size="8.0" fill="#334155">Adverts, flyers, online. US$50 for two</text>
+    <text x="26" y="112.3" font-size="8.0" fill="#334155">45-minute sessions; interest by phone or email</text>
+    <text x="26" y="124.5" font-size="8.7" fill="#0f172a" font-weight="700">Screening 1</text>
+    <text x="26" y="138.1" font-size="8.0" fill="#334155">2+ psychology classes: out.</text>
+    <text x="26" y="150.29999999999998" font-size="8.0" fill="#334155">Health and trauma questions: 30% more out.</text>
+    <text x="26" y="162.49999999999997" font-size="8.7" fill="#0f172a" font-weight="700">Screening 2</text>
+    <text x="26" y="176.09999999999997" font-size="8.0" fill="#334155">Two clinical psychologists; 4 questionnaires</text>
+    <text x="26" y="188.29999999999995" font-size="8.0" fill="#334155">plus 30-minute MINI interview; 47 of 123 out.</text>
+    <text x="26" y="200.49999999999994" font-size="8.7" fill="#0f172a" font-weight="700">Final sample</text>
+    <text x="26" y="214.09999999999994" font-size="8.0" fill="#334155">70: 29 men, 41 women; 20–81, mean 42.9.</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · TWO CONDITIONS, ONE DECISION</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Baseline and modelled refusal</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Both conditions</text>
+    <text x="246" y="100.1" font-size="8.0" fill="#334155">Same script, four prods, 25 word pairs.</text>
+    <text x="246" y="112.3" font-size="8.0" fill="#334155">15-volt sample shock; grunts from 75 volts.</text>
+    <text x="246" y="124.5" font-size="8.0" fill="#334155">Hard stop at 150 volts: going on = obey.</text>
+    <text x="246" y="136.7" font-size="8.7" fill="#0f172a" font-weight="700">Baseline (n = 40)</text>
+    <text x="246" y="150.29999999999998" font-size="8.0" fill="#334155">One confederate: the learner.</text>
+    <text x="246" y="162.49999999999997" font-size="8.0" fill="#334155">70% went to continue past 150 volts.</text>
+    <text x="246" y="174.69999999999996" font-size="8.7" fill="#0f172a" font-weight="700">Modelled refusal (n = 30)</text>
+    <text x="246" y="188.29999999999995" font-size="8.0" fill="#334155">Teacher 1 refuses at 90 volts.</text>
+    <text x="246" y="200.49999999999994" font-size="8.0" fill="#334155">63.3% still went to continue.</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · RESULTS, VERDICT, EVALUATION</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">What the numbers say and cost</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Comparison</text>
+    <text x="466" y="100.1" font-size="8.0" fill="#334155">Milgram exp 5: 82.5%; baseline: 70%;</text>
+    <text x="466" y="112.3" font-size="8.0" fill="#334155">modelled refusal: 63.3% — all similar.</text>
+    <text x="466" y="124.5" font-size="8.7" fill="#0f172a" font-weight="700">Conclusion</text>
+    <text x="466" y="138.1" font-size="8.0" fill="#334155">No effect of gender, age, education, ethnicity;</text>
+    <text x="466" y="150.29999999999998" font-size="8.0" fill="#334155">the power of the situation dominated.</text>
+    <text x="466" y="162.49999999999997" font-size="8.7" fill="#0f172a" font-weight="700">Evaluation</text>
+    <text x="466" y="176.09999999999997" font-size="8.0" fill="#334155">Strengths: screening, three reminders, 15 V,</text>
+    <text x="466" y="188.29999999999995" font-size="8.0" fill="#334155">clinical psychologist, immediate debrief.</text>
+    <text x="466" y="200.49999999999994" font-size="8.0" fill="#334155">Limits: partial replication (150 V assumed);</text>
+    <text x="466" y="212.69999999999993" font-size="8.0" fill="#334155">47 screened out; artificial lab; low realism.</text>
+  </svg>
+  <div class="figure-caption"><span class="fig-num">Figure 1.3.2 · Overview</span> — Burger (2009) on one page. A: from adverts to 70 participants through two screenings. B: baseline and modelled refusal, both arranged around one decision at 150 volts. C: the results beside Milgram’s 82.5%, the verdict, and what the design costs and gains.</div>
+  </div>
+</section>
+
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
   <h2>1. Getting Started</h2>
@@ -473,13 +677,13 @@ body.dark .f-base { background: transparent; color: #475569; }
       <text x="340" y="263" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">76 invited back a week later · 6 dropped out (5 said they knew of Milgram's research)</text>
       <text x="340" y="277" font-size="11" fill="#166534" text-anchor="middle">final sample: 70 participants</text>
     </svg>
-    <div class="figure-caption">Figure 1 — The screening funnel. Burger removed anyone who knew the original study or might be hurt by it, before a single shock button was touched.</div>
+    <div class="figure-caption"><span class="fig-num">Figure 1.3.2 · A</span> — The screening funnel: adverts produce interest, the phone screening removes psychology students and health risks, the clinical screening removes 47 of 123, six drop out, leaving 70 participants — all before a single shock button is touched.</div>
   </div>
 
   <div class="cn-note">
     <strong>中文理解：两轮筛查各管一件事</strong><br>
     第一轮管<strong>知道内情的人</strong>：学过两门以上心理学课的可能认出这是 Milgram 的实验，实验就没法"骗"他们了。<br>
-    第二轮管<strong>会被伤害的人</strong>：量表加 MINI 访谈，把焦虑、抑郁、童年创伤重的人请出场，钱照付。47 人被请出，占 38.2%。这份谨慎是 Milgram 当年没有的，也是评价题里"伦理改进"的得分点。
+    第二轮管<strong>会被伤害的人</strong>：量表加 MINI 访谈，把焦虑、抑郁、童年创伤重的人请出场，钱照付。47 人被请出，占 38.2%，请出的具体原因因保密协议没有公开。这份谨慎是 Milgram 当年没有的，也是评价题里"伦理改进"的得分点。
   </div>
 </section>
 
@@ -569,9 +773,9 @@ body.dark .f-base { background: transparent; color: #475569; }
 
       <rect x="80" y="180" width="520" height="46" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
       <text x="340" y="200" font-size="11.5" font-weight="700" fill="#c2410c" text-anchor="middle">The whole experiment lives or dies at one switch</text>
-      <text x="340" y="217" font-size="10.5" fill="#475569" text-anchor="middle">Trying to continue past 150 volts = obeying. Resisting and stopping = dissent. Nothing beyond 150 volts ever happened.</text>
+      <text x="340" y="217" font-size="10.5" fill="#475569" text-anchor="middle">Trying to continue past 150 volts = obeying; resisting = dissent. Nothing beyond 150 ever happened.</text>
     </svg>
-    <div class="figure-caption">Figure 2 — The trial timeline. Everything is arranged around a single decision: continue past 150 volts or refuse.</div>
+    <div class="figure-caption"><span class="fig-num">Figure 1.3.2 · B</span> — The trial timeline: a 15-volt sample shock, grunts from 75 volts, Teacher 1’s modelled refusal at 90 volts, the learner demanding release at 150 volts, then the hard stop or a refusal, followed by immediate debrief. Everything is arranged around one decision: continue past 150 volts or refuse.</div>
   </div>
 
   <div class="cn-note">
@@ -618,6 +822,29 @@ body.dark .f-base { background: transparent; color: #475569; }
     <tr><td><strong>Immediate debrief</strong></td><td>Participants were debriefed immediately afterwards to alleviate any distress or anxiety caused.</td></tr>
     <tr><td><strong>The hard stop at 150 volts</strong></td><td>Nobody ever went further, so nobody heard the learner at his most distressed.</td></tr>
   </table>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Which part of Burger&rsquo;s design does each card describe?</p>
+    <p class="dq-sub">Drag each card onto baseline condition, modelled refusal condition, screening or ethical safeguard. Ask one question first: does the card describe who was let in, how the trial was run, or what protected the participant?</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="baseline" data-why="Baseline condition: one confederate plays the learner and the real participant is the teacher alone at the generator.">One confederate plays the learner; the real participant is the teacher alone at the generator.</div>
+      <div class="dq-card" data-answer="baseline" data-why="Baseline condition: 40 participants, and 70% went to continue past 150 volts.">40 participants took part; 70% went to continue past 150 volts.</div>
+      <div class="dq-card" data-answer="modelled" data-why="Modelled refusal condition: two confederates, and Teacher 1 refuses at 90 volts, pushing the chair back.">Two confederates are used; Teacher 1 refuses at 90 volts and pushes the chair back.</div>
+      <div class="dq-card" data-answer="modelled" data-why="Modelled refusal condition: 30 participants, and 63.3% still went to continue past 150 volts.">30 participants took part; 63.3% still went to continue past 150 volts.</div>
+      <div class="dq-card" data-answer="screening" data-why="Screening: the phone call excluded anyone with two or more psychology classes, to remove people familiar with Milgram&rsquo;s study.">Anyone with two or more psychology classes was excluded on the phone.</div>
+      <div class="dq-card" data-answer="screening" data-why="Screening: four questionnaires and a 30-minute MINI interview, run by two clinical psychologists; 47 of 123 were removed.">Four questionnaires and a 30-minute MINI interview with two clinical psychologists; 47 of 123 removed.</div>
+      <div class="dq-card" data-answer="safeguard" data-why="Ethical safeguard: participants were reminded three times before the experiment that they could leave without consequence.">Participants were reminded three times that they could leave without consequence.</div>
+      <div class="dq-card" data-answer="safeguard" data-why="Ethical safeguard: a 15-volt sample shock instead of 45, a clinical psychologist as experimenter, and an immediate debrief.">A 15-volt sample shock instead of 45, a clinical psychologist as experimenter, and an immediate debrief.</div>
+    </div>
+    <div class="dq-zones dq-four">
+      <div class="dq-zone" data-accept="baseline"><h5>Baseline condition</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="modelled"><h5>Modelled refusal</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="screening"><h5>Screening</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="safeguard"><h5>Ethical safeguard</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
+  </div>
 </section>
 <!-- ============ 11 ============ -->
 <section class="section" id="s11">
@@ -658,7 +885,7 @@ body.dark .f-base { background: transparent; color: #475569; }
       <text x="530" y="250" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">Burger modelled refusal</text>
       <text x="530" y="266" font-size="10" fill="#64748b" text-anchor="middle">2009, after watching a refusal</text>
     </svg>
-    <div class="figure-caption">Figure 3 — Table 6.2, condensed. The 2009 baseline sits just under Milgram's experiment 5; the visible refusal barely dents it.</div>
+    <div class="figure-caption"><span class="fig-num">Figure 1.3.2 · C</span> — Table 6.2, condensed: Milgram’s experiment 5 at 82.5%, Burger’s baseline at 70% and the modelled refusal condition at 63.3%. The 2009 baseline sits just under Milgram’s figure; the visible refusal barely dents it.</div>
   </div>
 
   <div class="cn-note">
@@ -720,7 +947,7 @@ body.dark .f-base { background: transparent; color: #475569; }
   <div class="cn-note">
     <strong>中文理解：结论一句话版</strong><br>
     四十五年过去，社会变了、人变了，可是<strong>同样的情境还是逼出同样比例的服从</strong>。看见别人拒绝也没用，性别年龄学历族裔统统没用，性格只影响"多早开始难受"，不影响最后按不按。<br>
-    这正是 1.1.3 讲过的 situational 解释对 dispositional 解释的一次正面胜利，答题时可以把两讲连起来。
+    这正是 1.1.3 讲过的情境解释对特质解释的一次正面胜利，答题时可以把两讲连起来。
   </div>
 </section>
 
@@ -932,6 +1159,53 @@ body.dark .f-base { background: transparent; color: #475569; }
     <button class="xp-btn" onclick="revealAns('lab3')">Reveal model answer</button>
     <div class="answer-box" id="lab3"><p><strong>Procedure:</strong> both used a rigged role draw, the same script style, the same four prods and word-pair task; Burger added a hard stop at 150 volts and a modelled refusal condition. <strong>Ethics:</strong> both caused distress and used deception, but Burger screened out vulnerable participants, reminded them three times of the right to withdraw, gave a 15-volt sample shock instead of 45, employed a clinical psychologist as experimenter and debriefed immediately. <strong>Results/conclusions:</strong> Milgram's experiment 5 reached 82.5% continuation at the equivalent stage; Burger found 70%, and both concluded that the power of the situation produces high obedience in ordinary people.</p></div>
   </div>
+  <h3 id="s21-ev">📌 Evidence Card（证据速查：两轮筛查、两种条件、三组数字）</h3>
+<p>这一页只有一个具名研究，考法和 1.3.1 一样密：describe 题考五个格子（aim / sample / procedure / results / conclusion），evaluate 题考伦理、部分复制、推广性与信度，还有客观性和生态效度，compare 题把 Burger 和 Milgram 并排放。下表按课本 Ch.6 pp.62–67 的页序排好，最右一列是限制或用法。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Aim</strong> (Book 1, p.63)</td><td>To investigate obedience by partially replicating Milgram&rsquo;s (1963) study, to examine whether obedience to an authoritative figure would still be present today.</td><td>The aim in one sentence</td><td>Partial: stops at 150 volts</td></tr>
+<tr><td><strong>Recruitment</strong> (Book 1, p.63)</td><td>Adverts and flyers in a local newspaper and local establishments (library, businesses) and online; US$50 for taking part in two 45-minute sessions; interest expressed by phone or email.</td><td>Sample: who applied</td><td>Volunteer sample</td></tr>
+<tr><td><strong>Screening 1</strong> (Book 1, p.63)</td><td>A research assistant phoned respondents: two or more psychology classes meant exclusion (to remove people familiar with Milgram&rsquo;s study), then questions on physical and psychological health and traumatic childhood experiences; a further 30% were excluded.</td><td>The first filter</td><td>Removes knowledge and obvious risk</td></tr>
+<tr><td><strong>Questionnaires</strong> (Table 6.1, p.63)</td><td>Interpersonal Reactivity Index (28 items, empathy), Beck Anxiety Inventory (21 items), Desirability of Control Scale (20 items), Beck Depression Inventory (21 items), plus a demographic sheet (age, occupation, education, ethnicity).</td><td>The second filter, part 1</td><td>Measures empathy, anxiety, control, depression</td></tr>
+<tr><td><strong>MINI interview and final sample</strong> (Book 1, p.63)</td><td>A clinical psychologist interviewed each participant for about 30 minutes using the Mini International Neuropsychiatric Interview; 123 were screened and 47 (38.2%) removed but paid as advertised, their reasons unknown because of confidentiality. 76 were invited back, 6 dropped out (5 aware of Milgram&rsquo;s research), leaving 70: 29 males, 41 females, aged 20 to 81, mean 42.9.</td><td>The second filter, part 2, and who survived it</td><td>The most vulnerable were screened out</td></tr>
+<tr><td><strong>Baseline procedure</strong> (Book 1, p.64)</td><td>Forty participants randomly assigned to baseline (30 to modelled refusal), with an attempt to keep equal gender ratios. Experimenter and confederate chosen for resemblance to Milgram&rsquo;s; US$50 kept even if the participant withdrew; similar script; rigged role draw; electrode strapped to the learner&rsquo;s left wrist; 25 word pairs; the learner revealed a heart problem.</td><td>The direct copy of Milgram</td><td>Same script and roles as 1963</td></tr>
+<tr><td><strong>The 150-volt stop</strong> (Book 1, p.64)</td><td>15-volt sample shock; the same four verbal prods; pre-recorded grunts from 75 volts; at 150 volts a standard recording demanded release and complained of heart issues; if the teacher stayed resistant after the prods the experiment ended, and it was forcibly ended after the next instruction following the 150-volt shock.</td><td>The ethical brake</td><td>Nobody went beyond 150 volts</td></tr>
+<tr><td><strong>Modelled refusal</strong> (Book 1, p.64)</td><td>Two confederates; the second posed as a participant of the same gender. Roles: learner, Teacher 1 (confederate) and Teacher 2 (real participant). Teacher 1 hesitated at 75 volts, said &ldquo;I don&rsquo;t know about this&rdquo; at 90 volts, refused the prompt and pushed the chair back; Teacher 2 was then asked to continue.</td><td>Disobedience modelled in front of the participant</td><td>Tests whether a dissenting peer still works</td></tr>
+<tr><td><strong>Results</strong> (Book 1, p.65)</td><td>Baseline: 70% of participants had to be stopped before attempting to continue past 150 volts, just lower than Milgram&rsquo;s 82.5% in experiment 5. Modelled refusal: 63.3% went to continue, very similar to baseline.</td><td>Obedience held across 45 years</td><td>Only the first stage was tested</td></tr>
+<tr><td><strong>Table 6.2</strong> (Book 1, p.65)</td><td>Baseline: male 6 (33.3%) stopped / 12 (66.7%) continued; female 6 (27.3%) / 16 (72.7%); total 12 (30.0%) / 28 (70.0%). Modelled refusal: male 5 (45.5%) / 6 (54.5%); female 6 (31.6%) / 13 (68.4%); total 11 (36.7%) / 19 (63.3%). Milgram experiment 5: 7 (17.5%) / 33 (82.5%).</td><td>The numbers behind every result question</td><td>Learn the three totals first</td></tr>
+<tr><td><strong>Gender and personality</strong> (Book 1, p.65)</td><td>Little difference between genders in either condition (66.7% of men and 72.7% of women pressed the 150-volt switch in baseline); the point of the first prod was similar. Little difference between stoppers and continuers on empathy and control; those reluctant early scored higher on desirability for control in baseline.</td><td>Dispositional factors do not decide it</td><td>Early reluctance is not final obedience</td></tr>
+<tr><td><strong>Conclusion</strong> (Book 1, p.65)</td><td>Results in both conditions are similar to Milgram&rsquo;s over 45 years ago; time and cultural change did not affect obedience, nor did the confederate&rsquo;s refusal; witnessing refusal had no effect, so the power of the situation mattered more; no difference by gender, age, education or ethnicity; personality had some impact on early reactions but not on final obedience.</td><td>The power of the situation</td><td>Links back to 1.1.3</td></tr>
+<tr><td><strong>Ethics: fixed</strong> (Book 1, p.66)</td><td>Rigorous screening; participants informed three times before the experiment that they could leave without consequence; a 15-volt sample shock rather than 45 volts; a clinical psychologist as experimenter, instructed to stop if excessive stress appeared; immediate debrief to alleviate distress.</td><td>Evaluation: ethical improvement</td><td>Name at least three</td></tr>
+<tr><td><strong>Ethics: still worrying</strong> (Book 1, p.66)</td><td>Participants were still deliberately placed in a situation that would cause anxiety, and the verbal prods could have been understood to remove the previously established right to withdraw, even if only temporarily.</td><td>Evaluation: the residual cost</td><td>Fixed and unfixed in one answer</td></tr>
+<tr><td><strong>Partial replication</strong> (Book 1, p.66)</td><td>Participants were not allowed beyond 150 volts because of the ethical concern about greater distress; it is an ethical strength, but continued obedience is only assumed, based on Milgram&rsquo;s point of no return, and we cannot be certain Burger&rsquo;s participants would have continued.</td><td>Evaluation: the central trade</td><td>Ethics bought at the price of certainty</td></tr>
+<tr><td><strong>Population validity</strong> (Book 1, p.66)</td><td>Burger tested males and females, different education levels and varied ethnicity, so the conclusions can be generalised to the US population; but 47 participants were not selected because they would have found the procedure too distressing, so the findings may only apply to people without psychological issues.</td><td>Evaluation: generalisability</td><td>Both directions in one answer</td></tr>
+<tr><td><strong>Reliability</strong> (Book 1, p.66)</td><td>Standardised procedures: all participants read the same instructions and heard the same verbal prods, so the research can be retested exactly; the similar level to Milgram&rsquo;s experiment 5 suggests obedience is consistently observed in the same situation.</td><td>Evaluation: a strength</td><td>Same script, same prods</td></tr>
+<tr><td><strong>Objectivity</strong> (Book 1, p.67)</td><td>Burger used the 150-volt point at which participants broke off or continued as the measure of obedience; this measure can be regarded as objective because it is not open to interpretation by other researchers.</td><td>Evaluation: a strength</td><td>A switch, not a judgement</td></tr>
+<tr><td><strong>Ecological validity</strong> (Book 1, p.67)</td><td>A laboratory at Santa Clara University is artificial and does not represent obedience at home, in school or in the workplace; shocking another person over word pairs is unlike ordinary obedience such as complying with a teacher or parent, so the task lacks mundane realism.</td><td>Evaluation: a limitation</td><td>Low mundane realism</td></tr>
+<tr><td><strong>Exam tip: five boxes</strong> (Book 1, pp.62, 66)</td><td>Aim 2 marks per aim, sample 2 marks, procedure up to 5 marks, results up to 4 marks, conclusion 2 marks per conclusion; evaluation answers should be sorted into validity, reliability, objectivity, generalisability and credibility.</td><td>How the marks are split</td><td>Match the point to the box</td></tr>
+</table>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the switch at 150 volts</h4>
+    <p>You were the teacher at the generator, and the record shows the same thing for most people in the room: <strong>70%</strong> of the baseline participants went to continue past 150 volts, just under Milgram&rsquo;s <strong>82.5%</strong> in experiment 5. Forty-five years, a different generation, two screenings and a stop rule later, the situation still carried the decision. Watching a peer refuse at 90 volts changed very little: <strong>63.3%</strong> still went on, which is why Burger concluded that the power of the situation outweighed the model of dissent. What made the study possible was the design you just walked through: two screenings that removed 47 of 123 people, three reminders of the right to withdraw, a 15-volt sample shock, a clinical psychologist as experimenter, and an immediate debrief. What it cost is the assumption at the centre: nobody ever went beyond 150 volts, so continuation after that point rests on Milgram&rsquo;s point of no return.</p>
+    <p style="margin-top:8px"><strong>Reflect before the Checkpoint:</strong> if an examiner asks &ldquo;was Burger&rsquo;s study worth the changes?&rdquo;, which single sentence would you open with &mdash; the ethical gain, or the scientific cost?</p>
+  </div>
+
+  <h3 id="s21-recap">If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · Screening and sample</h4>
+      <p><strong>Adverts:</strong> US$50 for two 45-minute sessions. <strong>Screening 1:</strong> 2+ psychology classes out, health and trauma questions, 30% more out. <strong>Screening 2:</strong> four questionnaires and a 30-minute MINI interview; 47 of 123 removed. <strong>Final sample:</strong> 70 (29 men, 41 women), aged 20 to 81, mean 42.9.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · Two conditions, one decision</h4>
+      <p><strong>Both:</strong> same script, four prods, 25 word pairs, 15-volt sample shock, grunts from 75 volts, hard stop at 150 volts. <strong>Baseline (n = 40):</strong> 70% went to continue. <strong>Modelled refusal (n = 30):</strong> Teacher 1 refuses at 90 volts, 63.3% still went on. Milgram&rsquo;s experiment 5: 82.5%.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>C · Verdict and evaluation</h4>
+      <p><strong>Conclusion:</strong> the power of the situation; no effect of gender, age, education or ethnicity. <strong>Strengths:</strong> screening, three withdrawal reminders, 15 volts, clinical psychologist, immediate debrief; standardised and objective at 150 volts. <strong>Limits:</strong> partial replication (150 volts assumed), 47 screened out, artificial lab with low mundane realism.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 22 ============ -->
@@ -957,6 +1231,7 @@ body.dark .f-base { background: transparent; color: #475569; }
 <div class="footer-note">1.3.2 Contemporary Study · Burger (2009) · Social Psychology · previous: <a href="../1.3.1-classic-study-moscovici-1969/">1.3.1 classic study: Moscovici et al. (1969)</a> · next: <a href="../1.3.4-contemporary-study-haun-2014/">1.3.4 contemporary study: Haun et al. (2014)</a></div>
 
   </main>
+</div>
 </div>
 
 <button id="btt" class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -1059,6 +1334,173 @@ body.dark .f-base { background: transparent; color: #475569; }
   window.addEventListener('scroll', function () {
     if (!btt) { return; }
     if (window.scrollY > 400) { btt.classList.add('show'); } else { btt.classList.remove('show'); }
+  });
+})();
+</script>
+<script>
+/* 1.3.2: s0 predict feedback */
+(function () {
+  var why = [
+    '有这种预期的人不少，但数据不支持：基线条件里 70% 想继续越过 150 伏。',
+    '对。70% 对 Milgram 实验 5 的 82.5%，只低了一点：四十五年过去、文化变了、伦理改了，服从比例几乎没动。',
+    '方向反了：Burger 的预测是「差不多」，实际数字比 Milgram 略低，不是更高。'
+  ];
+  window.scAns = function (btn) {
+    var box = btn.closest('.sc-predict');
+    if (!box) { return; }
+    var opts = box.querySelectorAll('.q-option');
+    var ok = btn.getAttribute('data-ok') === '1';
+    var idx = Array.prototype.indexOf.call(opts, btn);
+    for (var i = 0; i < opts.length; i++) { opts[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var res = box.querySelector('.xp-result');
+    if (!res) { return; }
+    res.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + why[idx] + '</p>';
+    res.classList.add('show');
+  };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
   });
 })();
 </script>
