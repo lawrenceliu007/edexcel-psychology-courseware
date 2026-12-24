@@ -198,6 +198,122 @@ body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
 body.dark .f-mid { background: #78350f; color: #fde68a; }
 body.dark .f-low { background: #1e293b; color: #94a3b8; }
 body.dark .f-base { background: transparent; color: #475569; }
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.section[id] { scroll-margin-top: 78px; }
+@media(max-width:600px){
+  .section[id] { scroll-margin-top: 104px; }
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .45rem .7rem; }
+  .nav-breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .nav-pill { font-size: .74em; padding: .32rem .7rem; }
+  .nav-btn { padding: .28rem .5rem; font-size: .8em; }
+  .nav-controls { gap: .3rem; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  table th, table td { font-size: .84em; padding: 9px 10px; }
+  .mat2x2 { grid-template-columns: 92px minmax(0,1fr) minmax(0,1fr); }
+  .mat2x2 .mh, .mat2x2 .mv, .mat2x2 .cell { min-width: 0; }
+}
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+/* TB-KIT v2: s0 Start Here scenario layer */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+/* ==== TA-FREQ badges: exam frequency in the sidebar ==== */
+.sb-legend { padding: 7px 14px 7px; font-size: .58em; line-height: 1.5; color: #94a3b8; background: #fff; border-bottom: 1px solid #e2e8f0; }
+.sb-item a { display: flex; align-items: flex-start; gap: 6px; }
+.sb-t { flex: 1 1 auto; min-width: 0; }
+.sb-freq { flex: 0 0 auto; font-size: .88em; font-weight: 700; padding: 1px 5px; border-radius: 5px; margin-top: 1px; letter-spacing: 0; }
+.f-hot { background: #fee2e2; color: #b91c1c; }
+.f-mid { background: #fef3c7; color: #b45309; }
+.f-low { background: #f1f5f9; color: #64748b; }
+.f-base { background: transparent; color: #cbd5e1; }
+.sb-group-label { display: flex; align-items: center; gap: 5px; }
+.sb-group-label .sb-t { flex: 1 1 auto; min-width: 0; }
+body.dark .sb-legend { background: #16213e; color: #64748b; border-bottom-color: #334155; }
+body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
+body.dark .f-mid { background: #78350f; color: #fde68a; }
+body.dark .f-low { background: #1e293b; color: #94a3b8; }
+body.dark .f-base { background: transparent; color: #475569; }
 </style>
 </head>
 <body>
@@ -226,6 +342,7 @@ body.dark .f-base { background: transparent; color: #475569; }
   </div>
   <div class="sb-legend">数字 = 7 套 Paper 1 真题（2023.06–2026.06）里考过该节的套数</div>
   <ul class="sb-list">
+    <li class="sb-item"><a href="#s0"><span class="sb-t">Start Here: The 14 Obedience Ratings</span><span class="sb-freq f-base">0/7</span></a></li>
     <li class="sb-item"><a href="#s1"><span class="sb-t">1. Getting Started</span><span class="sb-freq f-base">0/7</span></a></li>
     <li class="sb-item"><a href="#s2"><span class="sb-t">2. From Scores to Conclusions</span><span class="sb-freq f-base">0/7</span></a></li>
     <li class="sb-item"><a href="#s3"><span class="sb-t">3. Data Tables</span><span class="sb-freq f-base">0/7</span></a></li>
@@ -273,6 +390,94 @@ body.dark .f-base { background: transparent; color: #475569; }
     <li><strong>Convert between percentages, ratios and fractions</strong> and calculate a percentage of a frequency.</li>
   </ul>
 </div>
+
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: The 14 Obedience Ratings</h2>
+
+  <div class="sc-item"><span class="sc-tag">Background</span>A teacher asks 14 students to rate how obedient they think they are, from 1 to 10. The answers come back as two columns of numbers. Males: 3, 5, 4, 6, 4, 3, 4. Females: 7, 9, 6, 8, 7, 6, 9. The teacher hands you the sheet and asks a question you cannot answer yet: &ldquo;Do females rate themselves as more obedient than males? Show me the numbers.&rdquo;</div>
+  <div class="sc-item"><span class="sc-tag">Your role</span>You have to turn two untidy columns into a handful of numbers a reader can compare in ten seconds &mdash; and then defend the conclusion you draw from them.</div>
+  <div class="sc-item"><span class="sc-tag">The task</span>This page builds the toolkit in the order the textbook uses it. First the data tables: raw and frequency. Then the three measures of central tendency (mean, median, mode) and which kind of data each one suits. Then dispersion (range, interquartile range, standard deviation), the summary table that puts both together, and the two bar graphs. It ends with percentages, ratios and fractions, the four exam questions on Rong-jun&rsquo;s obedience study, and the rules that earn marks on data questions.</div>
+  <div class="sc-item"><span class="sc-tag">Your goal</span>Commit to a guess below before you read on. By the end you should be able to calculate mean, median, mode, range and standard deviation from a list, choose the right average for the level of measurement, and read a summary table the way an examiner expects.</div>
+
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>只看这两列数字（男生 3, 5, 4, 6, 4, 3, 4；女生 7, 9, 6, 8, 7, 6, 9），哪一句话最靠得住？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="scAns(this)">女生的每个分数都比男生高，所以「女生更服从」这个结论不用算也成立。</button>
+      <button class="q-option" data-ok="1" onclick="scAns(this)">趋势一眼可见，但要说出站得住的结论，得先把每组压成一两个数字再比较。</button>
+      <button class="q-option" data-ok="0" onclick="scAns(this)">两组都是 7 个分数，所以两组的平均数一定一样。</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：同样是 7 个分数，为什么有了平均数还需要中位数和众数？一个平均数不够用吗？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">mean 用了每一个分数，所以最敏感，但一个极端分数就能把它拉走。median 只看排队后正中间的位置，极端值再大也碰不到它，代价是没有用上全部数据。mode 是出现次数最多的分数，也是名称类数据唯一能用的平均。而且只看平均数，你不知道这组分数是挤在一起还是散得很开。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：两组全距都是 3，标准差是 1 和 1.2，几乎一样。那两组的差别到底在哪里？下结论时该引用哪几个数字？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">全距和标准差相近，说明两组内部的分散程度差不多，差别不在「散得多开」，而在「中心在哪」：女生组 mean 7.4、median 7，都高于男生组的 4.1 和 4。还要注意女生组的众数有三个（6、7、9），这时众数已经不能当典型值用。写结论时把具体数字摆出来，而不是只说「看起来更高」。</div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看数据表怎么把分数排队，再算三个典型值和三种散布量数，然后读汇总表、分清条形图和直方图，最后练百分比、比和分数。</p>
+  </div>
+  <h3 id="s0-map">The whole page in one picture</h3>
+  <div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of the analysis of quantitative data in three panels. Panel A: from raw scores to a summary. Two data tables (raw table, frequency table); central tendency (mean is the total divided by the number of scores, median is the middle value in rank order, mode is the most frequent score; nominal data uses the mode, ordinal the median, interval or ratio the mean); dispersion (range is highest minus lowest and outliers distort it, standard deviation is the average deviation from the mean). Panel B: summary table; bar chart versus histogram (bar chart for a categorical variable with bars separated by a space, histogram for the frequency of a continuous scale with bars joined); percentage (part divided by total times 100), ratio (part to part, 100 to 500 simplifies to 1 to 5), fraction (part over whole, 100 over 600 simplifies to 1 over 6). Panel C: standard deviation in five steps (subtract the mean, square each deviation, sum the squared deviations to 2800, divide by n minus 1 to get the variance 466.6, square root gives 21.6); four exam rules (show the working, quote actual values, label both axes and title the graph, justify the statistic by what it uses).">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">ANALYSIS OF QUANTITATIVE DATA ON ONE PAGE · tables, centre, spread, exam</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · TABLES, CENTRE, SPREAD</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">From raw scores to a summary</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Two data tables</text>
+    <text x="26" y="100.1" font-size="8.2" fill="#334155">Raw table: every single score listed.</text>
+    <text x="26" y="112.5" font-size="8.2" fill="#334155">Frequency table: count of each score.</text>
+    <text x="26" y="124.9" font-size="8.7" fill="#0f172a" font-weight="700">Central tendency</text>
+    <text x="26" y="138.5" font-size="8.2" fill="#334155">Mean: total ÷ n. Median: middle in rank</text>
+    <text x="26" y="150.9" font-size="8.2" fill="#334155">order. Mode: most frequent score.</text>
+    <text x="26" y="163.3" font-size="8.2" fill="#334155">Nominal → mode; ordinal → median;</text>
+    <text x="26" y="175.70000000000002" font-size="8.2" fill="#334155">interval/ratio → mean.</text>
+    <text x="26" y="188.10000000000002" font-size="8.7" fill="#0f172a" font-weight="700">Dispersion</text>
+    <text x="26" y="201.70000000000002" font-size="8.2" fill="#334155">Range: highest minus lowest; outliers hurt.</text>
+    <text x="26" y="214.10000000000002" font-size="8.2" fill="#334155">SD: average deviation from the mean.</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · SUMMARY, GRAPHS, PART-WHOLE</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Read it, draw it, write it as a part</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Summary table</text>
+    <text x="246" y="100.1" font-size="8.2" fill="#334155">Centre and spread in one table per group.</text>
+    <text x="246" y="112.5" font-size="8.7" fill="#0f172a" font-weight="700">Bar chart vs histogram</text>
+    <text x="246" y="126.1" font-size="8.2" fill="#334155">Bar chart: categorical variable; bars</text>
+    <text x="246" y="138.5" font-size="8.2" fill="#334155">separated by a space (males vs females).</text>
+    <text x="246" y="150.9" font-size="8.2" fill="#334155">Histogram: frequency, continuous scale;</text>
+    <text x="246" y="163.3" font-size="8.2" fill="#334155">bars joined (7 and 8 meet at 7.5).</text>
+    <text x="246" y="175.70000000000002" font-size="8.7" fill="#0f172a" font-weight="700">Percentage, ratio, fraction</text>
+    <text x="246" y="189.3" font-size="8.2" fill="#334155">Percentage: part ÷ total × 100.</text>
+    <text x="246" y="201.70000000000002" font-size="8.2" fill="#334155">Ratio: part : part (100 : 500 = 1 : 5).</text>
+    <text x="246" y="214.10000000000002" font-size="8.2" fill="#334155">Fraction: part / whole (100/600 = 1/6).</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · FIVE-STEP SD AND EXAM RULES</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">The calculation and the exam rules</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Standard deviation in five steps</text>
+    <text x="466" y="100.1" font-size="8.2" fill="#334155">1 Subtract the mean from each score.</text>
+    <text x="466" y="112.5" font-size="8.2" fill="#334155">2 Square each deviation.</text>
+    <text x="466" y="124.9" font-size="8.2" fill="#334155">3 Sum the squared deviations (2800).</text>
+    <text x="466" y="137.3" font-size="8.2" fill="#334155">4 Divide by n − 1: variance (466.6).</text>
+    <text x="466" y="149.70000000000002" font-size="8.2" fill="#334155">5 Square root: SD = 21.6.</text>
+    <text x="466" y="162.10000000000002" font-size="8.7" fill="#0f172a" font-weight="700">Four exam rules</text>
+    <text x="466" y="175.70000000000002" font-size="8.2" fill="#334155">Show the working, not just the answer.</text>
+    <text x="466" y="188.10000000000002" font-size="8.2" fill="#334155">Quote actual values to justify a trend.</text>
+    <text x="466" y="200.50000000000003" font-size="8.2" fill="#334155">Label both axes and title every graph.</text>
+    <text x="466" y="212.90000000000003" font-size="8.2" fill="#334155">Justify the statistic by what it uses.</text>
+  </svg>
+  <div class="figure-caption"><span class="fig-num">Figure 1.2.6 · Overview</span> — Turning a list of numbers into a conclusion. A: two data tables, the three measures of central tendency and which level of measurement each one suits, then range and standard deviation. B: the summary table, the bar chart against the histogram, and percentages, ratios and fractions. C: the five-step standard deviation calculation and the four rules that earn marks on data questions.</div>
+  </div>
+</section>
 
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
@@ -341,7 +546,7 @@ body.dark .f-base { background: transparent; color: #475569; }
     <text x="608" y="106" text-anchor="middle" font-size="10.5" fill="#475569">actually show</text>
     <text x="340" y="165" text-anchor="middle" font-size="11.5" fill="#64748b" font-style="italic">Every section of this chapter is one station on this line.</text>
   </svg>
-  <div class="figure-caption">Figure: the analysis pipeline, from raw scores to a defensible conclusion</div>
+  <div class="figure-caption"><span class="fig-num">Figure 1.2.6 · A</span> — the analysis pipeline: raw scores go into a data table, the table is summarised into a typical value and a spread, the summary becomes a graph, and only then does a conclusion follow. Every section of this page is one station on the line.</div>
   </div>
 
   <div class="cn-note">
@@ -512,6 +717,29 @@ body.dark .f-base { background: transparent; color: #475569; }
     <strong>中文理解：平均值说「典型的人」，散布说「人和人差多远」</strong><br>
     两组人的平均身高可以都是 170，一组人人 168 到 172，另一组一半 150 一半 190：均值一样，完全不是一回事。所以典型值必须配散布量数一起看。全距只用两个极端分数，一个离群值就能把它撑大；四分位距掐掉两端四分之一，专治离群值；标准差最讲究，把每个分数与均值的距离都算进去，是信息量最大的一种散布量数。算标准差记五步：先求离差，再平方，然后求和，除以 n−1 得方差，最后开方。
   </div>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Which statistic is being described?</p>
+    <p class="dq-sub">Drag each card onto mean, median, mode or standard deviation. Ask one question first: does it use every score, one position, or one frequency?</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="mean" data-why="Mean: the arithmetic average. Add every score and divide by how many there are; all scores contribute, which makes it the most sensitive measure and the one an extreme value distorts.">Add every score together and divide by the number of scores.</div>
+      <div class="dq-card" data-answer="median" data-why="Median: the middle value once the scores are ranked. It is a positional measure, so extreme scores cannot pull it.">Rank the scores and take the middle value.</div>
+      <div class="dq-card" data-answer="mode" data-why="Mode: the score that occurs most often. It is the only average that works on nominal data, such as hair colour.">The score that appears most frequently in the data set.</div>
+      <div class="dq-card" data-answer="standard deviation" data-why="Standard deviation: one value for how scores spread around the mean, built from every score&rsquo;s deviation.">A single value for how far the scores spread around the mean.</div>
+      <div class="dq-card" data-answer="mean" data-why="This is the mean: 3 + 5 + 7 + 9 + 10 + 11 + 13 = 58, and 58 divided by 7 gives 8.3.">Data set 3, 5, 7, 9, 10, 11, 13 gives 8.3.</div>
+      <div class="dq-card" data-answer="median" data-why="With an even number of scores the median is the mean of the two middle values: (6 + 7) divided by 2 gives 6.5.">Data set 3, 5, 6, 7, 8, 9 gives 6.5.</div>
+      <div class="dq-card" data-answer="mode" data-why="Hair colour is nominal data: the categories cannot be ranked or added, so the most frequent category is the only average available.">Hair colour (blonde, brown, red, black): the only average you can use.</div>
+      <div class="dq-card" data-answer="standard deviation" data-why="The five-step calculation: deviations, then squared, then summed to 2800, divided by 7 &minus; 1 = 6 to give the variance 466.6, then square rooted to give 21.6.">Data set 70 to 130 with a mean of 100: the five-step calculation ends at 21.6.</div>
+    </div>
+    <div class="dq-zones dq-four">
+      <div class="dq-zone" data-accept="mean"><h5>Mean</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="median"><h5>Median</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="mode"><h5>Mode</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="standard deviation"><h5>Standard deviation</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
+  </div>
 </section>
 
 <!-- ============ 6 ============ -->
@@ -582,7 +810,7 @@ body.dark .f-base { background: transparent; color: #475569; }
     <text x="374" y="120" text-anchor="middle" font-size="10" fill="#64748b" transform="rotate(-90 374 120)">frequency</text>
     <text x="340" y="222" text-anchor="middle" font-size="11.5" fill="#64748b" font-style="italic">Same bars, different message: gap = categories, joined = a continuous scale</text>
   </svg>
-  <div class="figure-caption">Figure: the bar gap is the whole difference between the two graphs</div>
+  <div class="figure-caption"><span class="fig-num">Figure 1.2.6 · B</span> — the bar gap is the whole difference: a bar chart plots a categorical variable, so the bars are separated by a space; a histogram plots the frequency of a continuous scale, so the bars are joined.</div>
   </div>
 
   <p>Patterns within the data may be easier to see if the data is grouped before being shown on a graph. Raw scores in a graph look messy and are not useful to draw conclusions from; graphical representations are supposed to be meaningful and summative, and plotting raw data does not achieve this.</p>
@@ -617,12 +845,12 @@ body.dark .f-base { background: transparent; color: #475569; }
 
   <h3>Fraction</h3>
   <div class="keyterm-box"><span class="kt">fraction（分数）</span>：分子是被数的部分，分母是整体总量。</div>
-  <p>If 100 people did not obey and 500 people did obey, obeying participants are 100 out of a total 600: 100/600, which simplifies to <strong>1/6</strong>.</p>
+  <p>If 100 people did not obey and 500 people did obey, the 100 who did not obey are 100 out of a total of 600: 100/600, which simplifies to <strong>1/6</strong>.</p>
   <p>Fractions convert easily to decimals by dividing the numerator by the denominator (1/4 = 0.25), and decimals convert to percentages by multiplying by 100 (0.25 × 100 = 25%).</p>
 
   <div class="cn-note">
     <strong>中文理解：三件套各管一头</strong><br>
-    百分比回答「一百个人里有几个」，比回答「这一份是那一份的几倍」，分数回答「占了整体的几分之几」。同一个事实可以有三种写法：100 人服从、500 人不服从，写成比是 1 : 5，写成分数是 100/600 即 1/6，写成百分比约是 16.7%。算题时先分清问的是「部分比部分」还是「部分比整体」，比值和分数的分母由此决定。
+    百分比回答「一百个人里有几个」，比回答「这一份是那一份的几倍」，分数回答「占了整体的几分之几」。同一个事实可以有三种写法：100 人不服从、500 人服从，写成比是 100 : 500 即 1 : 5，写成分数是 100/600 即 1/6，写成百分比约是 16.7%。算题时先分清问的是「部分比部分」还是「部分比整体」，比值和分数的分母由此决定。
   </div>
 
   <div class="note-box">
@@ -737,6 +965,50 @@ body.dark .f-base { background: transparent; color: #475569; }
       <li><strong>Quote the data.</strong> When asked to describe trends or draw conclusions, refer to the actual values in the table or graph.</li>
       <li><strong>Draw graphs properly.</strong> Plot values carefully, label both axes, and give the graph a title.</li>
     </ul>
+  </div>
+  <h3 id="s10-ev">📌 Evidence Card（证据速查：定义、算法和图型）</h3>
+<p>这一页没有具名实验，考点是<strong>定义、算法和它撑住的概念</strong>。下表按课本 Ch.5 pp.45–54 的页序排好：Source 一列给页码，Result 一列给定义或算式，最右一列是限制或用法。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Raw scores</strong> (Book 1, p.45)</td><td>The numerical results an investigation produces when it gathers quantitative data; a data table presents them, raw or as frequencies.</td><td>What every analysis starts from</td><td>A list of numbers with no trend yet</td></tr>
+<tr><td><strong>Frequency table</strong> (Book 1, p.46)</td><td>Shows how many times each score occurred in the data set.</td><td>Making a pattern visible</td><td>Needs a small set of distinct scores</td></tr>
+<tr><td><strong>Descriptive statistics</strong> (Book 1, p.46)</td><td>Calculations that describe trends from raw data: the mean, median, mode and standard deviation.</td><td>The umbrella term for this chapter</td><td>Describes the data; it does not test it</td></tr>
+<tr><td><strong>Mean</strong> (Book 1, p.47)</td><td>The total of all scores divided by the number of scores; 3, 5, 7, 9, 10, 11, 13 gives 8.3.</td><td>The most sensitive average: every score is used</td><td>An extreme value pulls it away</td></tr>
+<tr><td><strong>Median</strong> (Book 1, p.47)</td><td>The middle value in rank order; with an even number, the mean of the two middle scores (6 and 7 gives 6.5).</td><td>Unaffected by extreme scores</td><td>Less sensitive; not useful on small sets; ordinal data</td></tr>
+<tr><td><strong>Mode</strong> (Book 1, p.47)</td><td>The most frequent score; two modes is bi-modal and both are reported, more than two makes it meaningless.</td><td>The average for nominal data</td><td>Ignores most of the data; weak on small sets</td></tr>
+<tr><td><strong>Range</strong> (Book 1, p.48)</td><td>Highest score minus lowest: 2, 4, 6, 8, 9 gives 7.</td><td>The simplest measure of dispersion</td><td>Uses only two scores; outliers distort it</td></tr>
+<tr><td><strong>Interquartile range</strong> (Book 1, p.48)</td><td>The range of the middle half of the scores, after cutting the lowest and highest quarters (the top and bottom 25%).</td><td>Dispersion that resists extreme scores</td><td>Ignores the extremes altogether</td></tr>
+<tr><td><strong>Standard deviation</strong> (Book 1, pp.48–49)</td><td>The average deviation of scores from the mean; for 70 to 130 with a mean of 100 it is 21.6, after dividing by n &minus; 1.</td><td>Dispersion that uses every score</td><td>The longer calculation; all workings must be shown</td></tr>
+<tr><td><strong>Summary table</strong> (Book 1, p.49)</td><td>Central tendency and dispersion side by side, one column per group: mean 4.1 for males against 7.4 for females.</td><td>Comparing two groups in one place</td><td>Averages alone hide the spread</td></tr>
+<tr><td><strong>Bar chart</strong> (Book 1, p.50)</td><td>Data from a categorical variable, with the bars separated by a space.</td><td>Categories that cannot be ordered</td><td>Not for a continuous scale</td></tr>
+<tr><td><strong>Histogram</strong> (Book 1, p.50)</td><td>The distribution of scores on a continuous scale, with the bars joined.</td><td>Frequency of continuous values</td><td>Needs grouped data, not raw scores</td></tr>
+<tr><td><strong>Percentage</strong> (Book 1, p.52)</td><td>Part divided by total, multiplied by 100: 5 people scoring 9 out of 49 is 10.20%.</td><td>Part-to-whole as a proportion</td><td>Rounding loses the counts behind it</td></tr>
+<tr><td><strong>Ratio and fraction</strong> (Book 1, p.54)</td><td>A ratio compares two quantities with a colon (100 : 500 simplifies to 1 : 5); a fraction is the part over the whole (100/600 simplifies to 1/6).</td><td>Part-to-part and part-to-whole</td><td>Check which whole the denominator is</td></tr>
+</table>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the 14 obedience ratings</h4>
+    <p>The male column (3, 5, 4, 6, 4, 3, 4) summarises to a <strong>mean of 4.1</strong>, a <strong>median of 4</strong>, a <strong>mode of 4</strong> and a <strong>range of 3</strong>. The female column (7, 9, 6, 8, 7, 6, 9) summarises to a <strong>mean of 7.4</strong>, a <strong>median of 7</strong>, three modes (6, 7 and 9) and the same <strong>range of 3</strong>. The standard deviations are 1 and 1.2, close enough to say the two groups are spread out by roughly the same amount. So the difference sits in the centre, not in the spread: on every measure of central tendency the female ratings are higher, which is why the conclusion is that females rate themselves as more obedient than males. Notice what the mode does in the female group: three modes make it useless as a typical value, and saying so is part of reading the table properly.</p>
+    <p style="margin-top:8px"><strong>Reflect before the Checkpoint:</strong> find a table from another subject (a test average, a fitness test). Which statistic is the headline, which one is hidden, and what would one outlier do to each of them?</p>
+  </div>
+
+  <h3 id="s10-recap">If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · Tables and the centre</h4>
+      <p><strong>Data table:</strong> raw (every score listed) or frequency (how many times each score occurs). <strong>Descriptive statistics</strong> describe the trends in raw data.</p>
+      <p><strong>Mean:</strong> total &divide; number of scores; uses every score, so an extreme value distorts it. <strong>Median:</strong> middle value in rank order; unaffected by extremes; ordinal data. <strong>Mode:</strong> most frequent score; nominal data; meaningless once more than two modes appear.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · Spread and graphs</h4>
+      <p><strong>Range:</strong> highest minus lowest; only two scores, so outliers distort it. <strong>Interquartile range:</strong> the range of the middle half. <strong>Standard deviation:</strong> average deviation from the mean; five steps &mdash; deviations, squared, summed, &divide; (n &minus; 1) for the variance, square root.</p>
+      <p><strong>Bar chart:</strong> categorical variable, bars separated. <strong>Histogram:</strong> continuous scale, bars joined.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>C · Part-whole and the exam</h4>
+      <p><strong>Percentage:</strong> part &divide; total &times; 100. <strong>Ratio:</strong> part : part, simplified. <strong>Fraction:</strong> part / whole, simplified.</p>
+      <p><strong>Exam:</strong> show the working line, quote the actual values, label both axes and title the graph, and justify the statistic by what it uses.</p>
+    </div>
   </div>
 </section>
 
@@ -871,6 +1143,173 @@ body.dark .f-base { background: transparent; color: #475569; }
       box.classList.add('show');
     }
   };
+})();
+</script>
+<script>
+/* 1.2.6: s0 predict feedback */
+(function () {
+  var why = [
+    '不对。组内也有重叠：女生最低是 6，男生最高是 6，两列并不是「每个女生都高于每个男生」；而且「每个都高」本身也不是算出来的结论。',
+    '对。原始分数能看出趋势（女生的分数普遍更高），但要给出站得住的结论，得先把每组压成典型值（mean、median、mode）和散布量数（range、standard deviation），再比较这些数字。',
+    '分数个数相同只说明两组的 n 一样，和平均数高低没有关系；平均数是每组分数各自算出来的。'
+  ];
+  window.scAns = function (btn) {
+    var box = btn.closest('.sc-predict');
+    if (!box) { return; }
+    var opts = box.querySelectorAll('.q-option');
+    var ok = btn.getAttribute('data-ok') === '1';
+    var idx = Array.prototype.indexOf.call(opts, btn);
+    for (var i = 0; i < opts.length; i++) { opts[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var res = box.querySelector('.xp-result');
+    if (!res) { return; }
+    res.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + why[idx] + '</p>';
+    res.classList.add('show');
+  };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
+  });
 })();
 </script>
 </body>
