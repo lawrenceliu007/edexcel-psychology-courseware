@@ -198,7 +198,124 @@ body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
 body.dark .f-mid { background: #78350f; color: #fde68a; }
 body.dark .f-low { background: #1e293b; color: #94a3b8; }
 body.dark .f-base { background: transparent; color: #475569; }
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.section[id] { scroll-margin-top: 78px; }
+@media(max-width:600px){
+  .section[id] { scroll-margin-top: 104px; }
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .45rem .7rem; }
+  .nav-breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .nav-pill { font-size: .74em; padding: .32rem .7rem; }
+  .nav-btn { padding: .28rem .5rem; font-size: .8em; }
+  .nav-controls { gap: .3rem; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  table th, table td { font-size: .84em; padding: 9px 10px; }
+  .mat2x2 { grid-template-columns: 92px minmax(0,1fr) minmax(0,1fr); }
+  .mat2x2 .mh, .mat2x2 .mv, .mat2x2 .cell { min-width: 0; }
+}
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+/* TB-KIT v2: s0 Start Here scenario layer */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+/* ==== TA-FREQ badges: exam frequency in the sidebar ==== */
+.sb-legend { padding: 7px 14px 7px; font-size: .58em; line-height: 1.5; color: #94a3b8; background: #fff; border-bottom: 1px solid #e2e8f0; }
+.sb-item a { display: flex; align-items: flex-start; gap: 6px; }
+.sb-t { flex: 1 1 auto; min-width: 0; }
+.sb-freq { flex: 0 0 auto; font-size: .88em; font-weight: 700; padding: 1px 5px; border-radius: 5px; margin-top: 1px; letter-spacing: 0; }
+.f-hot { background: #fee2e2; color: #b91c1c; }
+.f-mid { background: #fef3c7; color: #b45309; }
+.f-low { background: #f1f5f9; color: #64748b; }
+.f-base { background: transparent; color: #cbd5e1; }
+.sb-group-label { display: flex; align-items: center; gap: 5px; }
+.sb-group-label .sb-t { flex: 1 1 auto; min-width: 0; }
+body.dark .sb-legend { background: #16213e; color: #64748b; border-bottom-color: #334155; }
+body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
+body.dark .f-mid { background: #78350f; color: #fde68a; }
+body.dark .f-low { background: #1e293b; color: #94a3b8; }
+body.dark .f-base { background: transparent; color: #475569; }
 </style>
+</head>
 <body>
 <div class="container">
 <nav class="nav-bar">
@@ -225,6 +342,7 @@ body.dark .f-base { background: transparent; color: #475569; }
   </div>
   <div class="sb-legend">数字 = 7 套 Paper 1 真题（2023.06–2026.06）里考过该节的套数</div>
   <ul class="sb-list">
+    <li class="sb-item"><a href="#s0"><span class="sb-t">Start Here: The 30 Interviews</span><span class="sb-freq f-base">0/7</span></a></li>
     <li class="sb-item"><a href="#s1"><span class="sb-t">1. From Numbers to Words</span><span class="sb-freq f-base">0/7</span></a></li>
     <li class="sb-item"><a href="#s2"><span class="sb-t">2. What Thematic Analysis Is</span><span class="sb-freq f-base">0/7</span></a></li>
     <li class="sb-item"><a href="#s3"><span class="sb-t">3. Inductive vs Deductive</span><span class="sb-freq f-base">0/7</span></a></li>
@@ -269,6 +387,95 @@ body.dark .f-base { background: transparent; color: #475569; }
     <li><strong>Justify a choice of qualitative analysis</strong> for a given research scenario.</li>
   </ul>
 </div>
+
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: The 30 Interviews</h2>
+
+  <div class="sc-item"><span class="sc-tag">Background</span>A researcher believes that people with an internal locus of control are less influenced by their peer group. To test it she interviews 30 students about their friendships, half an hour each. The transcripts run to more than 60 pages, and every page is words: what each student said, in their own language. Nobody can take an average of 60 pages.</div>
+  <div class="sc-item"><span class="sc-tag">Your role</span>You have to turn those 60 pages into a handful of themes a reader can trust &mdash; and then defend them against the objection that a theme is only the researcher&rsquo;s opinion.</div>
+  <div class="sc-item"><span class="sc-tag">The task</span>This page moves from numbers to words. It defines qualitative data and what thematic analysis does with it, then the two routes themes can come from (inductive and deductive), then the five-step coding procedure, then the reliability criticism and its two fixes. It ends with the exam questions on this locus-of-control study.</div>
+  <div class="sc-item"><span class="sc-tag">Your goal</span>Commit to a guess below before you read on. By the end you should be able to define thematic analysis, tell inductive from deductive from a one-line procedure, describe how themes become codes, and pair the bias criticism with its fix.</div>
+
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>研究者事先就认定「内部归因的人不受同伴影响」，然后去 30 份访谈里找证据。这属于哪一条路线，风险在哪？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="scAns(this)">归纳式：主题从数据里自己长出来，所以没有风险。</button>
+      <button class="q-option" data-ok="1" onclick="scAns(this)">演绎式：主题在分析前就定好；风险是她的预期会影响她看出哪些主题、怎么解读原话。</button>
+      <button class="q-option" data-ok="0" onclick="scAns(this)">两种都不是：主题分析不需要事先决定主题。</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：如果她想让主题真的来自数据，应该改哪一步？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">改成归纳式：通读并反复重读访谈，事先不列主题，让反复出现的内容自己浮现成主题，也就是不把研究者的想法或预期强加给数据。归纳式是从数据得出理论，演绎式是先有理论再用数据检验，方向正好相反。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：就算改成归纳式，「主题是研究者主观判断出来的」这个问题还在。第二位研究者怎么帮她？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">请一位独立编码者单独编码同一批访谈，再比对两个人找到的主题是否一致，这就是评分者间信度。两人找到的主题高度重合，说明主题确实在数据里，不只在某一个人的脑子里。评价题就按「批评加解药」成对写。</div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看定性数据是什么、主题分析要解决什么，再看归纳与演绎两条路线和编码五步，最后看可靠性批评与它的两个解药。</p>
+  </div>
+  <h3 id="s0-map">The whole page in one picture</h3>
+  <div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of thematic analysis in three panels. Panel A: qualitative data and the tool. Qualitative data is non-numerical, gathered through interviews, questionnaires, case studies and observations; counting instances turns it into quantitative data while the other route keeps the words. Thematic analysis reduces a large amount of qualitative data into themes, patterns and trends without losing its meaningfulness. A theme recurs often or is a key feature of the data. Panel B: two routes and one procedure. Inductive: no pre-set ideas, themes emerge from the data, data to theory. Deductive: themes specified before analysis, theory to data. The coding procedure: read and consider the data, develop themes into codes, search for instances, review and revise, support with quotations. Panel C: the critique and the fix. Strength: far more detailed and meaningful than numbers and it keeps the participants’ own words. Criticism: themes rest on the researcher’s subjective judgement, which is researcher bias, and two coders can read the same transcripts differently. Fixes: an independent coder codes the same material, then the themes are compared and agreement gives interrater reliability.">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">THEMATIC ANALYSIS ON ONE PAGE · words, two routes, codes, critique</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · QUALITATIVE DATA AND THE TOOL</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Words need their own analysis</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Qualitative data</text>
+    <text x="26" y="100.1" font-size="8.2" fill="#334155">Non-numerical: interviews, questionnaires,</text>
+    <text x="26" y="112.5" font-size="8.2" fill="#334155">case studies and observations.</text>
+    <text x="26" y="124.9" font-size="8.2" fill="#334155">Counting instances turns it into quantitative</text>
+    <text x="26" y="137.3" font-size="8.2" fill="#334155">data; the other route keeps the words.</text>
+    <text x="26" y="149.70000000000002" font-size="8.7" fill="#0f172a" font-weight="700">Thematic analysis</text>
+    <text x="26" y="163.3" font-size="8.2" fill="#334155">Reduces a large amount of qualitative data</text>
+    <text x="26" y="175.70000000000002" font-size="8.2" fill="#334155">into themes, patterns and trends.</text>
+    <text x="26" y="188.10000000000002" font-size="8.2" fill="#334155">Compression, not destruction: the meaning</text>
+    <text x="26" y="200.50000000000003" font-size="8.2" fill="#334155">has to survive the summary.</text>
+    <text x="26" y="212.90000000000003" font-size="8.7" fill="#0f172a" font-weight="700">A theme</text>
+    <text x="26" y="226.50000000000003" font-size="8.2" fill="#334155">Recurs often, or is a key feature of the data.</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · TWO ROUTES, ONE PROCEDURE</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Where the themes come from</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Inductive</text>
+    <text x="246" y="100.1" font-size="8.2" fill="#334155">No pre-set ideas; themes emerge from the</text>
+    <text x="246" y="112.5" font-size="8.2" fill="#334155">data. Data → theory.</text>
+    <text x="246" y="124.9" font-size="8.7" fill="#0f172a" font-weight="700">Deductive</text>
+    <text x="246" y="138.5" font-size="8.2" fill="#334155">Themes specified before analysis; theory</text>
+    <text x="246" y="150.9" font-size="8.2" fill="#334155">→ data.</text>
+    <text x="246" y="163.3" font-size="8.7" fill="#0f172a" font-weight="700">The coding procedure</text>
+    <text x="246" y="176.9" font-size="8.2" fill="#334155">1 Read and consider the data carefully.</text>
+    <text x="246" y="189.3" font-size="8.2" fill="#334155">2 Develop themes into codes.</text>
+    <text x="246" y="201.70000000000002" font-size="8.2" fill="#334155">3 Search for instances of each code.</text>
+    <text x="246" y="214.10000000000002" font-size="8.2" fill="#334155">4 Review and revise; 5 back with quotes.</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · THE CRITIQUE AND THE FIX</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Reliability, bias, and the two fixes</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">The strength</text>
+    <text x="466" y="100.1" font-size="8.2" fill="#334155">Far more detailed and meaningful than</text>
+    <text x="466" y="112.5" font-size="8.2" fill="#334155">numbers; keeps the participants’ own words.</text>
+    <text x="466" y="124.9" font-size="8.7" fill="#0f172a" font-weight="700">The criticism</text>
+    <text x="466" y="138.5" font-size="8.2" fill="#334155">Themes rest on the researcher’s subjective</text>
+    <text x="466" y="150.9" font-size="8.2" fill="#334155">judgement → researcher bias. Two coders</text>
+    <text x="466" y="163.3" font-size="8.2" fill="#334155">can read the same transcripts differently.</text>
+    <text x="466" y="175.70000000000002" font-size="8.7" fill="#0f172a" font-weight="700">The two fixes</text>
+    <text x="466" y="189.3" font-size="8.2" fill="#334155">Fix 1: an independent coder codes it too.</text>
+    <text x="466" y="201.70000000000002" font-size="8.2" fill="#334155">Fix 2: compare themes; agreement = interrater</text>
+    <text x="466" y="214.10000000000002" font-size="8.2" fill="#334155">reliability — the themes are in the data.</text>
+  </svg>
+  <div class="figure-caption"><span class="fig-num">Figure 1.2.8 · Overview</span> — Thematic analysis in three panels. A: what qualitative data is and what the tool does with it. B: the two routes themes can come from and the five-step coding procedure both routes share. C: the strength, the reliability criticism, and the two fixes that answer it.</div>
+  </div>
+</section>
 
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
@@ -353,12 +560,12 @@ body.dark .f-base { background: transparent; color: #475569; }
     <rect x="205" y="254" width="270" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
     <text x="340" y="277" text-anchor="middle" font-size="11.5" font-weight="600" fill="#92400e">Themes → codes → summary of the data</text>
   </svg>
-  <div class="figure-caption">Figure: both routes start from the same transcripts and end in coded themes; the difference is only where the themes come from</div>
+  <div class="figure-caption"><span class="fig-num">Figure 1.2.8 · A</span> — both routes start from the same transcripts, are read and re-read, and end in themes, codes and a summary of the data; the only difference is where the themes come from: they emerge from the data on the inductive route, and are specified before the analysis on the deductive route.</div>
   </div>
 
   <div class="cn-note">
     <strong>中文理解：先有数据还是先有清单</strong><br>
-    区分两种路子只问一个问题：主题清单是什么时候定的？分析之前就定好的是演绎式（拿着清单去数据里找）；边读边浮现、事先没有任何预设的是归纳式（数据自己说话）。一个记忆钩子：inductive 从 data 出发得出 theory（数据→理论），deductive 从 theory 出发去测 data（理论→数据），方向相反。
+    区分两种路子只问一个问题：主题清单是什么时候定的？分析之前就定好的是演绎式（拿着清单去数据里找）；边读边浮现、事先没有任何预设的是归纳式（数据自己说话）。一个记忆钩子：归纳式从数据出发得出理论，演绎式从理论出发去检验数据，方向相反。
   </div>
 </section>
 
@@ -401,6 +608,29 @@ body.dark .f-base { background: transparent; color: #475569; }
   <div class="cn-note">
     <strong>中文理解：一句批评，两味解药</strong><br>
     批评只有一句：主题是研究者主观判断出来的，换个研究者可能得出另一套主题（研究者偏差）。解药有两个：请第二个人独立编码（independent coder），再比对两人结果是否一致（interrater reliability）。两人找到的主题高度重合，就说明主题确实在数据里，不只在某个人脑子里。评价题就按「批评 + 解药」成对写。
+  </div>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Which part of the method is being described?</p>
+    <p class="dq-sub">Drag each card onto inductive route, deductive route or reliability check. Ask one question first: were the themes decided before the analysis, or did they emerge from it?</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="inductive" data-why="Inductive: the researcher reads and re-reads with no pre-set ideas, so the themes surface from the data itself.">Themes emerge from the data; no ideas are imposed on it.</div>
+      <div class="dq-card" data-answer="inductive" data-why="Inductive: conclusions are drawn from the data to produce a theory.">Conclusions are drawn from the data to produce a theory.</div>
+      <div class="dq-card" data-answer="inductive" data-why="Inductive: reading without expectations is exactly what lets the themes emerge from the material.">The researcher reads and re-reads the transcripts with no expectations.</div>
+      <div class="dq-card" data-answer="deductive" data-why="Deductive: the researcher specifies the themes they will look for before analysing the data.">Themes are decided before the analysis begins.</div>
+      <div class="dq-card" data-answer="deductive" data-why="Deductive: a theory has been established and is then tested against the data.">A theory is established first, then tested against the data.</div>
+      <div class="dq-card" data-answer="deductive" data-why="Deductive: the theme list comes first and the data is searched for it, which is where the researcher&rsquo;s expectations can bias what is found.">The researcher searches the transcripts only for the themes on her list.</div>
+      <div class="dq-card" data-answer="reliability check" data-why="Independent coder: a second researcher codes the same material separately, so no single person&rsquo;s expectations drive the themes.">A second researcher codes the same transcripts separately.</div>
+      <div class="dq-card" data-answer="reliability check" data-why="Interrater reliability: comparing the themes identified by different coders shows how far they agree.">Two sets of themes are compared to see how far the coders agree.</div>
+      <div class="dq-card" data-answer="reliability check" data-why="Agreement between coders is the evidence that the themes are in the data, not just in one researcher&rsquo;s head.">Agreement between coders shows the themes are in the data.</div>
+    </div>
+    <div class="dq-zones">
+      <div class="dq-zone" data-accept="inductive"><h5>Inductive route</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="deductive"><h5>Deductive route</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="reliability check"><h5>Reliability check</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
   </div>
 </section>
 
@@ -491,6 +721,45 @@ body.dark .f-base { background: transparent; color: #475569; }
       <li>Every thematic-analysis evaluation has two halves: the <strong>subjectivity problem</strong> and the <strong>coder fix</strong>. Write them together: "themes depend on the researcher's judgement … this is addressed by an independent coder / interrater reliability".</li>
       <li>When asked to <strong>identify the approach</strong>, quote the procedure detail that gives it away: "decided the themes before analysing" = deductive; "no expectations imposed, themes emerged" = inductive.</li>
     </ul>
+  </div>
+  <h3 id="s7-ev">📌 Evidence Card（证据速查：定义、两条路线、批评与解药）</h3>
+<p>这一页没有具名实验，考点是<strong>主题分析的定义、两条路线的区分、编码流程，以及可靠性批评与它的解药</strong>。下表按课本 Ch.5 p.54 的原文顺序排好：Source 一列给页码，Result 一列给定义或结论，最右一列是限制或用法。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Qualitative data</strong> (Book 1, p.54)</td><td>Non-numerical data, often gathered through interviews, questionnaires, case studies and observations; counting instances of an event can convert it into quantitative data.</td><td>The raw material of this page</td><td>Counting loses what the words mean</td></tr>
+<tr><td><strong>Thematic analysis</strong> (Book 1, p.54)</td><td>Analysing a vast amount of qualitative data by reducing it into manageable general patterns, trends and themes without losing its meaningfulness completely.</td><td>The definition to memorise</td><td>Very flexible, so little control over the procedure</td></tr>
+<tr><td><strong>Theme</strong> (Book 1, p.54)</td><td>A pattern that occurs frequently in the data or seems a key feature of it; how central it must be depends on the researcher and the material.</td><td>The unit the analysis produces</td><td>A judgement call, not a fixed rule</td></tr>
+<tr><td><strong>Inductive</strong> (Book 1, p.54)</td><td>Conclusions are drawn from the data to produce a theory; the researcher reads and re-reads without imposing ideas or expectations.</td><td>Themes that emerge from the data</td><td>Hard to stay truly free of expectations</td></tr>
+<tr><td><strong>Deductive</strong> (Book 1, p.54)</td><td>A theory has been established and is then tested to see whether the data can support it; the themes are specified before the analysis.</td><td>Themes chosen in advance</td><td>Expectations can steer what is found</td></tr>
+<tr><td><strong>Codes</strong> (Book 1, p.54)</td><td>Themes are developed into codes, the categories of themes found, and the codes are then used to search the data for instances.</td><td>Turning a theme into a search key</td><td>Reviewed and changed until the themes can be stated</td></tr>
+<tr><td><strong>Researcher bias</strong> (Book 1, p.54)</td><td>Themes are highly dependent on the researcher&rsquo;s subjective opinions, so a researcher with preconceived ideas may interpret the transcripts to fit them.</td><td>The reliability criticism</td><td>Two researchers can produce different themes</td></tr>
+<tr><td><strong>Independent coder and interrater reliability</strong> (Book 1, p.54)</td><td>An independent coder analyses the data, and comparing the themes identified by different coders establishes interrater reliability.</td><td>The standard fix for bias</td><td>Agreement does not prove it is the only reading</td></tr>
+<tr><td><strong>Strength of qualitative analysis</strong> (Book 1, p.54)</td><td>It yields far more detailed and meaningful information than quantitative data, and uncovers opinions and beliefs without reducing them to numbers.</td><td>The other half of the evaluation</td><td>Hard to summarise and compare across studies</td></tr>
+</table>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the 30 interviews</h4>
+    <p>The researcher began with a hypothesis &mdash; internal locus of control means less influence from the peer group &mdash; and went looking for it in the transcripts. That is the <strong>deductive</strong> route, and it is exactly where <strong>researcher bias</strong> enters: with a theme list already in her head, she is likely to notice the quotations that fit and read straight past the ones that do not. To let the themes emerge from the data instead, she would re-read the 30 interviews with no pre-set list, name what keeps recurring, turn each theme into a <strong>code</strong>, search the whole set for instances, and revise until every theme can be stated and supported with quotations. Whichever route she takes, the reliability check is the same: a second coder analyses the same transcripts independently, and comparing the two sets of themes gives <strong>interrater reliability</strong>. If both coders find the same themes, the themes are in the data, not just in one researcher&rsquo;s expectations.</p>
+    <p style="margin-top:8px"><strong>Reflect before the Checkpoint:</strong> think of a film or a song you changed your mind about after someone else&rsquo;s view. How much of what you first &ldquo;found&rdquo; was in the thing, and how much was in you?</p>
+  </div>
+
+  <h3 id="s7-recap">If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · Qualitative data and the tool</h4>
+      <p><strong>Qualitative data:</strong> non-numerical, from interviews, questionnaires, case studies and observations; counting instances turns it into quantitative data.</p>
+      <p><strong>Thematic analysis:</strong> reducing a vast amount of qualitative data into themes, patterns and trends without losing its meaningfulness. A theme recurs often or is a key feature; how central it must be is a judgement call.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · Two routes and the coding procedure</h4>
+      <p><strong>Inductive:</strong> no pre-set ideas, themes emerge, data &rarr; theory. <strong>Deductive:</strong> themes specified before analysis, theory &rarr; data.</p>
+      <p><strong>Codes:</strong> read and re-read &rarr; turn themes into codes &rarr; search for instances &rarr; review and revise &rarr; support each theme with quotations.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>C · The critique and the fix</h4>
+      <p><strong>Criticism:</strong> themes rest on the researcher&rsquo;s subjective opinions, which is researcher bias; two coders can read the same transcripts differently.</p>
+      <p><strong>Fix:</strong> an independent coder plus interrater reliability. <strong>Strength:</strong> far more detailed and meaningful than numbers, and it keeps the participants&rsquo; own meanings.</p>
+    </div>
   </div>
 </section>
 
@@ -595,6 +864,173 @@ body.dark .f-base { background: transparent; color: #475569; }
       box.classList.add('show');
     }
   };
+})();
+</script>
+<script>
+/* 1.2.8: s0 predict feedback */
+(function () {
+  var why = [
+    '不是归纳式。归纳式的特点是事先不列任何主题，让主题从数据里浮现；这位研究者一开始就带着假设去找，正好相反。',
+    '对。先定主题再拿数据去验证，是演绎式。代价是研究者偏差：带着假设读访谈，容易只看见支持假设的片段，忽略或曲解其他原话。',
+    '主题分析确实分两种：归纳式让主题从数据里浮现，演绎式先定主题再验证。「不需要事先决定」不是第三种立场，它正是归纳式的特点。'
+  ];
+  window.scAns = function (btn) {
+    var box = btn.closest('.sc-predict');
+    if (!box) { return; }
+    var opts = box.querySelectorAll('.q-option');
+    var ok = btn.getAttribute('data-ok') === '1';
+    var idx = Array.prototype.indexOf.call(opts, btn);
+    for (var i = 0; i < opts.length; i++) { opts[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var res = box.querySelector('.xp-result');
+    if (!res) { return; }
+    res.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + why[idx] + '</p>';
+    res.classList.add('show');
+  };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
+  });
 })();
 </script>
 </body>
