@@ -202,11 +202,136 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 .small { font-size: .84em; color: var(--text-secondary); }
 .tight { margin: 6px 0; }
 .tight li { margin: 3px 0; }
-.mat2x2 { display: grid; grid-template-columns: 130px 1fr 1fr; gap: 6px; margin: 14px 0; }
+.mat2x2 { display: grid; grid-template-columns: 130px minmax(0,1fr) minmax(0,1fr); gap: 6px; margin: 14px 0; }
+.mat2x2 > * { min-width: 0; overflow-wrap: anywhere; }
 .mat2x2 .mh { background: var(--primary); color: #fff; border-radius: 6px; padding: 8px 6px; font-size: .82em; font-weight: 700; text-align: center; display: flex; align-items: center; justify-content: center; line-height: 1.3; }
 .mat2x2 .mv { background: #f97316; color: #fff; border-radius: 6px; padding: 8px 6px; font-size: .82em; font-weight: 700; text-align: center; display: flex; align-items: center; justify-content: center; line-height: 1.3; }
 .mat2x2 .cell { background: #fafafa; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; font-size: .86em; line-height: 1.5; }
 body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cbd5e1; }
+/* ===== 6.1.5 mobile: mat2x2 收窄，表格横滚 ===== */
+@media(max-width:600px){
+  .mat2x2 { grid-template-columns: 92px minmax(0,1fr) minmax(0,1fr); gap: 4px; }
+  .mat2x2 .mh, .mat2x2 .mv { padding: 6px 4px; font-size: .74em; }
+  .mat2x2 .cell { padding: 7px 6px; font-size: .78em; line-height: 1.45; }
+  .page-layout > main, .section { min-width: 0; }
+  .ev-table td, .ev-table th { min-width: 118px; }
+}
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
+/* ev-table 抵掉全站斑马纹 */
+.ev-table tr:nth-child(even) { background: transparent; }
+body.dark .ev-table tr:nth-child(even) { background: transparent; }
+
+/* ===== TF-KIT: s0 Start Here 夹层式 + Socratic 追问 ===== */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+/* SVG 概念图固定用浅底：深色模式下保持可读 */
+.figure svg { background: #fff; border-radius: 10px; }
+body.dark .figure svg { background: #f8fafc; }
+body.dark .green-box h4 { color: #86efac; }
+body.dark .figure-caption { color: #94a3b8; }
+
 </style>
 </head>
 <body>
@@ -236,6 +361,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
         <div class="sb-header-sub">Jury decision-making</div>
       </div>
       <ul class="sb-list">
+    <li class="sb-item"><a href="#s0">Start Here: Three Things That Are Not Evidence</a></li>
         <li class="sb-group-label">Before we start</li>
         <li class="sb-item"><a href="#s1">1. Getting Started</a></li>
         <li class="sb-item"><a href="#s2">2. What a Jury Does</a></li>
@@ -287,6 +413,44 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <li><strong>Judge mock jury research</strong>: samples, artificiality and generalisability across legal systems.</li>
   </ul>
 </div>
+
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: Three Things That Are Not Evidence</h2>
+  <div class="sc-item"><span class="sc-tag">背景</span>一名男子因持械抢劫受审。开庭前一周，本地新闻已经把他写成「有前科的人」，还播了他邻居的采访；开庭当天，他坐在被告席上，陪审团看得到他的脸，也听得到他的口音；庭审进行到一半，一位心理学家走上证人席，向陪审团解释目击记忆是怎么运作的。法官反复强调：你们只能根据法庭上听到的证据来判断。</div>
+  <div class="sc-item"><span class="sc-tag">角色</span>你是律所的实习生，坐在旁听席最后一排，负责把这场审判里「不是证据、却可能改变判决」的东西记下来。</div>
+  <div class="sc-item"><span class="sc-tag">任务</span>把这三样东西按它们进入陪审员脑子的时间排好：开庭之前、开庭当天、庭审之中。每一样后面都要写上一个研究，以及那个研究给出的数字。</div>
+  <div class="sc-item"><span class="sc-tag">目标</span>读完这一页，你要能说出三件事：每样东西什么时候动手、它靠什么机制改变判断、以及为什么这一章的证据几乎全部来自模拟陪审团。先猜：三样里哪一样在开庭之前就已经进了陪审员的脑子？</div>
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>下面三样东西里，哪一样在开庭之前就已经进了陪审员的脑子？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">被告的长相和口音</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">开庭前一周的新闻报道</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">庭审中专家对记忆的解释</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：三样东西同时出现在一场审判里，为什么研究非要把它们拆开、一次只测一样？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">
+        <p class="hint-label">提示</p>
+        <p>因为它们在不同的时间点动手：一个在开庭前，一个在陪审员看见被告的那一刻，一个在证据被解释的时候。三样一起变，你就不知道是哪一样改变了判决。拆开测，才能给每一样配上一个单独的数字；也正因为要控制变量，这类研究只能在模拟陪审团里做。</p>
+      </div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：这一页的证据几乎全部来自模拟陪审团：学生、看录像、判错了也没有人真的坐牢。这样的证据，你敢拿来批评真实的法庭吗？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">
+        <p class="hint-label">提示</p>
+        <p>先看方向是否一致：实验、元分析、真实定罪数据和真实陪审员的问卷指向同一个方向。再看差在哪：后果是假的、样本是学生、场面被简化。最后看有没有真实数据补位：Bradbury and Williams (2013) 用的是真实定罪记录，Human Rights Watch (2000) 用的是真实监狱人口。能同时说出「哪里弱」和「为什么仍然可信」，就是评价题要的答案。</p>
+      </div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看陪审团到底做什么、三样东西各在什么时间点动手，再逐一看每一样的证据与评价，最后用一页速查表把三样收齐。</p>
+  </div>
+</section>
 
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
@@ -501,9 +665,21 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   <p><strong>Tara Mitchell et al. (2005)</strong> ran a <strong>meta-analysis</strong>（元分析：把多项研究的结果合并起来重新统计） of <strong>46 data samples drawn from 34 studies</strong>. They found a <strong>small but significant</strong> racial bias: participants were more likely to return a guilty verdict when the defendant was a <strong>different race from themselves</strong>. Three things changed the size of that bias — the juror's own race (Black jurors showed more of it than white jurors), whether the jury had been given instructions to stay impartial, and how old the study was.</p>
 
+  <h3 id="s5-ev">📌 Evidence at a glance — race as a defendant characteristic</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Rows 1 to 6 are studies; row 7 is an evaluation direction.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Human Rights Watch (2000)</strong> — real prison data</td><td>Reported that minorities are disproportionately imprisoned in America, and that marginalised castes and tribal groups fill a greater share of the prison population than of the population.</td><td>Race is treated differently by the justice system</td><td>A real-world pattern, not a controlled study: it cannot show that race caused any single verdict</td></tr>
+<tr><td><strong>Bradbury and Williams (2013)</strong> — real conviction data</td><td>Across several US states, Black defendants were less likely to be convicted by juries with a higher proportion of Black jurors, and more likely to be convicted by juries with more white and Hispanic jurors.</td><td>The jury's own composition shapes the verdict</td><td>Real conviction data, but correlational: cases differ in many other ways</td></tr>
+<tr><td><strong>Skolnick and Shaw (1997)</strong> — mock jury, California State University</td><td>Students read a murder trial with a Black or a white defendant of high or low celebrity status. Black jurors judged the Black defendant more favourably; white jurors did not differentiate; celebrity had no effect.</td><td>The juror's race changes the verdict</td><td>Students reading a summary; the authors speculated that white jurors feared being called racist</td></tr>
+<tr><td><strong>Abwender and Hough (2001)</strong> — 207 participants</td><td>Mock trials with Black, white and Hispanic defendants. Black participants were lenient towards their own race, Hispanic participants showed the reverse, white participants showed no ethnic bias.</td><td>Racial bias is not the same in every group</td><td>Mock trials; the three groups differed in size and background</td></tr>
+<tr><td><strong>Mitchell et al. (2005)</strong> — meta-analysis, 46 samples from 34 studies</td><td>A small but significant bias: guilty verdicts were more likely when the defendant was a different race from the juror. The bias was larger for Black jurors and without jury instructions; the date of publication also mattered.</td><td>The effect is real but small, and depends on conditions</td><td>Pools studies with different designs; the bias was not significant when the measure was guilty/not-guilty and jury instructions were given</td></tr>
+<tr><td><strong>Ingriselli (2014)</strong> — debiasing instruction</td><td>A pre-trial instruction not to be influenced by bias, prejudice or sympathy lowered the number of guilty verdicts given to Black defendants by majority-white juries.</td><td>Psychological knowledge can be used to debias a jury</td><td>One instruction tested in a mock jury; unknown how long the effect lasts</td></tr>
+<tr><td><strong>Evaluation direction</strong> — ecological relevance</td><td>Racial bias was reduced in studies that used more ecologically relevant procedures, and was not significant when jury instructions were given.</td><td>Race may matter less in a courtroom that looks like a real one</td><td>Leaves open how large the effect is in real trials</td></tr>
+</table>
   <div class="cn-note">
-    <strong>把四个研究读成一句话：</strong>方向不一致。Bradbury &amp; Williams 说黑人被告更吃亏；Skolnick &amp; Shaw 说黑人被告反而判得更轻；Abwender &amp; Hough 说白人陪审员根本没区别。<br>
-    <strong>Mitchell 的元分析是收口</strong>：把 34 项研究放一起看，偏见<strong>确实存在但很小</strong>，而且取决于条件（陪审员种族、有没有指示、研究年份）。
+    <strong>把四个研究读成一句话：</strong>方向不一致。<strong>Bradbury &amp; Williams</strong> 说黑人被告更吃亏；<strong>Skolnick &amp; Shaw</strong> 说黑人被告反而判得更轻；<strong>Abwender &amp; Hough</strong> 说白人陪审员根本没区别。<br>
+    <strong>Mitchell</strong> 的元分析是收口：把 34 项研究放一起看，偏见<strong>确实存在但很小</strong>，而且取决于条件（陪审员种族、有没有指示、研究年份）。
   </div>
 
   <div class="exam-tip">
@@ -531,14 +707,14 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
       <h4>✓ Strengths</h4>
       <ul>
         <li><strong>A meta-analysis supports it.</strong> <strong>Mitchell et al. (2005)</strong> combined 46 samples from 34 studies and still found a significant effect — so the bias is not a one-off.</li>
-        <li><strong>Some evidence is real, not mock.</strong> <strong>Bradbury and Williams (2013)</strong> used real conviction data, and Human Rights <strong>Watch (2000)</strong> documented real imprisonment patterns.</li>
+        <li><strong>Some evidence is real, not mock.</strong> <strong>Bradbury and Williams (2013)</strong> used real conviction data, and <strong>Human Rights Watch (2000)</strong> documented real imprisonment patterns.</li>
         <li><strong>Different methods point the same way.</strong> Real-data studies, mock juries and a meta-analysis broadly agree that race can matter.</li>
       </ul>
     </div>
     <div class="compare-card red">
       <h4>✗ Weaknesses</h4>
       <ul>
-        <li><strong>Findings are inconsistent.</strong> Skolnick and Shaw found leniency; Abwender and Hough found no white bias. <strong>Mitchell et al.</strong> concluded the bias does not look the same in every racial group.</li>
+        <li><strong>Findings are inconsistent.</strong> <strong>Skolnick and Shaw</strong> found leniency; <strong>Abwender and Hough</strong> found no white bias. <strong>Mitchell et al.</strong> concluded the bias does not look the same in every racial group.</li>
         <li><strong>Mostly mock juries.</strong> Students reading a summary do not face a real person's freedom, so the effect may be bigger or smaller in reality.</li>
         <li><strong>Ecological validity.</strong> <strong>Mitchell et al.</strong> found the bias was <strong>reduced in studies using more realistic procedures</strong>, and was <strong>not significant when the measure was guilty/not-guilty and jury instructions were given</strong>.</li>
       </ul>
@@ -554,7 +730,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
   </div>
 
   <div class="cn-note">
-    <strong>为什么这个例子值钱：</strong>考题问「研究有什么用 / 怎么改进司法制度」时，Ingriselli 是唯一一个<strong>直接给出解决方案</strong>的研究。写评价题时它是现成的 practical application 段。
+    <strong>为什么这个例子值钱：</strong>考题问「研究有什么用 / 怎么改进司法制度」时，<strong>Ingriselli</strong> 是唯一一个<strong>直接给出解决方案</strong>的研究。写评价题时它是现成的 practical application 段。
   </div>
 </section>
 
@@ -634,6 +810,17 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
   <div class="cn-note">
     <strong>口音一句话：</strong>难听懂的口音会被当成「更不可信」；地方口音（伯明翰）比标准口音「更有罪感」；而且<strong>口音会和罪名搭配</strong>：同一口音在不同罪名里「罪行感」不一样。和吸引力一样，都是「无关特征影响判断」。
   </div>
+  <h3 id="s7-ev">📌 Evidence at a glance — attractiveness and accent</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Rows 1 to 4 are studies; rows 5 and 6 are evaluation directions.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Sigall and Ostrove (1975)</strong> — 120 participants, six groups of 20</td><td>Participants recommended 1 to 15 years for burglary or fraud, with an attractive photo, an unattractive photo or no photo of Barbara Helms. The attractive photo drew a longer sentence for fraud and a shorter one for burglary; the unattractive and no-photo groups did not differ.</td><td>Attractiveness works through the halo effect, and interacts with the crime</td><td>Participants set a sentence; a real jury only decides guilt, and the judge sets the sentence</td></tr>
+<tr><td><strong>Lev-Ari and Keysar (2010)</strong> — native, mild and strong non-native speakers</td><td>Statements spoken by a native speaker, a mild non-native speaker or a strong non-native speaker were judged for truth. Strong non-native speakers were judged less truthful.</td><td>Difficulty in processing speech feels like dishonesty</td><td>Truth judgements about statements, not a trial and not a verdict</td></tr>
+<tr><td><strong>Dixon and Mahoney (1997)</strong> — UK, standard versus Birmingham accent</td><td>Participants heard a suspect talking to a police officer in a standard English accent or a regional (Birmingham) accent. The regional accent was rated more guilty.</td><td>Accent biases ratings of guilt</td><td>Transcript and audio only; no jury and no deliberation</td></tr>
+<tr><td><strong>Seggie (1983)</strong> — British, broad Australian and Asian accents</td><td>Australian participants rated guilt for two crimes. Broad Australian was rated more guilty of assault; the British accent was rated more guilty of theft.</td><td>Accent interacts with the type of crime</td><td>Guilt ratings rather than verdicts; accent stereotypes belong to one country</td></tr>
+<tr><td><strong>Evaluation direction</strong> — what is being measured</td><td>Two of the four studies asked for a sentence or a guilt rating, not a verdict reached by a jury.</td><td>Limits how far the findings transfer to a real jury</td><td>A verdict and a sentence are different decisions, made by different people</td></tr>
+<tr><td><strong>Evaluation direction</strong> — attractiveness is subjective</td><td>What one juror finds attractive another may not, so the variable is hard to control and hard to repeat.</td><td>A problem for reliability</td><td>Sigall and Ostrove handled it by having every participant rate the photographs first</td></tr>
+</table>
 </section>
 
 <!-- ============ 8 ============ -->
@@ -733,9 +920,21 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   <p><strong>Christine Ruva and Michelle LeVasseur (2012)</strong> ran a <strong>content analysis of 30 mock-jury deliberations</strong>. Publicity did not just change verdicts — it changed the <strong>conversation</strong>. Exposed jurors discussed ambiguous trial facts in ways that <strong>supported the prosecution</strong> and rarely in ways that supported the defence. They were also <strong>unwilling or unable to follow instructions</strong> not to mention the publicity, and rarely corrected others who did.</p>
 
+  <h3 id="s9-ev">📌 Evidence at a glance — pre-trial publicity</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Rows 1 to 5 are studies; rows 6 and 7 are evaluation directions.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Ruva, McEvoy and Becker Bryant (2007)</strong> — negative publicity</td><td>Negative pre-trial publicity made the defendant seem more guilty and less credible. 73 per cent of collaborating jurors voted guilty, against 27 per cent exposed to no publicity; the effect was reduced after deliberation.</td><td>Negative publicity biases the verdict</td><td>Mock jury; jurors still confused the publicity with case evidence</td></tr>
+<tr><td><strong>Steblay et al. (1999)</strong> — meta-analysis, 44 tests, 5,755 subjects</td><td>59 per cent guilty with negative publicity, against 45 per cent with little or none. Stronger for murder and serious offences, with several pieces of negative information, and with a longer delay before judgement.</td><td>The effect is reliable across studies</td><td>Pools mock-jury tests rather than real juries</td></tr>
+<tr><td><strong>Ogloff and Vidmar (1994)</strong> — television versus print</td><td>Potential jurors in a heavily publicised case showed negative bias and were unaware of it. Television alone, or television plus print, had more influence than print alone.</td><td>Television is the more damaging medium</td><td>Potential jurors, not a sitting jury; awareness of bias was self-reported</td></tr>
+<tr><td><strong>Kovera (2002)</strong> — pro-defence, pro-prosecution and neutral coverage</td><td>Two assault cases with different coverage: jurors who saw pro-defence coverage said they needed more evidence to convict than those who saw pro-prosecution coverage.</td><td>Any coverage shifts the standard of proof, not only negative coverage</td><td>Undergraduate students; a stated standard of evidence rather than a verdict</td></tr>
+<tr><td><strong>Ruva and LeVasseur (2012)</strong> — content analysis of 30 deliberations</td><td>Exposed jurors discussed ambiguous trial facts in ways that supported the prosecution, and were unwilling or unable to obey instructions not to mention the publicity.</td><td>Publicity changes the deliberation itself</td><td>30 deliberations; coding talk requires interpretation</td></tr>
+<tr><td><strong>Evaluation direction</strong> — real jurors cannot be exposed on purpose</td><td>Real jurors cannot deliberately be shown pre-trial publicity before they serve, because of the bias it may cause, so nearly all studies use mock juries.</td><td>The main limit on this whole body of evidence</td><td>Leaves the real-world size of the effect unknown</td></tr>
+<tr><td><strong>Evaluation direction</strong> — deliberation and the courts</td><td>Courts instruct jurors to avoid media coverage and not to discuss the case; Ruva et al. (2007) found the bias was reduced after deliberation.</td><td>The system's safeguards have some support</td><td>Ruva and LeVasseur (2012) found jurors often ignored those instructions</td></tr>
+</table>
   <div class="cn-note">
     <strong>五个研究怎么记：</strong><br>
-    Ruva 2007 = 数字最大（73% vs 27%）· Steblay 1999 = 元分析最硬（59% vs 45%）· Ogloff &amp; Vidmar = 电视比报纸更狠 · Kovera = 好报道也会偏（不只是负面）· Ruva 2012 = 评议时也在偏，而且不听指挥。
+    <strong>Ruva 2007</strong> = 数字最大（73% vs 27%）· <strong>Steblay 1999</strong> = 元分析最硬（59% vs 45%）· <strong>Ogloff &amp; Vidmar</strong> = 电视比报纸更狠 · <strong>Kovera</strong> = 好报道也会偏（不只是负面）· <strong>Ruva 2012</strong> = 评议时也在偏，而且不听指挥。
   </div>
 
   <div class="exam-tip">
@@ -763,7 +962,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
       <h4>✓ Strengths</h4>
       <ul>
         <li><strong>A meta-analysis agrees.</strong> <strong>Steblay et al.</strong> (1999, 44 tests, 5,755 subjects) finds a reliable effect, not a fluke.</li>
-        <li><strong>Different methods agree.</strong> Experiments (<strong>Ruva et al.</strong>), content analysis of real discussion (Ruva and LeVasseur) and surveys of potential jurors (Ogloff and Vidmar) all find bias.</li>
+        <li><strong>Different methods agree.</strong> Experiments (<strong>Ruva et al.</strong>), content analysis of real discussion (<strong>Ruva and LeVasseur</strong>) and surveys of potential jurors (<strong>Ogloff and Vidmar</strong>) all find bias.</li>
         <li><strong>It explains a real legal problem</strong> — which is why courts instruct jurors to avoid media coverage in the first place.</li>
       </ul>
     </div>
@@ -779,7 +978,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   <div class="blue-box">
     <h4>What the justice system does about it</h4>
-    <p>Jurors are instructed to avoid media coverage and must not discuss the case with others. Where publicity is extreme, a case may be moved to a different area or the trial delayed. The persistence of the effect in research — and jurors' <strong>unawareness</strong> of their own bias — is why these safeguards are questioned.</p>
+    <p>Jurors are instructed to avoid media coverage and must not discuss the case with others. The persistence of the effect in research — and jurors' <strong>unawareness</strong> of their own bias — is why these safeguards are questioned.</p>
   </div>
 </section>
 
@@ -887,16 +1086,70 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   <p>The second series showed <strong>mock jurors realistic videotaped trials of an armed robbery</strong>, each about <strong>45 minutes</strong> long and closely matching a real trial. One condition used <strong>321 students</strong>; another used <strong>129 jury-eligible or experienced jurors</strong>. The central evidence was the victim's identification of the robber.</p>
 
-  <p>Across <strong>64 versions</strong> of the footage, the researchers varied <strong>ten factors</strong> in the witnesses' testimony — whether the robber wore a hat, whether a weapon was pointed or hidden, whether the victim was threatened or the robber was calm, whether identification came 2 or 14 days later, whether the victim had searched mugshots, the size of the line-up, how similar the line-up members looked, whether the victim heard the robber speak, and how confident the victim was.</p>
+  <p>Across <strong>64 versions</strong> of the footage, the researchers varied <strong>ten factors</strong> in the witnesses' testimony — whether the robber wore a hat, whether a weapon was pointed or hidden, whether the victim was threatened or the robber was calm, whether identification came 2 or 14 days later, whether the victim had searched mugshots, whether the victim was offered the chance to reject the line-up, the size of the line-up, how similar the line-up members looked, whether the victim heard the robber speak, and how confident the victim was.</p>
 
   <p>Here is the striking result: <strong>of the ten factors, only witness confidence made a statistically significant difference</strong> to verdicts. Jurors were <strong>blind</strong> to the factors that normally shape eyewitness accuracy — they <strong>missed the signs of witness error</strong>, and they leaned <strong>far too heavily on confidence</strong>, which is a poor predictor of accuracy. The researchers also found <strong>no difference</strong> between students and experienced jurors, so student samples can be generalised.</p>
 
+  <div class="figure" id="fig-ten">
+    <svg viewBox="0 0 680 246" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Arial, sans-serif" role="img" aria-label="Ten factors varied across 64 versions of the trial; only witness confidence had a statistically significant effect on verdicts">
+      <text x="20" y="22" font-size="12.5" font-weight="700" fill="#1e293b">Ten factors varied across 64 versions of the same trial</text>
+      <text x="20" y="38" font-size="10.5" fill="#64748b">Nine of the ten had no significant effect on the verdict; one did</text>
+      <rect x="20" y="50" width="120" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="80" y="69" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">Knitted cap</text>
+      <text x="80" y="83" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">or no hat</text>
+      <rect x="152" y="50" width="120" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="212" y="69" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">Weapon</text>
+      <text x="212" y="83" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">pointed or hidden</text>
+      <rect x="284" y="50" width="120" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="344" y="69" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">Threatened</text>
+      <text x="344" y="83" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">or calmly asked</text>
+      <rect x="416" y="50" width="120" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="476" y="69" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">Delay</text>
+      <text x="476" y="83" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">2 or 14 days</text>
+      <rect x="548" y="50" width="120" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="608" y="69" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">Mugshots</text>
+      <text x="608" y="83" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">searched or not</text>
+      <rect x="20" y="104" width="120" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="80" y="123" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">Chance to</text>
+      <text x="80" y="137" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">reject line-up</text>
+      <rect x="152" y="104" width="120" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="212" y="123" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">Line-up size</text>
+      <text x="212" y="137" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">6 or 12 people</text>
+      <rect x="284" y="104" width="120" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="344" y="123" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">Line-up</text>
+      <text x="344" y="137" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">members similar</text>
+      <rect x="416" y="104" width="120" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="476" y="123" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">Heard robber</text>
+      <text x="476" y="137" text-anchor="middle" font-size="10" font-weight="400" fill="#475569">speak or not</text>
+      <rect x="548" y="104" width="120" height="46" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="608" y="123" text-anchor="middle" font-size="10" font-weight="700" fill="#c2410c">Witness</text>
+      <text x="608" y="137" text-anchor="middle" font-size="10" font-weight="700" fill="#c2410c">confidence 80 / 100</text>
+      <rect x="20" y="164" width="640" height="46" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+      <text x="340" y="183" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">Only witness confidence moved the verdict</text>
+      <text x="340" y="199" text-anchor="middle" font-size="10" fill="#475569">Jurors were blind to the factors that shape eyewitness accuracy, and leaned too heavily on confidence.</text>
+      <text x="20" y="232" font-size="10.5" fill="#64748b">Figure 3 — Penrod and Cutler (1989), Study Two: ten factors varied, one hit.</text>
+    </svg>
+    <div class="figure-caption">Study Two, at a glance: the hat, the weapon, the delay, the mugshots, the line-up and the confidence stated by the victim were all varied across 64 versions. Only confidence changed what jurors decided.</div>
+  </div>
   <h3>Study Three — can an expert fix that?</h3>
 
   <p>The third study (reported as Cutler, Penrod and Dexter) used <strong>538 students</strong> who watched the same trial footage, this time with <strong>expert eyewitness testimony</strong>. The expert explained the <strong>reconstructive nature of memory</strong> and how the crime and the way the identification was run might have shaped the witness's memory — covering stress, weapon presence, line-up procedures and the confidence–accuracy relationship. The prosecution then cross-examined the expert, trying to discredit them.</p>
 
   <p>Four variables were manipulated across eight conditions. The key findings: expert testimony <strong>made jurors more alert</strong> to the witnessing and identification conditions — they weighed those factors more, and leaned <strong>less on witness confidence</strong>. Descriptive testimony worked <strong>better</strong> than descriptive-plus-quantitative testimony. And there was <strong>no "scepticism" effect</strong>: the expert did not just make jurors distrust the witness for no reason.</p>
 
+  <h3 id="s12-ev">📌 Evidence at a glance — expert testimony</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Rows 1 to 6 are studies; rows 7 and 8 are evaluation directions.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Penrod and Cutler (1989)</strong> — Study One</td><td>Re-analysis of Shapiro and Penrod (1986): 128 eyewitness identification and facial-recognition experiments with 16,950 participants. Several factors had reliable effects on memory in the laboratory and in the field.</td><td>Laboratory memory research applies to real eyewitnesses, so expert testimony has a basis</td><td>A re-analysis of other people's studies; it does not test an expert in a courtroom</td></tr>
+<tr><td><strong>Penrod and Cutler (1989)</strong> — Study Two</td><td>Mock jurors (321 students; 129 jury-eligible or experienced jurors) watched a 45-minute armed-robbery trial. Ten factors were varied across 64 versions; only witness confidence had a statistically significant effect on verdicts.</td><td>Jurors are naive about the factors that shape eyewitness accuracy</td><td>Mock trial; the identification was the only central evidence</td></tr>
+<tr><td><strong>Penrod and Cutler (1989)</strong> — Study Three</td><td>538 students watched the same trials with eyewitness expert testimony. Sensitivity to the witnessing conditions rose, reliance on confidence fell, descriptive testimony beat descriptive-plus-quantitative, and there was no scepticism effect.</td><td>Expert testimony can improve how jurors use the evidence</td><td>Students only; the prosecution cross-examination was scripted</td></tr>
+<tr><td><strong>Jones et al. (2017)</strong> — 452 participants</td><td>Jurors were alert to the quality of the witnessing conditions on their own; expert testimony raised scepticism and made them less likely to convict regardless of the conditions. Neither instructions nor expert testimony helped them judge credibility.</td><td>Expert testimony can raise scepticism without improving discrimination</td><td>Mock jury; it contradicts the more positive picture from Penrod and Cutler</td></tr>
+<tr><td><strong>Benton et al. (2006)</strong> — 111 ordinary people compared with experts</td><td>60 per cent of ordinary people believed memory can be influenced by post-event information, against 95 per cent of experts; 30 per cent believed misidentification can occur, against 81 per cent of experts.</td><td>Ordinary jurors understand memory less well than experts, so an expert may be needed</td><td>A survey of beliefs, not a test of what jurors do in a trial</td></tr>
+<tr><td><strong>Helm (2021)</strong> — mock jury, murder case</td><td>Detailed information about false memory reduced guilty verdicts when the witness evidence was weak, but not when it was strong.</td><td>Memory information can help without simply making jurors sceptical</td><td>Simplified transcript, no cross-examination, no deliberation</td></tr>
+<tr><td><strong>Evaluation direction</strong> — the courtroom alternative</td><td>Cross-examination of the witness and jury instructions already exist to help jurors assess eyewitnesses, but researchers argue these safeguards are ineffective.</td><td>The case for letting an expert testify</td><td>No study here compares the safeguards with an expert in a real trial</td></tr>
+<tr><td><strong>Evaluation direction</strong> — mock juries again</td><td>Every study in this section is a mock jury, because real deliberation is sealed.</td><td>Limits how far the findings transfer</td><td>Simulating the trial is the only way to test expert testimony at all</td></tr>
+</table>
   <div class="cn-note">
     <strong>三研究一条链：</strong>① 实验室记忆研究能不能解释真实目击记忆？→ 能（128 实验/16950 人）。② 陪审员自己知不知道哪些因素影响目击记忆？→ 不知道，他们只看「证人有多自信」。③ 专家证词能不能让陪审员变敏感？→ 能，敏感度提高、自信权重下降，而且不会让人盲目怀疑。
   </div>
@@ -923,15 +1176,15 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <div class="compare-card green">
       <h4>✓ Why mock juries are reassuring</h4>
       <ul>
-        <li><strong>Format may not matter.</strong> Nemeth (1977) found <strong>no difference</strong> between mock trials presented as a written summary or staged live — so the chosen format does not bias the outcome.</li>
-        <li><strong>Students and non-students mostly agree.</strong> Bornstein's (1999) meta-analysis found <strong>little difference</strong> between student and non-student mock juries.</li>
+        <li><strong>Format may not matter.</strong> <strong>Nemeth (1977)</strong> found <strong>no difference</strong> between mock trials presented as a written summary or staged live — so the chosen format does not bias the outcome.</li>
+        <li><strong>Students and non-students mostly agree.</strong> <strong>Bornstein's (1999)</strong> meta-analysis found <strong>little difference</strong> between student and non-student mock juries.</li>
         <li><strong>It is the only practical option</strong>, given that real deliberations are sealed.</li>
       </ul>
     </div>
     <div class="compare-card red">
       <h4>✗ Why mock juries are limited</h4>
       <ul>
-        <li><strong>Samples are not representative.</strong> Participants are often students, and Bornstein's meta-analysis suggests students lean towards <strong>more lenient</strong> verdicts than the wider population.</li>
+        <li><strong>Samples are not representative.</strong> Participants are often students, and <strong>Bornstein</strong>'s meta-analysis suggests students lean towards <strong>more lenient</strong> verdicts than the wider population.</li>
         <li><strong>The stakes are fake.</strong> A real jury decides a real person's freedom; a mock juror knows nobody really goes to prison, which may change how seriously they take it.</li>
         <li><strong>It is a simplified picture.</strong> A written summary is not the same as watching a real trial unfold, and mock jurors are not exposed to the full range of pressures a real juror faces.</li>
       </ul>
@@ -944,6 +1197,105 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <h4>One more caution: different legal systems</h4>
     <p>Countries have very different legal processes. Some US states carry the <strong>death penalty</strong>, so a guilty verdict there has far heavier consequences than in a country without it — and that may change how a jury decides. Research from one country may therefore not transfer cleanly to another.</p>
   </div>
+  <h3 id="s13-recap">One-page recap — three factors and the method behind them</h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 512" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Arial, sans-serif" role="img" aria-label="Recap grid: defendant characteristics, pre-trial publicity, expert testimony, and the mock jury method behind all three — when each acts, key evidence and the main doubt">
+      <rect x="16" y="8" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">DEFENDANT CHARACTERISTICS</text>
+      <text x="176" y="46" text-anchor="middle" font-size="9.5" fill="#64748b">Factor 1 · acts IN the courtroom</text>
+      <text x="32" y="66" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="32" y="80" font-size="10" fill="#334155">Race, attractiveness and accent trigger</text>
+      <text x="32" y="93" font-size="10" fill="#334155">the stereotypes a juror already holds,</text>
+      <text x="32" y="106" font-size="10" fill="#334155">and those stereotypes shape the verdict.</text>
+      <text x="32" y="122" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="32" y="136" font-size="10" fill="#334155">Mitchell et al. (2005): 46 samples from</text>
+      <text x="32" y="149" font-size="10" fill="#334155">34 studies, small but significant.</text>
+      <text x="32" y="162" font-size="10" fill="#334155">Bradbury and Williams (2013): real data.</text>
+      <text x="32" y="179" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="32" y="193" font-size="10" fill="#334155">Inconsistent: Skolnick and Shaw found</text>
+      <text x="32" y="206" font-size="10" fill="#334155">leniency; bias shrank with real procedures.</text>
+      <text x="32" y="222" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="32" y="237" font-size="10" font-style="italic" fill="#475569">the defendant's face and accent</text>
+      <rect x="344" y="8" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="504" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">PRE-TRIAL PUBLICITY</text>
+      <text x="504" y="46" text-anchor="middle" font-size="9.5" fill="#64748b">Factor 2 · acts BEFORE the trial</text>
+      <text x="360" y="66" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="360" y="80" font-size="10" fill="#334155">News forms an early opinion; later a</text>
+      <text x="360" y="93" font-size="10" fill="#334155">source monitoring error mixes the news</text>
+      <text x="360" y="106" font-size="10" fill="#334155">with evidence heard in court.</text>
+      <text x="360" y="122" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="360" y="136" font-size="10" fill="#334155">Ruva et al. (2007): 73% guilty vs 27%.</text>
+      <text x="360" y="149" font-size="10" fill="#334155">Steblay et al. (1999): 59% vs 45%</text>
+      <text x="360" y="162" font-size="10" fill="#334155">across 44 tests and 5,755 subjects.</text>
+      <text x="360" y="179" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="360" y="193" font-size="10" fill="#334155">Real jurors cannot be exposed on purpose;</text>
+      <text x="360" y="206" font-size="10" fill="#334155">Ruva et al.: effect fell after deliberation.</text>
+      <text x="360" y="222" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="360" y="237" font-size="10" font-style="italic" fill="#475569">the news in the week before</text>
+      <rect x="16" y="262" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">EXPERT TESTIMONY</text>
+      <text x="176" y="300" text-anchor="middle" font-size="9.5" fill="#64748b">Factor 3 · acts AS EVIDENCE IS EXPLAINED</text>
+      <text x="32" y="320" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="32" y="334" font-size="10" fill="#334155">An eyewitness expert teaches how memory</text>
+      <text x="32" y="347" font-size="10" fill="#334155">works: reconstructive, and open to error</text>
+      <text x="32" y="360" font-size="10" fill="#334155">from stress, weapons and line-ups.</text>
+      <text x="32" y="376" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="32" y="390" font-size="10" fill="#334155">Penrod and Cutler (1989): ten factors,</text>
+      <text x="32" y="403" font-size="10" fill="#334155">only confidence moved verdicts; with an</text>
+      <text x="32" y="416" font-size="10" fill="#334155">expert, jurors weighed the conditions.</text>
+      <text x="32" y="433" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="32" y="447" font-size="10" fill="#334155">Jones et al. (2017): scepticism rose, but</text>
+      <text x="32" y="460" font-size="10" fill="#334155">jurors still could not tell good from bad.</text>
+      <text x="32" y="476" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="32" y="491" font-size="10" font-style="italic" fill="#475569">the psychologist on the stand</text>
+      <rect x="344" y="262" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="504" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">THE MOCK JURY METHOD</text>
+      <text x="504" y="300" text-anchor="middle" font-size="9.5" fill="#64748b">Why all three are tested the same way</text>
+      <text x="360" y="320" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="360" y="334" font-size="10" fill="#334155">Deliberation is confidential and cannot</text>
+      <text x="360" y="347" font-size="10" fill="#334155">be recorded, so participants watch a</text>
+      <text x="360" y="360" font-size="10" fill="#334155">trial and deliver a verdict.</text>
+      <text x="360" y="376" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="360" y="390" font-size="10" fill="#334155">Nemeth (1977): written or live, no</text>
+      <text x="360" y="403" font-size="10" fill="#334155">difference. Bornstein (1999): students</text>
+      <text x="360" y="416" font-size="10" fill="#334155">only slightly more lenient.</text>
+      <text x="360" y="433" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="360" y="447" font-size="10" fill="#334155">Fake stakes, student samples, a simplified</text>
+      <text x="360" y="460" font-size="10" fill="#334155">trial: may not transfer to a real jury.</text>
+      <text x="360" y="476" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="360" y="491" font-size="10" font-style="italic" fill="#475569">the verdict nobody can watch</text>
+    </svg>
+    <div class="figure-caption">Recap: the three factors in one grid, plus the method that produces every number in this chapter. Use this as the one-page check before the exam.</div>
+  </div>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the courtroom</h4>
+    <p class="small">The three things in the scenario map onto the three factors, and each one acts at its own moment. The news report arrived <strong>before</strong> the trial: <strong>Ruva et al. (2007)</strong> found 73 per cent of collaborating jurors voted guilty against 27 per cent who saw no publicity, and <strong>Steblay et al. (1999)</strong> found 59 per cent against 45 per cent across 44 tests. The defendant's face and accent acted <strong>during</strong> the trial: <strong>Mitchell et al. (2005)</strong> found a small but significant racial bias across 46 samples from 34 studies, and <strong>Sigall and Ostrove (1975)</strong> found the same attractive face drew a longer sentence for fraud and a shorter one for burglary. The expert acted <strong>while the evidence was being explained</strong>: <strong>Penrod and Cutler (1989)</strong> found jurors ignored nine of ten factors that shape eyewitness accuracy until an expert spoke. Each factor also has a counterweight — <strong>Skolnick and Shaw (1997)</strong> found white jurors showed no racial bias, <strong>Ruva et al. (2007)</strong> found the publicity effect shrank after deliberation, and <strong>Jones et al. (2017)</strong> found expert testimony raised scepticism without improving discrimination. Behind all three sits one limit: real deliberation is sealed, so almost every number here comes from a mock jury.</p>
+    <p class="small"><strong>Reflect:</strong> if you could change one rule in a real court to reduce these effects, which factor would you target first — and which study would you cite to justify it?</p>
+  </div>
+
+<div class="drag-quiz">
+  <p class="dq-head">🗂 Sort it: which factor is at work?</p>
+  <p class="dq-sub">Each card describes something that can reach a jury. Drop it into the factor it belongs to. The reason appears once a card lands in the right zone.</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="def" data-why="Defendant characteristics: white jurors in mock trials gave harsher sentences to Black defendants, and Mitchell et al. (2005) found a small but significant racial bias across 46 samples.">A jury gives a harsher sentence to a defendant whose race differs from that of most jurors.</div>
+    <div class="dq-card" data-answer="def" data-why="Defendant characteristics: Sigall and Ostrove (1975) — for fraud the attractive photo drew the longer sentence; for burglary it drew the shorter one.">A defendant photographed as attractive receives a longer sentence for fraud.</div>
+    <div class="dq-card" data-answer="def" data-why="Defendant characteristics: Dixon and Mahoney (1997) found the Birmingham accent was rated more guilty than standard English.">A suspect with a regional accent is rated more guilty than one with a standard accent.</div>
+    <div class="dq-card" data-answer="ptp" data-why="Pre-trial publicity: information that reaches potential jurors through the media before the trial starts.">Before the trial, a newspaper calls the suspect a con artist.</div>
+    <div class="dq-card" data-answer="ptp" data-why="Pre-trial publicity: a source monitoring error — the juror mistakes where the information came from.">A juror remembers a detail from a TV report as if a witness had said it in court.</div>
+    <div class="dq-card" data-answer="ptp" data-why="Pre-trial publicity: Ruva et al. (2007) found negative coverage biased jurors towards a guilty verdict.">73 per cent of jurors who saw negative coverage voted guilty, against 27 per cent who saw none.</div>
+    <div class="dq-card" data-answer="exp" data-why="Expert testimony: an eyewitness expert teaches the jury how far a witness's memory can be trusted.">A psychologist tells the jury that memory is reconstructive, not a recording.</div>
+    <div class="dq-card" data-answer="exp" data-why="Expert testimony: Penrod and Cutler (1989), Study Three, found expert testimony raised sensitivity to those conditions.">Jurors who heard an expert weighed the witnessing conditions more and witness confidence less.</div>
+    <div class="dq-card" data-answer="exp" data-why="Expert testimony: Jones et al. (2017) found expert testimony raised scepticism without improving discrimination.">Jurors grew more sceptical of the witness but no better at telling good evidence from bad.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="def"><h5>Defendant characteristics</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="ptp"><h5>Pre-trial publicity</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="exp"><h5>Expert testimony</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
 </section>
 
 <!-- ============ 14 ============ -->
@@ -1061,7 +1413,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
       <button class="xp-btn" onclick="revealAns('m1b')">Show a model answer</button>
     </div>
     <div class="xp-result" id="m1b">
-      <p>The sample is <strong>unrepresentative</strong>: participants were gathered from a university common room, so they are students, not a cross-section of real jurors, and Bornstein's (1999) meta-analysis suggests students can be more lenient. The task also <strong>lacks realism</strong>: a mock juror knows no one really goes to prison, so the verdicts may not reflect what a real jury under real pressure would decide.</p>
+      <p>The sample is <strong>unrepresentative</strong>: participants were gathered from a university common room, so they are students, not a cross-section of real jurors, and <strong>Bornstein's (1999)</strong> meta-analysis suggests students can be more lenient. The task also <strong>lacks realism</strong>: a mock juror knows no one really goes to prison, so the verdicts may not reflect what a real jury under real pressure would decide.</p>
     </div>
   </div>
 
@@ -1081,7 +1433,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
       <button class="xp-btn" onclick="revealAns('m3')">Show a model answer</button>
     </div>
     <div class="xp-result" id="m3">
-      <p>Mitchell et al. (2005) meta-analysed 46 samples from 34 studies and found a small but significant racial bias: jurors were more likely to return a guilty verdict when the defendant was a different race from themselves. This supports race as a genuine influence on jury decision-making.</p>
+      <p><strong>Mitchell et al. (2005)</strong> meta-analysed 46 samples from 34 studies and found a small but significant racial bias: jurors were more likely to return a guilty verdict when the defendant was a different race from themselves. This supports race as a genuine influence on jury decision-making.</p>
     </div>
   </div>
 
@@ -1091,9 +1443,9 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
       <button class="xp-btn" onclick="revealAns('m4')">Show a model answer</button>
     </div>
     <div class="xp-result" id="m4">
-      <p>Penrod and Cutler (1989) built three studies in a chain. Study One re-analysed Shapiro and Penrod's (1986) meta-analysis of 128 experiments with 16,950 participants, showing laboratory memory research does generalise to real eyewitness memory. Study Two showed mock jurors a realistic 45-minute armed-robbery trial and varied ten factors; only witness confidence changed verdicts, revealing that jurors are naive about witness errors. Study Three added expert testimony and found it improved sensitivity to witnessing conditions and reduced reliance on confidence.</p>
+      <p><strong>Penrod and Cutler (1989)</strong> built three studies in a chain. Study One re-analysed Shapiro and Penrod's (1986) meta-analysis of 128 experiments with 16,950 participants, showing laboratory memory research does generalise to real eyewitness memory. Study Two showed mock jurors a realistic 45-minute armed-robbery trial and varied ten factors; only witness confidence changed verdicts, revealing that jurors are naive about witness errors. Study Three added expert testimony and found it improved sensitivity to witnessing conditions and reduced reliance on confidence.</p>
       <p>A strength is <strong>realism and control together</strong>: the videotaped trials closely matched a real trial (opening statements, examination and cross-examination, closing arguments, judge's instructions), yet the ten factors were carefully controlled across 64 versions. A further strength is <strong>generalisability</strong>: Study Two used both students and experienced jurors and found no difference, supporting the use of student samples.</p>
-      <p>However, there are weaknesses. It is still a <strong>mock trial</strong> — mock jurors face no real consequences, and the findings may not fully transfer to a real jury under real pressure. The studies are also <strong>dated and culturally specific</strong>: they were conducted in a particular legal system, and different countries have different trial procedures, so the results may not apply everywhere. Finally, other research complicates the picture — Jones et al. (2017) found expert testimony raised scepticism without helping jurors discriminate good from bad evidence, which questions whether experts help in the way Penrod and Cutler suggest.</p>
+      <p>However, there are weaknesses. It is still a <strong>mock trial</strong> — mock jurors face no real consequences, and the findings may not fully transfer to a real jury under real pressure. The studies are also <strong>dated and culturally specific</strong>: they were conducted in a particular legal system, and different countries have different trial procedures, so the results may not apply everywhere. Finally, other research complicates the picture — <strong>Jones et al. (2017)</strong> found expert testimony raised scepticism without helping jurors discriminate good from bad evidence, which questions whether experts help in the way Penrod and Cutler suggest.</p>
     </div>
   </div>
 </section>
@@ -1172,6 +1524,11 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   /* ---------- multiple choice: one why per option ---------- */
   var secWhy = {
+    s0: [
+      ['这一句说的是被告特征：它要等陪审员在法庭上看见、听见被告才会动手，属于庭审进行中的因素。',
+       '开庭前一周的新闻报道在陪审员走进法庭之前就已经到达，这正是审前报道（pre-trial publicity）的定义。',
+       '专家的解释出现在庭审之中，是向陪审团说明证据该怎么看，发生在证据被呈现的时候。']
+    ],
     s1: [
       ['This is what the system hopes for, but the research finds the opposite.',
        'Yes — race, pre-trial publicity and expert testimony are all things other than evidence that can shift a verdict.',
@@ -1295,6 +1652,147 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     }
   };
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+
+/* ===== TF-KIT: progressive reveal for the Socratic 追问 layer ===== */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+
 </script>
 </body>
 </html>
