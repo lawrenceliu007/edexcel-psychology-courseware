@@ -198,7 +198,124 @@ body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
 body.dark .f-mid { background: #78350f; color: #fde68a; }
 body.dark .f-low { background: #1e293b; color: #94a3b8; }
 body.dark .f-base { background: transparent; color: #475569; }
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.section[id] { scroll-margin-top: 78px; }
+@media(max-width:600px){
+  .section[id] { scroll-margin-top: 104px; }
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .45rem .7rem; }
+  .nav-breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .nav-pill { font-size: .74em; padding: .32rem .7rem; }
+  .nav-btn { padding: .28rem .5rem; font-size: .8em; }
+  .nav-controls { gap: .3rem; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  table th, table td { font-size: .84em; padding: 9px 10px; }
+  .mat2x2 { grid-template-columns: 92px minmax(0,1fr) minmax(0,1fr); }
+  .mat2x2 .mh, .mat2x2 .mv, .mat2x2 .cell { min-width: 0; }
+}
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+/* TB-KIT v2: s0 Start Here scenario layer */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+/* ==== TA-FREQ badges: exam frequency in the sidebar ==== */
+.sb-legend { padding: 7px 14px 7px; font-size: .58em; line-height: 1.5; color: #94a3b8; background: #fff; border-bottom: 1px solid #e2e8f0; }
+.sb-item a { display: flex; align-items: flex-start; gap: 6px; }
+.sb-t { flex: 1 1 auto; min-width: 0; }
+.sb-freq { flex: 0 0 auto; font-size: .88em; font-weight: 700; padding: 1px 5px; border-radius: 5px; margin-top: 1px; letter-spacing: 0; }
+.f-hot { background: #fee2e2; color: #b91c1c; }
+.f-mid { background: #fef3c7; color: #b45309; }
+.f-low { background: #f1f5f9; color: #64748b; }
+.f-base { background: transparent; color: #cbd5e1; }
+.sb-group-label { display: flex; align-items: center; gap: 5px; }
+.sb-group-label .sb-t { flex: 1 1 auto; min-width: 0; }
+body.dark .sb-legend { background: #16213e; color: #64748b; border-bottom-color: #334155; }
+body.dark .f-hot { background: #7f1d1d; color: #fecaca; }
+body.dark .f-mid { background: #78350f; color: #fde68a; }
+body.dark .f-low { background: #1e293b; color: #94a3b8; }
+body.dark .f-base { background: transparent; color: #475569; }
 </style>
+</head>
 <body>
 <div class="container">
 <nav class="nav-bar">
@@ -225,6 +342,7 @@ body.dark .f-base { background: transparent; color: #475569; }
   </div>
   <div class="sb-legend">数字 = 7 套 Paper 1 真题（2023.06–2026.06）里考过该节的套数</div>
   <ul class="sb-list">
+    <li class="sb-item"><a href="#s0"><span class="sb-t">Start Here: The Replication Proposal</span><span class="sb-freq f-base">0/7</span></a></li>
     <li class="sb-item"><a href="#s1"><span class="sb-t">1. Why Research Is Regulated</span><span class="sb-freq f-base">0/7</span></a></li>
     <li class="sb-item"><a href="#s2"><span class="sb-t">2. The Four BPS Principles</span><span class="sb-freq f-base">0/7</span></a></li>
     <li class="sb-item"><a href="#s3"><span class="sb-t">3. The Ethical Code Checklist</span><span class="sb-freq f-low">1/7</span></a></li>
@@ -269,6 +387,94 @@ body.dark .f-base { background: transparent; color: #475569; }
     <li><strong>Use the Milgram risk example</strong> to explain why predicting harm is difficult.</li>
   </ul>
 </div>
+
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: The Replication Proposal</h2>
+
+  <div class="sc-item"><span class="sc-tag">Background</span>For your practical project you want to replicate an obedience study: participants believe they are giving electric shocks to another person whenever an authority figure tells them to. Your supervisor does not say no. She asks three questions instead. Who could be harmed? What will you do about it before, during and after the study? And who checks your plan?</div>
+  <div class="sc-item"><span class="sc-tag">Your role</span>You have to write the ethics section of the proposal: the risks you have identified, the procedures that ease them, and the code the review board will judge it against.</div>
+  <div class="sc-item"><span class="sc-tag">The task</span>This page lays out that code. Who regulates research (the BPS in the UK, the APA in America, the Carta Ethica in parts of Europe, Institutional Review Boards everywhere). The four BPS principles: respect, competence, responsibility, integrity. The seven-element ethical code checklist. Why social psychological research is ethically risky, and the five-stage risk management process, with Milgram&rsquo;s own prediction failure as the worked example.</div>
+  <div class="sc-item"><span class="sc-tag">Your goal</span>Commit to a guess below before you read on. By the end you should be able to name the four principles, match each element of the code to its definition, and run a five-stage risk assessment on a study.</div>
+
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>你打算复制服从实验。下列哪一种做法最符合「风险管理」的要求？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="scAns(this)">让参与者签一份同意书，写明可能受到电击，其余风险不用管。</button>
+      <button class="q-option" data-ok="1" onclick="scAns(this)">先列出可能的风险，评估严重程度和谁会受影响，写进方案，研究后再检验措施有没有效。</button>
+      <button class="q-option" data-ok="0" onclick="scAns(this)">等研究做完，有人投诉再补救。</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：这个设计里最大的伦理问题是什么？它为什么绕不过去？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">欺骗。参与者以为自己在电击别人，真实目的不能提前告诉他，否则实验就失效了。所以知情同意在这里做不到完全，只能靠事后完整的研究后说明把真相补全。教材的说法是：这类研究本身就有伦理问题，只能靠程序来缓解，不能完全消除。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：研究前请精神病学家预测风险，结果预测错得很远。这件事在风险管理里说明什么？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">说明风险很难预测。精神病学家预测大多数人不会超过 150 伏，实际有 65% 的人按到了 450 伏。所以评估不能只做一次：第五步检验措施是否有效、必要时修改之后，还要回到第一步。风险管理是一个循环，不是签完字就结束的文件。</div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看守则由谁制定、谁来检查，再看四大原则和七条守则清单，最后看社会心理学的伦理两难与风险管理的五步循环。</p>
+  </div>
+  <h3 id="s0-map">The whole page in one picture</h3>
+  <div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of the BPS code of ethics and conduct in three panels. Panel A: who regulates research and the four principles. UK: the BPS Code of Ethics and Conduct; USA: the APA code; Europe: the Carta Ethica; universities: Institutional Review Boards. The four principles: respect (dignity, privacy, consent, withdrawal), competence (know the code and your limits), responsibility (no harm, debrief, voluntary participation), integrity (honest, fair, no conflicts of interest). Panel B: the seven elements of the code, each a question. Confidentiality: can participants be identified? Right to withdraw: can they leave and take their data back? Informed consent: do they know the study? Protection: no physical or psychological harm. Privacy: nothing they would not willingly disclose. Deception: are they lied to? Debrief: the truth afterwards, including any deception. Easing the problem: debrief, screening, anonymising. Panel C: risk management in five stages. Identify possible risks; establish the risks and who is affected; evaluate severity, likelihood and management; document the risk assessment; assess effectiveness and modify controls. Stage 5 returns to stage 1. The Milgram lesson: experts said most would stop at 150 volts, yet 65% gave 450 volts.">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">BPS CODE OF ETHICS AND CONDUCT ON ONE PAGE · principles, code, risk</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · WHO REGULATES, FOUR PRINCIPLES</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Rules for research on people</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Who enforces the code</text>
+    <text x="26" y="100.1" font-size="8.2" fill="#334155">UK: BPS Code of Ethics and Conduct.</text>
+    <text x="26" y="112.5" font-size="8.2" fill="#334155">USA: APA. Europe: Carta Ethica.</text>
+    <text x="26" y="124.9" font-size="8.2" fill="#334155">Universities: Institutional Review Boards.</text>
+    <text x="26" y="137.3" font-size="8.7" fill="#0f172a" font-weight="700">The four BPS principles</text>
+    <text x="26" y="150.9" font-size="8.2" fill="#334155">Respect: dignity, privacy, consent, exit.</text>
+    <text x="26" y="163.3" font-size="8.2" fill="#334155">Competence: know the code and your limits.</text>
+    <text x="26" y="175.70000000000002" font-size="8.2" fill="#334155">Responsibility: no harm, debrief, voluntary.</text>
+    <text x="26" y="188.10000000000002" font-size="8.2" fill="#334155">Integrity: honest, fair, no conflicts.</text>
+    <text x="26" y="200.50000000000003" font-size="8.7" fill="#0f172a" font-weight="700">Memory hook</text>
+    <text x="26" y="214.10000000000002" font-size="8.2" fill="#334155">R, C, R, I in that order.</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · THE CODE IN SEVEN QUESTIONS</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">The checklist a study must pass</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">The seven elements</text>
+    <text x="246" y="100.1" font-size="8.2" fill="#334155">Confidentiality: can they be identified?</text>
+    <text x="246" y="112.5" font-size="8.2" fill="#334155">Right to withdraw: can they leave, and take</text>
+    <text x="246" y="124.9" font-size="8.2" fill="#334155">their data back?</text>
+    <text x="246" y="137.3" font-size="8.2" fill="#334155">Informed consent: do they know the study?</text>
+    <text x="246" y="149.70000000000002" font-size="8.2" fill="#334155">Protection: no physical or mental harm.</text>
+    <text x="246" y="162.10000000000002" font-size="8.2" fill="#334155">Privacy: nothing they would not disclose.</text>
+    <text x="246" y="174.50000000000003" font-size="8.2" fill="#334155">Deception: are they lied to about it?</text>
+    <text x="246" y="186.90000000000003" font-size="8.2" fill="#334155">Debrief: the truth afterwards; deception too.</text>
+    <text x="246" y="199.30000000000004" font-size="8.7" fill="#0f172a" font-weight="700">Easing the problem</text>
+    <text x="246" y="212.90000000000003" font-size="8.2" fill="#334155">Debrief, screening, anonymising.</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · RISK MANAGEMENT IN FIVE STAGES</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Identify, predict, then minimise</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">The five stages</text>
+    <text x="466" y="100.1" font-size="8.2" fill="#334155">1 Identify possible risks.</text>
+    <text x="466" y="112.5" font-size="8.2" fill="#334155">2 Establish the risks and who is affected.</text>
+    <text x="466" y="124.9" font-size="8.2" fill="#334155">3 Evaluate severity, likelihood, management.</text>
+    <text x="466" y="137.3" font-size="8.2" fill="#334155">4 Document the risk assessment.</text>
+    <text x="466" y="149.70000000000002" font-size="8.2" fill="#334155">5 Assess effectiveness; modify controls.</text>
+    <text x="466" y="162.10000000000002" font-size="8.7" fill="#0f172a" font-weight="700">The loop</text>
+    <text x="466" y="175.70000000000002" font-size="8.2" fill="#334155">Risks change, so stage 5 returns to stage 1.</text>
+    <text x="466" y="188.10000000000002" font-size="8.7" fill="#0f172a" font-weight="700">The Milgram lesson</text>
+    <text x="466" y="201.70000000000002" font-size="8.2" fill="#334155">Experts said most would stop at 150 volts;</text>
+    <text x="466" y="214.10000000000002" font-size="8.2" fill="#334155">65% gave 450 volts. Prediction is hard.</text>
+  </svg>
+  <div class="figure-caption"><span class="fig-num">Figure 1.2.9 · Overview</span> — The ethics page in three panels. A: who regulates research and the four BPS principles. B: the seven elements of the ethical code, each phrased as the question it asks of a study. C: the five-stage risk management process, the loop that makes it ongoing, and the Milgram prediction that shows why the loop is needed.</div>
+  </div>
+</section>
 
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
@@ -347,7 +553,30 @@ body.dark .f-base { background: transparent; color: #475569; }
 
   <div class="cn-note">
     <strong>中文理解：七个词条一对一对记</strong><br>
-    七条守则每条都是一个问题，背的时候抓「问题问什么」而不是背长句：保密：能不能认出是谁？退出权：中途随时能走、事后还能撤数据吗？知情同意：开始前知道全部真相吗？保护：会不会受到身心伤害？隐私：会不会被问不愿说的事？欺骗：有没有对研究性质撒谎？Debrief：结束后有没有把真相讲清楚（用了欺骗就必须在 debrief 里补全）。
+    七条守则每条都是一个问题，背的时候抓「问题问什么」而不是背长句：保密：能不能认出是谁？退出权：中途随时能走、事后还能撤数据吗？知情同意：开始前知道全部真相吗？保护：会不会受到身心伤害？隐私：会不会被问不愿说的事？欺骗：有没有对研究性质撒谎？Debrief：结束后有没有把真相讲清楚（用了欺骗就必须在研究后说明里补全）。
+  </div>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Which element of the ethical code does each scene show?</p>
+    <p class="dq-sub">Drag each card onto confidentiality, right to withdraw, informed consent or debrief. Ask one question first: is this before the study, during it, or after it?</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="confidentiality" data-why="Confidentiality: participants&rsquo; data is anonymised so they cannot be identified by name or any other personal information.">Data is anonymised so that no participant can be identified.</div>
+      <div class="dq-card" data-answer="right to withdraw" data-why="Right to withdraw: participants can leave at any point before, during or after the study, and can have their results withdrawn up to a set period.">Participants know they can leave before, during or after the study.</div>
+      <div class="dq-card" data-answer="informed consent" data-why="Informed consent: participants are fully aware of the aims and the nature of their participation before agreeing to take part.">Participants are told the aims and the nature of the study before agreeing.</div>
+      <div class="dq-card" data-answer="debrief" data-why="Debrief: participants are told the nature of their participation once the study has concluded, and any deception is fully disclosed.">After the study, participants are told its true nature, deception included.</div>
+      <div class="dq-card" data-answer="confidentiality" data-why="Confidentiality: names are replaced with participant numbers, so the published report cannot identify anyone.">Names are replaced with participant numbers in the published report.</div>
+      <div class="dq-card" data-answer="right to withdraw" data-why="Right to withdraw: a participant who asks to stop halfway is allowed to leave, without consequence.">A participant asks to stop halfway through the task and is allowed to leave.</div>
+      <div class="dq-card" data-answer="informed consent" data-why="Informed consent: the form sets out the procedure and the possible risks before the participant agrees.">A participant signs a form explaining the procedure and the possible risks before starting.</div>
+      <div class="dq-card" data-answer="debrief" data-why="Debrief: the researcher explains that the shocks were not real and why deception was needed.">The researcher explains that the shocks were not real and why deception was needed.</div>
+    </div>
+    <div class="dq-zones dq-four">
+      <div class="dq-zone" data-accept="confidentiality"><h5>Confidentiality</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="right to withdraw"><h5>Right to withdraw</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="informed consent"><h5>Informed consent</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="debrief"><h5>Debrief</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
   </div>
 </section>
 
@@ -442,7 +671,7 @@ body.dark .f-base { background: transparent; color: #475569; }
     <text x="355" y="212" text-anchor="middle" font-size="10.5" fill="#166534" font-style="italic">an ongoing process: risks change, so the cycle repeats</text>
     <text x="340" y="38" text-anchor="middle" font-size="10.5" fill="#64748b">consider design · procedure · sample · use of results</text>
   </svg>
-  <div class="figure-caption">Figure: the BPS five-stage risk management process; stage 5 feeds back into stage 1 because risks change over time</div>
+  <div class="figure-caption"><span class="fig-num">Figure 1.2.9 · A</span> — the BPS five-stage risk management process: identify the possible risks, establish what they are and who is affected, evaluate their severity and likelihood and how they can be managed, document the assessment, then assess its effectiveness and modify the controls. Stage 5 feeds back into stage 1 because risks change over time.</div>
   </div>
 
   <ol>
@@ -560,6 +789,47 @@ body.dark .f-base { background: transparent; color: #475569; }
       <li><strong>Pair problems with procedures.</strong> For any ethical issue you name, have its easing procedure ready: deception → debrief; distress → screening and minimising measures; identification → anonymising.</li>
     </ul>
   </div>
+  <h3 id="s7-ev">📌 Evidence Card（证据速查：守则、七条清单、风险管理）</h3>
+<p>这一页没有具名实验，考点是<strong>谁制定守则、四大原则、七条守则清单和风险管理的五步流程</strong>，Milgram 只作为风险预测失败的例子出现。下表按课本 Ch.5 pp.55–57 的页序排好：Source 一列给页码，Result 一列给定义或结论，最右一列是限制或用法。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Ethical guidelines</strong> (Book 1, p.55)</td><td>Codes of conduct that regulate research; they protect participants&rsquo; safety and well-being and uphold the standards and reputation of the subject.</td><td>Why research is regulated</td><td>A framework cannot cover every situation</td></tr>
+<tr><td><strong>Who regulates research</strong> (Book 1, p.55)</td><td>UK: the BPS Code of Ethics and Conduct (2009, updated 2021). USA: the APA. Europe: the Carta Ethica. Universities: Institutional Review Boards, also called Research Ethics Committees.</td><td>The enforcement map</td><td>The codes differ between countries</td></tr>
+<tr><td><strong>Four principles</strong> (Book 1, p.55)</td><td>Respect, competence, responsibility and integrity.</td><td>The BPS code in four words</td><td>Principles only become checkable through the seven elements</td></tr>
+<tr><td><strong>Respect</strong> (Book 1, p.55)</td><td>Respect dignity and cultural differences; maintain privacy and confidentiality, gain informed consent, avoid deception where possible, offer the right to withdraw.</td><td>Principle 1: how participants are treated</td><td>Has to be applied to the specific study</td></tr>
+<tr><td><strong>Competence</strong> (Book 1, p.55)</td><td>Be fully aware of the code, seek help from experts or supervisors when unsure, and recognise your own limits and the limits of the research.</td><td>Principle 2: the researcher&rsquo;s professionalism</td><td>About the researcher, not the participant</td></tr>
+<tr><td><strong>Responsibility</strong> (Book 1, p.55)</td><td>Ensure research does no harm or misuse, keep participation voluntary, never use incentives to coerce, and always give a debrief.</td><td>Principle 3: answerable to participants, the public and science</td><td>Extends beyond the participant</td></tr>
+<tr><td><strong>Integrity</strong> (Book 1, p.55)</td><td>Be honest and fair, avoid exploiting others, hold no interests that conflict with participants, and consider how the research will be received.</td><td>Principle 4: honesty and conflicts</td><td>Hard to observe from outside</td></tr>
+<tr><td><strong>Ethical code checklist</strong> (Book 1, p.56)</td><td>Confidentiality, right to withdraw, informed consent, protection of participants, privacy, deception and debrief.</td><td>The seven questions a study must answer</td><td>A checklist, not a set of answers</td></tr>
+<tr><td><strong>Ethics in social research</strong> (Book 1, p.56)</td><td>Obedience and conformity research apply pressure on purpose, so ethical problems are eased by debriefing fully, screening vulnerable individuals, anonymising participants and minimising distress.</td><td>Why this topic is ethically risky</td><td>The pressure cannot be removed and still studied</td></tr>
+<tr><td><strong>Risk management</strong> (Book 1, p.57)</td><td>Risks are identified, the nature, likelihood and severity are predicted, then measures are put in place to minimise or remove the potential risk.</td><td>The five-stage process</td><td>Ongoing, not a one-off document</td></tr>
+<tr><td><strong>Milgram prediction</strong> (Book 1, p.57)</td><td>Psychiatrists predicted most participants would not go beyond 150 volts; 65% of participants administered 450-volt shocks.</td><td>Why predicting harm is hard</td><td>Expert prediction can fail badly</td></tr>
+</table>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the replication proposal</h4>
+    <p>The supervisor&rsquo;s first question is answered by the risk list: <strong>deception</strong> (participants believe the shocks are real), <strong>psychological stress</strong> from obeying an authority, and possible damage to <strong>self-esteem</strong>. The second question is answered by the procedures: screen out particularly vulnerable participants before the study, take measures to minimise distress during it, anonymise everyone, and give a full <strong>debrief</strong> immediately afterwards that discloses the deception. The third question is answered by the code: an Institutional Review Board reads the risk assessment against the BPS code, and that assessment follows the five stages &mdash; identify the possible risks, establish what they are and who is affected, evaluate their severity and likelihood and how they can be managed, document the assessment, then assess whether the controls worked and modify them if not. Milgram&rsquo;s own study shows why the last stage matters: psychiatrists predicted most people would stop at 150 volts, and 65% went to 450.</p>
+    <p style="margin-top:8px"><strong>Reflect before the Checkpoint:</strong> pick a study from this topic. Which single element of the code is its biggest problem, and which procedure eases it?</p>
+  </div>
+
+  <h3 id="s7-recap">If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · Regulation and the four principles</h4>
+      <p><strong>Ethical guidelines:</strong> codes that protect participants&rsquo; safety and well-being and the reputation of the subject. UK: BPS (2009, updated 2021); USA: APA; Europe: Carta Ethica; universities: Institutional Review Boards.</p>
+      <p><strong>Four principles:</strong> respect (dignity, privacy, consent, withdrawal), competence (know the code and your limits), responsibility (no harm, voluntary, debrief), integrity (honest, fair, no conflicts).</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · The seven-element checklist</h4>
+      <p><strong>Confidentiality, right to withdraw, informed consent, protection of participants, privacy, deception, debrief.</strong> Learn each one as the question it asks of any study.</p>
+      <p><strong>Social research:</strong> obedience and conformity apply pressure on purpose, so ease it &mdash; full debrief, screening, anonymising, minimising distress.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>C · Risk management and the exam</h4>
+      <p><strong>Five stages:</strong> identify &rarr; establish who is affected &rarr; evaluate severity, likelihood and management &rarr; document &rarr; assess effectiveness and modify. Stage 5 returns to stage 1.</p>
+      <p><strong>Milgram:</strong> psychiatrists predicted most would stop at 150 volts; 65% gave 450. Prediction is hard, so risk assessment is ongoing.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 8 ============ -->
@@ -667,6 +937,173 @@ body.dark .f-base { background: transparent; color: #475569; }
       box.classList.add('show');
     }
   };
+})();
+</script>
+<script>
+/* 1.2.9: s0 predict feedback */
+(function () {
+  var why = [
+    '同意书只是七条守则里的一条，而且这个设计本身就靠欺骗。风险管理的核心是事先识别、评估、记录、再复查，不是签一份同意书就结束。',
+    '对。风险管理是一个流程：识别风险，明确风险是什么、谁会受影响，评估严重程度与发生概率、想好怎么管理，写成文件，再检验措施是否有效、必要时修改，而且会循环。',
+    '等有人投诉才补救，等于没有风险管理。风险要在研究开始前识别和评估，研究中和结束后还要检验措施是否有效。'
+  ];
+  window.scAns = function (btn) {
+    var box = btn.closest('.sc-predict');
+    if (!box) { return; }
+    var opts = box.querySelectorAll('.q-option');
+    var ok = btn.getAttribute('data-ok') === '1';
+    var idx = Array.prototype.indexOf.call(opts, btn);
+    for (var i = 0; i < opts.length; i++) { opts[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var res = box.querySelector('.xp-result');
+    if (!res) { return; }
+    res.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + why[idx] + '</p>';
+    res.classList.add('show');
+  };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
+  });
 })();
 </script>
 </body>
