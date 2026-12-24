@@ -223,6 +223,104 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 .objectives li { margin: 4px 0; font-size: .92em; }
 body.dark .objectives { background: linear-gradient(135deg, rgba(22,163,74,.10), rgba(34,197,94,.06)); border-left-color: #22c55e; }
 body.dark .objectives h4 { color: #4ade80; }
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.section[id] { scroll-margin-top: 78px; }
+@media(max-width:600px){
+  .section[id] { scroll-margin-top: 104px; }
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .45rem .7rem; }
+  .nav-breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .nav-pill { font-size: .74em; padding: .32rem .7rem; }
+  .nav-btn { padding: .28rem .5rem; font-size: .8em; }
+  .nav-controls { gap: .3rem; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  table th, table td { font-size: .84em; padding: 9px 10px; }
+}
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+/* TB-KIT v2: s0 Start Here scenario layer */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
 </style>
 </head>
 <body>
@@ -252,6 +350,7 @@ body.dark .objectives h4 { color: #4ade80; }
         <div class="sb-header-sub">Asch 1951 · 1952 · 1956</div>
       </div>
       <ul class="sb-list">
+        <li class="sb-item"><a href="#s0">Start Here: The Sideline Call</a></li>
         <li class="sb-group-label">Before we start</li>
         <li class="sb-item"><a href="#s1">1. Getting Started</a></li>
         <li class="sb-item"><a href="#s2">2. Why Asch Studied It</a></li>
@@ -304,6 +403,94 @@ body.dark .objectives h4 { color: #4ade80; }
     <li>Justify a conclusion about conformity using the study's evidence.</li>
   </ul>
 </div>
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: The Sideline Call</h2>
+
+  <div class="sc-item"><span class="sc-tag">Background</span>Last thirty seconds of the class basketball final. The ball clearly sails out over the sideline. You are standing right on that line, so you saw it better than anyone. Five teammates around you shout &ldquo;It stayed in!&rdquo; and one of them taps your shoulder: say it stayed in. The referee turns to you and asks.</div>
+  <div class="sc-item"><span class="sc-tag">Your role</span>You are the only person who saw it cleanly. Saying &ldquo;out&rdquo; turns the whole team against you; saying &ldquo;in&rdquo; is a lie you can see through. Your job is to explain why a clear answer can lose to a loud group.</div>
+  <div class="sc-item"><span class="sc-tag">The task</span>This page supplies the evidence. Asch (1951) put one naive participant among seven confederates who all gave the same wrong line judgement, across 12 critical trials: 32% of responses followed the majority error, while 68% stayed correct. The 1951 variations broke the majority (two naive 10.4%, one ally 5.5%) and changed its size (peak at three). The 1952 dissenter study added a member who questioned the majority (33.2% against 7.4% in private), and the 1956 classic added 123 students, an extreme line and the coloured discs.</div>
+  <div class="sc-item"><span class="sc-tag">Your goal</span>Commit to a guess below before you read on. By the end you should be able to name the procedure, the key numbers of each year, and the evaluation points that follow from them.</div>
+
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>线段长短一眼就能看清，Asch 却专门做了一个这样的任务。他到底想抓什么？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="scAns(this)">想看看有多少人会把线段看错，测的是视力</button>
+      <button class="q-option" data-ok="1" onclick="scAns(this)">答案清楚还会跟着说错，那就只能是被群体压的：测的是规范性社会影响</button>
+      <button class="q-option" data-ok="0" onclick="scAns(this)">想证明人云亦云是性格问题，跟现场情境无关</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：七个人说错、只有你一个人说对。你猜 12 次关键试验里，有多少比例的回答会跟着错？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">真实数字是 32%：三分之一的回答跟着多数人错了，另外 68% 顶住了。两个方向都要会写，评价题常考「多数时候人并没有从众」。只要多一个盟友跟你一起说对，错误率就掉到 5.5%。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：再想一步：如果那五个人里有一个跟你一样说「出界」，你会怎么回答？如果那五个人你根本不认识，答案会变吗？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">一个坚定盟友把从众压到 5.5%（1952 变式 13%）；多数规模到 3 人后不再增加；1952 的私下对照只有 7.4%，说明压力来自当众表态。熟人群体（Mori and Arai, 2010）里男性更少被带偏，所以 1950 年代美国男大学生的 32% 不是全人类的固定数字。</div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看 1951 的基线与每个变式，再看 1952 的异议者与 1956 的经典版，最后把这些证据整理成评价题的素材。</p>
+  </div>
+  <h3 id="s0-map">The whole page in one picture</h3>
+  <div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of Asch 1951, 1952 and 1956: 1951 baseline with 50 male students in groups of 8, 7 confederates, 12 critical trials, 32 percent errors and 68 percent correct, two naive participants 10.4 percent, one ally 5.5 percent, majority size 12.8 percent at two, peak at three and no further effect; 1952 dissenter study with groups of 7 to 9 acquaintances, 33.2 percent errors against 7.4 percent in the private control, variations obvious line 27.2 percent, majority of one abolished, one ally 13 percent and one wrong responder against 16 naive mocked; 1956 classic with 123 students, control of 37 giving three errors, extreme line 4 fifths copied and 1 fifth compromised, coloured discs 39 percent, private 12.5 percent; evaluation on standardisation and objective error rate, ecological validity, ethics of deception and stress, Mori and Arai 2010 familiar groups, and 1950s American male students">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">ASCH ON ONE PAGE · 1951 baseline, 1952 dissenter, 1956 classic</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · ASCH 1951 · THE BASELINE</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">The line task, and the first numbers</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">The procedure</text>
+    <text x="26" y="100.1" font-size="8.2" fill="#334155">50 male students; groups of 8.</text>
+    <text x="26" y="112.5" font-size="8.2" fill="#334155">7 confederates, 1 naive participant.</text>
+    <text x="26" y="124.9" font-size="8.2" fill="#334155">Public answers; 12 critical trials.</text>
+    <text x="26" y="137.3" font-size="8.7" fill="#0f172a" font-weight="700">The result</text>
+    <text x="26" y="150.9" font-size="8.2" fill="#334155">32% of responses copied the error;</text>
+    <text x="26" y="163.3" font-size="8.2" fill="#334155">68% stayed correct.</text>
+    <text x="26" y="175.70000000000002" font-size="8.2" fill="#334155">Two naive: 10.4%. One ally: 5.5%.</text>
+    <text x="26" y="188.10000000000002" font-size="8.2" fill="#334155">Majority of 2: 12.8%. Peak at 3;</text>
+    <text x="26" y="200.50000000000003" font-size="8.2" fill="#334155">larger majorities add nothing.</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · ASCH 1952 · THE DISSENTER</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Does it survive a challenge?</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Groups of 7–9 acquaintances</text>
+    <text x="246" y="100.1" font-size="8.2" fill="#334155">Correct for two trials; on trial 3</text>
+    <text x="246" y="112.5" font-size="8.2" fill="#334155">one member dissents.</text>
+    <text x="246" y="124.9" font-size="8.7" fill="#0f172a" font-weight="700">The result</text>
+    <text x="246" y="138.5" font-size="8.2" fill="#334155">33.2% errors, close to 1951.</text>
+    <text x="246" y="150.9" font-size="8.2" fill="#334155">Private control: only 7.4%.</text>
+    <text x="246" y="163.3" font-size="8.2" fill="#334155">So it is pressure, not belief.</text>
+    <text x="246" y="175.70000000000002" font-size="8.7" fill="#0f172a" font-weight="700">The variations</text>
+    <text x="246" y="189.3" font-size="8.2" fill="#334155">Obvious wrong line: 27.2%.</text>
+    <text x="246" y="201.70000000000002" font-size="8.2" fill="#334155">Majority of 1: effect abolished.</text>
+    <text x="246" y="214.10000000000002" font-size="8.2" fill="#334155">One ally: 13%. 1 vs 16: mocked.</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · ASCH 1956 · THE CLASSIC</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">123 students, and the limits</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">The 1956 study</text>
+    <text x="466" y="100.1" font-size="8.2" fill="#334155">123 college students, groups of 7–9.</text>
+    <text x="466" y="112.5" font-size="8.2" fill="#334155">Control of 37: only 3 errors.</text>
+    <text x="466" y="124.9" font-size="8.2" fill="#334155">Extreme line: 4/5 copied, 1/5 compromised.</text>
+    <text x="466" y="137.3" font-size="8.2" fill="#334155">Discs 39%; private answer 12.5%.</text>
+    <text x="466" y="149.70000000000002" font-size="8.7" fill="#0f172a" font-weight="700">Evaluation</text>
+    <text x="466" y="163.3" font-size="8.2" fill="#334155">Strength: standardised; objective error rate.</text>
+    <text x="466" y="175.70000000000002" font-size="8.2" fill="#334155">Weak: trivial lab task, ecological validity.</text>
+    <text x="466" y="188.10000000000002" font-size="8.2" fill="#334155">Ethics: deception and stress.</text>
+    <text x="466" y="200.50000000000003" font-size="8.2" fill="#334155">Strangers: Mori and Arai (2010), males</text>
+    <text x="466" y="212.90000000000003" font-size="8.2" fill="#334155">less swayed; females were not.</text>
+    <text x="466" y="225.30000000000004" font-size="8.2" fill="#334155">1950s American males: not a fixed rate.</text>
+  </svg>
+  <div class="figure-caption"><span class="fig-num">Figure 1.1.5 · Overview</span> — Three studies, one procedure, one thing changed each time. A: the 1951 baseline and its broken-majority and majority-size variations. B: the 1952 dissenter study, which tests whether conformity is pressure or belief. C: the 1956 classic, which adds the extreme line and the discs, and the evaluation points that come out of all three.</div>
+  </div>
+</section>
+
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
   <h2>1. Getting Started</h2>
@@ -331,7 +518,7 @@ body.dark .objectives h4 { color: #4ade80; }
         <text x="445" y="216" font-size="10.5" fill="#475569" text-anchor="middle">One of the three matches the standard exactly. The answer is obvious —</text>
         <text x="445" y="234" font-size="10.5" fill="#475569" text-anchor="middle">but six people answer before you, and one by one, all six say: “X.”</text>
       </svg>
-      <div class="figure-caption">The Asch line task. You can see the correct answer — but six people before you have just said something else.</div>
+      <div class="figure-caption"><span class="fig-num">Figure 1.1.5 · A</span> — the Asch line task. You can see the correct answer, but six people before you have just said something else.</div>
     </div>
     <p class="xp-intro" style="margin-top:10px"><strong>It is your turn.</strong> The answer you can see is Y. Everyone before you said X. What do you say?</p>
     <div class="xp-controls">
@@ -483,7 +670,7 @@ body.dark .objectives h4 { color: #4ade80; }
       <text x="355" y="244" font-size="11" fill="#475569" text-anchor="middle">Size of the unanimous, wrong-answering majority</text>
       <text x="355" y="260" font-size="10.5" font-style="italic" fill="#64748b" text-anchor="middle">One confederate had no real influence; three was the peak; larger majorities added nothing.</text>
     </svg>
-    <div class="figure-caption">Figure 1 — the force of Number from social impact theory, seen in Asch's data.</div>
+    <div class="figure-caption"><span class="fig-num">Figure 1.1.5 · B</span> — the force of Number from social impact theory, seen in Asch's data.</div>
   </div>
 
   <div class="note-box">
@@ -572,7 +759,7 @@ body.dark .objectives h4 { color: #4ade80; }
 
   <div class="cn-note">
     <strong>中文理解：“妥协”这个细节最值钱</strong><br>
-    多数人指着一个极端错的答案，五分之一的人没有照抄，选了个<strong>折中的错误</strong>，说明压力之下人真的会<strong>扭曲自己的判断</strong>，不是简单复制别人的答案。写 evaluation 或 application 时这是很鲜活的细节。
+    多数人指着一个极端错的答案，五分之一的人没有照抄，选了个<strong>折中的错误</strong>，说明压力之下人真的会<strong>扭曲自己的判断</strong>，不是简单复制别人的答案。写评价题或应用题时，这是很鲜活的细节。
   </div>
 </section>
 
@@ -617,7 +804,7 @@ body.dark .objectives h4 { color: #4ade80; }
 
       <text x="360" y="244" font-size="10.5" font-style="italic" fill="#64748b" text-anchor="middle">The difference between the orange and green bars is the pressure of answering in public.</text>
     </svg>
-    <div class="figure-caption">Figure 2 — the same task produces wildly different error rates depending on the social situation.</div>
+    <div class="figure-caption"><span class="fig-num">Figure 1.1.5 · C</span> — the same task produces wildly different error rates depending on the social situation.</div>
   </div>
 
   <div class="cn-note">
@@ -688,6 +875,26 @@ body.dark .objectives h4 { color: #4ade80; }
   <div class="cn-note">
     <strong>中文理解：别把三个“12”开头的数字弄混</strong><br>
     <strong>12.8%</strong> = 两个同谋者（1951 多数规模）；<strong>10.4%</strong> = 两个真被试（1951 破裂多数）；<strong>12.5%</strong> = 真被试私下作答（1956）。三个都跟“12”有关但完全是三件事：用情境来记，不要用数字背。
+  </div>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Which study does each finding come from?</p>
+    <p class="dq-sub">Drag each card onto the year it belongs to. Ask one question first: what did this version change?</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="1951" data-why="Two naive participants against six confederates: 10.4%, one of the 1951 broken-majority variations.">Two naive participants face six confederates: errors fall to 10.4%.</div>
+      <div class="dq-card" data-answer="1951" data-why="Majority size was a 1951 series: 12.8% with two confederates, the greatest error rate with three.">A majority of three gives the greatest error rate; 12.8% at two.</div>
+      <div class="dq-card" data-answer="1952" data-why="Groups of acquaintances heard one member dissent on trial three, yet 33.2% of responses still followed the majority.">Groups of acquaintances hear one member dissent; 33.2% still follow.</div>
+      <div class="dq-card" data-answer="1952" data-why="One of the 1952 variations: 16 naive participants with a single wrong responder, who was mocked and suspected of deliberate error.">Sixteen naive participants mock the single person who answers wrongly.</div>
+      <div class="dq-card" data-answer="1956" data-why="The 1956 control group wrote answers privately and made only three incorrect judgements in total.">A control group of 37 makes only three errors in total.</div>
+      <div class="dq-card" data-answer="1956" data-why="The 1956 coloured discs gave 39% errors; when the group answered publicly but the participant answered privately it fell to 12.5%.">Coloured discs give 39% errors; private answers only 12.5%.</div>
+    </div>
+    <div class="dq-zones">
+      <div class="dq-zone" data-accept="1951"><h5>Asch (1951)</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="1952"><h5>Asch (1952)</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="1956"><h5>Asch (1956)</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
   </div>
 </section>
 
@@ -875,8 +1082,50 @@ body.dark .objectives h4 { color: #4ade80; }
     </div>
   </div>
 
+  <h3 id="s16-ev">📌 Evidence Card（证据速查：Asch 三个年份的研究）</h3>
+<p>评价题拿分靠三样：<strong>谁做的（名字 + 年份）、看到了什么（数字或结论）、它支撑或推翻哪个概念</strong>。Asch 的数字很多，下面按年份排开，背的时候连同最右一列的「限制」一起记。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Asch (1951)</strong> &#8212; baseline</td><td>50 male students, groups of 8, 7 confederates, 12 critical trials: 32% of responses followed the majority error; 68% were correct.</td><td>Conformity to a unanimous majority on an unambiguous task</td><td>A trivial laboratory judgement; no real-life stakes</td></tr>
+<tr><td><strong>Asch (1951)</strong> &#8212; two naive</td><td>Two naive participants against six confederates: errors fell to 10.4%.</td><td>A broken majority reduces conformity</td><td>The same laboratory paradigm</td></tr>
+<tr><td><strong>Asch (1951)</strong> &#8212; one ally</td><td>One confederate gave the correct answer: errors fell to 5.5%.</td><td>Social support buffers majority pressure</td><td>Only one ally was tested</td></tr>
+<tr><td><strong>Asch (1951)</strong> &#8212; majority size</td><td>One confederate: no real effect; two: 12.8%; three: the greatest error rate; four, eight, sixteen: no greater than three.</td><td>Number: the effect levels off after three</td><td>Laboratory groups only</td></tr>
+<tr><td><strong>Asch (1952)</strong> &#8212; dissenter</td><td>Groups of seven to nine acquaintances; 33.2% of responses were errors even though one member questioned the majority.</td><td>Yielding to social pressure, not belief (NSI)</td><td>The dissenter's behaviour varied across trials</td></tr>
+<tr><td><strong>Asch (1952)</strong> &#8212; private control</td><td>The control group wrote answers privately: 7.4% of responses were errors.</td><td>The gap is the pressure of answering in public</td><td>A different setting from the public group</td></tr>
+<tr><td><strong>Asch (1952)</strong> &#8212; variations</td><td>Obvious wrong line: 27.2%; majority of one: effect abolished; one consistent ally: 13%; one wrong responder against 16 naive: mocked.</td><td>Conformity survives a questioned or obviously wrong majority; a lone wrong responder has no power</td><td>Each variation was run separately</td></tr>
+<tr><td><strong>Asch (1956)</strong> &#8212; classic</td><td>123 students; a control group of 37 gave only three incorrect judgements; with an extreme line, four-fifths copied it and one-fifth compromised.</td><td>Pressure can distort judgement, not just copy it</td><td>Laboratory; American male students</td></tr>
+<tr><td><strong>Asch (1956)</strong> &#8212; discs and privacy</td><td>Coloured discs: 39% of responses incorrect; private answer against a public majority: 12.5%.</td><td>Conformity extends to other stimuli and drops when the answer is private</td><td>Two separate variations</td></tr>
+<tr><td><strong>Mori &amp; Arai (2010)</strong></td><td>Partial replication with familiar confederates: males (but not females) were less likely to be swayed.</td><td>Everyday conformity happens in familiar groups</td><td>A partial replication, not a full repeat</td></tr>
+</table>
+
   <div class="exam-tip">
     <strong>Exam tip.</strong> Review the <strong>weaknesses</strong> of any named study — they are the areas for improvement. Identify an improvement, then <strong>justify</strong> why it improves on the original (generalisability, validity…).
+  </div>
+  <div class="green-box">
+    <h4>Close the loop: back to the sideline call</h4>
+    <p>The referee asked you a question with one visible answer, and five teammates had already given a different one. <strong>Asch (1951)</strong> put that moment in a laboratory: 50 male students, groups of eight, seven confederates and twelve critical trials, and 32% of responses followed the majority error while 68% held. Break the majority and the pressure falls &mdash; 10.4% with two naive participants, 5.5% with one ally &mdash; and a majority of three is already as strong as sixteen. <strong>Asch (1952)</strong> showed why: a dissenter openly questioned the majority and 33.2% still conformed, while the private control was 7.4%, so the error is pressure, not belief. <strong>Asch (1956)</strong> pushed the answer further from the truth and the effect held: an extreme line was copied by four-fifths, one-fifth compromised, coloured discs gave 39%, and private answers only 12.5%. That is the answer to the sideline: the pressure is real, it is measurable, and it is strongest when the group is unanimous, public and close.</p>
+    <p style="margin-top:8px"><strong>Reflect before the Checkpoint:</strong> next time a group you belong to agrees on something you can check for yourself, which variation would you want on your side &mdash; an ally, a private answer, or a smaller majority?</p>
+  </div>
+
+  <h3 id="s16-recap">If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · Asch (1951) &#8212; the baseline</h4>
+      <p><strong>Procedure:</strong> 50 male students, groups of 8, 7 confederates, 12 critical trials, public answers.</p>
+      <p><strong>Result:</strong> 32% of responses were errors, 68% correct; two naive 10.4%, one ally 5.5%; majority of 2 gave 12.8%, three was the peak, larger majorities added nothing.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · Asch (1952) &#8212; the dissenter</h4>
+      <p><strong>Procedure:</strong> groups of 7&#8211;9 acquaintances; one member dissents from trial 3.</p>
+      <p><strong>Result:</strong> 33.2% errors against 7.4% in the private control; obvious line 27.2%; majority of one abolished; one consistent ally 13%; one wrong responder against 16 naive mocked.</p>
+      <p><strong>Conclusion:</strong> yielding to social pressure, not to belief.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>C · Asch (1956) &#8212; the classic, and the limits</h4>
+      <p><strong>Result:</strong> 123 students; control of 37 gave 3 errors; extreme line 4/5 copied, 1/5 compromised; discs 39%; private 12.5%.</p>
+      <p><strong>Strengths:</strong> standardised, objective error rate, retestable, high internal validity.</p>
+      <p><strong>Limits:</strong> trivial task (ecological validity), deception and stress, strangers rather than friends (<strong>Mori and Arai, 2010</strong>), 1950s American males (stability).</p>
+    </div>
   </div>
 </section>
 
@@ -1022,6 +1271,173 @@ body.dark .objectives h4 { color: #4ade80; }
   var btt = document.getElementById('btt');
   window.addEventListener('scroll', function () {
     if (window.scrollY > 400) { btt.classList.add('show'); } else { btt.classList.remove('show'); }
+  });
+})();
+</script>
+<script>
+/* 1.1.5: s0 predict feedback */
+(function () {
+  var why = [
+    '线段长短一眼就能看清，Asch 恰恰要排除「看不清」。答案越清楚，跟着错就越只能是压力造成的。',
+    '对。答案清楚到没有信息可言，所以从众只能来自想被群体接纳的压力，也就是规范性社会影响（normative social influence）。',
+    'Asch 的结论正好相反：从众要由情境压力和个人反应一起解释；有人从不从众，有人几乎每次都跟。'
+  ];
+  window.scAns = function (btn) {
+    var box = btn.closest('.sc-predict');
+    if (!box) { return; }
+    var opts = box.querySelectorAll('.q-option');
+    var ok = btn.getAttribute('data-ok') === '1';
+    var idx = Array.prototype.indexOf.call(opts, btn);
+    for (var i = 0; i < opts.length; i++) { opts[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var res = box.querySelector('.xp-result');
+    if (!res) { return; }
+    res.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + why[idx] + '</p>';
+    res.classList.add('show');
+  };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
   });
 })();
 </script>
