@@ -228,6 +228,106 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 .objectives li { margin: 4px 0; font-size: .92em; }
 body.dark .objectives { background: linear-gradient(135deg, rgba(22,163,74,.10), rgba(34,197,94,.06)); border-left-color: #22c55e; }
 body.dark .objectives h4 { color: #4ade80; }
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.section[id] { scroll-margin-top: 78px; }
+@media(max-width:600px){
+  .section[id] { scroll-margin-top: 104px; }
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .45rem .7rem; }
+  .nav-breadcrumb { font-size: .76em; white-space: nowrap; overflow-x: auto; max-width: 100%; }
+  .nav-pill { font-size: .74em; padding: .32rem .7rem; }
+  .nav-btn { padding: .28rem .5rem; font-size: .8em; }
+  .nav-controls { gap: .3rem; }
+  table { display: block; width: 100%; overflow-x: auto; }
+  table th, table td { font-size: .84em; padding: 9px 10px; }
+  .mat2x2 { grid-template-columns: 92px minmax(0,1fr) minmax(0,1fr); }
+  .mat2x2 .mh, .mat2x2 .mv, .mat2x2 .cell { min-width: 0; }
+}
+/* ==== TB-KIT v2 ==== */
+.figure { color: var(--text); margin: 22px 0 18px; }
+body.dark .figure { color: #e2e8f0; }
+.figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.figure-caption { font-size: .86em; color: var(--text-secondary); margin-top: 9px; text-align: center; font-style: italic; line-height: 1.6; }
+body.dark .figure-caption { color: #94a3b8; }
+.fig-num { font-style: normal; font-weight: 700; color: var(--primary); }
+body.dark .fig-num { color: #fb923c; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { margin-top: 8px; background: #ca8a04; color: #fff; border: none; border-radius: 6px; padding: 5px 14px; font-size: .84em; font-weight: 600; cursor: pointer; }
+.ask-toggle:hover { background: #a16207; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .7; }
+.ask-hint { display: none; margin-top: 9px; padding: 10px 13px; background: #fef9c3; border-left: 3px solid #eab308; border-radius: 6px; font-size: .92em; line-height: 1.7; }
+.ask-hint.show { display: block; }
+.ask-land { margin-top: 10px; font-size: .92em; color: #713f12; font-weight: 600; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-hint { background: rgba(234,179,8,.12); color: #e2e8f0; }
+body.dark .ask-land { color: #fde047; }
+@media(max-width:600px){ .figure svg { width: 100%; height: auto; } .sc-ask { padding: 12px 14px; } }
+/* ==== TB-KIT v2: drag quiz ==== */
+.drag-quiz { margin: 22px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+.dq-reset:hover { border-color: var(--primary); color: var(--primary); }
+body.dark .dq-card { background: #1e293b; border-color: #475569; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.14); border-color: #4ade80; }
+body.dark .dq-zone { background: #1a1a2e; border-color: #475569; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.12); border-color: #fb923c; }
+body.dark .dq-zone h5, body.dark .dq-head { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #475569; color: #94a3b8; }
+.dq-zones.dq-four { grid-template-columns: repeat(2, 1fr); }
+@media(min-width:900px){ .dq-zones.dq-four { grid-template-columns: repeat(4, 1fr); } }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+/* TB-KIT v2: s0 Start Here scenario layer */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+
+/* ===== 总览图（tc-map） ===== */
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
 </style></head>
 <body>
 <div class="container">
@@ -257,6 +357,7 @@ body.dark .objectives h4 { color: #4ade80; }
         <div class="sb-header-sub">Sampling Techniques</div>
       </div>
       <ul class="sb-list">
+        <li class="sb-item"><a href="#s0">Start Here: The 60 Who Spoke for 1,200</a></li>
         <li class="sb-group-label">Before we start</li>
         <li class="sb-item"><a href="#s1">1. Getting Started</a></li>
         <li class="sb-item"><a href="#s2">2. Population &amp; Sample</a></li>
@@ -312,6 +413,94 @@ body.dark .objectives h4 { color: #4ade80; }
     <li>Diagnose which technique a study used from its recruitment details.</li>
   </ul>
 </div>
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: The 60 Who Spoke for 1,200</h2>
+
+  <div class="sc-item"><span class="sc-tag">Background</span>Your school has 1,200 students. The student council wants to know how students feel about the new canteen menu, and has one afternoon to collect answers. Four volunteers each try a different way to get 60 replies. Plan A: stand at the canteen door at 12:30 and ask the first 60 students who walk in. Plan B: put every student&rsquo;s name into a box, draw 60, and ask each one. Plan C: put a QR code on the noticeboard: &ldquo;Tell us what you think&rdquo;. Plan D: split the school list into Year 12 and Year 13, day students and boarders, work out each group&rsquo;s share of the school, then draw that many names from each group.</div>
+  <div class="sc-item"><span class="sc-tag">Your role</span>You have to tell the council which 60 can speak for all 1,200 &mdash; and what each method costs.</div>
+  <div class="sc-item"><span class="sc-tag">The task</span>This page builds the vocabulary first: target population, representative sample, sampling bias. Then it takes the four techniques one by one &mdash; stratified, random, opportunity, volunteer &mdash; with the process, the strength and the weakness of each. It ends with the comparison table, four bias scenarios to diagnose, and the exam&rsquo;s two question shapes.</div>
+  <div class="sc-item"><span class="sc-tag">Your goal</span>Commit to a guess below before you read on. By the end you should be able to name a technique from a one-line recruitment description, say who never had a chance of being chosen, and say what that does to the conclusions.</div>
+
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>四个方案里，哪一个的 60 人最不可能代表全校 1,200 人？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="scAns(this)">方案 B：把全校名单放进箱子抽 60 人</button>
+      <button class="q-option" data-ok="1" onclick="scAns(this)">方案 A：12:30 站在食堂门口问最先走出来的 60 人</button>
+      <button class="q-option" data-ok="0" onclick="scAns(this)">方案 D：按年级与住宿分组，再按各组比例抽人</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：方案 C 的二维码贴在公告栏上，谁会扫码？这对结论意味着什么？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">这是自愿者抽样：报名的人自己选择参加，通常是看到广告、有空、而且对这个话题有强观点的那类人。他们和从不看公告栏的学生不是同一批人，所以样本偏差会限制结论的可推广性。它也有优点：没有人被当面施压，道德上更舒服。</div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：方案 D 做对了哪三步？方案 B 抽签也可能抽出「歪」的 60 人吗？被抽中的人如果拒绝参加呢？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">D 是分层抽样：先把总体分成子群（strata），算每层的百分比，再按比例随机抽。它是最有代表性的方法，因为每一类学生都按总体里的比例出现；但被选中的人仍可能拒绝。B 是随机抽样：每人机会均等，可运气也会歪，而且被抽中的人要同意才能参加，拒绝的人一多，最后到场的样本就变了形。</div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先建词汇（target population、representative sample、sampling bias），再看四种技术各自的流程、优点与代价，最后看对比表、偏差诊断与两种题型。</p>
+  </div>
+  <h3 id="s0-map">The whole page in one picture</h3>
+  <div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of sampling techniques in three panels. Panel A: sampling vocabulary (sampling, target population, representative sample, sampling bias) and stratified sampling in three steps: divide into subgroups, calculate each subgroup percentage, randomly select a proportionate number. Panel B: random sampling (computer-generated numbers or names in a hat; chance can still produce a skewed sample; refusals; time consuming), opportunity sampling (common room or street passers-by; quick but limited control; direct asking can be unethical), volunteer sampling (advert in a newspaper or common room; more ethical; self-selected, so a certain type responds). Panel C: the comparison (fairness stratified then random then opportunity and volunteer; convenience the reverse), three questions for diagnosing sampling bias, and the two exam shapes: describe how in firstly secondly thirdly steps, and define with an example.">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">SAMPLING TECHNIQUES ON ONE PAGE · vocabulary, four methods, exam</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · VOCABULARY AND STRATIFIED</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Who gets to be in the study?</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Sampling vocabulary</text>
+    <text x="26" y="100.1" font-size="8.2" fill="#334155">Sampling: how participants are selected.</text>
+    <text x="26" y="112.5" font-size="8.2" fill="#334155">Target population: everyone studied.</text>
+    <text x="26" y="124.9" font-size="8.2" fill="#334155">Representative: reflects them well.</text>
+    <text x="26" y="137.3" font-size="8.2" fill="#334155">Bias: a type over- or under-represented.</text>
+    <text x="26" y="149.70000000000002" font-size="8.7" fill="#0f172a" font-weight="700">Stratified: the gold standard</text>
+    <text x="26" y="163.3" font-size="8.2" fill="#334155">1 Divide into subgroups (strata).</text>
+    <text x="26" y="175.70000000000002" font-size="8.2" fill="#334155">2 Calculate each subgroup’s percentage.</text>
+    <text x="26" y="188.10000000000002" font-size="8.2" fill="#334155">3 Randomly select a proportionate number.</text>
+    <text x="26" y="200.50000000000003" font-size="8.2" fill="#334155">Most representative; but people may refuse.</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · RANDOM, OPPORTUNITY, VOLUNTEER</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Three more ways to fill the sample</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">Random: an equal chance for all</text>
+    <text x="246" y="100.1" font-size="8.2" fill="#334155">Computer numbers, or names in a hat.</text>
+    <text x="246" y="112.5" font-size="8.2" fill="#334155">Chance can still draw a skewed sample.</text>
+    <text x="246" y="124.9" font-size="8.2" fill="#334155">Refusals distort; time consuming.</text>
+    <text x="246" y="137.3" font-size="8.7" fill="#0f172a" font-weight="700">Opportunity: whoever is available</text>
+    <text x="246" y="150.9" font-size="8.2" fill="#334155">Common room, street: ask those there.</text>
+    <text x="246" y="163.3" font-size="8.2" fill="#334155">Quick and easy; limited control.</text>
+    <text x="246" y="175.70000000000002" font-size="8.2" fill="#334155">Direct asking can be unethical (pressure).</text>
+    <text x="246" y="188.10000000000002" font-size="8.7" fill="#0f172a" font-weight="700">Volunteer: people come forward</text>
+    <text x="246" y="201.70000000000002" font-size="8.2" fill="#334155">Advert in a newspaper or common room.</text>
+    <text x="246" y="214.10000000000002" font-size="8.2" fill="#334155">More ethical: nobody is approached.</text>
+    <text x="246" y="226.50000000000003" font-size="8.2" fill="#334155">Self-selected: a certain type responds.</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · COMPARE, DIAGNOSE, EXAM</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">The trade-off and the exam shapes</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="86.5" font-size="8.7" fill="#0f172a" font-weight="700">The one-line comparison</text>
+    <text x="466" y="100.1" font-size="8.2" fill="#334155">Fairness: stratified, then random, then</text>
+    <text x="466" y="112.5" font-size="8.2" fill="#334155">opportunity and volunteer.</text>
+    <text x="466" y="124.9" font-size="8.2" fill="#334155">Convenience runs the other way.</text>
+    <text x="466" y="137.3" font-size="8.7" fill="#0f172a" font-weight="700">Diagnose a bias in three questions</text>
+    <text x="466" y="150.9" font-size="8.2" fill="#334155">1 Who had a chance of being chosen?</text>
+    <text x="466" y="163.3" font-size="8.2" fill="#334155">2 Who never did? 3 Would they differ?</text>
+    <text x="466" y="175.70000000000002" font-size="8.2" fill="#334155">If yes, generalisability is limited.</text>
+    <text x="466" y="188.10000000000002" font-size="8.7" fill="#0f172a" font-weight="700">Two exam shapes</text>
+    <text x="466" y="201.70000000000002" font-size="8.2" fill="#334155">How: firstly, secondly, thirdly.</text>
+    <text x="466" y="214.10000000000002" font-size="8.2" fill="#334155">Define: definition + for example + scene.</text>
+  </svg>
+  <div class="figure-caption"><span class="fig-num">Figure 1.2.5 · Overview</span> — Who gets to be in the study. A: the vocabulary, then stratified sampling, the most representative method. B: random, opportunity and volunteer sampling, each with its own cost. C: the comparison, three questions for diagnosing sampling bias, and the two exam shapes.</div>
+  </div>
+</section>
+
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
   <h2>1. Getting Started</h2>
@@ -435,8 +624,9 @@ body.dark .objectives h4 { color: #4ade80; }
         <circle cx="570" cy="190" r="10" fill="#ea580c"/>
       </g>
       <circle cx="415" cy="238" r="7" fill="#ea580c"/>
-      <text x="430" y="242" font-family="Arial" font-size="10.5" fill="#9a3412">if one type is over-represented → sampling bias</text>
+      <text x="428" y="242" font-family="Arial" font-size="9.8" fill="#9a3412">if one type is over-represented → sampling bias</text>
     </svg>
+    <div class="figure-caption"><span class="fig-num">Figure 1.2.5 · A</span> — target population, sample, generalise back: the sampling technique decides who is in the sample; if one type of participant is over-represented, sampling bias occurs and conclusions cannot be generalised back to the target population.</div>
   </div>
 
   <p>The technique used depends on the <strong>type of research</strong> and the <strong>availability of participants</strong> — but the aim is always the same: select a <strong>representative</strong> sample, so findings can be <strong>generalised</strong> back to the target population.</p>
@@ -518,6 +708,7 @@ body.dark .objectives h4 { color: #4ade80; }
       <text x="340" y="278" text-anchor="middle" font-family="Arial" font-size="11.5" fill="#475569">Each subgroup keeps its share of the population — so the sample looks like the population in miniature.</text>
       <text x="340" y="302" text-anchor="middle" font-family="Arial" font-size="11" font-weight="700" fill="#b91c1c">Caveat: a researcher still has to ask those selected to take part — and they may not agree.</text>
     </svg>
+    <div class="figure-caption"><span class="fig-num">Figure 1.2.5 · B</span> — stratified sampling, step by step: divide the population into subgroups, calculate each subgroup’s percentage (50% / 30% / 20%), then randomly select a proportionate number from each. The caveat travels with it: those selected may still refuse to take part.</div>
   </div>
 
   <div class="blue-box">
@@ -659,6 +850,7 @@ body.dark .objectives h4 { color: #4ade80; }
       <text x="500" y="200" text-anchor="middle" font-family="Arial" font-size="10.5" fill="#64748b">whoever saw the advert and had time</text>
       <text x="500" y="230" text-anchor="middle" font-family="Arial" font-size="10.5" font-weight="700" fill="#15803d">more ethical: nobody was put on the spot</text>
     </svg>
+    <div class="figure-caption"><span class="fig-num">Figure 1.2.5 · C</span> — who moves towards whom: in opportunity sampling the researcher goes to the people (common room, street), which risks pressure; in volunteer sampling the people come to the researcher (an advert), which is more ethical but self-selecting.</div>
   </div>
 
   <div class="mat2x2 c2">
@@ -674,6 +866,29 @@ body.dark .objectives h4 { color: #4ade80; }
     道德上最舒服：<strong>没人被当面施压</strong>，报名全凭自愿。<br>
     但报名的人自带滤镜：有空闲的、看到广告的，或者对话题本来就有强观点的人，往往是「某一类人」。<br>
     对比记忆：<strong>opportunity 是研究者走向人（顺手抓），volunteer 是人走向研究者（看广告）。方向相反，代价各有不同。</strong>
+  </div>
+
+  <div class="drag-quiz">
+    <p class="dq-head">Which sampling technique is described?</p>
+    <p class="dq-sub">Drag each card onto stratified, random, opportunity or volunteer. Ask one question first: who moved towards whom, and did everyone have a chance?</p>
+    <div class="dq-pool">
+      <div class="dq-card" data-answer="stratified" data-why="Stratified: subgroups (strata) keep their share of the population, so the sample looks like the population in miniature.">Divide the population into subgroups, then randomly select a proportionate number from each.</div>
+      <div class="dq-card" data-answer="random" data-why="Random: everyone in the target population has an equal chance of being selected.">Put every member&rsquo;s name in a hat, shuffle, and draw at random.</div>
+      <div class="dq-card" data-answer="opportunity" data-why="Opportunity: whoever is readily available at the time is asked &mdash; the textbook&rsquo;s own common room example.">Ask the people in the student common room to take part.</div>
+      <div class="dq-card" data-answer="volunteer" data-why="Volunteer: participants self-select by responding to an advert; nobody is approached and asked.">Place an advert in a newspaper and recruit those who respond.</div>
+      <div class="dq-card" data-answer="stratified" data-why="Stratified: the workplace example &mdash; more clerks than managers means more clerks are recruited.">Calculate the percentage of managers, clerks and cleaners, then sample each in proportion.</div>
+      <div class="dq-card" data-answer="random" data-why="Random: computer-generated numbers select the sample where the numbers correspond.">Give everyone a number and let the computer pick the sample.</div>
+      <div class="dq-card" data-answer="opportunity" data-why="Opportunity: investigating passers-by in a street is the textbook&rsquo;s second example.">Stop passers-by in the street and ask them to take part.</div>
+      <div class="dq-card" data-answer="volunteer" data-why="Volunteer: self-selected participants choose to take part; the researcher has no control over who responds.">Participants self-select after seeing a poster in the common room.</div>
+    </div>
+    <div class="dq-zones dq-four">
+      <div class="dq-zone" data-accept="stratified"><h5>Stratified</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="random"><h5>Random</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="opportunity"><h5>Opportunity</h5><div class="dq-slot"></div></div>
+      <div class="dq-zone" data-accept="volunteer"><h5>Volunteer</h5><div class="dq-slot"></div></div>
+    </div>
+    <div class="dq-status"></div>
+    <button class="dq-reset" type="button">Reset</button>
   </div>
 </section>
 
@@ -707,7 +922,7 @@ body.dark .objectives h4 { color: #4ade80; }
 
   <div class="cn-note">
     <strong>中文理解：一张表压住整章</strong><br>
-    考试时按需取用：<strong>问「how」→ 背 stratified 三步；问「define」→ 方法名 + 例子；问「weakness」→ 从最后一列取一条并落到社会心理学场景。</strong><br>
+    考试时按需取用：<strong>问「how」→ 背出分层抽样三步；问「define」→ 方法名 + 例子；问「weakness」→ 从最后一列取一条并落到社会心理学场景。</strong><br>
     记忆主线一句话：<strong>公平度：stratified &gt; random &gt; opportunity ≈ volunteer；方便度正好反过来。</strong>
   </div>
 </section>
@@ -768,7 +983,7 @@ body.dark .objectives h4 { color: #4ade80; }
 
   <div class="blue-box">
     <h4>Why sampling questions dominate social psychology papers</h4>
-    <p>Every classic social study made a sampling decision you can be asked about: Milgram's newspaper advert (<strong>volunteer</strong> sampling — which is why his sample was self-selected), Asch's student participants (<strong>opportunity</strong> sampling). When you evaluate a study, sampling is one of the fastest evaluation points available: name the technique, state the bias, limit the generalisability.</p>
+    <p>Every classic social study made a sampling decision you can be asked about. Milgram placed an advert in a local newspaper and used letterbox mail asking for male volunteers, so his was a <strong>volunteer (self-selecting)</strong> sample. Asch tested <strong>123 American male college students</strong> — a narrow sample that cannot stand for everyone. When you evaluate a study, sampling is one of the fastest evaluation points available: name the technique, state the bias, limit the generalisability.</p>
   </div>
 
   <div class="mat2x2 c2">
@@ -898,6 +1113,49 @@ body.dark .objectives h4 { color: #4ade80; }
       <div class="answer-box" id="lab3"><p>Volunteer sampling recruits self-selected participants who choose to take part — for example by placing an advert in a newspaper or a student common room, and recruiting those who respond. Nobody is approached and asked by the researcher.</p></div>
     </div>
   </div>
+  <h3 id="s11-ev">📌 Evidence Card（证据速查：四个术语、四种技术、两种题型）</h3>
+<p>这一页没有具名实验，考点是<strong>术语、技术流程与它撑住的概念</strong>。Describe how 题按 firstly / secondly / thirdly 三步走；评价题按「技术名 → 偏差 → 推广受限」三步走。下表按课本 Ch.4 pp.41–44 的页序排好，最右一列是限制或用法。</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Sampling</strong> (Book 1, p.41)</td><td>The way in which participants are selected for a study; a sample is gathered from the target population using a sampling technique.</td><td>The basic vocabulary</td><td>A whole population is rarely studied</td></tr>
+<tr><td><strong>Target population</strong> (Book 1, p.41)</td><td>The population of people being investigated by a study, e.g. people at a local hospital for a study of attitudes to its health services.</td><td>Who the study is about</td><td>The sample is recruited from it</td></tr>
+<tr><td><strong>Representative sample</strong> (Book 1, p.41)</td><td>A sample that represents the characteristics of the population well, so conclusions can be generalised back to the target population as a whole.</td><td>The aim of every sampling method</td><td>Requires the sample to match the population</td></tr>
+<tr><td><strong>Sampling bias</strong> (Book 1, p.41)</td><td>An over- or under-representation of a particular type of participant, making the sample unrepresentative.</td><td>What goes wrong when selection is skewed</td><td>Limits generalisability</td></tr>
+<tr><td><strong>Stratified sampling</strong> (Book 1, p.42)</td><td>Divide the target population into subgroups, calculate the percentage of each subgroup, then randomly select a proportionate number from each.</td><td>The most representative method</td><td>Time consuming; those selected may still refuse</td></tr>
+<tr><td><strong>Random sampling</strong> (Book 1, p.43)</td><td>Everyone has an equal chance: computer-generated numbers or names in a hat; those drawn are then contacted to see if they wish to take part.</td><td>Fair selection, no researcher choice</td><td>Chance can draw a skewed sample; refusals; time consuming</td></tr>
+<tr><td><strong>Opportunity sampling</strong> (Book 1, p.43)</td><td>Uses participants who are readily available: a student common room, passers-by in a street.</td><td>Quick and easy</td><td>Limited control; unequal chance; direct asking can be unethical</td></tr>
+<tr><td><strong>Volunteer sampling</strong> (Book 1, p.43)</td><td>Self-selected participants recruited by an advert in a newspaper or student common room; nobody is approached and asked.</td><td>More ethical: no pressure to take part</td><td>No control over who volunteers; sample bias limits generalisability</td></tr>
+<tr><td><strong>Describe ‘how’</strong> (Book 1, p.42)</td><td>Treat the question as a process: firstly decide the subgroups, secondly calculate the percentages, thirdly randomly select the proportionate number from each.</td><td>Exam shape 1: the process answer</td><td>Three steps, three marks</td></tr>
+<tr><td><strong>Define with an example</strong> (Book 1, p.43)</td><td>A definition gains more marks with an example, e.g. opportunity sampling: students available in the common room who agree to take part when asked.</td><td>Exam shape 2: definition + example</td><td>Definition first, then the scene</td></tr>
+<tr><td><strong>Activity 4 scenarios</strong> (Book 1, p.44)</td><td>Four cases to diagnose: canteen at lunchtime, a women&rsquo;s magazine advert, the telephone directory, a school common room. The textbook sets the cases; the diagnoses are the page&rsquo;s answers.</td><td>Spotting sampling bias</td><td>One scenario, one type of bias</td></tr>
+</table>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the council&rsquo;s four plans</h4>
+    <p>Plan B, names in a hat, is <strong>random</strong> sampling: everyone has an equal chance, but chance can still draw a skewed 60, and the students drawn must agree to take part &mdash; refusals can leave the final sample unrepresentative. Plan A, the first 60 at the canteen door at 12:30, is <strong>opportunity</strong> sampling: quick and easy, but only the students who are there can be chosen, and asking face to face puts pressure on them to take part. Plan C, the QR code on the noticeboard, is <strong>volunteer</strong> sampling: more ethical, because nobody is approached, but self-selected respondents are often the ones who care most, so the sample is biased and generalisability is limited. Plan D, Year 12 and Year 13, day students and boarders, is <strong>stratified</strong> sampling: divide the population into subgroups, calculate each percentage, then randomly select a proportionate number from each. It is the most representative method, which is why the council should use it &mdash; with one caveat: the students selected may still refuse.</p>
+    <p style="margin-top:8px"><strong>Reflect before the Checkpoint:</strong> think of a survey you have seen at school. Who had a chance to be chosen, who never did, and what would that do to the conclusions?</p>
+  </div>
+
+  <h3 id="s11-recap">If you remember only three things（三句话复习）</h3>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <h4>A · Vocabulary and the gold standard</h4>
+      <p><strong>Sampling:</strong> how participants are selected. <strong>Target population:</strong> the people being investigated. <strong>Representative:</strong> reflects the population&rsquo;s characteristics. <strong>Sampling bias:</strong> one type over- or under-represented.</p>
+      <p><strong>Stratified:</strong> divide into subgroups &rarr; calculate each percentage &rarr; randomly select proportionate numbers. The most representative method; time consuming; those selected may still refuse.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>B · The other three</h4>
+      <p><strong>Random:</strong> everyone has an equal chance (computer numbers, names in a hat). Should be representative, but chance can misfire and refusals distort; time consuming.</p>
+      <p><strong>Opportunity:</strong> whoever is readily available (common room, street). Quickest and easiest; limited control; asking directly can be unethical.</p>
+      <p><strong>Volunteer:</strong> self-selected through an advert. More ethical; no control over who volunteers; sample bias limits generalisability.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>C · Compare, diagnose, exam</h4>
+      <p><strong>Trade-off:</strong> every move away from stratified buys convenience and pays in representativeness.</p>
+      <p><strong>Diagnose:</strong> who had a chance? who never did? would their answers differ systematically? If yes, generalisability is limited.</p>
+      <p><strong>Exam:</strong> &ldquo;how&rdquo; = firstly, secondly, thirdly; &ldquo;define&rdquo; = definition + for example + scene. Evaluate with: technique &rarr; bias &rarr; limited generalisability.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 12 ============ -->
@@ -923,6 +1181,7 @@ body.dark .objectives h4 { color: #4ade80; }
 <div class="footer-note">1.2.5 Sampling Techniques · Social Psychology · previous: <a href="../1.2.1-questionnaires-and-interviews/">1.2.1 questionnaires and interviews</a> · next: <a href="../1.3.1-classic-study-moscovici-1969/">1.3.1 classic study: Moscovici et al. (1969)</a></div>
 
   </main>
+</div>
 </div>
 
 <button id="btt" class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
@@ -1025,6 +1284,173 @@ body.dark .objectives h4 { color: #4ade80; }
   window.addEventListener('scroll', function () {
     if (!btt) { return; }
     if (window.scrollY > 400) { btt.classList.add('show'); } else { btt.classList.remove('show'); }
+  });
+})();
+</script>
+<script>
+/* 1.2.5: s0 predict feedback */
+(function () {
+  var why = [
+    '抽签让每个人都有同等机会。它不保证结果一定不歪，但四个方案里最歪的不是它：问题出在「谁在场」。',
+    '对。站在食堂门口问人，选到的全是此刻在食堂吃饭的人：机会抽样，样本由「谁在场」决定。',
+    '分组按比例抽，是四个方案里代表性最好的一个：每一类学生都按总体里的比例出现。'
+  ];
+  window.scAns = function (btn) {
+    var box = btn.closest('.sc-predict');
+    if (!box) { return; }
+    var opts = box.querySelectorAll('.q-option');
+    var ok = btn.getAttribute('data-ok') === '1';
+    var idx = Array.prototype.indexOf.call(opts, btn);
+    for (var i = 0; i < opts.length; i++) { opts[i].classList.remove('chosen-best', 'chosen-bad'); }
+    btn.classList.add(ok ? 'chosen-best' : 'chosen-bad');
+    var res = box.querySelector('.xp-result');
+    if (!res) { return; }
+    res.innerHTML = '<p><span class="xp-verdict">' + (ok ? 'Correct.' : 'Not quite.') + '</span> ' + why[idx] + '</p>';
+    res.classList.add('show');
+  };
+})();
+/* TB-KIT v2: progressive reveal for the Socratic 追问 layer */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+/* TB-KIT v2: drag-and-drop sorter */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card \u2014 that sentence is what earns the mark.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) {
+      card.classList.remove('dq-drag');
+      card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = '';
+    }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+
+    zones.forEach(function (z) {
+      z.addEventListener('click', function () { if (picked) place(picked, z); });
+    });
+
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+
+    setStatus();
   });
 })();
 </script>
