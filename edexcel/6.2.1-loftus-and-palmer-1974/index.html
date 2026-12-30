@@ -211,6 +211,128 @@ body.dark .f-base { background: transparent; color: #475569; }
   .nav-controls { margin-left: auto; }
   .section table { display: block; overflow-x: auto; }
 }
+/* ===== 6.2.1 mobile: 表格横滚 ===== */
+@media(max-width:600px){
+  .ev-table td, .ev-table th { min-width: 118px; }
+  .section table:not(.ev-table) td, .section table:not(.ev-table) th { min-width: 92px; }
+  .page-layout > main, .section { min-width: 0; }
+}
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
+/* ev-table 抵掉全站斑马纹 */
+.ev-table tr:nth-child(even) { background: transparent; }
+body.dark .ev-table tr:nth-child(even) { background: transparent; }
+
+/* ===== TF-KIT: s0 Start Here 夹层式 + Socratic 追问 ===== */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+/* SVG 概念图固定用浅底：深色模式下保持可读 */
+.figure svg { background: #fff; border-radius: 10px; }
+body.dark .figure svg { background: #f8fafc; }
+body.dark .green-box h4 { color: #86efac; }
+body.dark .figure-caption { color: #94a3b8; }
+
 </style>
 </head>
 <body>
@@ -241,6 +363,7 @@ body.dark .f-base { background: transparent; color: #475569; }
       </div>
       <div class="sb-legend">数字 = 7 套 Paper 3 真题（2022.06–2026.06）里考过该节的套数</div>
       <ul class="sb-list">
+    <li class="sb-item"><a href="#s0"><span class="sb-t">Start Here: The Glass That Was Never There</span><span class="sb-freq f-base">0/7</span></a></li>
         <li class="sb-group-label"><span class="sb-t">The idea</span><span class="sb-freq f-mid">2/7</span></li>
         <li class="sb-item"><a href="#s1"><span class="sb-t">1. Getting Started</span><span class="sb-freq f-base">0/7</span></a></li>
         <li class="sb-item"><a href="#s2"><span class="sb-t">2. Post-event Information</span><span class="sb-freq f-mid">2/7</span></a></li>
@@ -291,6 +414,89 @@ body.dark .f-base { background: transparent; color: #475569; }
     <li><strong>Apply the study</strong> to real eyewitness testimony and the way police question witnesses.</li>
   </ul>
 </div>
+
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: The Glass That Was Never There</h2>
+  <div class="sc-item"><span class="sc-tag">背景</span>雨天傍晚，一个路口两辆车相撞。一位路过的女士停下来报警，当场做了笔录。警察问她：「那两辆车冲过来的时候速度有多快？」一周后开庭前，她又做了一次笔录。这次的问题是：「你有没有看到地上的碎玻璃？」她说有，还说自己当时看得很清楚。可路口的监控里，地上根本没有碎玻璃。</div>
+  <div class="sc-item"><span class="sc-tag">角色</span>你是给她做笔录的实习助理。律师让你把她的两份笔录和监控对照一遍。</div>
+  <div class="sc-item"><span class="sc-tag">任务</span>写清三件事：那块「碎玻璃」是从哪一步进到她记忆里的；第一个实验为什么证明不了记忆被改写；第二个实验用什么办法把「答案被带偏」和「记忆被改写」分开。</div>
+  <div class="sc-item"><span class="sc-tag">目标</span>读完这一页，你要能说出两个实验各自的做法、关键数字和结论，也要能说出这套证据强在哪、弱在哪。先猜：她「记得」的那块碎玻璃，最可能是怎么来的？</div>
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>她「记得」的那块碎玻璃，最可能是怎么来的？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">她在撒谎，想让警察把案子坐实</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">提问里的动词在事后进了她的记忆，和真的看到的画面混成了一段</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">她视力不好，把地上的反光看成了玻璃</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：同样的录像、同样的学生，第一个实验只证明了「答案变了」。第二个实验凭什么能把「答案被带偏」和「记忆被改写」分开？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">
+        <p class="hint-label">提示</p>
+        <p>关键在第二个问题测的是什么。车速是片子里本来就有的信息，答高了可能是估不准，也可能是被词带跑，分不出来。碎玻璃是片子里根本没有的信息：如果动词只影响怎么回答，它就不该让人「看到」本来没有的东西。反过来，一周后还很肯定地说有碎玻璃，说明被改写的是记忆本身。所以实验二不问你记得什么，而是问一个根本不存在的东西。</p>
+      </div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：一个只在实验室里、只用学生做的效应，凭什么能改变真实警察的问话方式？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">
+        <p class="hint-label">提示</p>
+        <p>因为它证明了「提问方式会改变记忆」这件事确实存在。只要这个风险存在，取证方法就得改：警察被引导去少用引导性问题，改用认知访谈；德夫林委员会（1976）也据此提醒，不能只靠一个目击者定罪。学生样本限制的是能不能推广到所有人，并没有抹掉这个机制存在这一点。8 分题两边都要写：机制可信，但真实法庭上这个效应有多大，这一个实验回答不了。</p>
+      </div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看两个实验各自怎么做、拿到什么数字，再看它们合起来推出了什么，最后看这套证据强在哪、弱在哪。</p>
+  </div>
+<h3 id="s0-map">The whole page in one picture</h3>
+<div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of Loftus and Palmer 1974: Experiment One showed that one verb moves the speed estimate, but could not say whether the memory itself changed; Experiment Two asked about broken glass that was never in the film and found the memory had changed; the design is strong but the sample and setting are narrow">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">LOFTUS AND PALMER (1974) ON ONE PAGE · one word, two experiments, one rebuilt memory</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · EXPERIMENT ONE</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Does one verb change the speed?</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="86.5" font-size="8.2" fill="#334155">45 students watched seven clips of a crash.</text>
+    <text x="26" y="98.9" font-size="8.2" fill="#334155">Five groups of nine; one verb each:</text>
+    <text x="26" y="111.3" font-size="8.2" fill="#334155">smashed, collided, bumped, hit, contacted.</text>
+    <text x="26" y="131.7" font-size="8.7" fill="#0f172a" font-weight="700">The answer moved</text>
+    <text x="26" y="145.3" font-size="8.2" fill="#334155">Smashed 40.8 mph, contacted 31.8 mph.</text>
+    <text x="26" y="157.7" font-size="8.2" fill="#334155">Almost 9 mph apart. The real speeds</text>
+    <text x="26" y="170.1" font-size="8.2" fill="#334155">(20, 30, 40 mph) did not explain it.</text>
+    <text x="26" y="182.5" font-size="8.2" fill="#334155">But why? A biased answer, or a changed</text>
+    <text x="26" y="194.9" font-size="8.2" fill="#334155">memory? One experiment cannot tell.</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · EXPERIMENT TWO</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Does the verb change the memory?</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="86.5" font-size="8.2" fill="#334155">150 students, three groups of 50:</text>
+    <text x="246" y="98.9" font-size="8.2" fill="#334155">smashed / hit / no speed question.</text>
+    <text x="246" y="111.3" font-size="8.2" fill="#334155">Ten questions a week later, no film.</text>
+    <text x="246" y="131.7" font-size="8.7" fill="#0f172a" font-weight="700">The broken-glass test</text>
+    <text x="246" y="145.3" font-size="8.2" fill="#334155">&lsquo;Did you see any broken glass?&rsquo;</text>
+    <text x="246" y="157.7" font-size="8.2" fill="#334155">There was none in the film. Yes:</text>
+    <text x="246" y="170.1" font-size="8.2" fill="#334155">smashed 16, hit 7, control 6.</text>
+    <text x="246" y="182.5" font-size="8.2" fill="#334155">32% / 14% / 12%; chi-square significant.</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · JUDGING IT</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Strong design, narrow sample</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="90.5" font-size="8.7" fill="#0f172a" font-weight="700">Strengths</text>
+    <text x="466" y="103.9" font-size="8.2" fill="#334155">Lab control: only the verb changed, so</text>
+    <text x="466" y="116.3" font-size="8.2" fill="#334155">the study can be replicated. The critical</text>
+    <text x="466" y="128.7" font-size="8.2" fill="#334155">question sat among others. Real speeds</text>
+    <text x="466" y="141.1" font-size="8.2" fill="#334155">were known. Quantitative, objective data.</text>
+    <text x="466" y="159.9" font-size="8.7" fill="#0f172a" font-weight="700">Weaknesses</text>
+    <text x="466" y="173.3" font-size="8.2" fill="#334155">Students with little driving experience;</text>
+    <text x="466" y="185.7" font-size="8.2" fill="#334155">film clips, not a real crash; reductionist.</text>
+  </svg>
+  <div class="figure-caption">Overview — read the three panels in order: Experiment One moves the answer (A), Experiment Two shows the memory itself changed (B), and what the design buys and costs (C).</div>
+</div>
+</section>
 
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
@@ -562,6 +768,36 @@ body.dark .f-base { background: transparent; color: #475569; }
     <tr><td>Control</td><td>6</td><td>44</td></tr>
   </table>
 
+  <div class="figure" id="fig-glass">
+    <svg viewBox="0 0 680 248" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Arial, sans-serif" role="img" aria-label="Bar chart of the percentage in each group who said they saw broken glass a week later: smashed 32 per cent, hit 14 per cent, control 12 per cent, although there was no glass in the film">
+      <text x="20" y="24" font-size="12.5" font-weight="700" fill="#1e293b">Witnesses who said they saw glass that was never there</text>
+      <text x="20" y="41" font-size="10.5" fill="#64748b">Percentage answering &lsquo;yes&rsquo; a week later. 50 in each group; the control group was not asked about speed.</text>
+      <line x1="150" y1="56" x2="150" y2="196" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="20" y="73" font-size="11.5" font-weight="700" fill="#1e293b">smashed</text>
+      <text x="20" y="87" font-size="9.5" fill="#64748b">16 of 50</text>
+      <rect x="150" y="60" width="368" height="30" rx="5" fill="#c2410c"/>
+      <text x="526" y="80" font-size="11" font-weight="700" fill="#7c2d12">32%</text>
+      <text x="20" y="119" font-size="11.5" font-weight="700" fill="#1e293b">hit</text>
+      <text x="20" y="133" font-size="9.5" fill="#64748b">7 of 50</text>
+      <rect x="150" y="106" width="161" height="30" rx="5" fill="#f97316"/>
+      <text x="319" y="126" font-size="11" font-weight="700" fill="#7c2d12">14%</text>
+      <text x="20" y="165" font-size="11.5" font-weight="700" fill="#1e293b">control</text>
+      <text x="20" y="179" font-size="9.5" fill="#64748b">6 of 50</text>
+      <rect x="150" y="152" width="138" height="30" rx="5" fill="#fdba74"/>
+      <text x="296" y="172" font-size="11" font-weight="700" fill="#7c2d12">12%</text>
+      <line x1="150" y1="196" x2="560" y2="196" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="150" y1="196" x2="150" y2="201" stroke="#94a3b8" stroke-width="1"/>
+      <text x="150" y="213" text-anchor="middle" font-size="9.5" fill="#64748b">0%</text>
+      <line x1="265" y1="196" x2="265" y2="201" stroke="#94a3b8" stroke-width="1"/>
+      <text x="265" y="213" text-anchor="middle" font-size="9.5" fill="#64748b">10%</text>
+      <line x1="380" y1="196" x2="380" y2="201" stroke="#94a3b8" stroke-width="1"/>
+      <text x="380" y="213" text-anchor="middle" font-size="9.5" fill="#64748b">20%</text>
+      <line x1="495" y1="196" x2="495" y2="201" stroke="#94a3b8" stroke-width="1"/>
+      <text x="495" y="213" text-anchor="middle" font-size="9.5" fill="#64748b">30%</text>
+      <text x="20" y="234" font-size="10" fill="#64748b">A chi-square test showed the difference between the groups was statistically significant.</text>
+    </svg>
+    <div class="figure-caption">Figure 2 — Experiment Two: 32 per cent of the &lsquo;smashed&rsquo; group reported glass, against 14 per cent of the &lsquo;hit&rsquo; group and 12 per cent of the control group. There was no broken glass in the film.</div>
+  </div>
   <p>In every condition, <strong>most people correctly said "no"</strong> — most did not fall for it. But the groups were <strong>not equal</strong>. A <strong>chi-square test</strong>（卡方检验） showed the difference was <strong>statistically significant</strong>.</p>
 
   <p>The numbers tell the story in percentages: <strong>32% of the "smashed" group</strong> said they saw glass, against <strong>14% of the "hit" group</strong> and <strong>12% of the control group</strong>.</p>
@@ -620,6 +856,29 @@ body.dark .f-base { background: transparent; color: #475569; }
   <div class="cn-note">
     <strong>重构假说一句话：</strong>记忆 = 你<strong>亲眼看到的</strong> + 事后<strong>别人塞给你的</strong>，两样东西混在一起，最后你分不清哪个是哪个。所以「有没有碎玻璃」这个假细节，会和真看到的事故画面融成一段完整的记忆。
   </div>
+<div class="drag-quiz">
+  <p class="dq-head">🗂 Sort it: which experiment, and which explanation?</p>
+  <p class="dq-sub">Each card belongs to one bucket. Drop it in. The reason appears once a card lands in the right zone.</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="e1" data-why="Experiment One: the IV was the verb, the DV was the estimated speed.">45 students, five verbs, one speed estimate each.</div>
+    <div class="dq-card" data-answer="e1" data-why="Experiment One: almost 9 mph apart, from changing one word in the question.">40.8 mph for &lsquo;smashed&rsquo; against 31.8 mph for &lsquo;contacted&rsquo;.</div>
+    <div class="dq-card" data-answer="e1" data-why="Experiment One could not separate the two explanations, which is why Experiment Two was run.">The answer moved — but memory change and response bias look the same here.</div>
+    <div class="dq-card" data-answer="e2" data-why="Experiment Two: the delayed test is what makes a changed memory visible.">150 students in three groups, asked again a week later, without the film.</div>
+    <div class="dq-card" data-answer="e2" data-why="Experiment Two: 16 of the 50 in the smashed group said yes, against 7 and 6.">32% said they saw broken glass; there was none in the film.</div>
+    <div class="dq-card" data-answer="rb" data-why="Response bias: what the person says changes, because the question pushes the answer.">The witness is unsure of the speed, so the verb tilts the guess.</div>
+    <div class="dq-card" data-answer="rb" data-why="Response bias: the memory is untouched, so only the answer is distorted.">What the witness remembers is left exactly as it was.</div>
+    <div class="dq-card" data-answer="rc" data-why="Reconstructive hypothesis: the two sources merge, so the origin of a detail is lost.">What was seen and what was said afterwards merge into one memory.</div>
+    <div class="dq-card" data-answer="rc" data-why="Reconstructive hypothesis: the verb acted as post-event information and changed the memory itself.">A detail that was never in the film becomes something the witness &lsquo;remembers&rsquo;.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="e1"><h5>Experiment One</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="e2"><h5>Experiment Two</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="rb"><h5>Response bias</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="rc"><h5>Reconstructive memory</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
 </section>
 
 <!-- ============ 11 ============ -->
@@ -629,7 +888,7 @@ body.dark .f-base { background: transparent; color: #475569; }
   <div class="keyterm-box">
     <div class="kt">construct validity <span class="zh">构念效度</span></div>
     <p class="kt-def"><strong>Definition.</strong> The extent to which a researcher has actually measured the thing they intended to measure.</p>
-    <p class="kt-exp"><strong>Explanation.</strong> By changing only the verb, Loftus and Palmer can be confident that the verb — and not some other variable — was what moved the speed estimates.</p>
+    <p class="kt-exp"><strong>Explanation.</strong> By changing only the verb, <strong>Loftus and Palmer</strong> can be confident that the verb — and not some other variable — was what moved the speed estimates.</p>
   </div>
 
   <div class="compare-grid">
@@ -686,23 +945,112 @@ body.dark .f-base { background: transparent; color: #475569; }
   <div class="cn-note">
     <strong>三条批评的落点：</strong>① 学生没开过车，估计车速本来就不准，更容易被动词带跑（<strong>不能推广到所有证人</strong>）；② 看录像没有真实事故的紧张感（<strong>生态效度低</strong>）；③ 只盯着一个变量（动词），忽略了情绪、环境等真正影响记忆的东西（<strong>还原论</strong>）。
   </div>
+  <h3 id="s12-ev">📌 Evidence at a glance — the numbers, and what each one proves</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Rows 1 to 6 are the study&rsquo;s own evidence; rows 7 to 9 are evaluation directions.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Loftus and Palmer (1974)</strong> — Experiment One design</td><td>45 students watched seven film clips of a traffic accident (5 to 30 seconds each). Five groups of nine; the same questionnaire except one verb: smashed, collided, bumped, hit or contacted.</td><td>The IV was the verb; everything else was held constant</td><td>Students watching clips in a laboratory, not real witnesses</td></tr>
+<tr><td><strong>The mean speed estimates (Table 12.1)</strong></td><td>Smashed 40.8, collided 39.3, bumped 38.1, hit 34.0, contacted 31.8 mph — almost 9 mph between the extremes.</td><td>One word shifted the estimate</td><td>It shows the answer moved, not that the memory changed</td></tr>
+<tr><td><strong>The known speeds</strong> — four of the seven clips</td><td>The cars were travelling at 20, 30 and 40 mph in four clips; the real speed did not explain the estimates.</td><td>The verb, not the real speed, drove the answers</td><td>Only four of the seven clips had a known speed</td></tr>
+<tr><td><strong>Experiment Two</strong> — design</td><td>150 students in three groups of 50: smashed, hit, or no speed question. Ten questions a week later, without watching the film again.</td><td>A delayed test of something that was never shown</td><td>One film, one question, one week</td></tr>
+<tr><td><strong>The broken-glass answers (Table 12.2)</strong></td><td>Yes: 16 smashed, 7 hit, 6 control — 32%, 14% and 12%. A chi-square test showed the difference was statistically significant.</td><td>Post-event information changed the memory, not just the answer</td><td>68% of the smashed group still said no: the effect is a shift</td></tr>
+<tr><td><strong>Reconstructive hypothesis</strong></td><td>Witnessed information and post-event information merge over time, so the source of a detail is lost and one overall memory forms.</td><td>Memory is rebuilt, not replayed</td><td>The merge is inferred from answers, not observed directly</td></tr>
+<tr><td><strong>Evaluation direction</strong> — the sample</td><td>Students are likely to have limited experience of judging car speeds.</td><td>Limits generalisability to the wider population</td><td>They may have been easier for the verb to sway than drivers</td></tr>
+<tr><td><strong>Evaluation direction</strong> — the setting</td><td>Film clips in a laboratory carry none of the emotional strain of a real accident.</td><td>Weakens ecological validity</td><td>A real eyewitness may respond differently</td></tr>
+<tr><td><strong>Evaluation direction</strong> — reductionism</td><td>Only one variable is considered; emotions and the environment are left out.</td><td>A narrow account of how memory works</td><td>Tight control, but not the whole picture</td></tr>
+</table>
 </section>
 
 <!-- ============ 13 ============ -->
 <section class="section" id="s13">
   <h2>13. Application — Why It Matters</h2>
 
-  <p>Loftus and Palmer's work did not stay in the laboratory. It changed how the police and the courts treat eyewitness testimony.</p>
+  <p><strong>Loftus and Palmer</strong>&rsquo;s work did not stay in the laboratory. It changed how the police and the courts treat eyewitness testimony.</p>
 
   <div class="blue-box">
     <h4>The Devlin Committee (1976) 德夫林委员会</h4>
-    <p>This committee looked into how eyewitness testimony was being used in court. Its report showed that <strong>many people had gone to prison for serious crimes on eyewitness evidence alone</strong>, and it warned against letting a conviction rest on a single eyewitness.</p>
+    <p>This committee looked into how eyewitness testimony was being used in court. Its report found that <strong>many people have been convicted of serious crimes by eyewitness testimony alone</strong>, and it recommended against basing a conviction on a single eyewitness.</p>
   </div>
 
-  <p>Loftus and Palmer's findings also fed into the <strong>cognitive interview</strong>（认知访谈） — a police interviewing technique that guides witnesses to recall as much as possible. Police and legal professionals are now trained to <strong>minimise leading questions</strong>, so the account they get is as accurate as possible. This reshaped 20th-century policing, and the cognitive interview <strong>remains in use today</strong>.</p>
+  <p>Loftus and Palmer's findings also fed into the <strong>cognitive interview</strong>（认知访谈） — a police interviewing technique that guides witnesses to recall as much as possible. Police and legal professionals are guided to <strong>minimise the use of leading questions</strong>, so the account they get is as accurate as possible. This reshaped 20th-century policing, and the cognitive interview <strong>remains in use today</strong>.</p>
 
   <div class="exam-tip">
     <strong>Why this matters for the exam.</strong> A question may ask you to assess whether the study <em>applies</em> to real life. The application (cognitive interview, Devlin Committee) is the "yes" side; the artificiality (film clips, student sample) is the "no" side. Both belong in a balanced answer.
+  </div>
+  <h3 id="s13-recap">One-page recap — two experiments, one rebuilt memory</h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 512" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Arial, sans-serif" role="img" aria-label="Recap grid: Experiment One, Experiment Two, the difference between response bias and a changed memory, and how to judge the study">
+      <rect x="16" y="8" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">EXPERIMENT ONE</text>
+      <text x="176" y="46" text-anchor="middle" font-size="9.5" fill="#64748b">45 students · five verbs · one speed</text>
+      <text x="32" y="66" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="32" y="80" font-size="10" fill="#334155">45 students watched seven clips (5–30 s).</text>
+      <text x="32" y="93" font-size="10" fill="#334155">Five groups of nine; one verb each:</text>
+      <text x="32" y="106" font-size="10" fill="#334155">smashed, collided, bumped, hit, contacted.</text>
+      <text x="32" y="122" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="32" y="136" font-size="10" fill="#334155">Smashed 40.8 mph, contacted 31.8 mph —</text>
+      <text x="32" y="149" font-size="10" fill="#334155">almost 9 mph apart. The real speeds</text>
+      <text x="32" y="162" font-size="10" fill="#334155">(20, 30, 40 mph) did not explain it.</text>
+      <text x="32" y="179" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="32" y="193" font-size="10" fill="#334155">The answer changed, but a response bias</text>
+      <text x="32" y="206" font-size="10" fill="#334155">would look exactly the same.</text>
+      <text x="32" y="222" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="32" y="237" font-size="10" font-style="italic" fill="#475569">her first statement to the police</text>
+      <rect x="344" y="8" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="504" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">EXPERIMENT TWO</text>
+      <text x="504" y="46" text-anchor="middle" font-size="9.5" fill="#64748b">150 students · three groups · a week later</text>
+      <text x="360" y="66" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="360" y="80" font-size="10" fill="#334155">150 students, three groups of 50:</text>
+      <text x="360" y="93" font-size="10" fill="#334155">smashed / hit / no speed question.</text>
+      <text x="360" y="106" font-size="10" fill="#334155">Ten questions a week later, no film.</text>
+      <text x="360" y="122" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="360" y="136" font-size="10" fill="#334155">There was no glass. Yes: 16 smashed,</text>
+      <text x="360" y="149" font-size="10" fill="#334155">7 hit, 6 control — 32% / 14% / 12%.</text>
+      <text x="360" y="162" font-size="10" fill="#334155">Chi-square showed a significant difference.</text>
+      <text x="360" y="179" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="360" y="193" font-size="10" fill="#334155">68% of the smashed group still said no:</text>
+      <text x="360" y="206" font-size="10" fill="#334155">the effect is a shift, not a total rewrite.</text>
+      <text x="360" y="222" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="360" y="237" font-size="10" font-style="italic" fill="#475569">the glass she was sure she saw</text>
+      <rect x="16" y="262" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">BIAS OR MEMORY?</text>
+      <text x="176" y="300" text-anchor="middle" font-size="9.5" fill="#64748b">the question Experiment Two settles</text>
+      <text x="32" y="320" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="32" y="334" font-size="10" fill="#334155">Response bias: the answer bends, the</text>
+      <text x="32" y="347" font-size="10" fill="#334155">memory is untouched. Memory change:</text>
+      <text x="32" y="360" font-size="10" fill="#334155">the crash itself is recalled as worse.</text>
+      <text x="32" y="376" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="32" y="390" font-size="10" fill="#334155">Experiment One could not separate them.</text>
+      <text x="32" y="403" font-size="10" fill="#334155">The glass question could, because that</text>
+      <text x="32" y="416" font-size="10" fill="#334155">detail was never in the film.</text>
+      <text x="32" y="433" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="32" y="447" font-size="10" fill="#334155">The reconstructive hypothesis is inferred</text>
+      <text x="32" y="460" font-size="10" fill="#334155">from answers; the merge is never observed.</text>
+      <text x="32" y="476" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="32" y="491" font-size="10" font-style="italic" fill="#475569">why she said yes a week later</text>
+      <rect x="344" y="262" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="504" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">JUDGING THE STUDY</text>
+      <text x="504" y="300" text-anchor="middle" font-size="9.5" fill="#64748b">strengths against weaknesses</text>
+      <text x="360" y="320" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="360" y="334" font-size="10" fill="#334155">Lab control, one verb changed, the critical</text>
+      <text x="360" y="347" font-size="10" fill="#334155">question hidden, real speeds known, and</text>
+      <text x="360" y="360" font-size="10" fill="#334155">quantitative, objective data.</text>
+      <text x="360" y="376" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="360" y="390" font-size="10" fill="#334155">Replicable; construct validity: it measured</text>
+      <text x="360" y="403" font-size="10" fill="#334155">the verb; objective scoring, less bias.</text>
+      <text x="360" y="433" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="360" y="447" font-size="10" fill="#334155">Students with little driving experience;</text>
+      <text x="360" y="460" font-size="10" fill="#334155">film clips, not a crash; reductionist.</text>
+      <text x="360" y="476" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="360" y="491" font-size="10" font-style="italic" fill="#475569">how far a court should rely on her</text>
+    </svg>
+    <div class="figure-caption">Recap: the two experiments side by side, the difference between a biased answer and a changed memory, and the judgement on the study. Use this as the one-page check before the exam.</div>
+  </div>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the glass she was sure about</h4>
+    <p class="small">She was not lying. In <strong>Loftus and Palmer (1974)</strong> the word in the question arrived after the event and merged with what she had seen — that is <strong>post-event information</strong>, and the result is the <strong>reconstructive hypothesis</strong>. Experiment One showed the answer moves: 45 students, five verbs, <strong>40.8 mph</strong> for &lsquo;smashed&rsquo; against <strong>31.8 mph</strong> for &lsquo;contacted&rsquo;. But it could not say whether the memory itself changed, because a <strong>response bias</strong> would look exactly the same. Experiment Two asked about something that was never in the film: <strong>32 per cent</strong> of the smashed group said they saw glass, against <strong>14 per cent</strong> and <strong>12 per cent</strong>, and a chi-square test showed the difference was significant. That is why the courts changed: the <strong>Devlin Committee (1976)</strong> warned against basing a conviction on a single eyewitness, and the <strong>cognitive interview</strong> was built to keep leading questions out of police interviews. Write the doubt beside the strength: students, film clips, one variable — the mechanism is real, but how large the effect is in a real courtroom is not settled by this study alone.</p>
+    <p class="small"><strong>Reflect:</strong> if you were taking her second statement, which single word in your question would you be most careful about — and why?</p>
   </div>
 </section>
 
@@ -898,6 +1246,11 @@ body.dark .f-base { background: transparent; color: #475569; }
   };
 
   var secWhy = {
+    s0: [
+      ['两份笔录说法一致，她也没有动机去编；问题不在她诚不诚实，而在她的记忆里混进了什么。',
+       '这正是事后信息：提问里的词在事后进入记忆，和亲眼看到的画面合并，之后分不清哪一部分来自哪里。',
+       '把反光看成玻璃是当时看错，解释不了一周后她反而更肯定；实验查的是提问的措辞，不是视力。']
+    ],
     s1: [
       ['The same crash does not guarantee the same estimate; the question itself may steer the answer.',
        'A harsher verb like "smashed" leads people to guess a higher speed, which is exactly what the study found.',
@@ -1008,6 +1361,147 @@ body.dark .f-base { background: transparent; color: #475569; }
     }
   };
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+
+/* ===== TF-KIT: progressive reveal for the Socratic 追问 layer ===== */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+
 </script>
 </body>
 </html>
