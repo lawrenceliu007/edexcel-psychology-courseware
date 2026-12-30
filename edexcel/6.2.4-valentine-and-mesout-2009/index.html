@@ -211,6 +211,128 @@ body.dark .f-base { background: transparent; color: #475569; }
   .nav-controls { margin-left: auto; }
   .section table { display: block; overflow-x: auto; }
 }
+/* ===== 6.2.4 mobile: 表格横滚 ===== */
+@media(max-width:600px){
+  .ev-table td, .ev-table th { min-width: 118px; }
+  .section table:not(.ev-table) td, .section table:not(.ev-table) th { min-width: 92px; }
+  .page-layout > main, .section { min-width: 0; }
+}
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
+/* ev-table 抵掉全站斑马纹 */
+.ev-table tr:nth-child(even) { background: transparent; }
+body.dark .ev-table tr:nth-child(even) { background: transparent; }
+
+/* ===== TF-KIT: s0 Start Here 夹层式 + Socratic 追问 ===== */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+/* SVG 概念图固定用浅底：深色模式下保持可读 */
+.figure svg { background: #fff; border-radius: 10px; }
+body.dark .figure svg { background: #f8fafc; }
+body.dark .green-box h4 { color: #86efac; }
+body.dark .figure-caption { color: #94a3b8; }
+
 </style>
 </head>
 <body>
@@ -241,6 +363,7 @@ body.dark .f-base { background: transparent; color: #475569; }
       </div>
       <div class="sb-legend">数字 = 7 套 Paper 3 真题（2022.06–2026.06）里考过该节的套数</div>
       <ul class="sb-list">
+    <li class="sb-item"><a href="#s0"><span class="sb-t">Start Here: Seven Minutes in the Dark</span><span class="sb-freq f-base">0/7</span></a></li>
         <li class="sb-group-label"><span class="sb-t">The idea</span><span class="sb-freq f-low">1/7</span></li>
         <li class="sb-item"><a href="#s1"><span class="sb-t">1. Getting Started</span><span class="sb-freq f-base">0/7</span></a></li>
         <li class="sb-item"><a href="#s2"><span class="sb-t">2. State vs Trait Anxiety</span><span class="sb-freq f-low">1/7</span></a></li>
@@ -289,6 +412,92 @@ body.dark .f-base { background: transparent; color: #475569; }
     <li><strong>Apply the study</strong> to how police and courts treat anxious eyewitnesses.</li>
   </ul>
 </div>
+
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: Seven Minutes in the Dark</h2>
+  <div class="sc-item"><span class="sc-tag">背景</span>伦敦地牢的「恐怖迷宫」又黑又绕，录音里放着吓人的声音。你跟着大约 30 个游客往里走，一个披着黑袍、脸涂得惨白还带伤疤的演员突然挡在你面前，不让你过去。七分钟后你走了出来。</div>
+  <div class="sc-item"><span class="sc-tag">角色</span>你是 56 位愿意填问卷换门票折扣的游客之一。进去之前没人告诉你，出来之后会被要求描述那张脸，还要从九张照片里把他认出来。</div>
+  <div class="sc-item"><span class="sc-tag">任务</span>写清三件事：怎么把「此刻的紧张」和「天生的爱担心」分开量；高低焦虑两组的认人成绩差在哪；为什么一到 8 分题，光说「紧张让人认不准」还不够。</div>
+  <div class="sc-item"><span class="sc-tag">目标</span>读完这一页，你要能说出预实验怎么做、56 人的现场怎么设计、75% 与 17% 从哪来，还要能说出最有力的一条支持和最致命的一条批评。先猜：被吓到的那一组，在九人照片列队里最可能怎样？</div>
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>被吓到的那一组，在九人照片列队里最可能怎样？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">多半说认不出，因为太紧张不敢乱指</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">更多人指错了人，而不是说认不出</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">和不太紧张的人一样准，只是没那么自信</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：同一个迷宫、同一个演员、同一批房间，它凭什么算「实验」，而不只是一份旅游问卷？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">
+        <p class="hint-label">提示</p>
+        <p>先看它控住了什么。地点固定，路线固定，每个房间的演员按脚本讲，同一位「恐怖演员」用同样的方式挡路，所有游客朝同一个方向走。每个人的经历几乎一样，剩下的差别只有一件：他们自己在迷宫里有多紧张。研究者再量两个层次：此刻的状态焦虑和天生的特质焦虑，用特质焦虑当基线，把情境和性格分开；然后按状态焦虑的中位数把 56 人切成高低两组，比较辨认准确率。这就是现场实验：不在实验室，变量照样被控住。</p>
+      </div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：研究说「焦虑让人认不准」。为什么 8 分题里只写这一句还拿不到分？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">
+        <p class="hint-label">提示</p>
+        <p>因为评价要两边都站。现场给的：真实的恐惧、当事人不知情、同一位演员同一条路线，生态效度和可重复性都高，量表还先用 18 位员工验证过。现场拿走的：56 人是自己买票来找刺激的游客，不是真实犯罪，压力由演员制造；焦虑不是随机分派的，两组只是按得分切开，所以说得出「焦虑高的人认得更差」，说不出「焦虑造成了认错」；心率这种客观指标只在预实验量过，主研究里焦虑全靠自评。支持的写清、反对的写清，8 分才立得住。</p>
+      </div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看状态焦虑和特质焦虑的区别、突变模型，再看预实验和迷宫现场怎么设计，然后是两组数字、性别差异和一个结论，最后看它最有力的支持和最致命的批评。</p>
+  </div>
+<h3 id="s0-map">The whole page in one picture</h3>
+<div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of Valentine and Mesout 2009: whether high stress impairs eyewitness recall and identification, tested on 56 visitors who met a scary person in the London Dungeon Horror Labyrinth; 75% of low-anxiety witnesses identified him against 17% of high-anxiety ones, women reported more state anxiety, and the study is a field experiment with a staged scare">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">VALENTINE AND MESOUT (2009) ON ONE PAGE · fear, faces, line-ups</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · THE QUESTION</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Does fear break an eyewitness?</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="90.5" font-size="8.7" fill="#0f172a" font-weight="700">The aim and the model</text>
+    <text x="26" y="103.9" font-size="8.2" fill="#334155">Can high stress break recall and</text>
+    <text x="26" y="116.3" font-size="8.2" fill="#334155">identification? Tested in a maze.</text>
+    <text x="26" y="128.7" font-size="8.2" fill="#334155">Catastrophe model: past a point,</text>
+    <text x="26" y="141.1" font-size="8.2" fill="#334155">high arousal makes memory collapse.</text>
+    <text x="26" y="159.9" font-size="8.7" fill="#0f172a" font-weight="700">Where and who</text>
+    <text x="26" y="173.3" font-size="8.2" fill="#334155">London Dungeon, Horror Labyrinth.</text>
+    <text x="26" y="185.7" font-size="8.2" fill="#334155">56 visitors, mean age 31, 29 women.</text>
+    <text x="26" y="198.1" font-size="8.2" fill="#334155">Never told their memory would be tested.</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · WHAT THEY FOUND</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Fear narrowed the line-up</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="90.5" font-size="8.7" fill="#0f172a" font-weight="700">Identification (Table 12.5)</text>
+    <text x="246" y="103.9" font-size="8.2" fill="#334155">Low anxiety: 21 right, 6 wrong, 1 none</text>
+    <text x="246" y="116.3" font-size="8.2" fill="#334155">High anxiety: 5 right, 15 wrong, 8 none</text>
+    <text x="246" y="128.7" font-size="8.2" fill="#334155">Accuracy: 75% low against 17% high</text>
+    <text x="246" y="147.5" font-size="8.7" fill="#0f172a" font-weight="700">Recall and sex</text>
+    <text x="246" y="160.9" font-size="8.2" fill="#334155">Lower anxiety recalled more right details</text>
+    <text x="246" y="173.3" font-size="8.2" fill="#334155">Females: higher state anxiety, 52.8 vs 45.3</text>
+    <text x="246" y="185.7" font-size="8.2" fill="#334155">Males identified more: 19 right vs 7</text>
+    <text x="246" y="198.1" font-size="8.2" fill="#334155">Trait anxiety: no sex difference (36.8)</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · JUDGING IT</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">A real place, a staged scare</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="90.5" font-size="8.7" fill="#0f172a" font-weight="700">Strengths</text>
+    <text x="466" y="103.9" font-size="8.2" fill="#334155">Field experiment: real fear, not a lab</text>
+    <text x="466" y="116.3" font-size="8.2" fill="#334155">Same actor, same route, same rooms</text>
+    <text x="466" y="128.7" font-size="8.2" fill="#334155">Questionnaire validated on 18 staff</text>
+    <text x="466" y="141.1" font-size="8.2" fill="#334155">Trait anxiety baseline for each person</text>
+    <text x="466" y="159.9" font-size="8.7" fill="#0f172a" font-weight="700">Weaknesses</text>
+    <text x="466" y="173.3" font-size="8.2" fill="#334155">Self-selected: they chose a scary place</text>
+    <text x="466" y="185.7" font-size="8.2" fill="#334155">Staged by an actor, not a real crime</text>
+    <text x="466" y="198.1" font-size="8.2" fill="#334155">Anxiety measured, not manipulated</text>
+    <text x="466" y="210.5" font-size="8.2" fill="#334155">Heart rate only in the tiny pretest</text>
+  </svg>
+  <div class="figure-caption">Overview — read the three panels in order: the question and the catastrophe model (A), what the maze did to identification, recall and sex differences (B), and what the field setting buys and costs (C).</div>
+</div>
+</section>
 
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
@@ -411,12 +620,12 @@ body.dark .f-base { background: transparent; color: #475569; }
 <section class="section" id="s5">
   <h2>5. The Method — Validating the Anxiety Measure</h2>
 
-  <p>Before the main study, the researchers ran a <strong>pretest</strong> to prove that the London Dungeon really is stressful. They fitted <strong>20 employees</strong> of a department store with <strong>wireless heart-rate monitors</strong> and recorded their heart rate as they walked through.</p>
+  <p>Before the main study, the researchers ran a <strong>pretest</strong> to prove that the London Dungeon really is stressful. <strong>20 employees</strong> of a London department store wore a <strong>Polax Accurex wireless heart-rate monitor</strong> strapped around the chest: baseline heart rate was recorded, then monitored as they walked around the dungeon. When they finished, they completed a State and Trait Anxiety Inventory.</p>
 
-  <p>The data from <strong>18 people</strong> was used (two had unusual baseline rates). Their average resting heart rate was <strong>74.7 beats per minute</strong>, but inside the Horror Labyrinth it rose to <strong>86.9 bpm</strong> — reliably higher. Their mean state anxiety score was <strong>43.2</strong>, and it matched the jump in heart rate. This validated the <strong>State Anxiety Inventory</strong>（状态焦虑量表）as a trustworthy measure of stress.</p>
+  <p>The data from <strong>18 people</strong> was used (two had baseline heart rates that were outliers). Their average <strong>baseline</strong> heart rate was <strong>74.7 beats per minute</strong>, against <strong>86.9 bpm</strong> in the Horror Labyrinth — reliably higher. Their mean state anxiety score was <strong>43.2</strong>, and it correlated with the change in heart rate, which validated the <strong>State Anxiety Inventory</strong>（状态焦虑量表）as a reliable measure of stress and anxiety.</p>
 
   <div class="cn-note">
-    <strong>预测试一句话：</strong>先给 20 名员工戴心率表，证明地牢确实吓人（静息 74.7 → 迷宫里 86.9 bpm），焦虑量表得分 43.2 且和心率上升对上，说明量表<strong>可靠</strong>。
+    <strong>预测试一句话：</strong>先给 20 名伦敦百货公司的员工戴心率表，证明地牢确实吓人（基线 74.7 → 迷宫里 86.9 bpm，数据用其中 18 人），状态焦虑得分 43.2 且和心率上升对得上，说明这个量表<strong>可靠</strong>。
   </div>
 </section>
 
@@ -471,6 +680,8 @@ body.dark .f-base { background: transparent; color: #475569; }
 
   <p>The result was stark. Among those scoring <strong>above the median</strong> on state anxiety (52 or more), only <strong>17 per cent</strong> correctly picked the scary person from the line-up. Among those <strong>below the median</strong>, <strong>75 per cent</strong> got it right. The more anxious the witness, the worse the identification.</p>
 
+  <p>Free recall showed the same pattern. Visitors who reported <strong>lower state anxiety</strong> recalled <strong>more correct information</strong> about the scary person: the calmer witnesses remembered more, as well as identifying better.</p>
+
   <table>
     <tr><th>Identification of the scary person</th><th>Low state anxiety</th><th>High state anxiety</th></tr>
     <tr><td>Accurate</td><td><strong>21</strong></td><td>5</td></tr>
@@ -518,6 +729,8 @@ body.dark .f-base { background: transparent; color: #475569; }
 <section class="section" id="s9">
   <h2>9. Results — Gender Differences</h2>
 
+  <p>Females reported feeling <strong>more state anxiety</strong> in the dungeon than males — 52.8 against 45.3, with a mean state anxiety score of 49.0. <strong>Trait anxiety</strong> did not differ between the sexes (mean 36.8).</p>
+
   <p>There was also a gender pattern. <strong>Males</strong> made more correct identifications than females, even after taking state anxiety into account separately.</p>
 
   <table>
@@ -545,7 +758,7 @@ body.dark .f-base { background: transparent; color: #475569; }
   <p>Overall, the failure of highly anxious witnesses to describe and identify the perpetrator is exactly what the <strong>catastrophe model</strong> predicts: under high stress, memory performance <strong>collapses</strong>.</p>
 
   <div class="green-box">
-    <h4>Close the loop</h4>
+    <h4>Back to the maze</h4>
     <p>Back to the opening scene: the fear in the maze did <strong>not</strong> sharpen memory. The most frightened visitors were the <strong>least</strong> able to recognise the face that had scared them. Valentine and Mesout showed that when stress passes a certain point, an eyewitness's identification can break down — the catastrophe model in action.</p>
   </div>
 
@@ -576,7 +789,11 @@ body.dark .f-base { background: transparent; color: #475569; }
     </div>
     <div class="compare-card green">
       <h4>Validated measures</h4>
-      <p>The questionnaires were first checked on a set of office workers to confirm they genuinely measured <strong>anxiety</strong>, not some other emotion, which supports the study's <strong>validity</strong>（效度）. Using trait anxiety as a <strong>baseline</strong> also respected individual differences.</p>
+      <p>The questionnaires were first checked on a set of office workers to confirm they genuinely measured <strong>anxiety</strong>, not some other emotion, which supports the study's <strong>validity</strong>（效度）.</p>
+    </div>
+    <div class="compare-card green">
+      <h4>Individual differences kept in view</h4>
+      <p><strong>Trait anxiety</strong> gave a <strong>baseline</strong> for each visitor, against which their state anxiety in the Dungeon could be compared. The study therefore takes individual differences into account, rather than simply comparing a stressful situation with a control condition.</p>
     </div>
   </div>
 </section>
@@ -600,11 +817,61 @@ body.dark .f-base { background: transparent; color: #475569; }
       <h4>Not a real crime</h4>
       <p>Being startled by an actor in a costume is not the same as being the victim of, or witness to, a genuine crime. The fear in the maze, while real, is a <strong>staged</strong> version of the stress a real witness would face.</p>
     </div>
+    <div class="compare-card red">
+      <h4>Anxiety was measured, not manipulated</h4>
+      <p>The visitors were not <strong>randomly assigned</strong> to be frightened. The high and low anxiety groups were made from their own scores, so the study shows a <strong>link</strong> between higher anxiety and worse identification — not that anxiety itself caused the errors.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>Heart rate only in the pretest</h4>
+      <p>The objective check — heart rate rising from 74.7 to 86.9 bpm — was carried out on <strong>18 staff</strong> in the pretest. In the main study the visitors' anxiety came from <strong>self-report questionnaires</strong> only, so the key variable rests on what people said they felt.</p>
+    </div>
   </div>
 
   <div class="cn-note">
-    <strong>两条批评的落点：</strong>① 被试都是主动来「找刺激」的人，反应可能和普通人不同，推广受限；② 被演员吓一跳，和真正目击犯罪不是一回事，是<strong>演出来的</strong>压力。
+    <strong>四条批评的落点：</strong>① 被试都是主动来「找刺激」的人，反应可能和普通人不同，推广受限；② 被演员吓一跳，和真正目击犯罪不是一回事，那份压力是演出来的；③ 焦虑不是随机分派的，两组成绩是按自己填的分数切出来的，只能看出「相关」，说不出焦虑造成了认错；④ 心率这种客观指标只在 18 人的预实验里量过，主研究里焦虑完全来自自评问卷。
   </div>
+  <h3 id="s12-ev">📌 Evidence at a glance — the numbers, and what each one proves</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Rows 1 to 5 are design rows; rows 6 to 9 are findings; row 10 is an evaluation direction.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Valentine and Mesout (2009)</strong> — the question</td><td>Does high arousal (high stress) reduce an eyewitness's ability to recall and identify a perpetrator? Tested on visitors who met a 'scary person' in the London Dungeon's Horror Labyrinth.</td><td>Stress and eyewitness identification; catastrophe model</td><td>One attraction, on self-selected visitors</td></tr>
+<tr><td><strong>The design</strong> — a field experiment in two parts</td><td>A pretest to validate the anxiety questionnaire, then the eyewitness study: 56 visitors (29 women, 27 men, mean age 31.0) walked the Labyrinth for about seven minutes in groups of about 30, all in the same direction.</td><td>A field experiment: real setting, real fear</td><td>Visitors were not randomly assigned to stress</td></tr>
+<tr><td><strong>The pretest</strong></td><td>20 employees of a London department store wore a Polax Accurex wireless heart-rate monitor; data from 18 used (two baseline outliers). Baseline 74.7 bpm against 86.9 bpm in the Labyrinth; mean state anxiety 43.2, correlated with the heart-rate change.</td><td>Validated the State Anxiety Inventory as reliable</td><td>Only 18 people, and heart rate was not measured in the main study</td></tr>
+<tr><td><strong>The scares and the measures</strong></td><td>The 'scary person' (dark robe, pale make-up, wounds or scars) stepped out and blocked the way. Afterwards: state and trait anxiety, free recall of the description, cued recall (gender, age, height, hair colour), told not to guess.</td><td>Anxiety and recall each measured two ways</td><td>The main study's anxiety measure was self-report</td></tr>
+<tr><td><strong>The line-up</strong></td><td>Nine-person photograph line-up: the actor's photo in a randomly selected position with eight similar-looking actors; told the person 'may or may not be in the line-up'; confidence rated 0-100 per cent.</td><td>Identification accuracy, plus confidence in it</td><td>Photographs, not a live line-up</td></tr>
+<tr><td><strong>Results — accuracy by anxiety (Table 12.5)</strong></td><td>Low state anxiety: 21 accurate, 6 inaccurate, 1 no identification — 75%. High state anxiety (52+): 5 accurate, 15 inaccurate, 8 no identification — 17%.</td><td>Higher anxiety went with lower identification accuracy</td><td>Groups came from scores, so this is a link, not a cause shown</td></tr>
+<tr><td><strong>Results — recall and confidence</strong></td><td>Visitors reporting lower state anxiety recalled more correct information about the scary person; those who identified correctly showed a higher level of confidence.</td><td>Recall falls with anxiety; confidence follows accuracy</td><td>The textbook gives no detail on how free recall was scored</td></tr>
+<tr><td><strong>Results — sex differences (Table 12.6)</strong></td><td>Females reported higher state anxiety (52.8 vs 45.3); mean state anxiety 49.0, trait anxiety 36.8 with no sex difference. Males identified more: 19 accurate against 7, even when anxiety was accounted for.</td><td>Who may be more vulnerable to stress at a crime</td><td>29 men and 27 women: two small groups</td></tr>
+<tr><td><strong>The conclusion</strong></td><td>High anxiety lowers accuracy at identifying a perpetrator; courts should weigh the witness's emotional state; women may be especially vulnerable; the failure to describe and identify supports the catastrophe model.</td><td>Supports the catastrophe model of memory under anxiety</td><td>Cause and effect inferred from naturally occurring anxiety</td></tr>
+<tr><td><strong>Evaluation direction</strong> — realism vs generalisability</td><td>A field experiment with unaware witnesses and the same actor and route gives high ecological validity and replicability; self-selected visitors, a staged scare, measured anxiety and a pretest-only heart rate pull the other way.</td><td>Realism was bought with control and reach</td><td>Staged by an actor, not a real crime</td></tr>
+</table>
+
+<div class="drag-quiz">
+  <p class="dq-head">🗂 Sort it: which claim does each line belong to?</p>
+  <p class="dq-sub">Each card is a result or a design point from the study. Drop it into the right bucket. The reason appears once a card lands in the right zone.</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="anx" data-why="Anxiety finding: at high anxiety most witnesses picked the wrong face rather than saying they could not.">High-anxiety group: 5 accurate, 15 inaccurate, 8 no identification.</div>
+    <div class="dq-card" data-answer="anx" data-why="Anxiety finding: the calmer visitors were right on 75 per cent of occasions.">Low-anxiety group: 21 accurate, and only 1 said they could not identify.</div>
+    <div class="dq-card" data-answer="anx" data-why="Anxiety finding: the headline gap between the two groups.">High state anxiety: 17% correct, against 75% for low state anxiety.</div>
+    <div class="dq-card" data-answer="anx" data-why="Anxiety finding: it affected free recall as well as the line-up.">Visitors reporting lower state anxiety recalled more correct information.</div>
+    <div class="dq-card" data-answer="sex" data-why="Sex difference: women felt the stress more.">Females reported higher state anxiety in the dungeon, 52.8 against 45.3.</div>
+    <div class="dq-card" data-answer="sex" data-why="Sex difference: the gap held even when state anxiety was accounted for.">Males identified the actor more accurately, 19 correct against 7.</div>
+    <div class="dq-card" data-answer="sex" data-why="Sex difference: the difference was in state anxiety, not in a stable trait.">Trait anxiety showed no sex difference, mean 36.8.</div>
+    <div class="dq-card" data-answer="meth" data-why="Measure or control: standardised procedures give replicability.">Same actor, same route, same rooms in the same order.</div>
+    <div class="dq-card" data-answer="meth" data-why="Measure or control: the pretest showed the scale measured anxiety, not another emotion.">Questionnaire validated on office workers; heart rate 74.7 to 86.9 bpm.</div>
+    <div class="dq-card" data-answer="crit" data-why="Critique: their reaction may not match people who avoid scary places.">Visitors were self-selected: they chose to come somewhere scary.</div>
+    <div class="dq-card" data-answer="crit" data-why="Critique: real witnesses face pressure that is not scripted for visitors.">The scare was staged by an actor, not a real crime.</div>
+    <div class="dq-card" data-answer="crit" data-why="Critique: the design shows a link, not that anxiety caused the errors.">Anxiety was measured, not manipulated: the groups came from scores.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="anx"><h5>Anxiety finding</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="sex"><h5>Sex difference</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="meth"><h5>Measure or control</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="crit"><h5>Critique</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
 </section>
 
 <!-- ============ 13 ============ -->
@@ -634,6 +901,82 @@ body.dark .f-base { background: transparent; color: #475569; }
 
   <div class="cn-note">
     <strong>现实意义：</strong>对高度紧张或受过创伤的证人，不能轻信其指认。警方要知道焦虑会损害回忆和辨认，评估证词可否采信、设计列队辨认时都要考虑到这一点。光提醒「嫌疑人可能不在列队里」还不够。
+  </div>
+  <h3 id="s13-recap">One-page recap — fear, faces and a line-up</h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 512" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Arial, sans-serif" role="img" aria-label="Recap grid: the aim and catastrophe model, the two-part field design, what anxiety did to identification, recall and sex differences, and how to judge the study">
+      <rect x="16" y="8" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">THE QUESTION</text>
+      <text x="176" y="46" text-anchor="middle" font-size="9.5" fill="#64748b">aim and catastrophe model</text>
+      <text x="32" y="66" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="32" y="80" font-size="10" fill="#334155">Aim: does high stress weaken recall</text>
+      <text x="32" y="93" font-size="10" fill="#334155">and identification? Visitors to the</text>
+      <text x="32" y="106" font-size="10" fill="#334155">London Dungeon meet a scary person.</text>
+      <text x="32" y="122" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="32" y="136" font-size="10" fill="#334155">It tests the catastrophe model: past</text>
+      <text x="32" y="149" font-size="10" fill="#334155">a point, high arousal breaks memory.</text>
+      <text x="32" y="162" font-size="10" fill="#334155">Witness not told the memory would be tested.</text>
+      <text x="32" y="179" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="32" y="193" font-size="10" fill="#334155">The model is tested, not assumed: groups</text>
+      <text x="32" y="206" font-size="10" fill="#334155">come from scores, no random assignment.</text>
+      <text x="32" y="222" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="32" y="237" font-size="10" font-style="italic" fill="#475569">the seven minutes in the maze</text>
+      <rect x="344" y="8" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="504" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">THE DESIGN</text>
+      <text x="504" y="46" text-anchor="middle" font-size="9.5" fill="#64748b">field experiment, two parts</text>
+      <text x="360" y="66" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="360" y="80" font-size="10" fill="#334155">Pretest: heart rate 74.7 to 86.9 bpm</text>
+      <text x="360" y="93" font-size="10" fill="#334155">in 18 office workers; state anxiety 43.2</text>
+      <text x="360" y="106" font-size="10" fill="#334155">then 56 visitors, seven minutes each.</text>
+      <text x="360" y="122" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="360" y="136" font-size="10" fill="#334155">State and trait anxiety; free and cued</text>
+      <text x="360" y="149" font-size="10" fill="#334155">recall; nine-person photo line-up with</text>
+      <text x="360" y="162" font-size="10" fill="#334155">the actor's photo in a random position.</text>
+      <text x="360" y="179" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="360" y="193" font-size="10" fill="#334155">Self-selected visitors; a staged scare;</text>
+      <text x="360" y="206" font-size="10" fill="#334155">no random assignment to stress.</text>
+      <text x="360" y="222" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="360" y="237" font-size="10" font-style="italic" fill="#475569">the visitor who walked the maze</text>
+      <rect x="16" y="262" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">WHAT CAME OUT</text>
+      <text x="176" y="300" text-anchor="middle" font-size="9.5" fill="#64748b">anxiety, recall, sex, conclusion</text>
+      <text x="32" y="320" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="32" y="334" font-size="10" fill="#334155">High state anxiety: 17% identified (5 of</text>
+      <text x="32" y="347" font-size="10" fill="#334155">28); low: 75% (21 of 28). High group:</text>
+      <text x="32" y="360" font-size="10" fill="#334155">15 wrong, 8 said they could not say.</text>
+      <text x="32" y="376" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="32" y="390" font-size="10" fill="#334155">Lower anxiety recalled more right details;</text>
+      <text x="32" y="403" font-size="10" fill="#334155">correct pickers were more confident;</text>
+      <text x="32" y="416" font-size="10" fill="#334155">men 19 correct against women 7.</text>
+      <text x="32" y="433" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="32" y="447" font-size="10" fill="#334155">29 men and 27 women: small groups, and</text>
+      <text x="32" y="460" font-size="10" fill="#334155">anxiety was measured, not manipulated.</text>
+      <text x="32" y="476" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="32" y="491" font-size="10" font-style="italic" fill="#475569">the line-up you were asked to judge</text>
+      <rect x="344" y="262" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="504" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">JUDGING IT</text>
+      <text x="504" y="300" text-anchor="middle" font-size="9.5" fill="#64748b">field realism vs caution</text>
+      <text x="360" y="320" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="360" y="334" font-size="10" fill="#334155">Strengths: field experiment, real fear,</text>
+      <text x="360" y="347" font-size="10" fill="#334155">unaware witnesses, same actor and route,</text>
+      <text x="360" y="360" font-size="10" fill="#334155">validated scales, trait-anxiety baseline.</text>
+      <text x="360" y="376" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="360" y="390" font-size="10" fill="#334155">Weaknesses: self-selected visitors, staged</text>
+      <text x="360" y="403" font-size="10" fill="#334155">scare, no random assignment, heart rate</text>
+      <text x="360" y="416" font-size="10" fill="#334155">only in the pretest of 18 staff.</text>
+      <text x="360" y="433" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="360" y="447" font-size="10" fill="#334155">56 visitors at one attraction; findings</text>
+      <text x="360" y="460" font-size="10" fill="#334155">may not transfer to witnesses of crime.</text>
+      <text x="360" y="476" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="360" y="491" font-size="10" font-style="italic" fill="#475569">how far the maze speaks for a courtroom</text>
+    </svg>
+    <div class="figure-caption">Recap: the question, the design, the findings and the judgement in one grid. Use this as the one-page check before the exam.</div>
+  </div>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the seven minutes in the dark</h4>
+    <p class="small">The visitor in the opening scene never knew the face would be tested. <strong>Valentine and Mesout (2009)</strong> turned the London Dungeon's <strong>Horror Labyrinth</strong> into a field experiment: a first pretest on <strong>18 employees</strong> of a London department store showed heart rate rising from <strong>74.7 to 86.9 bpm</strong> and a state anxiety score of 43.2 that tracked it, validating the <strong>State Anxiety Inventory</strong>; then <strong>56 visitors</strong> walked the maze in groups of about 30, were blocked by the same <strong>'scary person'</strong>, and afterwards gave state and trait anxiety, free and cued recall of the actor, and a <strong>nine-person photo line-up</strong> with confidence rated from 0 to 100 per cent. The result was stark: <strong>17%</strong> of the high-anxiety group identified him (5 accurate), against <strong>75%</strong> of the low-anxiety group (21 accurate), and 15 of the high-anxiety group picked the wrong face. Lower anxiety also went with recalling more, women reported more state anxiety (52.8 against 45.3), men identified more (19 against 7), and the failure to describe and identify supports the <strong>catastrophe model</strong> — memory breaks down past a point of arousal. The support is the realism: a field setting, unaware witnesses, one actor on one route, and scales validated in advance. The doubt is what came with it: self-selected visitors who chose a scary place, a scare staged by an actor rather than a crime, anxiety measured rather than manipulated, and heart rate checked only in the pretest. The message for police and courts is that the emotional state of the witness belongs in the evidence: the reminder that the person 'may not be in the line-up' was not enough to stop high-anxiety witnesses picking the wrong face.</p>
+    <p class="small"><strong>Reflect:</strong> if you were advising police, where would the anxiety of the witness change what they do: when the witness is first interviewed, when the line-up is built, or when a court decides whether to believe the identification? Pick one and say what you would change.</p>
   </div>
 </section>
 
@@ -827,6 +1170,11 @@ body.dark .f-base { background: transparent; color: #475569; }
   };
 
   var secWhy = {
+    s0: [
+      ['翻回表 12.5：高焦虑组有 15 人指错，只有 8 人说认不出；低焦虑组是 6 人对 1 人。他们敢指，只是指错了。',
+       '表 12.5 里高焦虑组 15 人指错、5 人认对；低焦虑组 21 人认对。紧张没有让人闭嘴，它让人指错。',
+       '差得很远：高焦虑组 17% 认对，低焦虑组 75%。认对的人还更自信，所以自信也救不了准确率。']
+    ],
     s1: [
       ['The study found the opposite: fear did not sharpen memory, it broke it down.',
        'High stress reduced identification accuracy, which is the study\'s core finding — fear made witnesses worse, not better.',
@@ -909,6 +1257,147 @@ body.dark .f-base { background: transparent; color: #475569; }
     }
   };
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+
+/* ===== TF-KIT: progressive reveal for the Socratic 追问 layer ===== */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+
 </script>
 </body>
 </html>
