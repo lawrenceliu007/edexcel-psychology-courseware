@@ -211,6 +211,128 @@ body.dark .f-base { background: transparent; color: #475569; }
   .nav-controls { margin-left: auto; }
   .section table { display: block; overflow-x: auto; }
 }
+/* ===== 6.2.3 mobile: 表格横滚 ===== */
+@media(max-width:600px){
+  .ev-table td, .ev-table th { min-width: 118px; }
+  .section table:not(.ev-table) td, .section table:not(.ev-table) th { min-width: 92px; }
+  .page-layout > main, .section { min-width: 0; }
+}
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
+/* ev-table 抵掉全站斑马纹 */
+.ev-table tr:nth-child(even) { background: transparent; }
+body.dark .ev-table tr:nth-child(even) { background: transparent; }
+
+/* ===== TF-KIT: s0 Start Here 夹层式 + Socratic 追问 ===== */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+/* SVG 概念图固定用浅底：深色模式下保持可读 */
+.figure svg { background: #fff; border-radius: 10px; }
+body.dark .figure svg { background: #f8fafc; }
+body.dark .green-box h4 { color: #86efac; }
+body.dark .figure-caption { color: #94a3b8; }
+
 </style>
 </head>
 <body>
@@ -241,6 +363,7 @@ body.dark .f-base { background: transparent; color: #475569; }
       </div>
       <div class="sb-legend">数字 = 7 套 Paper 3 真题（2022.06–2026.06）里考过该节的套数</div>
       <ul class="sb-list">
+    <li class="sb-item"><a href="#s0"><span class="sb-t">Start Here: The News in the Jury Room</span><span class="sb-freq f-base">0/7</span></a></li>
         <li class="sb-group-label"><span class="sb-t">The idea</span><span class="sb-freq f-mid">2/7</span></li>
         <li class="sb-item"><a href="#s1"><span class="sb-t">1. Getting Started</span><span class="sb-freq f-base">0/7</span></a></li>
         <li class="sb-item"><a href="#s2"><span class="sb-t">2. Pre-trial Publicity</span><span class="sb-freq f-mid">2/7</span></a></li>
@@ -289,6 +412,90 @@ body.dark .f-base { background: transparent; color: #475569; }
     <li><strong>Apply the study</strong> to the question of how real courts should handle media coverage.</li>
   </ul>
 </div>
+
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: The News in the Jury Room</h2>
+  <div class="sc-item"><span class="sc-tag">背景</span>一起真实的谋杀案开庭前，当地报纸连着登了九篇文章：丈夫脾气不好，妻子的遗体倒在卧室门口，她不会用枪也不喜欢枪。几周后案子开庭，被告说妻子是自己意外走火的。</div>
+  <div class="sc-item"><span class="sc-tag">角色</span>你是实验里的大学生陪审员：先读这些报道（或者读另一桩无关的挪用公款案），几天后坐下来看这段庭审的录像，再填一张定罪表。</div>
+  <div class="sc-item"><span class="sc-tag">任务</span>判完还要做一份「这条信息你是在哪儿看到的」问卷，选项是「新闻里」「法庭上」「两边都有」「都没有」。写清三件事：读报的人为什么更容易判有罪；他们错在哪里；一起商议能不能把这个错挑出来。</div>
+  <div class="sc-item"><span class="sc-tag">目标</span>读完这一页，你要能说出两阶段怎么设计、两个结果各是多少、那条把报道连到判决的链条，还有最有力的一条支持和最致命的一条批评。先猜：被要求「只用庭上证据、别管之前读过的」之后，读过负面报道的人会怎样？</div>
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>被要求「只用庭上证据、别管之前读过的」之后，读过负面报道的人会怎样？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">他们会照做，把读过的忘掉，只看录像里的证据</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">他们照样判得更重，还把报纸细节当成庭上听来的</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">提醒让他们更谨慎，反而判得更轻</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：两组人看的是同一段录像，为什么一组更想判有罪？中间那座桥是什么？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">
+        <p class="hint-label">提示</p>
+        <p>看它还量了什么。除了判决，它还做了一份来源监控测试：把只出现在报纸里的事实、只出现在庭审里的事实混在一起，让你指出每一条来自哪边，还给每个答案记了信心。于是它能测出一条链：审前报道 → 来源监控错误（把报纸内容记成庭审证据）→ 更高的罪责评分；这条链还连着「被告看起来更不可信」。所以被改写的是记忆的出处：他们分不清哪条来自报纸、哪条来自法庭。定罪率只是这条链的最后一站。</p>
+      </div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：大家一起讨论不是能互相纠错吗？为什么它有帮助，却又洗不掉报道的影响？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">
+        <p class="hint-label">提示</p>
+        <p>分工不同。商议组确实更准：他们比单独作答的人少犯来源监控错误，像能抓住别人记漏的地方；可他们对自己答对的、答错的都更自信。而看过报道的人把报纸事实说成庭审事实时，恰恰非常笃定。再算上小组只有 4 到 6 人、只有 30 分钟，异议更难被听见。研究里商议也没有显著改变定罪与否，只是让后来的判断偏松。所以 8 分题这样落笔：商议提高记忆的准确性，却挡不住审前报道留下的错记。</p>
+      </div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看审前报道和陪审团之间的两条污染路径，再看两阶段怎么设计、四组数字各是多少，最后看那条记忆链条，以及它最有力的支持和最致命的批评。</p>
+  </div>
+<h3 id="s0-map">The whole page in one picture</h3>
+<div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of Ruva, McEvoy and Bryant 2007: whether pre-trial publicity biases verdicts and source memory, tested on 558 students who read nine news articles about a real murder case then watched the trial; exposed groups convicted more and made more source monitoring errors, groups were more accurate but more confident, and the case is a real trial with an artificial jury">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">RUVA, MCEVOY AND BRYANT (2007) ON ONE PAGE · news, memory, verdict</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · THE QUESTION</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Can a juror sort news from trial?</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="90.5" font-size="8.7" fill="#0f172a" font-weight="700">Three predictions</text>
+    <text x="26" y="103.9" font-size="8.2" fill="#334155">Exposed: more guilty, longer sentence</text>
+    <text x="26" y="116.3" font-size="8.2" fill="#334155">Exposed: news facts taken as trial facts</text>
+    <text x="26" y="128.7" font-size="8.2" fill="#334155">Groups: harsher and more confident</text>
+    <text x="26" y="141.1" font-size="8.2" fill="#334155">Non-exposed: least likely to convict</text>
+    <text x="26" y="159.9" font-size="8.7" fill="#0f172a" font-weight="700">The sample and the case</text>
+    <text x="26" y="173.3" font-size="8.2" fill="#334155">558 students in Florida, mostly white</text>
+    <text x="26" y="185.7" font-size="8.2" fill="#334155">Real murder trial: NJ v Bias, on video</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · WHAT THEY FOUND</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">News leaked into the verdict</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="90.5" font-size="8.7" fill="#0f172a" font-weight="700">Guilty verdicts</text>
+    <text x="246" y="103.9" font-size="8.2" fill="#334155">Groups: exposed 73%, non-exposed 41%</text>
+    <text x="246" y="116.3" font-size="8.2" fill="#334155">Solo: exposed 65%, non-exposed 37%</text>
+    <text x="246" y="128.7" font-size="8.2" fill="#334155">Higher guilt ratings, longer sentences</text>
+    <text x="246" y="147.5" font-size="8.7" fill="#0f172a" font-weight="700">Source monitoring</text>
+    <text x="246" y="160.9" font-size="8.2" fill="#334155">Exposed: news facts read as trial facts</text>
+    <text x="246" y="173.3" font-size="8.2" fill="#334155">Non-exposed sorted trial items better</text>
+    <text x="246" y="185.7" font-size="8.2" fill="#334155">Groups: more accurate, more confident</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · JUDGING IT</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Real trial, artificial jury</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="90.5" font-size="8.7" fill="#0f172a" font-weight="700">Strengths</text>
+    <text x="466" y="103.9" font-size="8.2" fill="#334155">Real trial on video: ecological validity</text>
+    <text x="466" y="116.3" font-size="8.2" fill="#334155">Same articles, same trial: replicable</text>
+    <text x="466" y="128.7" font-size="8.2" fill="#334155">Objective verdict, 1-7 guilt, sentence</text>
+    <text x="466" y="141.1" font-size="8.2" fill="#334155">Memory test shows the mechanism</text>
+    <text x="466" y="159.9" font-size="8.7" fill="#0f172a" font-weight="700">Weaknesses</text>
+    <text x="466" y="173.3" font-size="8.2" fill="#334155">30 minutes; jurors in groups of 4-6</text>
+    <text x="466" y="185.7" font-size="8.2" fill="#334155">No summons, selection or oath; students</text>
+    <text x="466" y="198.1" font-size="8.2" fill="#334155">May understate weeks of media; deceived</text>
+    <text x="466" y="210.5" font-size="8.2" fill="#334155">Case facts could explain the errors</text>
+  </svg>
+  <div class="figure-caption">Overview — read the three panels in order: the question and its predictions (A), what the publicity did to verdicts and memory (B), and what the design buys and costs (C).</div>
+</div>
+</section>
 
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
@@ -404,10 +611,10 @@ body.dark .f-base { background: transparent; color: #475569; }
     <div class="xp-result" id="res-s4"></div>
   </div>
 
-  <p>They made three clear predictions. First, jurors who read the <strong>negative</strong> pre-trial publicity would <strong>return guilty verdicts more often</strong>. Second, those same jurors would <strong>misattribute</strong> facts from the news to the trial. Third, jurors who <strong>deliberated together</strong> would give more guilty verdicts and longer sentences than those who decided alone — with the jurors who saw no damaging news being the least likely to convict.</p>
+  <p>They made three clear predictions. First, jurors who read the <strong>negative</strong> pre-trial publicity would <strong>return guilty verdicts more often</strong>. Second, those same jurors would <strong>misattribute</strong> facts from the news to the trial. Third, jurors who <strong>deliberated together</strong> would give more guilty verdicts and longer sentences than those who decided alone — with the jurors who saw no damaging news being the least likely to convict. They also predicted that collaborating jurors would be <strong>more confident</strong> in their recall of facts from the pre-trial publicity and the trial.</p>
 
   <div class="cn-note">
-    <strong>三个预测：</strong>① 读了负面新闻的人更容易判有罪；② 他们会把新闻里的信息错记成法庭证据；③ 一起商议的陪审团比单独决定的更严厉，没读负面新闻的人最宽松。
+    <strong>四个预测：</strong>① 读了负面新闻的人更容易判有罪；② 他们会把新闻里的信息错记成法庭证据；③ 一起商议的陪审团比单独决定的更严厉，没读负面新闻的人最宽松；④ 一起商议的人对自己回忆的事实更有信心。
   </div>
 </section>
 
@@ -435,9 +642,9 @@ body.dark .f-base { background: transparent; color: #475569; }
     <tr><td>Nominal, not exposed</td><td>Unrelated crime article</td><td>Alone</td><td>142</td></tr>
   </table>
 
-  <p>In <strong>Phase One</strong>, they were told a <strong>cover story</strong>: that the study was about how stable people's emotional reactions are to different sources of information. This hid the real purpose, so they would not guess it was about jury decision-making.</p>
+  <p>In <strong>Phase One</strong>, they were told a <strong>cover story</strong>: that the study was about how stable people's emotional reactions are to different sources of information. This hid the real purpose, so they would not guess it was about jury decision-making. Each session held <strong>16 or fewer</strong> participants, all in the same exposure condition.</p>
 
-  <p>Everyone received a personality test and a short questionnaire, then a packet of articles. The <strong>exposed</strong> group read <strong>nine</strong> edited news stories about a real murder case — <strong>NJ v Bias</strong> — from the <em>Morning Call</em> online newspaper. The <strong>not-exposed</strong> group read unrelated crime articles of about the same length: a case of a woman accused of embezzling child-support funds. After reading, they had <strong>15 minutes</strong> to write down everything they could recall and note their emotional response.</p>
+  <p>Everyone received a personality test and a short questionnaire, then a packet of articles. The <strong>exposed</strong> group read <strong>nine</strong> edited news stories about a real murder case — <strong>NJ v Bias</strong> — from the <em>Morning Call</em> online newspaper. The <strong>not-exposed</strong> group read unrelated crime articles of about the same length (ten pages of text in total): a case of a woman accused of embezzling child-support funds. After reading, they had <strong>15 minutes</strong> to write down everything they could recall and note their emotional response.</p>
 
   <div class="cn-note">
     <strong>第一阶段一句话：</strong>用「研究情绪反应」的假封面掩盖真实目的。暴露组读 9 篇 NJ v Bias 谋杀案的负面报道，未暴露组读等长的无关新闻（挪用抚养费案），读后 15 分钟回忆。
@@ -454,7 +661,7 @@ body.dark .f-base { background: transparent; color: #475569; }
 
   <p>The <strong>collaborating jurors</strong> then had <strong>30 minutes</strong> to discuss and reach a <strong>unanimous</strong> verdict, with the option of a hung jury. The <strong>nominal jurors</strong>, who decided alone, instead had <strong>15 minutes</strong> to recall the trial and <strong>10 minutes</strong> to say which facts most shaped their decision.</p>
 
-  <p>Finally, everyone took a <strong>source monitoring test</strong>（来源监控测试）— a questionnaire designed to check whether they could correctly say where each fact came from: the news, the trial, both, or neither. They also rated how <strong>credible</strong> the defendant seemed, and answered a debrief about whether they had believed the cover story.</p>
+  <p>After that, everyone took a <strong>source monitoring test</strong>（来源监控测试）— a questionnaire that asked where each fact came from: the news, the trial, both, or neither — and rated how <strong>confident</strong> they were in each answer. They then gave their verdict, guilt rating and sentence <strong>for a final time</strong>, rated how <strong>credible</strong> the defendant seemed, and answered a debrief about whether they had believed the cover story.</p>
 
   <div class="cn-note">
     <strong>第二阶段一句话：</strong>4 到 7 天后看 30 分钟真实审判录像（NJ v Bias），填定罪表（有罪/无罪、1–7 分、30–45 年刑期）。商议组 30 分钟讨论出统一结论，个人组 15 分钟回忆加 10 分钟说理由，最后都做「来源监控测试」看能不能分清信息来自新闻还是法庭。
@@ -542,16 +749,52 @@ body.dark .f-base { background: transparent; color: #475569; }
 <section class="section" id="s9">
   <h2>9. Results — Memory Errors and Credibility</h2>
 
-  <p>The memory test revealed the second key finding. Jurors who read the <strong>negative</strong> publicity made <strong>more source monitoring errors</strong>: they were more likely to claim that a fact which had only appeared in the news had actually come from the trial. The <strong>not-exposed</strong> group correctly labelled more trial items as trial items.</p>
+  <p>The memory test revealed the second key finding. Jurors who read the <strong>negative</strong> publicity made <strong>more source monitoring errors</strong>: they were more likely to recall facts that had only appeared in the articles as coming from the trial, or from both the trial and the articles. The <strong>not-exposed</strong> group identified more trial items as coming from the trial.</p>
 
   <p>There was a bright spot for group decision-making. <strong>Collaborating jurors</strong> were <strong>more accurate</strong> at the source monitoring test than the nominal jurors — they seemed to catch each other's memory mistakes. Yet they were also <strong>more confident</strong>, even when they were wrong.</p>
 
   <p>On credibility, the two groups diverged sharply. Exposed jurors rated the defendant as <strong>less credible (mean 40.83)</strong> than the not-exposed jurors (<strong>mean 49.57</strong>). And collaborating jurors saw him as less credible than nominal jurors.</p>
 
-  <p>Putting it together, the analysis suggested a <strong>chain</strong>: negative pre-trial publicity caused <strong>source monitoring errors</strong>, and those errors in turn raised the <strong>guilt ratings</strong> — a link that ran through the defendant's lower <strong>credibility</strong>.</p>
+  <div class="figure" id="fig-chain">
+    <svg viewBox="0 0 680 206" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chain diagram: negative pre-trial publicity raises source monitoring errors, which raise guilt ratings; the errors are further linked to the defendant being seen as less credible">
+      <text x="340" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">The route the analysis supported: publicity, memory, guilt</text>
+
+      <rect x="14" y="46" width="196" height="78" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+      <text x="112" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Negative pre-trial publicity</text>
+      <text x="112" y="88" text-anchor="middle" font-size="9.5" fill="#7f1d1d">nine edited Morning Call</text>
+      <text x="112" y="102" text-anchor="middle" font-size="9.5" fill="#7f1d1d">articles about NJ v Bias</text>
+
+      <line x1="216" y1="85" x2="250" y2="85" stroke="#64748b" stroke-width="1.8"/>
+      <polygon points="250,79 262,85 250,91" fill="#64748b"/>
+      <text x="239" y="77" text-anchor="middle" font-size="8.5" fill="#64748b">raises</text>
+
+      <rect x="268" y="46" width="196" height="78" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+      <text x="366" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">Source monitoring errors</text>
+      <text x="366" y="88" text-anchor="middle" font-size="9.5" fill="#9a3412">news facts recalled as</text>
+      <text x="366" y="102" text-anchor="middle" font-size="9.5" fill="#9a3412">facts from the trial</text>
+
+      <line x1="470" y1="85" x2="504" y2="85" stroke="#64748b" stroke-width="1.8"/>
+      <polygon points="504,79 516,85 504,91" fill="#64748b"/>
+      <text x="493" y="77" text-anchor="middle" font-size="8.5" fill="#64748b">raises</text>
+
+      <rect x="522" y="46" width="144" height="78" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+      <text x="594" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Higher guilt ratings</text>
+      <text x="594" y="88" text-anchor="middle" font-size="9.5" fill="#475569">longer sentences</text>
+      <text x="594" y="102" text-anchor="middle" font-size="9.5" fill="#475569">73% vs 41% guilty</text>
+
+      <line x1="366" y1="124" x2="366" y2="150" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <text x="376" y="141" font-size="8.5" fill="#64748b">further linked</text>
+
+      <rect x="268" y="150" width="196" height="44" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 3"/>
+      <text x="366" y="169" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Defendant seen as less credible</text>
+      <text x="366" y="184" text-anchor="middle" font-size="9" fill="#475569">40.83 vs 49.57 (exposed vs not)</text>
+    </svg>
+    <div class="figure-caption">Figure 2 — The chain the analysis supported: the effect of publicity on guilt ratings was mediated by source monitoring errors, and this was further linked to the defendant being seen as less credible.</div>
+  </div>
+  <p>Putting it together, the analysis suggested a <strong>chain</strong>: the effect of negative pre-trial publicity on <strong>guilt ratings</strong> was <strong>mediated by source monitoring errors</strong>, and this was further linked to the defendant's perceived <strong>credibility</strong>.</p>
 
   <div class="cn-note">
-    <strong>第二个发现：</strong>读负面新闻的人更容易犯「来源监控错误」，把新闻细节错记成法庭证据；而一起商议的人更能揪出彼此的记忆错误，但更自信（哪怕错了）。被告可信度上，暴露组打得更低（40.83 vs 49.57）。链条是：负面报道 → 来源记忆出错 → 觉得被告更不可信 → 更想判有罪。
+    <strong>第二个发现：</strong>读负面新闻的人更容易犯「来源监控错误」，把新闻细节错记成法庭证据；而一起商议的人更能揪出彼此的记忆错误，但更自信（哪怕错了）。被告可信度上，暴露组打得更低（40.83 vs 49.57）。链条是：负面报道 → 来源记忆出错 → 罪责评分更高；这条链还连着「被告看起来更不可信」。
   </div>
 </section>
 
@@ -566,7 +809,7 @@ body.dark .f-base { background: transparent; color: #475569; }
   <p>And the collaboration finding carries a real message: juries that talk together are <strong>better at catching memory errors</strong> than lone jurors. But the damage from the news was not erased — exposed jurors still <strong>misattributed</strong> news details to the trial, and did so <strong>confidently</strong>. Media coverage, in short, can rewrite a juror's memory of the trial, because it is mistaken for evidence heard in court.</p>
 
   <div class="green-box">
-    <h4>Close the loop</h4>
+    <h4>Back to the opening scene</h4>
     <p>Back to the opening scene: the juror who read about the defendant's temper could not simply switch that off. The study shows that pre-trial news leaks into memory, gets mistaken for courtroom evidence, and nudges the verdict towards guilty. The judge's instruction to ignore it, by itself, is not enough.</p>
   </div>
 
@@ -599,6 +842,10 @@ body.dark .f-base { background: transparent; color: #475569; }
       <h4>Objective measures</h4>
       <p>The dependent measures — a guilty/not-guilty verdict, a 1-to-7 guilt rating, and a sentence length — <strong>leave no room for opinion</strong>, so the data can be treated as <strong>scientific</strong>（客观科学）.</p>
     </div>
+    <div class="compare-card green">
+      <h4>Tested the mechanism</h4>
+      <p>The study did not stop at verdicts. The <strong>source monitoring test</strong>, with a <strong>confidence rating</strong> for every answer, plus the credibility ratings, let the researchers test the <strong>route</strong> by which publicity works — its effect on guilt ratings was <strong>mediated by source monitoring errors</strong>.</p>
+    </div>
   </div>
 </section>
 
@@ -628,13 +875,62 @@ body.dark .f-base { background: transparent; color: #475569; }
     </div>
     <div class="compare-card red">
       <h4>Deception</h4>
-      <p>The <strong>cover story</strong> hid the real aim. It was necessary — and most participants believed it — but it still means the researchers <strong>deceived</strong> the participants about what the study was for.</p>
+      <p>The <strong>cover story</strong> hid the real aim: 83 per cent of the exposed group and 85 per cent of the non-exposed group believed it, though 35 per cent of exposed jurors (against 18 per cent of non-exposed) suspected the jury focus. Those who were suspicious did not answer differently, but participants were still <strong>deceived</strong> about what the study was for.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>Small groups, less dissent</h4>
+      <p>The collaborating jurors sat in groups of <strong>four to six</strong>, not twelve. In a smaller group a dissenting juror has <strong>less support</strong>, so biased views can go unchallenged — which may be why collaborating jurors saw the defendant more negatively. Yet collaboration had <strong>no significant effect on guilty verdicts</strong>, which raises the question whether a 12-person jury is needed at all, given its cost, inconvenience and the risk of <strong>social loafing</strong>.</p>
+    </div>
+    <div class="compare-card red">
+      <h4>Case facts, not just a negative tone</h4>
+      <p>The exposed articles were about <strong>this very case</strong> — Daniel Bias's temper, where his wife's body was found, that she disliked guns — while the non-exposed group read about an <strong>unrelated</strong> embezzlement case. So exposed jurors had far more case-specific detail available to misplace. Their extra errors may reflect <strong>what they had read about</strong>, not only that it was negative.</p>
     </div>
   </div>
 
   <div class="cn-note">
-    <strong>四条批评的落点：</strong>① 商议只有 30 分钟、小组只有 4 到 6 人，不是真实 12 人陪审团，也没走传唤、宣誓这些程序；② 真实陪审员被新闻轰炸几周甚至几个月，研究可能低估了报道的影响；③ 样本是佛罗里达大学白人学生，代表性差；④ 用假封面欺骗了被试。
+    <strong>六条批评的落点：</strong>① 商议只有 30 分钟，小组只有 4 到 6 人，不是真实 12 人陪审团，也没走传唤、遴选和宣誓这些程序；② 小组小，异议更难被听见，偏见的意见没人挑战，这也能解释为什么商议组对被告印象更差；不过商议并没有显著改变定罪；③ 真实陪审员被新闻轰炸几周甚至几个月，研究可能低估了报道的影响；④ 样本是佛罗里达大学的学生，多数是白人，代表性差；⑤ 用假封面欺骗了被试；⑥ 那九篇文章写的正是这起案子的细节，错记也可能只是「更熟」，不一定是「更负面」。
   </div>
+  <h3 id="s12-ev">📌 Evidence at a glance — the numbers, and what each one proves</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Rows 1 to 4 are design rows; rows 5 to 9 are findings; row 10 is an evaluation direction.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Ruva, McEvoy and Bryant (2007)</strong> — the question</td><td>Can jurors tell pre-trial publicity apart from the evidence given in court? And does deliberating as a group change the verdict and the memory of the trial?</td><td>Two questions: source memory, and collaboration</td><td>Both predictions point one way: publicity in, verdict shifts</td></tr>
+<tr><td><strong>The design</strong> — two phases, days apart</td><td>Phase One: read articles. Phase Two, four to seven days later: watch a 30-minute video of the real NJ v Bias murder trial. 276 exposed (split into 138 collaborative and 138 nominal); 140 nominal exposed; 142 nominal non-exposed.</td><td>A real case, and a real gap between news and trial</td><td>Everyone knew the verdict would not convict anyone</td></tr>
+<tr><td><strong>The publicity</strong></td><td>Nine edited <em>Morning Call</em> articles about the NJ v Bias murder investigation, ten pages of text in total, matched in length to unrelated crime articles about a woman accused of embezzling child support.</td><td>Exposure to prejudicial coverage, controlled for length</td><td>The exposed articles were about this case, so they held case-specific facts</td></tr>
+<tr><td><strong>The trial and the measures</strong></td><td>Verdict (guilty / not guilty), guilt rating 1-7, sentence 30-45 years; a source monitoring test with confidence for each answer; credibility ratings; a debrief on the cover story.</td><td>A verdict measure plus the memory route behind it</td><td>All were self-reports or paper judgements, with no real consequences</td></tr>
+<tr><td><strong>Results — verdicts</strong></td><td>Collaborative: 73% guilty when exposed, 41% when not. Nominal: 65% when exposed, 37% when not. Exposure also raised guilt ratings and the sentence they gave.</td><td>Negative pre-trial publicity biased the verdict</td><td>A result in one sample: the non-exposed groups still convicted at 41% and 37%</td></tr>
+<tr><td><strong>Results — the three time points</strong></td><td>The exposure gap held after deliberation and after the source monitoring test; in the collaborative condition guilty verdicts fell from before deliberation to after the source monitoring test.</td><td>Bias persisted; deliberation shifted jurors towards leniency</td><td>These are means on the 1-7 and 30-45 scales, not counts of verdicts</td></tr>
+<tr><td><strong>Results — source monitoring</strong></td><td>Exposed jurors recalled facts seen only in the articles as having come from the trial, or from both the trial and the articles; the non-exposed group identified more trial items as coming from the trial.</td><td>Source monitoring errors: the memory route</td><td>The exposed articles were about this case, so there was more case detail to misplace</td></tr>
+<tr><td><strong>Results — collaboration</strong></td><td>Collaborating jurors were more accurate than nominal jurors on source monitoring, and more confident in both accurate and inaccurate answers for trial items.</td><td>Groups catch each other's memory errors, but are overconfident</td><td>Collaboration had no significant effect on guilty verdicts</td></tr>
+<tr><td><strong>Results — credibility and the chain</strong></td><td>Exposed jurors rated the defendant less credible (40.83 vs 49.57), and collaborating jurors rated him less credible than nominal jurors. The effect of publicity on guilt ratings was mediated by source monitoring errors, further linked to credibility.</td><td>The route: publicity → source error → guilt</td><td>A statistical mediation pattern, not a cause observed directly</td></tr>
+<tr><td><strong>Evaluation direction</strong> — reality vs control</td><td>A real trial gives ecological validity; 30 minutes and groups of four to six, students in Florida, deception, and weeks of real media pulling the other way.</td><td>Limits ecological validity and generalisability</td><td>Realism was bought with control and representativeness</td></tr>
+</table>
+
+<div class="drag-quiz">
+  <p class="dq-head">🗂 Sort it: which claim does each line belong to?</p>
+  <p class="dq-sub">Each card is a result or a design point from the study. Drop it into the right bucket. The reason appears once a card lands in the right zone.</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="verdict" data-why="Verdict finding: 73 per cent against 41 per cent in the collaborative condition.">Collaborative jurors exposed to the negative publicity gave 73% guilty verdicts, against 41% for the non-exposed.</div>
+    <div class="dq-card" data-answer="verdict" data-why="Verdict finding: the same exposure gap when jurors decided alone, 65 per cent against 37 per cent.">Nominal jurors exposed to the negative publicity gave 65% guilty verdicts, against 37%.</div>
+    <div class="dq-card" data-answer="verdict" data-why="Verdict finding: exposure shifted all three guilt measures, not the verdict alone.">Exposed jurors also gave higher guilt ratings and longer sentences.</div>
+    <div class="dq-card" data-answer="mem" data-why="Source monitoring error: news material read as evidence presented in court.">Exposed jurors recalled facts seen only in the news articles as trial facts.</div>
+    <div class="dq-card" data-answer="mem" data-why="Source memory: the control group made fewer source errors.">Non-exposed jurors identified more trial items as coming from the trial.</div>
+    <div class="dq-card" data-answer="mem" data-why="Credibility: the same route, with the defendant seen as less believable.">Exposed jurors rated the defendant as less credible, 40.83 against 49.57.</div>
+    <div class="dq-card" data-answer="collab" data-why="Collaboration: talking together caught each other's memory errors.">Jurors who deliberated were more accurate on the source monitoring test than jurors who decided alone.</div>
+    <div class="dq-card" data-answer="collab" data-why="Collaboration: more accurate, yet confident in both right and wrong answers.">Collaborating jurors were more confident, even when their source judgements were wrong.</div>
+    <div class="dq-card" data-answer="design" data-why="Design: length matched, so the amount of reading is not the difference.">Nine Morning Call articles about the case, matched in length to unrelated crime articles.</div>
+    <div class="dq-card" data-answer="design" data-why="Design limit: not a 12-person jury, and far less time than real deliberation allows.">Only 30 minutes to deliberate, in groups of four to six.</div>
+    <div class="dq-card" data-answer="design" data-why="Design limit: a narrow sample, not a representative jury.">Students in Florida, mostly white, took part for course credit.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="verdict"><h5>Verdict finding</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="mem"><h5>Memory & credibility</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="collab"><h5>Collaboration</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="design"><h5>Design point</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
 </section>
 
 <!-- ============ 13 ============ -->
@@ -664,6 +960,82 @@ body.dark .f-base { background: transparent; color: #475569; }
 
   <div class="cn-note">
     <strong>现实意义：</strong>既然审前报道确实会带偏陪审团，光喊「别理会新闻」没用。对于媒体关注度高的案件，应该考虑<strong>换地点审理</strong>或改用<strong>法官单独审</strong>，减少被告被不公平审判的风险。
+  </div>
+  <h3 id="s11-recap">One-page recap — news in, memory mixed, verdict heavier</h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 512" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Arial, sans-serif" role="img" aria-label="Recap grid: the aim and three predictions, the two-phase design, what exposure did to verdicts and source memory, and how to judge the study">
+      <rect x="16" y="8" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">THE QUESTION</text>
+      <text x="176" y="46" text-anchor="middle" font-size="9.5" fill="#64748b">aim and three predictions</text>
+      <text x="32" y="66" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="32" y="80" font-size="10" fill="#334155">Aim: can jurors tell publicity from</text>
+      <text x="32" y="93" font-size="10" fill="#334155">trial evidence, and does deliberating</text>
+      <text x="32" y="106" font-size="10" fill="#334155">change the verdict?</text>
+      <text x="32" y="122" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="32" y="136" font-size="10" fill="#334155">Exposed jurors should convict more and</text>
+      <text x="32" y="149" font-size="10" fill="#334155">take news facts as trial facts; groups</text>
+      <text x="32" y="162" font-size="10" fill="#334155">harsher than solo; non-exposed least.</text>
+      <text x="32" y="179" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="32" y="193" font-size="10" fill="#334155">Prediction 3 only half held: teamwork did</text>
+      <text x="32" y="206" font-size="10" fill="#334155">not significantly change guilty verdicts.</text>
+      <text x="32" y="222" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="32" y="237" font-size="10" font-style="italic" fill="#475569">the juror who read about the trial</text>
+      <rect x="344" y="8" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="504" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">THE DESIGN</text>
+      <text x="504" y="46" text-anchor="middle" font-size="9.5" fill="#64748b">two phases, days apart</text>
+      <text x="360" y="66" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="360" y="80" font-size="10" fill="#334155">Phase one: nine news articles or</text>
+      <text x="360" y="93" font-size="10" fill="#334155">unrelated crime articles. Phase two,</text>
+      <text x="360" y="106" font-size="10" fill="#334155">days later: a 30-minute trial video.</text>
+      <text x="360" y="122" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="360" y="136" font-size="10" fill="#334155">Real NJ v Bias murder trial; verdict,</text>
+      <text x="360" y="149" font-size="10" fill="#334155">1-7 guilt, 30-45 year sentence, source</text>
+      <text x="360" y="162" font-size="10" fill="#334155">test, confidence and credibility ratings.</text>
+      <text x="360" y="179" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="360" y="193" font-size="10" fill="#334155">Students in Florida, mostly white; the</text>
+      <text x="360" y="206" font-size="10" fill="#334155">verdict could not send anyone to prison.</text>
+      <text x="360" y="222" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="360" y="237" font-size="10" font-style="italic" fill="#475569">the articles you read last week</text>
+      <rect x="16" y="262" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">WHAT CAME OUT</text>
+      <text x="176" y="300" text-anchor="middle" font-size="9.5" fill="#64748b">exposure raised guilt, blurred sources</text>
+      <text x="32" y="320" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="32" y="334" font-size="10" fill="#334155">Exposed groups convicted far more: 73%</text>
+      <text x="32" y="347" font-size="10" fill="#334155">vs 41% (groups), 65% vs 37% (solo),</text>
+      <text x="32" y="360" font-size="10" fill="#334155">with higher guilt ratings and sentences.</text>
+      <text x="32" y="376" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="32" y="390" font-size="10" fill="#334155">Exposed jurors read news facts as trial</text>
+      <text x="32" y="403" font-size="10" fill="#334155">facts; exposed rated the defendant less</text>
+      <text x="32" y="416" font-size="10" fill="#334155">credible, 40.83 against 49.57.</text>
+      <text x="32" y="433" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="32" y="447" font-size="10" fill="#334155">Groups sorted sources better but were</text>
+      <text x="32" y="460" font-size="10" fill="#334155">overconfident; articles held case facts.</text>
+      <text x="32" y="476" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="32" y="491" font-size="10" font-style="italic" fill="#475569">the verdict you were asked to explain</text>
+      <rect x="344" y="262" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="504" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">JUDGING IT</text>
+      <text x="504" y="300" text-anchor="middle" font-size="9.5" fill="#64748b">ecological validity vs control</text>
+      <text x="360" y="320" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="360" y="334" font-size="10" fill="#334155">Strengths: a real trial on video, one set</text>
+      <text x="360" y="347" font-size="10" fill="#334155">of articles, the same trial for all, and a</text>
+      <text x="360" y="360" font-size="10" fill="#334155">memory test that shows the route.</text>
+      <text x="360" y="376" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="360" y="390" font-size="10" fill="#334155">Verdict, 1-7 guilt and sentence give</text>
+      <text x="360" y="403" font-size="10" fill="#334155">objective scores; source monitoring errors</text>
+      <text x="360" y="416" font-size="10" fill="#334155">mediated the effect on guilt ratings.</text>
+      <text x="360" y="433" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="360" y="447" font-size="10" fill="#334155">30 minutes, 4-6 jurors, no summons or</text>
+      <text x="360" y="460" font-size="10" fill="#334155">oath; case facts may explain the errors.</text>
+      <text x="360" y="476" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="360" y="491" font-size="10" font-style="italic" fill="#475569">how far one study can speak for juries</text>
+    </svg>
+    <div class="figure-caption">Recap: the question, the design, the findings and the judgement in one grid. Use this as the one-page check before the exam.</div>
+  </div>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the news in the jury room</h4>
+    <p class="small">The juror in the opening scene read about the defendant's temper before the trial, then was told to ignore it. <strong>Ruva, McEvoy and Bryant (2007)</strong> ran that scene with <strong>558 students</strong>: in Phase One they read either <strong>nine</strong> edited <em>Morning Call</em> articles about the real <strong>NJ v Bias</strong> murder or unrelated crime articles matched in length, and four to seven days later they watched a <strong>30-minute video</strong> of the trial. The exposed groups convicted far more — <strong>73% against 41%</strong> in the collaborative condition, <strong>65% against 37%</strong> when jurors decided alone — and gave higher guilt ratings and longer sentences. They also made more <strong>source monitoring errors</strong>, recalling facts that had only been in the articles as trial facts, while the non-exposed group sorted trial items better; exposed jurors also rated the defendant <strong>less credible</strong> (40.83 against 49.57). The analysis found that the effect of publicity on guilt ratings was <strong>mediated by source monitoring errors</strong>, further linked to credibility. The support is the ecological validity of a real murder trial, one set of matched articles and the same video for everyone, objective scores, and a memory test that shows the route. The doubt is the artificial jury: <strong>30 minutes</strong>, groups of <strong>four to six</strong>, no summons, selection or oath; students in Florida, mostly white; news read days rather than months before; a cover story that deceived; and articles that held facts about this very case, so misplacing them may reflect familiarity as much as negativity. The application follows: telling jurors to ignore the media is not enough, and for high-profile cases a court should consider <strong>moving the trial</strong> or using a <strong>bench trial</strong>.</p>
+    <p class="small"><strong>Reflect:</strong> if the news cannot be switched off, which fix would you trust more — moving the trial, a judge-only bench trial, or simply leaving a longer gap before the jury is chosen? Say what each one would and would not protect against.</p>
   </div>
 </section>
 
@@ -854,6 +1226,11 @@ body.dark .f-base { background: transparent; color: #475569; }
   };
 
   var secWhy = {
+    s0: [
+      ['提醒没能关掉它。读过负面报道的两组，定罪率是 73% 和 65%，没读的只有 41% 和 37%；他们还把只出现在报纸里的事实认成庭审证据。',
+       '这正是核心发现：审前报道把内容塞进了庭审记忆，来源监控出错，定罪更重。一句「别理会」关不掉它。',
+       '提醒没有让他们更松。读了负面报道之后，定罪率、罪责评分和刑期全都更高。']
+    ],
     s1: [
       ['The study found the opposite: news read before a trial still colours the verdict, even with an instruction to ignore it.',
        'The damaging news did not vanish. It leaked into memory and pushed jurors towards guilty, which is the study\'s core finding.',
@@ -936,6 +1313,147 @@ body.dark .f-base { background: transparent; color: #475569; }
     }
   };
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+
+/* ===== TF-KIT: progressive reveal for the Socratic 追问 layer ===== */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+
 </script>
 </body>
 </html>
