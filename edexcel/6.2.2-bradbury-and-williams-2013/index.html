@@ -211,6 +211,128 @@ body.dark .f-base { background: transparent; color: #475569; }
   .nav-controls { margin-left: auto; }
   .section table { display: block; overflow-x: auto; }
 }
+/* ===== 6.2.2 mobile: 表格横滚 ===== */
+@media(max-width:600px){
+  .ev-table td, .ev-table th { min-width: 118px; }
+  .section table:not(.ev-table) td, .section table:not(.ev-table) th { min-width: 92px; }
+  .page-layout > main, .section { min-width: 0; }
+}
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
+/* ev-table 抵掉全站斑马纹 */
+.ev-table tr:nth-child(even) { background: transparent; }
+body.dark .ev-table tr:nth-child(even) { background: transparent; }
+
+/* ===== TF-KIT: s0 Start Here 夹层式 + Socratic 追问 ===== */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+/* SVG 概念图固定用浅底：深色模式下保持可读 */
+.figure svg { background: #fff; border-radius: 10px; }
+body.dark .figure svg { background: #f8fafc; }
+body.dark .green-box h4 { color: #86efac; }
+body.dark .figure-caption { color: #94a3b8; }
+
 </style>
 </head>
 <body>
@@ -241,6 +363,7 @@ body.dark .f-base { background: transparent; color: #475569; }
       </div>
       <div class="sb-legend">数字 = 7 套 Paper 3 真题（2022.06–2026.06）里考过该节的套数</div>
       <ul class="sb-list">
+    <li class="sb-item"><a href="#s0"><span class="sb-t">Start Here: Twelve People in the Box</span><span class="sb-freq f-base">0/7</span></a></li>
         <li class="sb-group-label"><span class="sb-t">The idea</span><span class="sb-freq f-low">1/7</span></li>
         <li class="sb-item"><a href="#s1"><span class="sb-t">1. Getting Started</span><span class="sb-freq f-low">1/7</span></a></li>
         <li class="sb-item"><a href="#s2"><span class="sb-t">2. In-group / Out-group Bias</span><span class="sb-freq f-low">1/7</span></a></li>
@@ -287,6 +410,90 @@ body.dark .f-base { background: transparent; color: #475569; }
     <li><strong>Apply the study</strong> to the issue of socially sensitive research and jury diversity.</li>
   </ul>
 </div>
+
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: Twelve People in the Box</h2>
+  <div class="sc-item"><span class="sc-tag">背景</span>一份旧法庭档案摆在你面前：2000 到 2001 年间，美国四个地方的审判记录，里面写着每一起案子的陪审团里黑人、白人、西班牙裔各有多少人，以及最后有没有定罪。挑出来的这些案子，陪审团都没能谈拢；被告全部是黑人。</div>
+  <div class="sc-item"><span class="sc-tag">角色</span>你是刚进司法研究组的数据员，任务是从这份档案里读出「陪审团的种族构成」和「最后有没有定罪」之间有没有关系。</div>
+  <div class="sc-item"><span class="sc-tag">任务</span>写清三件事：这份档案能回答什么、回答不了什么；两个预测为什么一个算成立、一个不算；如果结果成立，法院在挑选陪审员这件事上能做什么、不能做什么。</div>
+  <div class="sc-item"><span class="sc-tag">目标</span>读完这一页，你要能说出研究的问题、数据来源、变量和关键结果，也要能说出最有力的一条支持和最致命的一条批评。先猜：一份「翻旧档」的数据，最大的好处是什么？</div>
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>一份「翻旧档」的数据，最大的好处是什么？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">研究者能控制一切变量，实验做得很干净</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">它记的是真实法庭里真正的陪审团怎么判</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">数据量大，所以一定比实验更准确</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：一堆判决记录，怎么变成「陪审团的人种构成会不会影响定罪」这样一个能检验的问题？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">
+        <p class="hint-label">提示</p>
+        <p>先把它翻成变量。自变量是陪审团里黑人占多少，白人占多少，西班牙裔占多少；因变量是有没有定罪，编码成 1 和 0。接着要挡住别的解释：证据有多少，案子够不够强，庭审和评议各拖多久，陪审团拿到的是不是书面指示，案件算暴力还是财产，律师是公派还是私聘。这七个控制变量放进去，最后用逻辑回归一次看谁真的在起作用。</p>
+      </div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：两个结果方向一样，凭什么一个算成立、一个只能算没证明？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">
+        <p class="hint-label">提示</p>
+        <p>看显著性。白人占多数的陪审团更常给黑人被告定罪，这一项 p &lt; .01，几乎不可能是巧合；西班牙裔占多数的陪审团方向一样，但只到 p &lt; 0.1，没跨过常用的门槛。所以 H1 成立，H2 不能算被支持。写 8 分题时把这句话写清楚：方向一致不等于都说成立，显著性检验才是判定支不支持的尺子。</p>
+      </div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看问题与两个假设，再看数据从哪来、变量怎么定，然后看两类结果和一个结论，最后看它最有力的支持和最致命的批评。</p>
+  </div>
+<h3 id="s0-map">The whole page in one picture</h3>
+<div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of Bradbury and Williams 2013: whether the racial make-up of a jury changes its verdict, tested on real hung-jury trials from 2000 to 2001; H1 on white jurors was supported at p better than .01, H2 on Hispanic jurors was not, and offence type also mattered; strengths are real verdicts and controls, weaknesses are no replication and a narrow American sample">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">BRADBURY AND WILLIAMS (2013) ON ONE PAGE · who sits, and how the case ends</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · THE QUESTION</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Does the jury's make-up change it?</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="90.5" font-size="8.7" fill="#0f172a" font-weight="700">Two predictions, tested apart</text>
+    <text x="26" y="103.9" font-size="8.2" fill="#334155">H1  more white jurors, more convictions</text>
+    <text x="26" y="116.3" font-size="8.2" fill="#334155">H2  more Hispanic jurors, more convictions</text>
+    <text x="26" y="140.7" font-size="8.7" fill="#0f172a" font-weight="700">The data</text>
+    <text x="26" y="154.1" font-size="8.2" fill="#334155">Real trials, 2000-2001, in Arizona,</text>
+    <text x="26" y="166.5" font-size="8.2" fill="#334155">California, New York, Washington DC.</text>
+    <text x="26" y="178.9" font-size="8.2" fill="#334155">Hung juries only; Black defendants</text>
+    <text x="26" y="191.3" font-size="8.2" fill="#334155">only (60% of the cases examined).</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · WHAT THEY FOUND</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">One held, one did not</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="90.5" font-size="8.7" fill="#0f172a" font-weight="700">H1 supported</text>
+    <text x="246" y="103.9" font-size="8.2" fill="#334155">Mostly-white juries convicted more,</text>
+    <text x="246" y="116.3" font-size="8.2" fill="#334155">significant at p &lt; .01.</text>
+    <text x="246" y="132.1" font-size="8.7" fill="#0f172a" font-weight="700">H2 not supported</text>
+    <text x="246" y="145.5" font-size="8.2" fill="#334155">Mostly-Hispanic juries also convicted</text>
+    <text x="246" y="157.9" font-size="8.2" fill="#334155">more, but only at p &lt; 0.1.</text>
+    <text x="246" y="173.7" font-size="8.7" fill="#0f172a" font-weight="700">Type of offence</text>
+    <text x="246" y="187.1" font-size="8.2" fill="#334155">Violent and property cases drew fewer</text>
+    <text x="246" y="199.5" font-size="8.2" fill="#334155">convictions than substance cases.</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · JUDGING IT</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Real verdicts, narrow sample</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="90.5" font-size="8.7" fill="#0f172a" font-weight="700">Strengths</text>
+    <text x="466" y="103.9" font-size="8.2" fill="#334155">Real trial records, so ecological validity</text>
+    <text x="466" y="116.3" font-size="8.2" fill="#334155">is high; seven controls and a logistic</text>
+    <text x="466" y="128.7" font-size="8.2" fill="#334155">regression; coded numbers are objective;</text>
+    <text x="466" y="141.1" font-size="8.2" fill="#334155">Anwar et al. (2012): 81%, same direction.</text>
+    <text x="466" y="159.9" font-size="8.7" fill="#0f172a" font-weight="700">Weaknesses</text>
+    <text x="466" y="173.3" font-size="8.2" fill="#334155">Cannot be repeated; jurors' experiences,</text>
+    <text x="466" y="185.7" font-size="8.2" fill="#334155">biases and publicity uncontrolled;</text>
+    <text x="466" y="198.1" font-size="8.2" fill="#334155">USA only, Black defendants only.</text>
+  </svg>
+  <div class="figure-caption">Overview — read the three panels in order: the question and the two hypotheses (A), what the data showed (B), and what the design buys and costs (C).</div>
+</div>
+</section>
 
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
@@ -543,7 +750,7 @@ body.dark .f-base { background: transparent; color: #475569; }
   <p>The study raised a second, wider worry. If Black defendants are convicted more often for <strong>substance-related offences</strong>, that suggests the justice system may be <strong>tougher on Black defendants</strong> for those crimes in general.</p>
 
   <div class="green-box">
-    <h4>Close the loop</h4>
+    <h4>Back to the two juries</h4>
     <p>Back to the opening scene: the two juries with the same case did <strong>not</strong> reach the same verdict. Bradbury and Williams found that a mostly-white jury is more likely to convict a Black defendant than a mostly-Black jury — and that difference was strong enough to trust. So who sits in the jury box is not a neutral detail; it is part of the outcome.</p>
   </div>
 
@@ -576,6 +783,10 @@ body.dark .f-base { background: transparent; color: #475569; }
       <h4>Strong controls</h4>
       <p>The <strong>seven control variables</strong> helped ensure they were truly testing the racial make-up of the jury, not other factors like the amount of evidence. This gives the study a solid level of <strong>validity</strong>（效度）.</p>
     </div>
+    <div class="compare-card green">
+      <h4>Coded into numbers</h4>
+      <p>The conviction outcome and the control variables were <strong>coded into numbers</strong> — for example 1 for convicted, 0 for not convicted. Quantitative coding makes the data <strong>more objective</strong> and less open to interpretation by the researchers.</p>
+    </div>
   </div>
 
   <p>Together, these points mean the findings can be <strong>used with confidence</strong> when talking about race and jury decisions.</p>
@@ -605,11 +816,54 @@ body.dark .f-base { background: transparent; color: #475569; }
       <h4>Hard to know if it generalises</h4>
       <p>Real-trial data is <strong>rare</strong>, so it is hard to be sure the findings represent all trials. They only cover <strong>American courts</strong>, and only <strong>Black defendants</strong>, so they may not apply to other countries' justice systems or to defendants of other races.</p>
     </div>
+    <div class="compare-card red">
+      <h4>One verdict per trial</h4>
+      <p>Real trials are often more complex: a defendant can be charged with several crimes, convicted of some and acquitted of others, possibly more serious ones. Coding each trial as <strong>one conviction or no conviction</strong> could overlook those variations in the data.</p>
+    </div>
   </div>
 
   <div class="cn-note">
-    <strong>三条批评的落点：</strong>① 真实审判没法重做，可重复性差；② 陪审员的个人经历、偏见、审前报道都控不住，可能有隐藏影响；③ 只有美国、只有黑人被告，样本太窄，难推广。记住「真数据换来的生态效度，代价是难重复、难推广」。
+    <strong>四条批评的落点：</strong>① 真实审判没法重做，可重复性差；② 陪审员的个人经历、偏见、审前报道都控不住，可能有隐藏影响；③ 只有美国、只有黑人被告，样本太窄，难推广；④ 一起案子只编码成一个定罪结果，一个被告背上几条罪、有的判有罪有的判无罪，这种差别就被抹掉了。记住「真数据换来的生态效度，代价是难重复、难推广、测法太粗」。
   </div>
+  <h3 id="s10-ev">📌 Evidence at a glance — the numbers, and what each one proves</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Rows 1 to 4 are design rows; rows 5 to 8 are findings; rows 9 and 10 are evaluation directions.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Bradbury and Williams (2013)</strong> — the question</td><td>Does the racial make-up of a jury affect its decision? Two hypotheses: a Black defendant is more likely to be convicted by juries with more white jurors (H1) or more Hispanic jurors (H2).</td><td>One question, two separately testable predictions</td><td>Both predictions point the same way: an out-group defendant</td></tr>
+<tr><td><strong>The data</strong> — secondary data</td><td>Real trials from Arizona, California, New York and Washington DC, held 2000 to 2001. Hung juries only; Black defendants only, because they made up 60 per cent of the cases.</td><td>Real verdicts, not a mock jury: the ecological validity</td><td>American courts and one defendant group only</td></tr>
+<tr><td><strong>The variables</strong></td><td>IV: the percentage of Black, white and Hispanic jurors. DV: whether the trial ended in a conviction, coded 1 for conviction and 0 for no conviction or a hung jury.</td><td>Court records turned into variables you can test</td><td>Each trial is coded as one outcome, so multiple charges are lost</td></tr>
+<tr><td><strong>The controls and the analysis</strong></td><td>Seven control variables: quantity of evidence, strength of the case, trial length, deliberation length, written instructions, case type (violence or property), lawyer type (public or private). Analysed with a logistic regression.</td><td>Isolates the jury's make-up from other reasons to convict</td><td>Jurors' own experiences, biases and publicity cannot be controlled</td></tr>
+<tr><td><strong>Results — white jurors</strong></td><td>Juries made up mostly of white jurors were more likely to convict a Black defendant, significant at p &lt; .01.</td><td>H1 supported</td><td>A statistical link in one dataset, not a cause shown directly</td></tr>
+<tr><td><strong>Results — Hispanic jurors</strong></td><td>Juries made up mostly of Hispanic jurors were also more likely to convict, but only significant at p &lt; 0.1.</td><td>The direction agrees; H2 cannot be supported</td><td>p &lt; 0.1 falls short of the usual threshold</td></tr>
+<tr><td><strong>Results — mostly-Black juries</strong></td><td>Mostly-Black juries were less likely to convict a Black defendant than mostly-white or mostly-Hispanic juries.</td><td>The other side of H1: the in-group favours its own</td><td>A comparison from the records; the reason was not tested</td></tr>
+<tr><td><strong>Results — type of offence</strong></td><td>Whatever the jury, convictions were less likely for violent crime than for substance-related offences; property offences were less likely too, but only at p &lt; 0.1.</td><td>A second factor: the charge itself shapes the verdict</td><td>Only one of these two gaps reached the usual significance level</td></tr>
+<tr><td><strong>Coding procedures</strong></td><td>The outcome and the control variables were coded into numbers (for example 1 = convicted, 0 = not convicted).</td><td>Quantitative data, more objective to score</td><td>Coding narrows, but does not remove, researcher judgement</td></tr>
+<tr><td><strong>Evaluation direction</strong> — replication and reach</td><td>Real trials cannot be run again, and the records cover one country and one defendant group.</td><td>Limits reliability and generalisability</td><td>Rare data is valuable, yet it may not represent all trials</td></tr>
+</table>
+
+<div class="drag-quiz">
+  <p class="dq-head">🗂 Sort it: which claim does each line belong to?</p>
+  <p class="dq-sub">Each card is a result or a design point from the study. Drop it into the right bucket. The reason appears once a card lands in the right zone.</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="h1" data-why="H1 supported: the white-juror prediction, significant at p &lt; .01.">Mostly-white juries were more likely to convict a Black defendant, p &lt; .01.</div>
+    <div class="dq-card" data-answer="h1" data-why="The other side of H1: a mostly-Black jury is the comparison group that convicts less.">Black defendants were less likely to be convicted when the jury was mostly Black.</div>
+    <div class="dq-card" data-answer="h2" data-why="H2 not supported: the direction matched, the significance level did not.">Mostly-Hispanic juries also convicted more often, but only at p &lt; 0.1.</div>
+    <div class="dq-card" data-answer="h2" data-why="H2 not supported: p &lt; 0.1 is too weak a level to count.">The Hispanic-jury finding cannot be counted as support for H2.</div>
+    <div class="dq-card" data-answer="off" data-why="Offence type: a second finding that has nothing to do with the jury's make-up.">Whatever the jury, violent crimes drew fewer convictions than substance-related ones.</div>
+    <div class="dq-card" data-answer="off" data-why="Offence type: the property gap was only marginally significant.">Property offences drew fewer convictions too, but only at p &lt; 0.1.</div>
+    <div class="dq-card" data-answer="meth" data-why="Design: secondary data from real trials, which is where the ecological validity comes from.">Verdicts from real trials in four American areas, 2000-2001, hung juries only.</div>
+    <div class="dq-card" data-answer="meth" data-why="Design: the controls plus a logistic regression let them weigh several variables at once.">Seven control variables, then a logistic regression.</div>
+    <div class="dq-card" data-answer="meth" data-why="Design limit: real trials cannot be replicated, which is the price of that ecological validity.">The cases cannot be run again to see whether the same verdict comes back.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="h1"><h5>H1 supported</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="h2"><h5>H2 not supported</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="off"><h5>Type of offence</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="meth"><h5>Design point</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
 </section>
 
 <!-- ============ 11 ============ -->
@@ -645,6 +899,88 @@ body.dark .f-base { background: transparent; color: #475569; }
 
   <div class="cn-note">
     <strong>为什么敏感：</strong>结果可能被拿去强化「某族群更容易犯罪」的偏见，或反过来扣「某族群有歧视」的帽子。这类结论一旦流出研究圈，可能加剧族群对立、给人贴标签。研究者要警惕的不只是数据准不准，还有<strong>数据被怎么用</strong>。
+  </div>
+  <div class="note-box">
+    <h4>Application — who is chosen to sit</h4>
+    <p>The textbook points to one practical use of the findings: they could inform the way juries are <strong>selected</strong>, so that a mix of ethnicities is used to promote fairness in the legal process. In practice this is difficult, and according to the <strong>Batson rule</strong> in the USA the court is not allowed to use a peremptory challenge（无因回避）to exclude a jury member because of their race.</p>
+  </div>
+
+
+  <h3 id="s11-recap">One-page recap — one question, two verdicts, one study</h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 512" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Arial, sans-serif" role="img" aria-label="Recap grid: the question and two hypotheses, the secondary data from real trials, what came out, and how to judge the study">
+      <rect x="16" y="8" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">THE QUESTION</text>
+      <text x="176" y="46" text-anchor="middle" font-size="9.5" fill="#64748b">aim and two hypotheses</text>
+      <text x="32" y="66" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="32" y="80" font-size="10" fill="#334155">Aim: does the jury's racial make-up</text>
+      <text x="32" y="93" font-size="10" fill="#334155">change its decision? The study asked</text>
+      <text x="32" y="106" font-size="10" fill="#334155">this of real trials, not a mock jury.</text>
+      <text x="32" y="122" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="32" y="136" font-size="10" fill="#334155">H1: more white jurors, more convictions.</text>
+      <text x="32" y="149" font-size="10" fill="#334155">H2: more Hispanic jurors, more</text>
+      <text x="32" y="162" font-size="10" fill="#334155">convictions. Both tested separately.</text>
+      <text x="32" y="179" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="32" y="193" font-size="10" fill="#334155">A link, not a cause: the records do not</text>
+      <text x="32" y="206" font-size="10" fill="#334155">say why the jurors voted as they did.</text>
+      <text x="32" y="222" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="32" y="237" font-size="10" font-style="italic" fill="#475569">the jury that sat on the drug case</text>
+      <rect x="344" y="8" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="504" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">THE DATA</text>
+      <text x="504" y="46" text-anchor="middle" font-size="9.5" fill="#64748b">secondary data from real trials</text>
+      <text x="360" y="66" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="360" y="80" font-size="10" fill="#334155">Real trials in Arizona, California,</text>
+      <text x="360" y="93" font-size="10" fill="#334155">New York and Washington DC, 2000-2001.</text>
+      <text x="360" y="106" font-size="10" fill="#334155">Hung juries only; Black defendants only.</text>
+      <text x="360" y="122" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="360" y="136" font-size="10" fill="#334155">IV: the share of Black, white and</text>
+      <text x="360" y="149" font-size="10" fill="#334155">Hispanic jurors. DV: convicted or not,</text>
+      <text x="360" y="162" font-size="10" fill="#334155">coded 1 and 0; seven controls; regression.</text>
+      <text x="360" y="179" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="360" y="193" font-size="10" fill="#334155">Real trials cannot be repeated, and the</text>
+      <text x="360" y="206" font-size="10" fill="#334155">sample is one country, one defendant.</text>
+      <text x="360" y="222" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="360" y="237" font-size="10" font-style="italic" fill="#475569">the court records you are reading</text>
+      <rect x="16" y="262" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">WHAT CAME OUT</text>
+      <text x="176" y="300" text-anchor="middle" font-size="9.5" fill="#64748b">one hypothesis supported, one not</text>
+      <text x="32" y="320" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="32" y="334" font-size="10" fill="#334155">Mostly-white juries convicted more often,</text>
+      <text x="32" y="347" font-size="10" fill="#334155">p &lt; .01: H1 is supported. Mostly-Hispanic:</text>
+      <text x="32" y="360" font-size="10" fill="#334155">more often too, but p &lt; 0.1: H2 is not.</text>
+      <text x="32" y="376" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="32" y="390" font-size="10" fill="#334155">Mostly-Black juries convicted less often.</text>
+      <text x="32" y="403" font-size="10" fill="#334155">Violent and property cases drew fewer</text>
+      <text x="32" y="416" font-size="10" fill="#334155">convictions than substance-related ones.</text>
+      <text x="32" y="433" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="32" y="447" font-size="10" fill="#334155">The property gap was only p &lt; 0.1; one</text>
+      <text x="32" y="460" font-size="10" fill="#334155">conviction code hides several charges.</text>
+      <text x="32" y="476" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="32" y="491" font-size="10" font-style="italic" fill="#475569">the verdict you were asked to explain</text>
+      <rect x="344" y="262" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="504" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">JUDGING IT</text>
+      <text x="504" y="300" text-anchor="middle" font-size="9.5" fill="#64748b">ecological validity vs replication</text>
+      <text x="360" y="320" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="360" y="334" font-size="10" fill="#334155">Strengths: real verdicts, seven controls,</text>
+      <text x="360" y="347" font-size="10" fill="#334155">and the outcome coded into numbers that</text>
+      <text x="360" y="360" font-size="10" fill="#334155">are objective to score.</text>
+      <text x="360" y="376" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="360" y="390" font-size="10" fill="#334155">Anwar et al. (2012): white jurors convicted</text>
+      <text x="360" y="403" font-size="10" fill="#334155">Black defendants 81% of the time — the</text>
+      <text x="360" y="416" font-size="10" fill="#334155">same direction: the finding looks reliable.</text>
+      <text x="360" y="433" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="360" y="447" font-size="10" fill="#334155">Cannot be replicated; jurors' own biases,</text>
+      <text x="360" y="460" font-size="10" fill="#334155">experiences and publicity are uncontrolled.</text>
+      <text x="360" y="476" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="360" y="491" font-size="10" font-style="italic" fill="#475569">how far you trust one jury's verdict</text>
+    </svg>
+    <div class="figure-caption">Recap: the question, the data, the findings and the judgement in one grid. Use this as the one-page check before the exam.</div>
+  </div>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the jury box</h4>
+    <p class="small">The records you were handed are <strong>secondary data</strong>: real trials from Arizona, California, New York and Washington DC, 2000 to 2001, hung juries only, Black defendants only. By coding each verdict as one or zero, controlling seven other reasons a jury might convict and running a <strong>logistic regression</strong>, <strong>Bradbury and Williams (2013)</strong> tested two predictions. The one about white jurors held: mostly-white juries were more likely to convict a Black defendant at <strong>p &lt; .01</strong>, so <strong>H1 was supported</strong>. The one about Hispanic jurors did not: same direction, but only <strong>p &lt; 0.1</strong>, so <strong>H2 could not be supported</strong>. Mostly-Black juries convicted less often, and offence type mattered too: violent and property cases drew fewer convictions than substance-related ones. The support is the ecological validity — these are real verdicts — with <strong>Anwar et al. (2012)</strong> finding the same direction at 81 per cent. The doubt is the price of that realism: the cases cannot be repeated, jurors' own experiences and any pre-trial publicity are uncontrolled, the records are American and the defendants all Black, and one conviction code hides a defendant with several charges. The application is jury selection, where the <strong>Batson rule</strong> stops race being used to strike a juror out.</p>
+    <p class="small"><strong>Reflect:</strong> the rule blocks one route to a biased jury. The study says the jury that does sit can still lean. Which would you reform first — how jurors are chosen, or what happens in the jury room?</p>
   </div>
 </section>
 
@@ -763,7 +1099,7 @@ body.dark .f-base { background: transparent; color: #475569; }
       <button class="xp-btn" onclick="revealAns('m4')">Show a model answer</button>
     </div>
     <div class="xp-result" id="m4">
-      <p>On the one hand, the study is <strong>ecologically valid</strong>. It used <strong>real trial data</strong>, not a mock jury, so it captures how juries actually decide, and the <strong>seven control variables</strong> helped isolate race from other factors like the strength of the evidence. The findings are also <strong>reliable</strong>, because Anwar et al. (2012) found a similar pattern — white jurors convicted Black defendants <strong>81 per cent</strong> of the time.</p>
+      <p>On the one hand, the study is <strong>ecologically valid</strong>. It used <strong>real trial data</strong>, not a mock jury, so it captures how juries actually decide, and the <strong>seven control variables</strong> helped isolate race from other factors like the strength of the evidence. The findings are also <strong>reliable</strong>, because <strong>Anwar et al. (2012)</strong> found a similar pattern — white jurors convicted Black defendants <strong>81 per cent</strong> of the time.</p>
       <p>On the other hand, real-trial data has real costs. The cases <strong>cannot be replicated</strong>, so we cannot re-test whether the same verdicts would be reached again. Not everything can be controlled: jurors' own <strong>experiences, biases and pre-trial publicity</strong> may have had an unknown effect. And because real-trial data is rare, it is hard to know whether the findings <strong>generalise</strong> — they only cover American courts and Black defendants.</p>
       <p>Overall, the study gives us a rare and valuable look at real jury decisions, with strong ecological validity. But its inability to be replicated, and its narrow American, Black-defendant focus, mean we should be cautious about applying the findings to every courtroom.</p>
     </div>
@@ -835,6 +1171,11 @@ body.dark .f-base { background: transparent; color: #475569; }
   };
 
   var secWhy = {
+    s0: [
+      ['控制是实验室的长处。翻旧档案恰恰控制不了：陪审员自己的经历、偏见、有没有看过报道，档案里都没有。',
+       '这正是它的生态效度：这些是真正的陪审团、真正的被告、真正的判决。代价是没法把案子重审一遍。',
+       '量大不等于准。档案是别人为别的目的收的，陪审员怎么想、有没有情绪，里面都没记。']
+    ],
     s1: [
       ['The study tested whether the evidence alone decides the verdict. It did not: the jury\'s racial make-up shifted the outcome even when the case details were the same.',
        'Mostly-white juries were more likely to convict a Black defendant, at a highly significant level — the exact direction the study found.',
@@ -917,6 +1258,147 @@ body.dark .f-base { background: transparent; color: #475569; }
     }
   };
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+
+/* ===== TF-KIT: progressive reveal for the Socratic 追问 layer ===== */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+
 </script>
 </body>
 </html>
