@@ -211,6 +211,128 @@ body.dark .f-base { background: transparent; color: #475569; }
   .nav-controls { margin-left: auto; }
   .section table { display: block; overflow-x: auto; }
 }
+/* ===== 6.3 mobile: 表格横滚 ===== */
+@media(max-width:600px){
+  .ev-table td, .ev-table th { min-width: 118px; }
+  .section table:not(.ev-table) td, .section table:not(.ev-table) th { min-width: 92px; }
+  .page-layout > main, .section { min-width: 0; }
+}
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
+/* ev-table 抵掉全站斑马纹 */
+.ev-table tr:nth-child(even) { background: transparent; }
+body.dark .ev-table tr:nth-child(even) { background: transparent; }
+
+/* ===== TF-KIT: s0 Start Here 夹层式 + Socratic 追问 ===== */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+/* SVG 概念图固定用浅底：深色模式下保持可读 */
+.figure svg { background: #fff; border-radius: 10px; }
+body.dark .figure svg { background: #f8fafc; }
+body.dark .green-box h4 { color: #86efac; }
+body.dark .figure-caption { color: #94a3b8; }
+
 </style>
 </head>
 <body>
@@ -241,6 +363,7 @@ body.dark .f-base { background: transparent; color: #475569; }
       </div>
       <div class="sb-legend">数字 = 7 套 Paper 3 真题（2022.06–2026.06）里考过该节的套数</div>
       <ul class="sb-list">
+    <li class="sb-item"><a href="#s0"><span class="sb-t">Start Here: The Door Marked No Entry</span><span class="sb-freq f-base">0/7</span></a></li>
         <li class="sb-group-label"><span class="sb-t">The methods</span><span class="sb-freq f-hot">5/7</span></li>
         <li class="sb-item"><a href="#s1"><span class="sb-t">1. Getting Started</span><span class="sb-freq f-mid">2/7</span></a></li>
         <li class="sb-item"><a href="#s2"><span class="sb-t">2. Laboratory Experiments</span><span class="sb-freq f-low">1/7</span></a></li>
@@ -288,6 +411,91 @@ body.dark .f-base { background: transparent; color: #475569; }
     <li><strong>Use the evaluation vocabulary</strong> — reliability, validity, generalisability, credibility, objectivity, subjectivity, ethics and practical application.</li>
   </ul>
 </div>
+
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: The Door Marked No Entry</h2>
+  <div class="sc-item"><span class="sc-tag">背景</span>你想查两件事：同一种罪名，被告是女的是男的，陪审团会不会判得不一样；证人在枪口下看过一眼，事后还记不记得抢匪的脸。可法院门口挂着两块牌子：一块写着陪审团不许碰，一块写着证人问了就算数。</div>
+  <div class="sc-item"><span class="sc-tag">角色</span>你是研究者。真陪审团进不去，真证人也碰不得。你手上只有一间实验室、一群愿意拿学分的学生、一条可以安排演员的街，还有一个肯配合的景点。</div>
+  <div class="sc-item"><span class="sc-tag">任务</span>写清三件事：法律为什么把真证人和真陪审团都挡在门外；三种模拟方法（实验室实验、现场实验和模拟陪审团）各自把「模拟」做到什么程度；一道 8 分的方法评价题，怎么把强项和代价两边都写出来。</div>
+  <div class="sc-item"><span class="sc-tag">目标</span>读完这一页，你要能说出三种方法的做法与评价，会用信度、效度和客观性这类评价词，还会在伦理与风险那一栏写出具体做法。先猜：把研究从实验室搬进真实场景，通常要在哪方面付出代价？</div>
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>让演员在街上演一场抢劫，把研究者从实验室拉到大街上。这个搬家动作，通常要在哪方面付出代价？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">自变量不再由研究者操控，只能等它自然发生</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">控制变松了，别的变量混进来，重做时结果更难一样</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">不用再做伦理审查，因为已经不在实验室里了</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：教科书里关于目击者和陪审团的实验，几乎都只能用「演」的。法律到底拦住了什么？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">
+        <p class="hint-label">提示</p>
+        <p>两条规则。真证人不能被研究者反复提问：问的过程里一句暗示、一次延迟，都可能给日后的证词染上颜色，所以不允许拿真证人做实验，实验室里只请「参与者证人」看影片或照片。真陪审团也两条路都堵死：审判进行时不许被研究，审判结束后陪审员又被禁止谈论合议室里发生了什么。于是研究者只好自己造一个证人、造一个陪审团：在实验室里放影片，在真实场景里安排演员，或者给模拟陪审员看录像和文字材料，等他们给出有罪或无罪的判决。</p>
+      </div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：实验室实验控制最严、信度最高。为什么评价它的时候还得写一条「结论搬进法庭要打折扣」？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">
+        <p class="hint-label">提示</p>
+        <p>因为效度是另一条线。实验室里，参与者知道自己在被实验，会盯着看，没有真正的恐惧，也没有警察来问话、没有别的证人可以聊。课本拿三个真实世界的研究来对照：<strong>Wagstaff et al. (2003)</strong> 在真证人身上几乎没找到武器聚焦、年龄或暴力程度的影响；<strong>Yuille and Cutshall (1986)</strong> 发现引导性问题对真实抢劫证人的影响有限；<strong>Ihlebaek et al. (2003)</strong> 让一组人看现场安排的抢劫、一组人看同一场抢劫的录像，结果看录像的人记得更多也更准。实验室有控制、能重复，却可能高估证人记了多少。评价题两边都写，才拿得到高分。</p>
+      </div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看三种模拟方法怎么设计（s1 到 s4），再看怎么评价它们（s5），然后把信度、效度和客观性这些词逐个装好（s6 到 s9），后面是伦理、风险管理和数据分析（s10 到 s12），最后在 Checkpoint 和 Exam Lab 里用它们答题。</p>
+  </div>
+<h3 id="s0-map">The whole page in one picture</h3>
+<div class="tc-map">
+  <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Overview of 6.3 Criminological Methods: why real witnesses and real jurors are off limits and what replaces them (laboratory experiment, field experiment, mock jury), the evaluation vocabulary of reliability, validity, objectivity and generalisability with the three studies that test the lab, and the ethics, risk and answer pattern">
+    <rect x="0" y="0" width="680" height="252" fill="#ffffff" rx="12"/>
+    <text x="340" y="22" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">6.3 CRIMINOLOGICAL METHODS ON ONE PAGE · three simulations and how to judge them</text>
+    <rect x="14" y="34" width="212" height="208" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="26" y="52" font-size="8.0" fill="#9a3412" font-weight="700">A · THE PROBLEM</text>
+    <text x="26" y="70" font-size="9.4" fill="#0f172a" font-weight="700">The courtroom door is locked</text>
+    <line x1="26" y1="78" x2="214" y2="78" stroke="#ea580c" stroke-width="1" opacity="0.45"/>
+    <text x="26" y="90.5" font-size="8.7" fill="#0f172a" font-weight="700">Two legal rules shut the door</text>
+    <text x="26" y="103.9" font-size="8.2" fill="#334155">Testing real witnesses could bias the</text>
+    <text x="26" y="116.3" font-size="8.2" fill="#334155">testimony they later give in court.</text>
+    <text x="26" y="128.7" font-size="8.2" fill="#334155">Real jurors cannot be studied in a trial,</text>
+    <text x="26" y="141.1" font-size="8.2" fill="#334155">or asked about the deliberation room.</text>
+    <text x="26" y="159.9" font-size="8.7" fill="#0f172a" font-weight="700">So three simulations</text>
+    <text x="26" y="173.3" font-size="8.2" fill="#334155">Lab: film or photos in a controlled room.</text>
+    <text x="26" y="185.7" font-size="8.2" fill="#334155">Field: a staged incident in a real place.</text>
+    <text x="26" y="198.1" font-size="8.2" fill="#334155">Mock jury: evidence, then a verdict.</text>
+    <rect x="234" y="34" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="246" y="52" font-size="8.0" fill="#1d4ed8" font-weight="700">B · HOW THEY ARE JUDGED</text>
+    <text x="246" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Six words, three checks</text>
+    <line x1="246" y1="78" x2="434" y2="78" stroke="#2563eb" stroke-width="1" opacity="0.45"/>
+    <text x="246" y="90.5" font-size="8.7" fill="#0f172a" font-weight="700">Six words that grade a method</text>
+    <text x="246" y="103.9" font-size="8.2" fill="#334155">Reliability: would it repeat? Lab high.</text>
+    <text x="246" y="116.3" font-size="8.2" fill="#334155">Validity: does it match a real witness?</text>
+    <text x="246" y="128.7" font-size="8.2" fill="#334155">Objectivity: a count needs no interpretation.</text>
+    <text x="246" y="141.1" font-size="8.2" fill="#334155">Generalisability: students vs the public.</text>
+    <text x="246" y="159.9" font-size="8.7" fill="#0f172a" font-weight="700">Three studies that test the lab</text>
+    <text x="246" y="173.3" font-size="8.2" fill="#334155">Wagstaff (2003): weak effects in real cases.</text>
+    <text x="246" y="185.7" font-size="8.2" fill="#334155">Yuille and Cutshall (1986): leading questions.</text>
+    <text x="246" y="198.1" font-size="8.2" fill="#334155">Ihlebaek (2003): film beat live on recall.</text>
+    <rect x="454" y="34" width="212" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+    <text x="466" y="52" font-size="8.0" fill="#334155" font-weight="700">C · JUDGING IT</text>
+    <text x="466" y="70" font-size="9.4" fill="#0f172a" font-weight="700">Ethics, risk and the answer</text>
+    <line x1="466" y1="78" x2="654" y2="78" stroke="#64748b" stroke-width="1" opacity="0.45"/>
+    <text x="466" y="90.5" font-size="8.7" fill="#0f172a" font-weight="700">Ethics and risk</text>
+    <text x="466" y="103.9" font-size="8.2" fill="#334155">BPS Code of Ethics and Conduct (2009).</text>
+    <text x="466" y="116.3" font-size="8.2" fill="#334155">Protection; deception needs a debrief.</text>
+    <text x="466" y="128.7" font-size="8.2" fill="#334155">Right to withdraw; risk assessment.</text>
+    <text x="466" y="141.1" font-size="8.2" fill="#334155">OASys estimates the risk of serious harm.</text>
+    <text x="466" y="159.9" font-size="8.7" fill="#0f172a" font-weight="700">How to answer</text>
+    <text x="466" y="173.3" font-size="8.2" fill="#334155">Name the method, describe its design.</text>
+    <text x="466" y="185.7" font-size="8.2" fill="#334155">Give the gain: control or realism.</text>
+    <text x="466" y="198.1" font-size="8.2" fill="#334155">Give the cost: reliability, validity, ethics.</text>
+  </svg>
+  <div class="figure-caption">Overview — read the three panels in order: the two legal rules that shut the courtroom door and the three simulations that replace it (A), the vocabulary that grades each method plus the three studies that test the lab (B), and the ethics, risk management and answer pattern (C).</div>
+</div>
+</section>
 
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
@@ -511,6 +719,58 @@ body.dark .f-base { background: transparent; color: #475569; }
   <div class="cn-note">
     <strong>三种方法各有一笔「买卖」：</strong>实验室实验用「真实感」换「控制」，现场实验用「控制」换「真实感」，模拟陪审团用「真实陪审员」换「能拿到判决」。看评价时别只背优缺点，抓住每种方法<strong>换出去了什么、换回来了什么</strong>，逻辑就顺了。
   </div>
+  <h3 id="s5-fig">Three methods, three trades — what each one buys and pays</h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 236" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Arial, sans-serif" role="img" aria-label="Three methods and the trade each one makes: the laboratory experiment buys standardised control and cause and effect but pays with an artificial setting and low ecological validity; the field experiment buys real stress and unaware witnesses but pays with weak control and low reliability; the mock jury buys control over the evidence and a verdict at all but pays with a thin simulation, no consequences and student samples">
+      <rect x="0" y="0" width="680" height="236" fill="#ffffff" rx="12"/>
+      <text x="340" y="20" font-size="11.2" fill="#1e293b" font-weight="700" text-anchor="middle">THREE METHODS, THREE TRADES · what each one buys and what it pays</text>
+
+      <rect x="14" y="30" width="212" height="178" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+      <text x="26" y="49" font-size="9.4" fill="#1d4ed8" font-weight="700">LABORATORY EXPERIMENT</text>
+      <text x="26" y="63" font-size="8.0" fill="#475569">film or photos in a controlled room</text>
+      <text x="26" y="82" font-size="8.0" fill="#15803d" font-weight="700">BUYS</text>
+      <text x="26" y="95" font-size="8.2" fill="#334155">Standardised procedure: easy to repeat</text>
+      <text x="26" y="107.4" font-size="8.2" fill="#334155">Tight control: cause and effect</text>
+      <text x="26" y="119.8" font-size="8.2" fill="#334155">The IV can enter at step 1, 2 or 3</text>
+      <line x1="26" y1="128" x2="214" y2="128" stroke="#93c5fd" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="26" y="141" font-size="8.0" fill="#b91c1c" font-weight="700">PAYS</text>
+      <text x="26" y="154" font-size="8.2" fill="#334155">Artificial: low ecological validity</text>
+      <text x="26" y="166.4" font-size="8.2" fill="#334155">Participants expect it and pay attention</text>
+      <text x="26" y="178.8" font-size="8.2" fill="#334155">No police interview, no other witnesses</text>
+      <text x="26" y="191.2" font-size="8.2" fill="#334155">Reductionism: one variable at a time</text>
+
+      <rect x="234" y="30" width="212" height="178" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4"/>
+      <text x="246" y="49" font-size="9.4" fill="#0f766e" font-weight="700">FIELD EXPERIMENT</text>
+      <text x="246" y="63" font-size="8.0" fill="#475569">a staged incident in a real place</text>
+      <text x="246" y="82" font-size="8.0" fill="#15803d" font-weight="700">BUYS</text>
+      <text x="246" y="95" font-size="8.2" fill="#334155">Real stress and real surroundings</text>
+      <text x="246" y="107.4" font-size="8.2" fill="#334155">Witnesses are not forewarned</text>
+      <text x="246" y="119.8" font-size="8.2" fill="#334155">Demand characteristics reduced</text>
+      <line x1="246" y1="128" x2="434" y2="128" stroke="#5eead4" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="246" y="141" font-size="8.0" fill="#b91c1c" font-weight="700">PAYS</text>
+      <text x="246" y="154" font-size="8.2" fill="#334155">Situational variables get in</text>
+      <text x="246" y="166.4" font-size="8.2" fill="#334155">Replication unlikely: low reliability</text>
+      <text x="246" y="178.8" font-size="8.2" fill="#334155">Distress risk: weigh the incident first</text>
+      <text x="246" y="191.2" font-size="8.2" fill="#334155">Not a natural experiment: still staged</text>
+
+      <rect x="454" y="30" width="212" height="178" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+      <text x="466" y="49" font-size="9.4" fill="#6d28d9" font-weight="700">MOCK JURY</text>
+      <text x="466" y="63" font-size="8.0" fill="#475569">video or transcript, then a verdict</text>
+      <text x="466" y="82" font-size="8.0" fill="#15803d" font-weight="700">BUYS</text>
+      <text x="466" y="95" font-size="8.2" fill="#334155">Good control over the evidence</text>
+      <text x="466" y="107.4" font-size="8.2" fill="#334155">Cause and effect on the verdict</text>
+      <text x="466" y="119.8" font-size="8.2" fill="#334155">The only way to study jurors at all</text>
+      <line x1="466" y1="128" x2="654" y2="128" stroke="#c4b5fd" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="466" y="141" font-size="8.0" fill="#b91c1c" font-weight="700">PAYS</text>
+      <text x="466" y="154" font-size="8.2" fill="#334155">A transcript or a video is not a trial</text>
+      <text x="466" y="166.4" font-size="8.2" fill="#334155">Often skips deliberation, under 12 jurors</text>
+      <text x="466" y="178.8" font-size="8.2" fill="#334155">No real consequences: role playing</text>
+      <text x="466" y="191.2" font-size="8.2" fill="#334155">Student samples, not a real jury pool</text>
+
+      <text x="340" y="225" font-size="8.0" fill="#64748b" text-anchor="middle">A real jury of 12 deliberates as long as needed, elects a foreperson and follows the judge&#39;s instructions. Most mock juries do none of this.</text>
+    </svg>
+    <div class="figure-caption">Figure 1 — Three methods, three trades: what each method buys with its design and what it pays for it, drawn from the evaluation cards in this section.</div>
+  </div>
 </section>
 
 <!-- ============ 6 ============ -->
@@ -714,6 +974,125 @@ body.dark .f-base { background: transparent; color: #475569; }
 
   <div class="cn-note">
     <strong>6.3.3 是「搬家」不是「新学」：</strong>List A（定量分析：画图、描述统计、集中趋势和离散）和 List B（推断统计：选检验、看显著性）都已在 U1、U2 学过，这里只是把它们套在犯罪数据上，比如给一张陪审员判罪人数表，让你画条形图、算百分比、选统计检验。
+  </div>
+  <h3 id="s12-ev">📌 Evidence at a glance — the whole chapter in ten rows</h3>
+  <p class="small">Source → what it says → which concept it backs → what limits it. Rows 1 to 7 are the three methods; row 8 is validity; row 9 is the vocabulary; row 10 is ethics and risk.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">What it says</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Ch.13 — the starting rule</strong></td><td>Testing real witnesses is not permitted: questioning them could bias the testimony they later give in court. Real jurors cannot be studied during a trial, and cannot discuss the deliberation room afterwards.</td><td>Why lab, field and mock jury studies are all simulations</td><td>Sets up every method on this page</td></tr>
+<tr><td><strong>Laboratory experiment — the recipe</strong></td><td>Recruit participants; show a film or photos of an event or a suspect; test memory. The IV can enter at step 1 (age or gender), step 2 (film, offence or suspect) or step 3 (delay, post-event information).</td><td>Three steps, and the IV can go in at any of them</td><td>The setting is artificial by design</td></tr>
+<tr><td><strong>Laboratory experiment — evaluation</strong></td><td>Standardised procedure makes replication easy and tight control allows cause-and-effect conclusions; but the setting is artificial, participants expect the event and pay attention, there is no police interview and no talk with other witnesses.</td><td>High reliability, low ecological validity</td><td>Also experimental reductionism: one variable isolated (Ruva et al., 2007)</td></tr>
+<tr><td><strong>Field experiment — what changes</strong></td><td>Same IV, DV and same three steps, but step 2 becomes a staged incident or an actor playing an offender in a natural setting. Valentine and Mesout (2009) tested real visitors to the London Dungeon.</td><td>More real, less controlled</td><td>Not a natural experiment: the researcher still stages the incident</td></tr>
+<tr><td><strong>Field experiment — evaluation</strong></td><td>Harder to control: situational variables get in and exact replication is unlikely, so reliability is lower. Yet stress is real and witnesses are not forewarned, so ecological validity is higher and demand characteristics are reduced. Some field studies can still control things, such as a staged robbery inside a real bank.</td><td>Reality was bought with control</td><td>Distress risk: weigh the nature of the staged incident</td></tr>
+<tr><td><strong>Mock jury — what it is</strong></td><td>Participants act as jurors, see trial evidence through a video recording or written transcript, and give a verdict or judge the strength of the case or a witness's confidence. Essentially a laboratory experiment; Ruva, McEvoy and Bryant (2007) is the chapter's example.</td><td>The only direct route to jury decision-making</td><td>Many studies skip deliberation; juries smaller than 12</td></tr>
+<tr><td><strong>Mock jury — evaluation</strong></td><td>Good control and standardised evidence allow cause-and-effect conclusions; but verdicts have no real consequences, jurors know they are role playing, extra measures are not a juror's job, and student samples are younger and more educated. Mitchell et al. (2005) suggested race may influence real jurors as it does mock jurors.</td><td>Control is strong, the simulation is thin</td><td>Whether mock findings transfer is still debated</td></tr>
+<tr><td><strong>Validity — three checks on the lab</strong></td><td>Wagstaff et al. (2003): little evidence that weapon focus, age or level of violence affected real witnesses. Yuille and Cutshall (1986): limited effect of leading questions on real robbery witnesses. Ihlebaek et al. (2003): film viewers recalled more details with greater accuracy than witnesses of a live staged robbery, with the same number of errors.</td><td>Lab findings do not always survive the real world</td><td>Treat lab results on eyewitness accuracy with caution</td></tr>
+<tr><td><strong>Reliability, objectivity, generalisability</strong></td><td>Lab reliability is high and field reliability lower; case studies are hard to control. Quantitative counts are objective, while qualitative free recall needs a coding method. Student samples are younger and more educated than real jurors or the public. Credibility comes from being reliable, valid and objective.</td><td>The evaluation vocabulary applied</td><td>Credibility matters because courts and police act on the findings</td></tr>
+<tr><td><strong>Ethics and risk management</strong></td><td>BPS Code of Ethics and Conduct (2009), with HCPC for practitioner psychologists: protection from harm, deception and consent (debrief), right to withdraw. Risk assessment comes before staging anything; OASys estimates the probability of an offence causing serious harm; the cognitive interview came from Loftus's eyewitness research.</td><td>Ethics and practical application</td><td>Field studies may distress people who believe the incident is real</td></tr>
+</table>
+
+<div class="drag-quiz">
+  <p class="dq-head">🗂 Sort it: which method or idea does each line belong to?</p>
+  <p class="dq-sub">Each card is a design detail or a judgement from the chapter. Drop it into the right bucket. The reason appears once a card lands in the right zone.</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="lab" data-why="Laboratory experiment: the researcher controls what participants see and measures their recall.">A researcher shows a film of a car crash in a controlled room and asks what was seen.</div>
+    <div class="dq-card" data-answer="lab" data-why="Laboratory experiment: the three-step recipe, with the IV in step 1 or step 2.">Participants are recruited, shown photos of a suspect, then asked to recall.</div>
+    <div class="dq-card" data-answer="lab" data-why="Laboratory experiment: a standardised procedure gives high reliability.">The same film clip can be shown again and again, so the study repeats consistently.</div>
+    <div class="dq-card" data-answer="field" data-why="Field experiment: the same three steps, but step 2 is a staged incident.">An actor stages a robbery in a real street and passers-by become the witnesses.</div>
+    <div class="dq-card" data-answer="field" data-why="Field experiment: the chapter's example of a natural setting.">Valentine and Mesout (2009) tested visitors inside the London Dungeon.</div>
+    <div class="dq-card" data-answer="field" data-why="Field experiment: realism lowers reliability.">The natural setting lets situational variables in, so exact replication is unlikely.</div>
+    <div class="dq-card" data-answer="jury" data-why="Mock jury: a laboratory experiment whose DV is the verdict.">Participants read a transcript or watch a video of a trial, then say guilty or not guilty.</div>
+    <div class="dq-card" data-answer="jury" data-why="Mock jury: two legal rules force the simulation.">Real jurors cannot be watched in court or asked about the deliberation room.</div>
+    <div class="dq-card" data-answer="jury" data-why="Mock jury: the simulation can be thin.">Many studies skip deliberation and use fewer than twelve jurors.</div>
+    <div class="dq-card" data-answer="eval" data-why="Objectivity: quantitative data leaves little room for bias.">A count of guilty verdicts needs no interpretation, so anyone would get the same number.</div>
+    <div class="dq-card" data-answer="eval" data-why="Objectivity: coding makes qualitative data more objective.">Free recall is scored with a coding method so anyone can score it the same way.</div>
+    <div class="dq-card" data-answer="eval" data-why="Generalisability: the sample may not represent real jurors.">A student sample is younger and more educated than a jury drawn from the public.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="lab"><h5>Laboratory experiment</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="field"><h5>Field experiment</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="jury"><h5>Mock jury</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="eval"><h5>Evaluation word</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
+
+  <h3 id="s12-recap">One-page recap — three simulations and how to judge them</h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 512" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Arial, sans-serif" role="img" aria-label="Recap grid: why the courtroom is closed and what replaces it, the three methods, what the strengths and weaknesses showed, and the evaluation words to use">
+      <rect x="16" y="8" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">THE PROBLEM</text>
+      <text x="176" y="46" text-anchor="middle" font-size="9.5" fill="#64748b">why the courtroom is closed</text>
+      <text x="32" y="66" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="32" y="80" font-size="10" fill="#334155">Real witnesses cannot be tested, because</text>
+      <text x="32" y="93" font-size="10" fill="#334155">questions could bias what they say in court.</text>
+      <text x="32" y="106" font-size="10" fill="#334155">Real jurors cannot be watched or asked.</text>
+      <text x="32" y="122" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="32" y="136" font-size="10" fill="#334155">So the chapter builds three simulations:</text>
+      <text x="32" y="149" font-size="10" fill="#334155">lab, field and mock jury, all on the same</text>
+      <text x="32" y="162" font-size="10" fill="#334155">steps: recruit, show, test memory.</text>
+      <text x="32" y="179" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="32" y="193" font-size="10" fill="#334155">A simulation is never the real thing, so</text>
+      <text x="32" y="206" font-size="10" fill="#334155">the gap has to be argued, not hidden.</text>
+      <text x="32" y="222" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="32" y="237" font-size="10" font-style="italic" fill="#475569">the locked courtroom door</text>
+      <rect x="344" y="8" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="504" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">THE METHODS</text>
+      <text x="504" y="46" text-anchor="middle" font-size="9.5" fill="#64748b">lab, field, mock jury</text>
+      <text x="360" y="66" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="360" y="80" font-size="10" fill="#334155">Lab: film or photos in a controlled room;</text>
+      <text x="360" y="93" font-size="10" fill="#334155">the IV can enter at step 1, 2 or 3.</text>
+      <text x="360" y="106" font-size="10" fill="#334155">Field: step 2 becomes a staged incident.</text>
+      <text x="360" y="122" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="360" y="136" font-size="10" fill="#334155">Mock jury: video or transcript, then a</text>
+      <text x="360" y="149" font-size="10" fill="#334155">verdict. Ruva et al. (2007) is the example.</text>
+      <text x="360" y="162" font-size="10" fill="#334155">Valentine and Mesout (2009): the field one.</text>
+      <text x="360" y="179" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="360" y="193" font-size="10" fill="#334155">Field is not a natural experiment: the</text>
+      <text x="360" y="206" font-size="10" fill="#334155">researcher still stages the incident.</text>
+      <text x="360" y="222" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="360" y="237" font-size="10" font-style="italic" fill="#475569">the street where the actor runs</text>
+      <rect x="16" y="262" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">THE FINDINGS</text>
+      <text x="176" y="300" text-anchor="middle" font-size="9.5" fill="#64748b">what the checks showed</text>
+      <text x="32" y="320" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="32" y="334" font-size="10" fill="#334155">Lab: standardised and easy to repeat,</text>
+      <text x="32" y="347" font-size="10" fill="#334155">but artificial: low ecological validity.</text>
+      <text x="32" y="360" font-size="10" fill="#334155">Field: real stress, but hard to control.</text>
+      <text x="32" y="376" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="32" y="390" font-size="10" fill="#334155">Mock jury: good control, thin simulation;</text>
+      <text x="32" y="403" font-size="10" fill="#334155">often no deliberation, under 12 jurors.</text>
+      <text x="32" y="416" font-size="10" fill="#334155">Ihlebaek (2003): film beat live on recall.</text>
+      <text x="32" y="433" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="32" y="447" font-size="10" fill="#334155">Students are younger and more educated</text>
+      <text x="32" y="460" font-size="10" fill="#334155">than the jury pool: reach is limited.</text>
+      <text x="32" y="476" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="32" y="491" font-size="10" font-style="italic" fill="#475569">the transcript on the jurors' desk</text>
+      <rect x="344" y="262" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="504" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">THE WORDS</text>
+      <text x="504" y="300" text-anchor="middle" font-size="9.5" fill="#64748b">six terms to drop into answers</text>
+      <text x="360" y="320" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="360" y="334" font-size="10" fill="#334155">Reliability: consistency of findings.</text>
+      <text x="360" y="347" font-size="10" fill="#334155">Validity: measures what it claims.</text>
+      <text x="360" y="360" font-size="10" fill="#334155">Objectivity: data free of interpretation.</text>
+      <text x="360" y="376" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="360" y="390" font-size="10" fill="#334155">Generalisability: sample to population.</text>
+      <text x="360" y="403" font-size="10" fill="#334155">Credibility: reliable, valid, objective.</text>
+      <text x="360" y="416" font-size="10" fill="#334155">Ethics: BPS (2009), debrief, withdraw.</text>
+      <text x="360" y="433" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="360" y="447" font-size="10" fill="#334155">Counts are objective; free recall needs</text>
+      <text x="360" y="460" font-size="10" fill="#334155">a coding method before it can be scored.</text>
+      <text x="360" y="476" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="360" y="491" font-size="10" font-style="italic" fill="#475569">the mark scheme in your hand</text>
+    </svg>
+    <div class="figure-caption">Recap: the problem, the three methods, the findings and the vocabulary in one grid. Use this as the one-page check before the exam.</div>
+  </div>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the locked courtroom door</h4>
+    <p class="small">The researcher in the opening scene could not walk into a courtroom and watch. <strong>Real witnesses cannot be tested</strong>, because questioning them could bias the testimony they later give; <strong>real jurors cannot be studied</strong> during a trial, and cannot discuss the <strong>deliberation room</strong> afterwards. So the chapter builds three simulations. The <strong>laboratory experiment</strong> recruits participants, shows a film or photos of an event or a suspect, and tests memory, with the IV able to enter at step 1, 2 or 3. The <strong>field experiment</strong> keeps the same steps but turns step 2 into a staged incident in a real place, as <strong>Valentine and Mesout (2009)</strong> did in the London Dungeon. The <strong>mock jury</strong> gives participants evidence by video or transcript and asks for a verdict, as in <strong>Ruva, McEvoy and Bryant (2007)</strong>. Each buys something and pays for it: the lab buys standardised control and reliability with an artificial setting, field work buys real stress and unaware witnesses with weaker control, and the mock jury buys a verdict at all with a thinner simulation — no consequences, often no deliberation, juries of fewer than 12 and student samples. Three studies warn that the lab can flatter memory: <strong>Wagstaff et al. (2003)</strong> found little evidence for weapon focus, age or violence in real witnesses; <strong>Yuille and Cutshall (1986)</strong> found limited effect of leading questions on real witnesses to a robbery; <strong>Ihlebaek et al. (2003)</strong> found film viewers recalled more details, and more accurately, than witnesses of a live staged robbery. Grade every method with the vocabulary — reliability, validity, objectivity, generalisability and credibility — and clear ethics, from the <strong>BPS Code of Ethics and Conduct (2009)</strong> (protection from harm, deception and consent with a debrief, right to withdraw) and <strong>risk management</strong>, including the <strong>Offender Assessment System (OASys)</strong> for reoffending.</p>
+    <p class="small"><strong>Reflect:</strong> in the Exam Lab, Michaela used an opportunity sample of college students for a mock jury study. Pick the criticism you would fix first — the sample, the missing deliberation or the lack of real consequences — say exactly what you would change, and say what that change would cost the study.</p>
   </div>
 </section>
 
@@ -943,6 +1322,11 @@ body.dark .f-base { background: transparent; color: #475569; }
   };
 
   var secWhy = {
+    s0: [
+      ['If the IV happened on its own, that would be a natural experiment. A field experiment still stages and controls the IV.',
+       'Field work gains realism but loses control: situational variables creep in, so reliability drops.',
+       'Ethics still applies everywhere; in the field it is harder, because people may believe the incident is real.']
+    ],
     s1: [
       ['That is the dependent variable: the outcome being measured, not the variable manipulated.',
        'The IV is the defendant gender, which the researcher changes; the verdict is the DV.',
@@ -1031,6 +1415,147 @@ body.dark .f-base { background: transparent; color: #475569; }
     }
   };
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+
+/* ===== TF-KIT: progressive reveal for the Socratic 追问 layer ===== */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+
 </script>
 </body>
 </html>
