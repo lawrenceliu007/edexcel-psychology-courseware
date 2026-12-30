@@ -207,6 +207,128 @@ body.dark .xp-result { background: #16213e; border-color: #334155; color: #cbd5e
 .mat2x2 .mv { background: #f97316; color: #fff; border-radius: 6px; padding: 8px 6px; font-size: .82em; font-weight: 700; text-align: center; display: flex; align-items: center; justify-content: center; line-height: 1.3; }
 .mat2x2 .cell { background: #fafafa; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; font-size: .86em; line-height: 1.5; }
 body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cbd5e1; }
+/* ===== 6.1.6 mobile: 表格横滚 ===== */
+@media(max-width:600px){
+  .ev-table td, .ev-table th { min-width: 118px; }
+  .section table:not(.ev-table) td, .section table:not(.ev-table) th { min-width: 92px; }
+  .page-layout > main, .section { min-width: 0; }
+}
+
+/* ===== TE-KIT: 四柱组件（总览图 / 概念滑杆 / 证据速查 / 拖拽分类） ===== */
+.section[id] { scroll-margin-top: 84px; }
+.tc-map { margin: 16px 0 18px; }
+.tc-map svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: block; }
+body.dark .tc-map svg { background: #f8fafc; }
+.sim-box { margin: 18px 0; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+body.dark .sim-box { background: #16213e; border-color: #334155; }
+.sim-box h4 { margin: 0 0 6px; color: var(--primary-dark); }
+body.dark .sim-box h4 { color: #fdba74; }
+.sim-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 12px; }
+body.dark .sim-sub { color: #cbd5e1; }
+.sim-row { display: grid; grid-template-columns: 190px 1fr 62px; gap: 10px; align-items: center; margin: 8px 0; }
+.sim-row label { font-size: .85em; font-weight: 600; }
+.sim-row input[type=range] { width: 100%; accent-color: var(--primary); }
+.sim-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: .9em; text-align: right; }
+.sim-out { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+.sim-out svg { width: 100%; height: auto; background: #fff; border-radius: 10px; display: block; }
+body.dark .sim-out svg { background: #f8fafc; }
+.sim-verdict { margin: 10px 0 0; font-weight: 700; font-size: .92em; }
+.sim-note { font-size: .8em; color: var(--text-secondary); margin-top: 6px; }
+body.dark .sim-note { color: #94a3b8; }
+.sim-reset { margin-top: 10px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .sim-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:600px){ .sim-row { grid-template-columns: 1fr 56px; } .sim-row label { grid-column: 1 / -1; } }
+.ev-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: .88em; }
+.ev-table th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; font-size: .9em; border: none; }
+.ev-table td { border: none; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; line-height: 1.55; }
+.ev-table td:first-child { font-weight: 700; }
+body.dark .ev-table th { background: #c2410c; }
+body.dark .ev-table td { border-bottom-color: #334155; color: #e2e8f0; }
+body.dark .ev-table td:first-child { color: #fdba74; }
+@media(max-width:600px){ .ev-table { display: block; overflow-x: auto; } .ev-table td:first-child { white-space: normal; } }
+.drag-quiz { margin: 20px 0 10px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.dq-head { font-size: .95em; font-weight: 700; margin: 0 0 4px; color: var(--primary-dark); }
+.dq-sub { font-size: .86em; color: var(--text-secondary); margin: 0 0 14px; }
+.dq-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 54px; }
+.dq-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 11px; font-size: .84em; line-height: 1.5; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.07); max-width: 100%; }
+.dq-card:hover { border-color: var(--primary); }
+.dq-card.dq-drag { position: fixed; z-index: 999; cursor: grabbing; box-shadow: 0 10px 26px rgba(0,0,0,.22); pointer-events: none; }
+.dq-card.dq-picked { border-color: #ca8a04; box-shadow: 0 0 0 3px rgba(202,138,4,.25); }
+.dq-card.dq-wrong { border-color: #dc2626; animation: dq-shake .35s; }
+@keyframes dq-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.dq-card.dq-done { cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-why { margin-top: 6px; font-size: .93em; color: #166534; border-top: 1px dashed #86efac; padding-top: 5px; }
+.dq-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+.dq-zone { background: #fff; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 9px 10px; min-height: 100px; cursor: pointer; }
+.dq-zone.dq-over { border-color: var(--primary); background: #fff7ed; }
+.dq-zone h5 { margin: 0 0 7px; font-size: .82em; color: var(--primary-dark); }
+.dq-slot { display: flex; flex-direction: column; gap: 6px; }
+.dq-slot .dq-card { font-size: .78em; cursor: default; background: #f0fdf4; border-color: #16a34a; }
+.dq-status { margin-top: 11px; font-size: .85em; font-weight: 600; color: var(--text-secondary); }
+.dq-status.done { color: #166534; }
+.dq-reset { margin-top: 9px; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; font-size: .8em; color: var(--text-secondary); cursor: pointer; }
+body.dark .drag-quiz { background: #16213e; border-color: #334155; }
+body.dark .dq-head { color: #fdba74; }
+body.dark .dq-sub, body.dark .dq-status { color: #94a3b8; }
+body.dark .dq-card { background: #0f172a; border-color: #334155; color: #e2e8f0; }
+body.dark .dq-card.dq-done { background: rgba(22,163,74,.16); border-color: #4ade80; }
+body.dark .dq-why { color: #86efac; border-top-color: #166534; }
+body.dark .dq-zone { background: #0f172a; border-color: #334155; }
+body.dark .dq-zone.dq-over { background: rgba(234,88,12,.14); border-color: #fb923c; }
+body.dark .dq-zone h5 { color: #fdba74; }
+body.dark .dq-status.done { color: #86efac; }
+body.dark .dq-reset { border-color: #334155; color: #94a3b8; }
+@media(max-width:640px){ .dq-zones { grid-template-columns: 1fr; } }
+@media(max-width:600px){
+  .nav-bar { flex-wrap: wrap; gap: .4rem; padding: .55rem .9rem; }
+  .nav-controls { margin-left: auto; }
+  .section[id] { scroll-margin-top: 122px; }
+  .section table { display: block; overflow-x: auto; }
+  .section svg { max-width: 100% !important; height: auto; }
+}
+
+/* ev-table 抵掉全站斑马纹 */
+.ev-table tr:nth-child(even) { background: transparent; }
+body.dark .ev-table tr:nth-child(even) { background: transparent; }
+
+/* ===== TF-KIT: s0 Start Here 夹层式 + Socratic 追问 ===== */
+.sc-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; font-size: .95em; line-height: 1.7; margin: 8px 0; }
+.sc-tag { display: inline-block; background: var(--accent); color: #fff; font-size: .72em; font-weight: 700; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+.sc-predict { background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 10px; padding: 14px 18px; margin: 16px 0 4px; }
+.sc-predict h4 { margin: 0 0 6px; color: #1d4ed8; }
+body.dark .sc-item { background: #16213e; border-color: #334155; color: #cbd5e1; }
+body.dark .sc-tag { background: #3b82f6; }
+body.dark .sc-predict { background: rgba(59,130,246,.08); border-color: #3b82f6; }
+body.dark .sc-predict h4 { color: #93c5fd; }
+.sc-ask { background: #fefce8; border: 1.5px solid #ca8a04; border-radius: 10px; padding: 14px 18px; margin: 14px 0 4px; }
+.sc-ask h4 { margin: 0 0 4px; color: #854d0e; font-size: .95em; }
+.sc-ask-step { background: #fff; border: 1px solid #e7e5e4; border-radius: 8px; padding: 10px 14px; margin: 10px 0 0; }
+.sc-ask-step.locked { opacity: .45; }
+.sc-ask-step .ask-q { font-weight: 600; font-size: .95em; margin: 0; line-height: 1.7; }
+.ask-toggle { background: #fff; border: 1px solid #d6d3d1; border-radius: 8px; padding: 5px 12px; font-size: .82rem; font-weight: 500; color: #57534e; cursor: pointer; margin-top: 8px; transition: all .15s; }
+.ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #854d0e; }
+.ask-toggle:disabled { cursor: not-allowed; opacity: .6; }
+.ask-hint { display: none; border-top: 1px dashed #e7e5e4; margin-top: 10px; padding-top: 8px; }
+.ask-hint.show { display: block; }
+.ask-hint .hint-label { font-size: .75em; color: #a8a29e; margin: 0 0 4px; font-weight: 700; }
+.ask-hint p { margin: 0; font-size: .92em; line-height: 1.75; }
+.ask-land { margin: 12px 0 0; font-size: .9em; color: #854d0e; line-height: 1.7; }
+body.dark .sc-ask { background: rgba(202,138,4,.08); border-color: #ca8a04; }
+body.dark .sc-ask h4 { color: #fde047; }
+body.dark .sc-ask-step { background: #16213e; border-color: #334155; }
+body.dark .sc-ask-step.locked { opacity: .5; }
+body.dark .ask-toggle { background: #16213e; border-color: #334155; color: #94a3b8; }
+body.dark .ask-toggle:hover:not(:disabled) { border-color: #ca8a04; color: #fde047; }
+body.dark .ask-hint { border-top-color: #334155; }
+body.dark .ask-hint .hint-label { color: #64748b; }
+body.dark .ask-hint p { color: #cbd5e1; }
+body.dark .ask-land { color: #fde047; }
+/* SVG 概念图固定用浅底：深色模式下保持可读 */
+.figure svg { background: #fff; border-radius: 10px; }
+body.dark .figure svg { background: #f8fafc; }
+body.dark .green-box h4 { color: #86efac; }
+body.dark .figure-caption { color: #94a3b8; }
+
 </style>
 </head>
 <body>
@@ -236,6 +358,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
         <div class="sb-header-sub">CBT as a therapy for offenders</div>
       </div>
       <ul class="sb-list">
+    <li class="sb-item"><a href="#s0">Start Here: Punish, or Teach?</a></li>
         <li class="sb-group-label">Before we start</li>
         <li class="sb-item"><a href="#s1">1. Getting Started</a></li>
         <li class="sb-item"><a href="#s2">2. Punishment vs Treatment</a></li>
@@ -283,6 +406,44 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <li><strong>Apply CBT to a person</strong> — explain how it would help a specific offender, like Oshan in the exam question.</li>
   </ul>
 </div>
+
+<!-- ============ 0 ============ -->
+<section class="section" id="s0">
+  <h2>Start Here: Punish, or Teach?</h2>
+  <div class="sc-item"><span class="sc-tag">背景</span>一个二十四岁的男子第三次因为入室盗窃被判刑。法官问他为什么又偷，他说：「那户人家窗户没开好，谁路过都会进去看看。」法官判了他一年监禁，判决后面又加了一句：出狱前必须参加一个认知行为治疗项目。监狱里负责这个项目的人说：前两次他出来，什么都没变。</div>
+  <div class="sc-item"><span class="sc-tag">角色</span>你是这个治疗项目的实习助理，第一周跟着治疗师做记录。</div>
+  <div class="sc-item"><span class="sc-tag">任务</span>写清三件事：这个项目要改的是他身上的什么；它具体长什么样（四个不同的项目各管一块）；改完之后拿什么证明它真的有效。</div>
+  <div class="sc-item"><span class="sc-tag">目标</span>读完这一页，你要能回答三个问题：为什么光惩罚不够、CBT 从哪一步下手、支持它的数字和反对它的证据各是什么。先猜：CBT 最想改的是他身上的哪一样？</div>
+  <div class="sc-predict">
+    <h4><span class="sc-tag" style="background:#3b82f6">先猜</span>CBT 最想改的，是这个男子身上的哪一样？</h4>
+    <div class="xp-controls">
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">他的身体反应，让他一冲动就动手</button>
+      <button class="q-option" data-ok="1" onclick="mcAns(this)">他解释自己行为的那套说法：窗户没关好，谁都会进去</button>
+      <button class="q-option" data-ok="0" onclick="mcAns(this)">他从小长大的家庭和街区</button>
+    </div>
+    <div class="xp-result"></div>
+  </div>
+  <div class="sc-ask">
+    <h4><span class="sc-tag" style="background:#ca8a04">追问</span>猜完先别走：这两个问题没有选项，先自己想，再点开提示。</h4>
+    <div class="sc-ask-step">
+      <p class="ask-q">追问一：同一个人、同一件事，为什么换个想法，行为就跟着变？CBT 凭什么认定「想法」这一步改得动？</p>
+      <button class="ask-toggle" data-target="ask-s0-h1">想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h1">
+        <p class="hint-label">提示</p>
+        <p>把想法当成中间那层翻译：事情发生，他给自己一句话，这句话决定他的情绪和动作。CBT 不改事情，也不先按住动作，它改的是这句翻译。它敢这么做，是因为研究发现犯罪者的想法有一套固定套路：推卸责任、自我开脱、把普通场面读成威胁。这些套路是学来的，学来的就能重新学。</p>
+      </div>
+    </div>
+    <div class="sc-ask-step locked">
+      <p class="ask-q">追问二：一个项目对外说「有效」。如果只用再犯率来证明，这个数字会在哪里骗人？</p>
+      <button class="ask-toggle" data-target="ask-s0-h2" disabled>想好了？看提示 →</button>
+      <div class="ask-hint" id="ask-s0-h2">
+        <p class="hint-label">提示</p>
+        <p>先问它数的是什么：官方的再犯率只算被逮捕、被定罪的，没被抓到的犯罪根本不在里面，于是项目看起来比实际更有效。再问它测的是不是目标：CBT 要改想法，可再犯率测的是有没有再被抓。最后问比较是否公平：元分析把办得好的和办得差的项目平均在一起，差异被抹平了。</p>
+      </div>
+    </div>
+    <p class="ask-land">带着这两个追问往下读：先看惩罚和治疗差在哪，再看 CBT 的四个项目各改什么，最后看支持它的数字和反驳它的证据。</p>
+  </div>
+</section>
 
 <!-- ============ 1 ============ -->
 <section class="section" id="s1">
@@ -539,7 +700,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   <p>One CBT package carries the brand <strong>'Reasoning and Rehabilitation'</strong>（推理与康复项目）, usually called <strong>R&amp;R</strong>. It came out of Canada, created by <strong>Robert Ross and Elizabeth Fabiano (1985)</strong>.</p>
 
-  <p>R&amp;R trains offenders in <strong>clear thinking</strong>, <strong>social skills</strong> and <strong>assertiveness</strong>, and shows them how to talk things through and get on with other people. Its aim is to <strong>restructure rigid, illogical thinking</strong> and make the offender think through the <strong>consequences</strong> of their behaviour. It also gets them to imagine <strong>other ways they could act</strong>, and to notice the <strong>effect</strong> their behaviour has on other people.</p>
+  <p>R&amp;R trains offenders in <strong>critical thinking</strong>, <strong>social skills</strong> and <strong>assertiveness</strong>, and shows them how to talk things through and get on with other people. Its aim is to <strong>restructure rigid, illogical thinking</strong> and make the offender think through the <strong>consequences</strong> of their behaviour. It also gets them to imagine <strong>other ways they could act</strong>, and to notice the <strong>effect</strong> their behaviour has on other people.</p>
 
   <p>The real purpose, put simply: give offenders the thinking skills to make <strong>prosocial choices</strong> that let them climb out of a criminal lifestyle.</p>
 
@@ -726,6 +887,28 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
   <div class="cn-note">
     <strong>自信表达（assertiveness）要的是「更稳」，不是「更凶」：</strong>说话清楚、不挑衅，冲突自然就少。关键在教法：光口头说「你要礼貌点」没用，得让他<strong>练完再回头想一遍</strong>，自己体会到好好说话确实有用，才会真的继续用。
   </div>
+<div class="drag-quiz">
+  <p class="dq-head">🗂 Sort it: which CBT programme is at work?</p>
+  <p class="dq-sub">Each card describes part of a treatment programme. Drop it into the programme it belongs to. The reason appears once a card lands in the right zone.</p>
+  <div class="dq-pool">
+    <div class="dq-card" data-answer="rr" data-why="R&R: Ross and Fabiano (1985) built it to restructure rigid, illogical thinking and to weigh consequences.">36 group sessions of about two hours, using Socratic questioning and role play.</div>
+    <div class="dq-card" data-answer="rr" data-why="R&R: the aim is to give offenders the thinking skills to make prosocial behaviour choices.">Rigid, illogical thinking is restructured so the offender can choose a prosocial action.</div>
+    <div class="dq-card" data-answer="mrt" data-why="MRT: Little and Robinson (1986) built it as a staged workbook that teaches moral reasoning.">A staged workbook: the homework must be finished before the next stage.</div>
+    <div class="dq-card" data-answer="mrt" data-why="MRT: it assumes an underdeveloped morality, so it teaches moral reasoning and judgement.">Offenders are taught social rules and why considering other people matters.</div>
+    <div class="dq-card" data-answer="am" data-why="Anger management: Novaco's three steps — spot the trigger, learn the skills, role-play them.">Cognitive preparation, skill acquisition, application practice.</div>
+    <div class="dq-card" data-answer="am" data-why="Anger management: the diary helps the offender and therapist find triggers and see which techniques work.">An anger diary records the trigger, the physical symptoms and a rating from 1 to 10.</div>
+    <div class="dq-card" data-answer="ss" data-why="Social skills: assertiveness lowers conflict and makes a positive reply more likely.">Speaking in a confident, non-confrontational way to lower conflict.</div>
+    <div class="dq-card" data-answer="ss" data-why="Social skills: guided practice and reflection work better than simply telling the offender what to do.">Offenders practise the technique, then reflect on how well they used it.</div>
+  </div>
+  <div class="dq-zones">
+    <div class="dq-zone" data-accept="rr"><h5>R&amp;R</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="mrt"><h5>MRT</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="am"><h5>Anger management</h5><div class="dq-slot"></div></div>
+    <div class="dq-zone" data-accept="ss"><h5>Social skills</h5><div class="dq-slot"></div></div>
+  </div>
+  <div class="dq-status"></div>
+  <button class="dq-reset" type="button">↺ Reset</button>
+</div>
 </section>
 
 <!-- ============ 9 ============ -->
@@ -748,8 +931,33 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   <p>One more finding ties it together. Some studies in each meta-analysis showed bigger effects than others, so it was not clear <em>what</em> works on <em>which</em> offender. In a review of <strong>58 CBT studies</strong>, <strong>Lipsey, Landenberger and Wilson (2007)</strong> found that the only thing that decided success was <strong>how much CBT was delivered and how well it was run</strong> — which suggests that <em>any</em> well-delivered CBT programme can help.</p>
 
+  <div class="figure" id="fig-numbers">
+    <svg viewBox="0 0 680 244" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Arial, sans-serif" role="img" aria-label="Three meta-analyses of CBT: R and R cut reoffending by 15 per cent, group CBT by up to 30 per cent, and MRT by up to a third">
+      <text x="20" y="22" font-size="12.5" font-weight="700" fill="#1e293b">Three meta-analyses, three numbers to quote</text>
+      <text x="20" y="38" font-size="10.5" fill="#64748b">How much did CBT cut reoffending compared with a control group?</text>
+      <line x1="252" y1="50" x2="252" y2="196" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="20" y="67" font-size="11.5" font-weight="700" fill="#1e293b">R&amp;R</text>
+      <text x="20" y="79" font-size="9.5" fill="#64748b">Tong and Farrington (2006)</text>
+      <text x="20" y="91" font-size="9.5" fill="#475569">reoffending fell 15%, controls rose 16%</text>
+      <rect x="252" y="54" width="156" height="32" rx="6" fill="#fdba74" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="400" y="74" text-anchor="end" font-size="10.5" font-weight="700" fill="#7c2d12">15%</text>
+      <text x="20" y="115" font-size="11.5" font-weight="700" fill="#1e293b">Group CBT</text>
+      <text x="20" y="127" font-size="9.5" fill="#64748b">Wilson et al. (2005)</text>
+      <text x="20" y="139" font-size="9.5" fill="#475569">cut recidivism by up to 30%</text>
+      <rect x="252" y="102" width="312" height="32" rx="6" fill="#fdba74" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="556" y="122" text-anchor="end" font-size="10.5" font-weight="700" fill="#7c2d12">up to 30%</text>
+      <text x="20" y="163" font-size="11.5" font-weight="700" fill="#1e293b">MRT</text>
+      <text x="20" y="175" font-size="9.5" fill="#64748b">Ferguson and Wormith (2013)</text>
+      <text x="20" y="187" font-size="9.5" fill="#475569">reoffending down by up to a third</text>
+      <rect x="252" y="150" width="343" height="32" rx="6" fill="#fdba74" stroke="#ea580c" stroke-width="1.5"/>
+      <text x="587" y="170" text-anchor="end" font-size="10.5" font-weight="700" fill="#7c2d12">up to a third</text>
+      <text x="20" y="212" font-size="10.5" fill="#64748b">Figure 3 — the three numbers to quote when a question asks you to justify CBT.</text>
+      <text x="20" y="229" font-size="9.5" fill="#94a3b8">Each bar is the figure the authors reported, not a single score from one study.</text>
+    </svg>
+    <div class="figure-caption">Three meta-analyses, one direction: R&amp;R (15%), group CBT (up to 30%) and MRT (up to a third). The bars are the reported figures, so read "up to" as the best case in the pool of studies.</div>
+  </div>
   <div class="exam-tip">
-    <strong>Why this matters.</strong> A question may ask you to <em>justify</em> using CBT. That is a request for evidence, so learn the numbers: Tong and Farrington (15% vs 16%), Wilson et al. (up to 30%), Ferguson and Wormith (up to a third). Name the study, give the number, tie it back.</p>
+    <strong>Why this matters.</strong> A question may ask you to <em>justify</em> using CBT. That is a request for evidence, so learn the numbers: Tong and Farrington (15% vs 16%), Wilson et al. (up to 30%), Ferguson and Wormith (up to a third). Name the study, give the number, tie it back.
   </div>
 
   <div class="xp-block">
@@ -763,9 +971,22 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <div class="xp-result" id="res-s9"></div>
   </div>
 
+  <h3 id="s9-ev">📌 Evidence at a glance — does CBT cut reoffending?</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Rows 1 to 6 are studies; rows 7 and 8 are evaluation directions.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Tong and Farrington (2006)</strong> — meta-analysis of R&amp;R in four countries</td><td>R&amp;R ran in Canada, the USA, the UK and Sweden. Reoffending fell by 15 per cent in the R&amp;R groups, while reoffending in the control groups rose by 16 per cent. It worked in prison and in the community, with volunteers and non-volunteers, and was much more effective with low-risk offenders.</td><td>R&amp;R reduces reoffending</td><td>The European studies in the analysis did not use randomised controlled trials</td></tr>
+<tr><td><strong>Wilson, Bouffard and McKenzie (2005)</strong> — meta-analysis of 20 group CBT studies</td><td>CBT reduced recidivism by up to 30 per cent more than control groups that received no CBT. MRT and R&amp;R were the most effective programmes.</td><td>Group CBT works, and the two named packages work best</td><td>An 'up to' figure: not every study showed the full 30 per cent</td></tr>
+<tr><td><strong>Ferguson and Wormith (2013)</strong> — meta-analysis of 33 MRT studies</td><td>Offenders were followed for about three years; recidivism was reduced by up to a third compared with no treatment. Outcomes were better for adults than for juveniles.</td><td>MRT reduces recidivism</td><td>Beneficial only in a prison context (Blonigen et al., 2023)</td></tr>
+<tr><td><strong>Blonigen et al. (2023)</strong> — MRT in a residential mental health setting</td><td>Found no difference in improvement between MRT and usual care.</td><td>The setting matters: MRT works in prison, not everywhere</td><td>One setting only; it does not show MRT is ineffective in prison</td></tr>
+<tr><td><strong>Lipsey, Landenberger and Wilson (2007)</strong> — review of 58 CBT studies</td><td>Possible moderators were tested: type of offender, methodology of the study, nature of the intervention. Only the amount and quality of the CBT programme affected the likelihood of success.</td><td>Any well-delivered CBT programme helps</td><td>Suggests delivery matters more than which package is chosen</td></tr>
+<tr><td><strong>Pearson et al. (2002)</strong> — meta-analyses of CBT</td><td>CBT was found to be more effective than behavioural techniques alone in reducing reoffending.</td><td>CBT beats behavioural techniques on their own</td><td>CBT is usually delivered alongside other techniques, so the active ingredient is unclear</td></tr>
+<tr><td><strong>Evaluation direction</strong> — what the measure misses</td><td>Effectiveness is judged by recidivism, which only counts arrests and convictions.</td><td>CBT may look more effective than it is</td><td>Unreported crime is invisible in official statistics</td></tr>
+<tr><td><strong>Evaluation direction</strong> — the meta-analysis problem</td><td>Programmes differ a lot in how well they are delivered, so averaging them in a meta-analysis can hide the difference.</td><td>A limit on meta-analytic evidence</td><td>Lipsey et al. (2007) tested moderators instead of averaging</td></tr>
+</table>
   <div class="cn-note">
     <strong>证据怎么记（都指向「有效」）：</strong><br>
-    Tong &amp; Farrington（2006）＝ R&amp;R 减再犯 15%，对照组反而升 16% · Wilson（2005）＝ 20 项研究，CBT 最多减 30%，MRT 和 R&amp;R 最有效 · Ferguson &amp; Wormith（2013）＝ MRT 33 项研究，最多减三分之一，成人比青少年好，只在监狱有效（Blonigen 2023 在社区没差别） · Lipsey（2007）＝ 58 项研究，只要 CBT 做得够多够好就有效。
+    <strong>Tong &amp; Farrington</strong>（2006）＝ R&amp;R 减再犯 15%，对照组反而升 16% · <strong>Wilson</strong>（2005）＝ 20 项研究，CBT 最多减 30%，MRT 和 R&amp;R 最有效 · <strong>Ferguson &amp; Wormith</strong>（2013）＝ MRT 33 项研究，最多减三分之一，成人比青少年好，只在监狱情境下有效（<strong>Blonigen 2023</strong> 在社区没差别） · <strong>Lipsey</strong>（2007）＝ 58 项研究，只要 CBT 做得够多够好就有效。
   </div>
 </section>
 
@@ -798,8 +1019,21 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <div class="xp-result" id="res-s10"></div>
   </div>
 
+  <h3 id="s10-ev">📌 Evidence at a glance — anger management and social skills</h3>
+  <p class="small">Source → what it found → which concept it backs → what limits it. Rows 1 to 6 are studies; rows 7 and 8 are evaluation directions.</p>
+<table class="ev-table">
+<tr><th style="width:20%">Source</th><th style="width:36%">Result or conclusion</th><th style="width:24%">Concept it backs</th><th style="width:20%">Limit / use</th></tr>
+<tr><td><strong>Howells et al. (2005)</strong> — anger management and motivation</td><td>Anger management was effective only for offenders who were motivated to change their behaviour and committed to the programme.</td><td>Motivation is a condition of success</td><td>Anger management only suits offenders who actually have an anger-control problem</td></tr>
+<tr><td><strong>Ireland (2004)</strong> — 50 young male prisoners and 37 controls</td><td>50 young male prisoners on an anger-management course were compared with 37 control prisoners: 92 per cent of the course prisoners showed an improvement in their management of anger.</td><td>Anger management can work in prison</td><td>Anger was measured by self-report, and prisoners have an incentive to look improved for parole</td></tr>
+<tr><td><strong>Pearson et al. (2002)</strong> — social skills training</td><td>CBT programmes in general had a positive effect on reoffending, but specific techniques are hard to assess because they are used alongside others. In 58 CBT programmes, cognitive skills training and interpersonal problem-solving had a modest positive effect.</td><td>CBT helps overall; the individual techniques are hard to isolate</td><td>Because the techniques are bundled, we cannot say which one did the work</td></tr>
+<tr><td><strong>Friendship et al. (2002)</strong> — Enhanced Thinking Skills, 20 sessions</td><td>Initial findings suggested the programme lowered juvenile recidivism in low-, medium- and high-risk offenders.</td><td>Cognitive training may reduce juvenile reoffending</td><td>A reanalysis of the same data found no significant effect (Falshaw et al., 2003)</td></tr>
+<tr><td><strong>Falshaw et al. (2003)</strong> — reanalysis of the ETS data</td><td>The reanalysis did not show any significant effect in reducing reoffending.</td><td>The early positive result did not survive reanalysis</td><td>Shows how fragile a single positive finding can be</td></tr>
+<tr><td><strong>Cann et al. (2003)</strong> — one-year and two-year follow-up</td><td>Significant effects were shown only after one year; reoffending rates after two years were not improved by the programme.</td><td>Cognitive training may have short-term effects only</td><td>Two years of follow-up only; longer effects are unknown</td></tr>
+<tr><td><strong>Evaluation direction</strong> — self-report from offenders</td><td>Offenders may be dishonest on the questionnaires that measure anger, claiming they have improved or that they were never that angry.</td><td>There is an incentive to lie</td><td>Looking good for parole, or getting restrictions reduced</td></tr>
+<tr><td><strong>Evaluation direction</strong> — what CBT leaves out</td><td>CBT focuses on thinking and overlooks social factors such as poverty and employment, which are strong predictors of reoffending.</td><td>The social explanation is missing</td><td>Those factors act as environmental stressors the treatment does not touch</td></tr>
+</table>
   <div class="cn-note">
-    <strong>这节是「泼冷水」的证据：</strong>愤怒管理只对<strong>本来就有愤怒问题、而且愿意改</strong>的人有效（Howells 2005）；Ireland 的 92% 好看，但靠<strong>自我报告</strong>，犯人会为了假释装好。ETS 少年项目更典型：一开始说有效（Friendship），重算发现没效果（Falshaw），后来只有<strong>一年内</strong>有效（Cann）→ 认知训练可能只是<strong>短期</strong>管用。
+    <strong>这节是「泼冷水」的证据：</strong>愤怒管理只对<strong>本来就有愤怒问题、而且愿意改</strong>的人有效（<strong>Howells 2005</strong>）；<strong>Ireland</strong> 的 92% 好看，但靠<strong>自我报告</strong>，犯人会为了假释装好。ETS 少年项目更典型：一开始说有效（<strong>Friendship</strong>），重算发现没效果（<strong>Falshaw</strong>），后来只有<strong>一年内</strong>有效（<strong>Cann</strong>）→ 认知训练可能只是<strong>短期</strong>管用。
   </div>
 </section>
 
@@ -811,7 +1045,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <div class="compare-card green">
       <h4>✓ Why CBT is supported</h4>
       <ul>
-        <li><strong>Meta-analyses agree.</strong> Tong and Farrington (15% vs 16%), <strong>Wilson et al.</strong> (up to 30%) and Ferguson and Wormith (up to a third) all point the same way — this is not a one-off result.</li>
+        <li><strong>Meta-analyses agree.</strong> <strong>Tong and Farrington</strong> (15% vs 16%), <strong>Wilson et al.</strong> (up to 30%) and <strong>Ferguson and Wormith</strong> (up to a third) all point the same way — this is not a one-off result.</li>
         <li><strong>It works across settings.</strong> R&amp;R helped in prison and in the community, with volunteers and non-volunteers, and in all four countries studied.</li>
         <li><strong>It has a real theoretical basis.</strong> <strong>Beck (1999)</strong> links criminal thinking to offending, so changing the thinking is a principled target, not a guess.</li>
         <li><strong>It is practical.</strong> Anger management and social-skills training are actually used in real programmes, not just in a lab.</li>
@@ -844,8 +1078,8 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
       <h4>✗ Why CBT is limited</h4>
       <ul>
         <li><strong>It only helps some people.</strong> <strong>Howells et al. (2005)</strong> found it needs motivation; anger management only suits offenders with anger problems.</li>
-        <li><strong>Effects may be short-term.</strong> The ETS programme (Friendship, Falshaw, Cann) showed mixed results and no lasting effect after two years.</li>
-        <li><strong>It ignores social causes.</strong> CBT focuses on thinking, and overlooks social factors like <strong>poverty and employment</strong>, which are strong predictors of reoffending.</li>
+        <li><strong>Effects may be short-term.</strong> The ETS programme (<strong>Friendship</strong>, <strong>Falshaw</strong>, <strong>Cann</strong>) showed mixed results and no lasting effect after two years.</li>
+        <li><strong>It ignores social causes.</strong> CBT focuses on thinking, and overlooks social factors like <strong>poverty and employment</strong>, which are strong predictors of reoffending and act as environmental <strong>stressors</strong> that the treatment does not touch.</li>
         <li><strong>There may be gender bias.</strong> Treatment programmes were designed with men in mind, so they may not fit the needs of female offenders.</li>
       </ul>
     </div>
@@ -907,6 +1141,81 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   <div class="cn-note">
     <strong>衡量 CBT 的三重麻烦：</strong>① 只看「有没有再犯」，但 CBT 的目标是改想法，应该看<strong>想法有没有变</strong>；② 再犯率只统计<strong>被抓到、被定罪</strong>的，没抓到的算不出来，于是显得 CBT 更有效；③ 各项目<strong>质量参差</strong>，元分析把它们平均在一起会掩盖差异。用随机对照试验（RCT）能避开很多坑，但欧洲的 R&amp;R 研究没用它。
+  </div>
+  <h3 id="s13-recap">One-page recap — four programmes, one method</h3>
+  <div class="figure">
+    <svg viewBox="0 0 680 512" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Arial, sans-serif" role="img" aria-label="Recap grid of the four CBT programmes: Reasoning and Rehabilitation, Moral Reconation Therapy, anger management and social skills — what each does, key evidence and main doubt">
+      <rect x="16" y="8" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">R&amp;R</text>
+      <text x="176" y="46" text-anchor="middle" font-size="9.5" fill="#64748b">Programme 1 · thinking skills</text>
+      <text x="32" y="66" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="32" y="80" font-size="10" fill="#334155">Ross and Fabiano (1985), Canada.</text>
+      <text x="32" y="93" font-size="10" fill="#334155">Restructures rigid, illogical thinking;</text>
+      <text x="32" y="106" font-size="10" fill="#334155">36 sessions of two hours, in groups.</text>
+      <text x="32" y="122" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="32" y="136" font-size="10" fill="#334155">Tong and Farrington (2006): reoffending</text>
+      <text x="32" y="149" font-size="10" fill="#334155">down 15%, controls up 16%. Wilson</text>
+      <text x="32" y="162" font-size="10" fill="#334155">et al. (2005): MRT and R&amp;R strongest.</text>
+      <text x="32" y="179" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="32" y="193" font-size="10" fill="#334155">The European studies in that meta-analysis</text>
+      <text x="32" y="206" font-size="10" fill="#334155">did not use randomised controlled trials.</text>
+      <text x="32" y="222" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="32" y="237" font-size="10" font-style="italic" fill="#475569">the thinking-skills group</text>
+      <rect x="344" y="8" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="504" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">MRT</text>
+      <text x="504" y="46" text-anchor="middle" font-size="9.5" fill="#64748b">Programme 2 · moral reasoning</text>
+      <text x="360" y="66" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="360" y="80" font-size="10" fill="#334155">Little and Robinson (1986). A staged</text>
+      <text x="360" y="93" font-size="10" fill="#334155">workbook: homework before the next</text>
+      <text x="360" y="106" font-size="10" fill="#334155">stage; teaches social rules.</text>
+      <text x="360" y="122" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="360" y="136" font-size="10" fill="#334155">Ferguson and Wormith (2013): 33 studies,</text>
+      <text x="360" y="149" font-size="10" fill="#334155">reoffending down up to a third, and</text>
+      <text x="360" y="162" font-size="10" fill="#334155">better for adults than juveniles.</text>
+      <text x="360" y="179" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="360" y="193" font-size="10" fill="#334155">Blonigen et al. (2023): no better than</text>
+      <text x="360" y="206" font-size="10" fill="#334155">usual care in a residential setting.</text>
+      <text x="360" y="222" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="360" y="237" font-size="10" font-style="italic" fill="#475569">the workbook he must finish</text>
+      <rect x="16" y="262" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="176" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">ANGER MANAGEMENT</text>
+      <text x="176" y="300" text-anchor="middle" font-size="9.5" fill="#64748b">Programme 3 · Novaco's three steps</text>
+      <text x="32" y="320" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="32" y="334" font-size="10" fill="#334155">Cognitive preparation, skill acquisition,</text>
+      <text x="32" y="347" font-size="10" fill="#334155">application practice. About ten</text>
+      <text x="32" y="360" font-size="10" fill="#334155">sessions in small groups; anger diary.</text>
+      <text x="32" y="376" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="32" y="390" font-size="10" fill="#334155">Ireland (2004): 92% of 50 prisoners</text>
+      <text x="32" y="403" font-size="10" fill="#334155">improved, against 37 controls.</text>
+      <text x="32" y="433" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="32" y="447" font-size="10" fill="#334155">Howells et al. (2005): only for the</text>
+      <text x="32" y="460" font-size="10" fill="#334155">motivated; the diary is self-report.</text>
+      <text x="32" y="476" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="32" y="491" font-size="10" font-style="italic" fill="#475569">the anger diary he keeps</text>
+      <rect x="344" y="262" width="320" height="242" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="504" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">SOCIAL SKILLS</text>
+      <text x="504" y="300" text-anchor="middle" font-size="9.5" fill="#64748b">Programme 4 · how to speak and solve</text>
+      <text x="360" y="320" font-size="9" font-weight="700" fill="#ea580c">WHAT IT DOES</text>
+      <text x="360" y="334" font-size="10" fill="#334155">Assertiveness: confident, not</text>
+      <text x="360" y="347" font-size="10" fill="#334155">confrontational. Problem-solving and</text>
+      <text x="360" y="360" font-size="10" fill="#334155">social skills training.</text>
+      <text x="360" y="376" font-size="9" font-weight="700" fill="#ea580c">KEY EVIDENCE</text>
+      <text x="360" y="390" font-size="10" fill="#334155">Pearson et al. (2002): CBT helps</text>
+      <text x="360" y="403" font-size="10" fill="#334155">overall, but the specific techniques</text>
+      <text x="360" y="416" font-size="10" fill="#334155">are hard to isolate.</text>
+      <text x="360" y="433" font-size="9" font-weight="700" fill="#ea580c">MAIN DOUBT</text>
+      <text x="360" y="447" font-size="10" fill="#334155">ETS (Friendship, Falshaw, Cann):</text>
+      <text x="360" y="460" font-size="10" fill="#334155">no lasting effect after two years.</text>
+      <text x="360" y="476" font-size="9" font-weight="700" fill="#ea580c">IN THE SCENARIO</text>
+      <text x="360" y="491" font-size="10" font-style="italic" fill="#475569">the way he talks to people</text>
+    </svg>
+    <div class="figure-caption">Recap: the four programmes in one grid — what each one changes, the study that backs it, and the doubt that answers back. Use this as the one-page check before the exam.</div>
+  </div>
+
+  <div class="green-box">
+    <h4>Close the loop: back to the man who blamed the window</h4>
+    <p class="small">His sentence of one year answers the first question — it punishes the behaviour and restricts his freedom — but it does not teach him anything to replace it, which is why the two earlier sentences changed nothing. <strong>Beck (1999)</strong> explains the second half: his words to the judge are textbook <strong>distorted thinking</strong>, displacing the blame onto the victim, and because that pattern is learned it can be restructured. Which programme he gets depends on the target: <strong>R&amp;R</strong> (Ross and Fabiano, 1985) works on rigid, illogical thinking in 36 group sessions, <strong>MRT</strong> (Little and Robinson, 1986) works on moral reasoning through a staged workbook, and if his problem turns out to be anger rather than burglary, <strong>anger management</strong> would be the match. The evidence for all of them points one way — <strong>Tong and Farrington (2006)</strong> found reoffending fell 15 per cent while control groups rose 16 per cent, <strong>Wilson et al. (2005)</strong> up to 30 per cent, <strong>Ferguson and Wormith (2013)</strong> up to a third — and each number has a counterweight: <strong>Howells et al. (2005)</strong> found the treatment only works for offenders who are motivated, <strong>Falshaw et al. (2003)</strong> found the ETS effect vanished on reanalysis, and <strong>Blonigen et al. (2023)</strong> found MRT no better than usual care outside a prison. Finally, the way we judge success is itself a weakness: recidivism counts only arrests and convictions, so the unreported crimes disappear and the programme looks better than it is.</p>
+    <p class="small"><strong>Reflect:</strong> the prison officer says nothing changed the first two times. Which one of the four programmes would you put him on first, and which single study would you cite to justify that choice?</p>
   </div>
 </section>
 
@@ -1017,6 +1326,7 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     <div class="xp-result" id="m1">
       <p>CBT works by helping an offender understand how their thoughts drive their behaviour, then changing those thoughts. In Oshan's case, the treatment would focus on <strong>anger management</strong>, because his problem is that he "becomes easily upset at the slightest thing" and reacts aggressively.</p>
       <p>In the <strong>cognitive preparation</strong> step, Oshan would learn to spot the situations that trigger his anger — like the moment he thought his friend had insulted him — and challenge the thought behind it. Instead of assuming "he insulted me", he would work through other readings of the trigger, so the aggressive reaction is less likely. In <strong>skill acquisition</strong>, he would learn coping skills such as relaxation for the physical side of anger and assertiveness instead of hitting out. In <strong>application practice</strong>, he would role-play these situations in a safe, controlled setting, so he can practise controlling his anger before facing it for real. He might also keep an <strong>anger diary</strong>, recording each time he feels angry so he and the therapist can identify his triggers.</p>
+      <p>Oshan is serving eight months in prison, and anger management can be run in prison in small groups of around ten sessions, so the treatment can take place while he serves his sentence.</p>
       <p>This is directly relevant to Oshan's context: he "will hit out at the nearest object" and got into a fight because he misread his friend's words. Anger-management CBT targets exactly that — the misreading of a trigger and the aggressive reaction that follows — so it is a well-matched treatment for him.</p>
     </div>
   </div>
@@ -1124,6 +1434,11 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
 
   /* ---------- multiple choice: one why per option ---------- */
   var secWhy = {
+    s0: [
+      ['身体反应确实会被愤怒管理照顾到，但那是技能训练那一步，不是 CBT 真正下手的地方。',
+       '这一句正是扭曲思维里的推卸责任：把错推给受害者或外部条件，CBT 要改的就是这套解释。',
+       '家庭和街区属于社会环境，这一条恰好是 CBT 的弱点：它只看想法，不管贫困和失业这些压力源。']
+    ],
     s1: [
       ['Prison does teach consequences, but this person still reoffended, so that alone was not enough.',
        'Prison punishes the behaviour but does not teach a replacement, so the same missing skills and habits remain.',
@@ -1278,6 +1593,147 @@ body.dark .mat2x2 .cell { background: #16213e; border-color: #334155; color: #cb
     }
   };
 })();
+</script>
+<script>
+
+/* ===== TE-KIT drag-quiz ===== */
+(function () {
+  document.querySelectorAll('.drag-quiz').forEach(function (root) {
+    var pool = root.querySelector('.dq-pool');
+    var zones = Array.prototype.slice.call(root.querySelectorAll('.dq-zone'));
+    var status = root.querySelector('.dq-status');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.dq-card'));
+    var total = cards.length;
+    var placed = 0, picked = null, drag = null;
+    function setStatus() {
+      if (placed === total) {
+        status.textContent = 'All ' + total + ' placed. Read the reason under each card.';
+        status.classList.add('done');
+      } else {
+        status.textContent = placed + ' of ' + total + ' placed.';
+        status.classList.remove('done');
+      }
+    }
+    function clearPick() { if (picked) { picked.classList.remove('dq-picked'); picked = null; } }
+    function resetCard(card) { card.classList.remove('dq-drag'); card.style.position = ''; card.style.left = ''; card.style.top = ''; card.style.width = ''; }
+    function place(card, zone) {
+      if (card.dataset.answer === zone.dataset.accept) {
+        zone.querySelector('.dq-slot').appendChild(card);
+        card.classList.add('dq-done');
+        card.classList.remove('dq-picked', 'dq-wrong');
+        resetCard(card);
+        if (card.dataset.why && !card.querySelector('.dq-why')) {
+          var p = document.createElement('div');
+          p.className = 'dq-why';
+          p.textContent = card.dataset.why;
+          card.appendChild(p);
+        }
+        placed += 1; picked = null; setStatus();
+        return true;
+      }
+      card.classList.add('dq-wrong');
+      setTimeout(function () { card.classList.remove('dq-wrong'); }, 420);
+      return false;
+    }
+    zones.forEach(function (z) { z.addEventListener('click', function () { if (picked) place(picked, z); }); });
+    function clearOver() { zones.forEach(function (z) { z.classList.remove('dq-over'); }); }
+    function zoneAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest('.dq-zone') : null;
+    }
+    function endDrag(e, allowPlace) {
+      if (!drag) return;
+      var card = drag.card, moved = drag.moved;
+      drag = null;
+      clearOver();
+      card.classList.remove('dq-drag'); resetCard(card);
+      if (!moved) {
+        if (!allowPlace) return;
+        if (picked === card) { clearPick(); }
+        else { clearPick(); picked = card; card.classList.add('dq-picked'); }
+        return;
+      }
+      if (!allowPlace || !e) return;
+      var zone = zoneAt(e.clientX, e.clientY);
+      if (zone) place(card, zone);
+    }
+    function follow(e) {
+      var card = drag.card;
+      drag.moved = true;
+      card.classList.add('dq-drag');
+      card.style.width = drag.w + 'px';
+      card.style.left = (e.clientX - drag.dx) + 'px';
+      card.style.top = (e.clientY - drag.dy) + 'px';
+      var zone = zoneAt(e.clientX, e.clientY);
+      zones.forEach(function (z) { z.classList.toggle('dq-over', z === zone); });
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerdown', function (e) {
+        if (card.classList.contains('dq-done')) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        cards.forEach(function (c) { if (c !== card && c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+        var r = card.getBoundingClientRect();
+        drag = { card: card, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, moved: false, pid: e.pointerId };
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      });
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(null, false); return; }
+      follow(e);
+    }, { passive: false });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      if (drag.pid !== undefined && e.pointerId !== undefined && e.pointerId !== drag.pid) return;
+      endDrag(e, true);
+    });
+    window.addEventListener('pointercancel', function () { endDrag(null, false); });
+    window.addEventListener('blur', function () { endDrag(null, false); });
+    document.addEventListener('pointerdown', function () {
+      if (drag) return;
+      cards.forEach(function (c) { if (c.classList.contains('dq-drag')) { c.classList.remove('dq-drag'); resetCard(c); } });
+    }, true);
+    var reset = root.querySelector('.dq-reset');
+    if (reset) reset.addEventListener('click', function () {
+      cards.forEach(function (c) {
+        c.classList.remove('dq-done', 'dq-wrong', 'dq-picked');
+        var w = c.querySelector('.dq-why'); if (w) w.remove();
+        pool.appendChild(c);
+      });
+      placed = 0; picked = null; setStatus();
+    });
+    setStatus();
+  });
+})();
+
+
+/* ===== TF-KIT: progressive reveal for the Socratic 追问 layer ===== */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.sc-ask-step'));
+  if (!steps.length) return;
+  steps.forEach(function (step, i) {
+    var btn = step.querySelector('.ask-toggle');
+    if (!btn) return;
+    if (step.classList.contains('locked')) btn.disabled = true;
+    btn.addEventListener('click', function () {
+      var hint = document.getElementById(btn.getAttribute('data-target'));
+      if (!hint) return;
+      var open = hint.classList.toggle('show');
+      btn.textContent = open ? '收起提示' : '想好了？看提示 →';
+      if (open) {
+        var next = steps[i + 1];
+        if (next && next.classList.contains('locked')) {
+          next.classList.remove('locked');
+          var nb = next.querySelector('.ask-toggle');
+          if (nb) nb.disabled = false;
+        }
+      }
+    });
+  });
+})();
+
 </script>
 </body>
 </html>
